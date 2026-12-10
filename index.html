@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Télécommande">
 <meta name="theme-color" content="#0f0f0f">
 <link rel="apple-touch-icon" href="icon.png">
-<title>Télécommande TV · Onda</title>
+<title>Télécommande TV · AND TV</title>
 <style>
   :root { --bg: #0f0f0f; --card: #1c1c1e; --key: #2a2a2d; --key2: #36363a; --txt: #f2f2f2; --dim: #9a9aa0; --acc: #ff0033; --ok: #34c759; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -102,24 +102,24 @@
 </head>
 <body>
 <header>
-  <div class="logo">O</div><h1 id="hdr">Télécommande</h1>
+  <div class="logo">A</div><h1 id="hdr">Télécommande</h1>
   <div class="st"><span class="dot" id="dot"></span><span id="stTxt">connexion…</span></div>
 </header>
 
 <!-- ============ Écran de connexion (quand la page est ouverte depuis GitHub) ============ -->
 <section id="gate">
-  <div class="hero"><div class="logo" style="background:linear-gradient(145deg,#ff3355,#c4001f);display:grid;place-items:center;font-weight:900;color:#fff">O</div>
+  <div class="hero"><div class="logo" style="background:linear-gradient(145deg,#ff3355,#c4001f);display:grid;place-items:center;font-weight:900;color:#fff">A</div>
     <h2>Télécommande TV</h2><p>Pilote ta TV Sony depuis ton téléphone, en Wi-Fi.</p></div>
   <div class="card">
     <h3>Adresse de ta TV</h3>
     <input type="tel" id="gIp" inputmode="decimal" placeholder="192.168.1.4" autocomplete="off">
     <button class="btn" id="gGo">Ouvrir la télécommande</button>
-    <p>L'adresse exacte est affichée sur la TV : Onda TV → Réglages → <b style="color:#fff">📱 Télécommande du téléphone</b> (avec un QR code à scanner).</p>
+    <p>L'adresse exacte est affichée sur la TV : AND TV → Réglages → <b style="color:#fff">📱 Télécommande du téléphone</b> (avec un QR code à scanner).</p>
   </div>
   <div class="card">
     <h3>Pourquoi passer par la TV ?</h3>
-    <p>Pour des raisons de sécurité, un site en https (GitHub) n'a pas le droit d'envoyer des commandes à un appareil de ta maison. Cette page ouvre donc la télécommande hébergée par Onda TV sur ta télé (même Wi-Fi obligatoire).</p>
-    <ol><li>Téléphone et TV sur le <b>même Wi-Fi</b></li><li><b>Onda TV installé</b> sur la TV (version 5.1 ou plus)</li>
+    <p>Pour des raisons de sécurité, un site en https (GitHub) n'a pas le droit d'envoyer des commandes à un appareil de ta maison. Cette page ouvre donc la télécommande hébergée par AND TV sur ta télé (même Wi-Fi obligatoire).</p>
+    <ol><li>Téléphone et TV sur le <b>même Wi-Fi</b></li><li><b>AND TV installé</b> sur la TV (version 5.1 ou plus)</li>
       <li>Une fois ouverte : Safari → Partager → <b>« Sur l'écran d'accueil »</b></li></ol>
   </div>
 </section>
@@ -131,7 +131,7 @@
       <button class="k pw" data-k="PowerOff" title="Éteindre">⏻</button>
       <button class="k" data-k="Input"><small>SOURCE</small></button>
       <button class="k big" data-k="Home">⌂</button>
-      <button class="k" data-k="Onda" style="color:#ff4d6a;font-weight:900">Onda</button>
+      <button class="k" data-k="Onda" style="color:#ff4d6a;font-weight:900;font-size:13px">AND TV</button>
     </div>
     <div class="pad">
       <button class="a u" data-k="Up" data-rep>▲</button>
@@ -182,7 +182,7 @@
       <textarea id="txt" placeholder="Titre d'un film, d'une série, d'une chaîne…"></textarea>
       <button class="btn" id="sendT">Envoyer et rechercher</button>
       <button class="btn alt" id="sendT2">Envoyer seulement</button>
-      <p>Dans Onda TV, le texte va directement dans la recherche. Ailleurs (YouTube…), ouvre d'abord le clavier de la TV, puis envoie.</p>
+      <p>Dans AND TV, le texte va directement dans la recherche. Ailleurs (YouTube…), ouvre d'abord le clavier de la TV, puis envoie.</p>
       <div class="chips" id="hist"></div>
     </div>
   </section>
@@ -200,7 +200,7 @@
     </div>
     <div class="card">
       <h3>🔑 Contrôle de toute la TV</h3>
-      <p>Dans <b style="color:#fff">Onda TV</b>, tout marche déjà. Pour naviguer aussi dans YouTube, Netflix, les réglages Sony…, active une fois le contrôle IP sur la TV :</p>
+      <p>Dans <b style="color:#fff">AND TV</b>, tout marche déjà. Pour naviguer aussi dans YouTube, Netflix, les réglages Sony…, active une fois le contrôle IP sur la TV :</p>
       <ol>
         <li>Paramètres → <b>Réseau</b> → <b>Configuration du réseau domestique</b></li>
         <li><b>Contrôle IP</b> → Authentification : <b>Normal et clé pré-partagée</b></li>
@@ -266,9 +266,9 @@
     buzz(lng ? 35 : 12);
     return api("/api/key?k=" + encodeURIComponent(k) + (lng ? "&long=1" : "")).then(function (r) {
       setConn(true);
-      if (r.via === "cle" && !warned) { warned = true; toast("Hors d'Onda TV : active le contrôle IP Sony (onglet ⚙️) pour naviguer partout", 4500); }
+      if (r.via === "cle" && !warned) { warned = true; toast("Hors d'AND TV : active le contrôle IP Sony (onglet ⚙️) pour naviguer partout", 4500); }
       else if (r.via === "echec") toast("La TV n'a pas accepté la commande (vérifie la clé dans ⚙️)");
-    }).catch(function () { setConn(false); toast("TV injoignable : même Wi-Fi ? Onda TV installé ?"); });
+    }).catch(function () { setConn(false); toast("TV injoignable : même Wi-Fi ? AND TV installé ?"); });
   }
   function setConn(on) {
     connected = on; $("dot").className = "dot " + (on ? "on" : "off");
@@ -332,7 +332,7 @@
     buzz(20);
     api("/api/text" + (enter ? "?enter=1" : ""), t).then(function (r) {
       setConn(true);
-      if (r.via === "cle") toast("Ouvre Onda TV, ou active le contrôle IP Sony (⚙️) pour écrire ailleurs", 4000);
+      if (r.via === "cle") toast("Ouvre AND TV, ou active le contrôle IP Sony (⚙️) pour écrire ailleurs", 4000);
       else toast("Envoyé à la TV ✓");
     }).catch(function () { setConn(false); toast("TV injoignable"); });
     hist = [t].concat(hist.filter(function (x) { return x !== t; })).slice(0, 8); LS.set("hist", hist); drawHist();
@@ -364,7 +364,7 @@
     fetch("/api/status?test=1", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
       status = s; setConn(true);
       $("sInfo").innerHTML = "Modèle : <b style='color:#fff'>" + (s.model || "?") + "</b><br>Adresse : <b style='color:#fff'>" + location.host + "</b><br>" +
-        "Contrôle de toute la TV : " + (s.ircc ? "<b style='color:#34c759'>activé ✓</b>" : "<b style='color:#ff9f0a'>non activé</b> (seulement dans Onda TV)");
+        "Contrôle de toute la TV : " + (s.ircc ? "<b style='color:#34c759'>activé ✓</b>" : "<b style='color:#ff9f0a'>non activé</b> (seulement dans AND TV)");
     }).catch(function () { setConn(false); });
   }
   $("pskGo").onclick = function () {
