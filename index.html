@@ -373,6 +373,15 @@
       <h3>📺 TV connectée</h3>
       <p id="sInfo">—</p>
     </div>
+    <div class="card" id="majCard">
+      <h3>🔄 Mise à jour d'AND TV</h3>
+      <div class="adbSt" id="majSt"><span class="d"></span><span id="majTx">Vérification…</span></div>
+      <div class="pb" id="majPb" style="display:none;height:6px;margin-top:10px"><s style="width:0"></s></div>
+      <p id="majInfo"></p>
+      <button class="btn" id="majGo">Rechercher une mise à jour</button>
+      <div class="seg2" id="majMode"><button data-v="1">Automatique</button><button data-v="0">Manuel</button></div>
+      <p id="majHelp" style="font-size:12.5px"></p>
+    </div>
     <div class="card" id="adbCard">
       <h3>📺 Contrôle de toute la TV</h3>
       <p>Dans <b style="color:#fff">AND TV</b>, tout marche déjà. Pour piloter aussi YouTube, Netflix, l'accueil Sony ou les réglages, autorise la télécommande <b style="color:#fff">une seule fois</b>, directement sur la TV. Aucun code à taper.</p>
@@ -398,7 +407,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.8</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.9</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -627,7 +636,7 @@
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
-    if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); }
+    if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
 
@@ -974,9 +983,30 @@
   setInterval(function () { if (!nowOpen) pollNow(); }, 4000);
   pollNow();
 
+  /* ---------- Mise à jour d'AND TV ---------- */
+  var majPoll = null, PAGE_VER = "5.9";
+  function majPaint(st) {
+    if (!$("majSt")) return;
+    var busy = st.state === "download" || st.state === "install" || st.state === "checking";
+    $("majSt").className = "adbSt " + (st.available ? "wait" : st.state === "error" ? "no" : st.latest ? "ok" : "");
+    $("majTx").textContent = st.state === "checking" ? "Recherche…" : st.state === "download" ? "Téléchargement… " + st.progress + " %" : st.state === "install" ? "Installation : AND TV redémarre…" :
+      st.state === "confirm" ? "Confirme l'installation sur la TV (fenêtre Android)" : st.available ? "Nouvelle version disponible : " + st.latest : st.latest ? "AND TV est à jour (" + st.cur + ")" : "Version installée : " + st.cur;
+    $("majPb").style.display = busy ? "" : "none"; $("majPb").firstChild.style.width = (st.state === "download" ? st.progress : st.state === "install" ? 100 : 25) + "%";
+    $("majInfo").innerHTML = "Installée : <b style='color:#fff'>" + esc(st.cur) + "</b>" + (st.latest ? " · disponible : <b style='color:#fff'>" + esc(st.latest) + "</b>" : "") +
+      (st.notes && st.available ? "<br>Nouveautés : " + esc(st.notes) : "") + (st.msg && !busy ? "<br><span style='color:#ff9f0a'>" + esc(st.msg) + "</span>" : "");
+    var go = $("majGo"); go.disabled = busy; go.textContent = st.available ? "⬇ Mettre à jour maintenant" : "🔍 Rechercher une mise à jour";
+    Array.prototype.forEach.call($("majMode").children, function (b) { b.classList.toggle("on", (b.dataset.v === "1") === !!st.auto); });
+    $("majHelp").textContent = st.auto ? "Automatique : la TV vérifie au démarrage puis toutes les 6 h, et installe toute seule quand rien n'est en lecture." : "Manuel : rien ne s'installe sans ton accord. Touche le bouton quand une version est disponible.";
+    clearTimeout(majPoll); if (busy || st.state === "confirm") majPoll = setTimeout(majRefresh, 1000);
+  }
+  function majRefresh(a, v) { getJ("/api/update" + (a ? "?a=" + a + (v != null ? "&v=" + v : "") : "")).then(majPaint).catch(function () { if ($("majTx")) $("majTx").textContent = "TV en cours de redémarrage…"; majPoll = setTimeout(majRefresh, 3000); }); }
+  $("majGo").onclick = function () { buzz(20); majRefresh(this.textContent.indexOf("Mettre") >= 0 ? "install" : "check"); setTimeout(majRefresh, 600); };
+  Array.prototype.forEach.call($("majMode").children, function (b) { b.onclick = function () { buzz(8); majRefresh("auto", b.dataset.v); }; });
+
   /* ---------- État ---------- */
   function poll() {
     fetch("/api/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) { var old = catVer; status = s; setConn(true); $("hdr").textContent = "Télécommande";
+      if (s.ver && s.ver !== PAGE_VER && !nowOpen && LS.get("rl", "") !== s.ver) { LS.set("rl", s.ver); location.reload(); return; }
       if (CAT && s.catVer && old && s.catVer !== old) { CAT = null; var on = document.querySelector(".tab.on"); if (on && (on.id === "t-vod" || on.id === "t-series")) loadCat(on.id.slice(2), true); } })
       .catch(function () { setConn(false); });
   }
