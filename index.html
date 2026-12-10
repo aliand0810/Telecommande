@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Télécommande">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Télécommande TV · Onda</title>
+<style>
+  :root { --bg: #0f0f0f; --card: #1c1c1e; --key: #2a2a2d; --key2: #36363a; --txt: #f2f2f2; --dim: #9a9aa0; --acc: #ff0033; --ok: #34c759; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--txt); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+  body { display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
+  header { display: flex; align-items: center; gap: 10px; padding: 12px 18px 6px; }
+  header .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, #ff3355, #c4001f); display: grid; place-items: center; font-weight: 900; font-size: 18px; box-shadow: 0 4px 14px rgba(255,0,51,.35); }
+  header h1 { font-size: 18px; margin: 0; font-weight: 800; letter-spacing: -.01em; }
+  header .st { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dim); background: var(--card); padding: 6px 10px; border-radius: 20px; }
+  header .dot { width: 8px; height: 8px; border-radius: 50%; background: #888; }
+  header .dot.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); } header .dot.off { background: #ff453a; }
+  main { flex: 1; overflow-y: auto; padding: 8px 18px 20px; }
+  .tab { display: none; } .tab.on { display: block; animation: fi .25s ease; }
+  @keyframes fi { from { opacity: 0; transform: translateY(6px); } }
+  nav { display: flex; background: rgba(28,28,30,.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #2c2c2e; padding-bottom: env(safe-area-inset-bottom); }
+  nav button { flex: 1; background: none; border: 0; color: var(--dim); font-size: 11px; padding: 8px 0 7px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-family: inherit; }
+  nav button i { font-style: normal; font-size: 21px; filter: grayscale(1); opacity: .7; } nav button.on { color: #fff; } nav button.on i { filter: none; opacity: 1; }
+
+  .k { background: var(--key); color: var(--txt); border: 0; border-radius: 16px; font-family: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 6px rgba(0,0,0,.4); transition: transform .08s, background .08s; touch-action: manipulation; }
+  .k:active, .k.down { transform: scale(.94); background: var(--key2); }
+  .k small { font-size: 10px; color: var(--dim); font-weight: 500; }
+  .row { display: grid; gap: 12px; margin-bottom: 14px; }
+  .r4 { grid-template-columns: repeat(4, 1fr); } .r3 { grid-template-columns: repeat(3, 1fr); } .r2 { grid-template-columns: 1fr 1fr; }
+  .row .k { height: 54px; }
+  .k.pw { color: #ff453a; font-size: 20px; } .k.big { font-size: 20px; }
+
+  /* croix directionnelle */
+  .pad { position: relative; width: min(78vw, 300px); aspect-ratio: 1; margin: 10px auto 22px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #333336, #1e1e20 70%); box-shadow: inset 0 2px 0 rgba(255,255,255,.08), 0 14px 30px rgba(0,0,0,.6); }
+  .pad .a { position: absolute; border: 0; background: transparent; color: #e6e6e6; font-size: 26px; display: grid; place-items: center; width: 33%; height: 33%; border-radius: 50%; touch-action: manipulation; }
+  .pad .a:active, .pad .a.down { background: rgba(255,255,255,.08); color: #fff; }
+  .pad .u { top: 2%; left: 33.5%; } .pad .d { bottom: 2%; left: 33.5%; } .pad .l { left: 2%; top: 33.5%; } .pad .r { right: 2%; top: 33.5%; }
+  .pad .ok { position: absolute; top: 31%; left: 31%; width: 38%; height: 38%; border-radius: 50%; border: 0; font-family: inherit; font-size: 20px; font-weight: 800; color: #fff;
+    background: radial-gradient(circle at 50% 35%, #4a4a4f, #2b2b2e); box-shadow: 0 6px 16px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.15); transition: transform .08s; }
+  .pad .ok:active, .pad .ok.down { transform: scale(.93); }
+  .pad .ok.long { box-shadow: 0 0 0 4px var(--acc), 0 6px 16px rgba(0,0,0,.55); }
+
+  .rock { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px; align-items: stretch; }
+  .rk { background: var(--key); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 6px rgba(0,0,0,.4); }
+  .rk button { flex: 1; height: 52px; border: 0; background: transparent; color: #fff; font-size: 22px; font-family: inherit; touch-action: manipulation; }
+  .rk button:active, .rk button.down { background: var(--key2); }
+  .rk span { text-align: center; font-size: 11px; color: var(--dim); padding: 2px 0; letter-spacing: .08em; }
+  .mid { display: flex; flex-direction: column; gap: 12px; } .mid .k { flex: 1; }
+
+  .col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .col button { height: 30px; border: 0; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.4); touch-action: manipulation; }
+  .col button:active { transform: scale(.94); filter: brightness(1.3); }
+  .c1 { background: #e5293b; } .c2 { background: #2fbf4f; } .c3 { background: #f5c518; } .c4 { background: #2d7ff9; }
+  .nums { display: none; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; } .nums.on { display: grid; }
+  .nums .k { height: 50px; font-size: 20px; }
+
+  /* pavé tactile */
+  .tp { height: 52vh; border-radius: 24px; background: linear-gradient(160deg, #222225, #161618); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 26px rgba(0,0,0,.5);
+    display: grid; place-items: center; text-align: center; color: var(--dim); font-size: 14px; line-height: 1.6; touch-action: none; position: relative; overflow: hidden; margin-bottom: 14px; }
+  .tp .hint { pointer-events: none; padding: 0 30px; }
+  .tp .ripple { position: absolute; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: rgba(255,255,255,.18); pointer-events: none; animation: rp .45s ease-out forwards; }
+  @keyframes rp { to { transform: scale(2.4); opacity: 0; } }
+  .tp .trail { position: absolute; font-size: 44px; color: #fff; opacity: .9; pointer-events: none; animation: tr .4s ease-out forwards; }
+  @keyframes tr { to { opacity: 0; transform: scale(1.4); } }
+
+  .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; } .card p { margin: 6px 0; color: var(--dim); font-size: 13px; line-height: 1.55; }
+  textarea, input[type=text], input[type=tel] { width: 100%; background: #111113; border: 1px solid #333; color: #fff; border-radius: 14px; padding: 14px; font-size: 17px; font-family: inherit; -webkit-user-select: text; user-select: text; }
+  textarea { height: 110px; resize: none; }
+  .btn { width: 100%; height: 50px; border: 0; border-radius: 14px; font-family: inherit; font-size: 16px; font-weight: 700; color: #fff; background: var(--acc); margin-top: 10px; }
+  .btn.alt { background: var(--key); }
+  .btn:active { filter: brightness(1.2); transform: scale(.98); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chips button { background: var(--key); color: #ddd; border: 0; border-radius: 20px; padding: 8px 12px; font-size: 13px; font-family: inherit; }
+
+  .apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .app { background: var(--card); border: 0; border-radius: 16px; padding: 0; overflow: hidden; color: #fff; font-family: inherit; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  .app img { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #2a2a2d; display: block; }
+  .app span { display: block; padding: 8px 10px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app:active { transform: scale(.96); }
+
+  #toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: rgba(50,50,54,.96); color: #fff;
+    padding: 10px 16px; border-radius: 14px; font-size: 13px; opacity: 0; transition: all .25s; max-width: 88vw; text-align: center; pointer-events: none; z-index: 9; }
+  #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* écran de connexion (page GitHub) */
+  #gate { display: none; flex: 1; padding: 20px 22px; overflow-y: auto; }
+  body.gate #gate { display: block; } body.gate main, body.gate nav { display: none; }
+  #gate .hero { text-align: center; margin: 4vh 0 3vh; } #gate .hero .logo { width: 72px; height: 72px; margin: 0 auto 14px; font-size: 36px; border-radius: 20px; }
+  #gate .hero h2 { margin: 0; font-size: 24px; } #gate .hero p { color: var(--dim); font-size: 14px; margin: 8px 0 0; }
+  ol { padding-left: 20px; margin: 6px 0; color: var(--dim); font-size: 13px; line-height: 1.7; } ol b { color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">O</div><h1 id="hdr">Télécommande</h1>
+  <div class="st"><span class="dot" id="dot"></span><span id="stTxt">connexion…</span></div>
+</header>
+
+<!-- ============ Écran de connexion (quand la page est ouverte depuis GitHub) ============ -->
+<section id="gate">
+  <div class="hero"><div class="logo" style="background:linear-gradient(145deg,#ff3355,#c4001f);display:grid;place-items:center;font-weight:900;color:#fff">O</div>
+    <h2>Télécommande TV</h2><p>Pilote ta TV Sony depuis ton téléphone, en Wi-Fi.</p></div>
+  <div class="card">
+    <h3>Adresse de ta TV</h3>
+    <input type="tel" id="gIp" inputmode="decimal" placeholder="192.168.1.4" autocomplete="off">
+    <button class="btn" id="gGo">Ouvrir la télécommande</button>
+    <p>L'adresse exacte est affichée sur la TV : Onda TV → Réglages → <b style="color:#fff">📱 Télécommande du téléphone</b> (avec un QR code à scanner).</p>
+  </div>
+  <div class="card">
+    <h3>Pourquoi passer par la TV ?</h3>
+    <p>Pour des raisons de sécurité, un site en https (GitHub) n'a pas le droit d'envoyer des commandes à un appareil de ta maison. Cette page ouvre donc la télécommande hébergée par Onda TV sur ta télé (même Wi-Fi obligatoire).</p>
+    <ol><li>Téléphone et TV sur le <b>même Wi-Fi</b></li><li><b>Onda TV installé</b> sur la TV (version 5.1 ou plus)</li>
+      <li>Une fois ouverte : Safari → Partager → <b>« Sur l'écran d'accueil »</b></li></ol>
+  </div>
+</section>
+
+<main>
+  <!-- ============ Télécommande ============ -->
+  <section class="tab on" id="t-remote">
+    <div class="row r4">
+      <button class="k pw" data-k="PowerOff" title="Éteindre">⏻</button>
+      <button class="k" data-k="Input"><small>SOURCE</small></button>
+      <button class="k big" data-k="Home">⌂</button>
+      <button class="k" data-k="Onda" style="color:#ff4d6a;font-weight:900">Onda</button>
+    </div>
+    <div class="pad">
+      <button class="a u" data-k="Up" data-rep>▲</button>
+      <button class="a l" data-k="Left" data-rep>◀</button>
+      <button class="a r" data-k="Right" data-rep>▶</button>
+      <button class="a d" data-k="Down" data-rep>▼</button>
+      <button class="ok" id="okBtn">OK</button>
+    </div>
+    <div class="row r3">
+      <button class="k" data-k="Return">↩︎ Retour</button>
+      <button class="k" data-k="Options">☰ Menu</button>
+      <button class="k" data-k="GGuide">📅 Guide</button>
+    </div>
+    <div class="rock">
+      <div class="rk"><button data-k="VolumeUp" data-rep>＋</button><span>VOL</span><button data-k="VolumeDown" data-rep>－</button></div>
+      <div class="mid"><button class="k" data-k="Mute">🔇 <small>Muet</small></button><button class="k" id="numT">123</button></div>
+      <div class="rk"><button data-k="ChannelUp" data-rep>︿</button><span>CH</span><button data-k="ChannelDown" data-rep>﹀</button></div>
+    </div>
+    <div class="nums" id="nums">
+      <button class="k" data-k="Num1">1</button><button class="k" data-k="Num2">2</button><button class="k" data-k="Num3">3</button>
+      <button class="k" data-k="Num4">4</button><button class="k" data-k="Num5">5</button><button class="k" data-k="Num6">6</button>
+      <button class="k" data-k="Num7">7</button><button class="k" data-k="Num8">8</button><button class="k" data-k="Num9">9</button>
+      <button class="k" data-k="Display">ⓘ</button><button class="k" data-k="Num0">0</button><button class="k" data-k="Confirm">OK</button>
+    </div>
+    <div class="col"><button class="c1" data-k="Red" aria-label="Rouge"></button><button class="c2" data-k="Green" aria-label="Vert"></button><button class="c3" data-k="Yellow" aria-label="Jaune"></button><button class="c4" data-k="Blue" aria-label="Bleu"></button></div>
+    <div class="row r3">
+      <button class="k big" data-k="Rewind" data-rep>⏪</button>
+      <button class="k big" data-k="Play">⏯</button>
+      <button class="k big" data-k="Forward" data-rep>⏩</button>
+    </div>
+  </section>
+
+  <!-- ============ Pavé tactile ============ -->
+  <section class="tab" id="t-touch">
+    <div class="tp" id="tp"><div class="hint">Glisse le doigt pour te déplacer<br>Touche pour valider · Appui long = OK long<br>Glisse vite pour aller plus loin</div></div>
+    <div class="row r3">
+      <button class="k" data-k="Return">↩︎ Retour</button>
+      <button class="k big" data-k="Home">⌂</button>
+      <button class="k" data-k="Play">⏯</button>
+    </div>
+    <div class="col"><button class="c1" data-k="Red"></button><button class="c2" data-k="Green"></button><button class="c3" data-k="Yellow"></button><button class="c4" data-k="Blue"></button></div>
+  </section>
+
+  <!-- ============ Texte ============ -->
+  <section class="tab" id="t-text">
+    <div class="card">
+      <h3>⌨️ Écrire sur la TV</h3>
+      <textarea id="txt" placeholder="Titre d'un film, d'une série, d'une chaîne…"></textarea>
+      <button class="btn" id="sendT">Envoyer et rechercher</button>
+      <button class="btn alt" id="sendT2">Envoyer seulement</button>
+      <p>Dans Onda TV, le texte va directement dans la recherche. Ailleurs (YouTube…), ouvre d'abord le clavier de la TV, puis envoie.</p>
+      <div class="chips" id="hist"></div>
+    </div>
+  </section>
+
+  <!-- ============ Applis ============ -->
+  <section class="tab" id="t-apps">
+    <div class="apps" id="apps"><p style="color:var(--dim)">Chargement des applis…</p></div>
+  </section>
+
+  <!-- ============ Réglages ============ -->
+  <section class="tab" id="t-set">
+    <div class="card">
+      <h3>📺 TV connectée</h3>
+      <p id="sInfo">—</p>
+    </div>
+    <div class="card">
+      <h3>🔑 Contrôle de toute la TV</h3>
+      <p>Dans <b style="color:#fff">Onda TV</b>, tout marche déjà. Pour naviguer aussi dans YouTube, Netflix, les réglages Sony…, active une fois le contrôle IP sur la TV :</p>
+      <ol>
+        <li>Paramètres → <b>Réseau</b> → <b>Configuration du réseau domestique</b></li>
+        <li><b>Contrôle IP</b> → Authentification : <b>Normal et clé pré-partagée</b></li>
+        <li>Clé pré-partagée : choisis un code, par exemple <b>0000</b></li>
+        <li>Saisis le même code ici :</li>
+      </ol>
+      <input type="tel" id="psk" placeholder="Clé pré-partagée (ex. 0000)" autocomplete="off">
+      <button class="btn" id="pskGo">Enregistrer et tester</button>
+      <p id="pskRes"></p>
+    </div>
+    <div class="card">
+      <h3>📳 Confort</h3>
+      <button class="btn alt" id="vibT">Vibration : activée</button>
+      <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="on" data-t="remote"><i>🎮</i>Télécommande</button>
+  <button data-t="touch"><i>👆</i>Pavé</button>
+  <button data-t="text"><i>⌨️</i>Texte</button>
+  <button data-t="apps"><i>📱</i>Applis</button>
+  <button data-t="set"><i>⚙️</i>Réglages</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = { get: function (k, d) { try { var v = localStorage.getItem("tlc_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+             set: function (k, v) { try { localStorage.setItem("tlc_" + k, JSON.stringify(v)); } catch (e) {} } };
+  var vib = LS.get("vib", true), connected = false, status = {}, warned = false;
+  var tT; function toast(m, ms) { var t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(function () { t.classList.remove("on"); }, ms || 2200); }
+  function buzz(n) { if (vib && navigator.vibrate) try { navigator.vibrate(n || 12); } catch (e) {} }
+
+  /* ---------- Page ouverte depuis GitHub (https) : écran de connexion ---------- */
+  var onTv = location.protocol === "http:" && location.port === "8899";
+  if (!onTv) {
+    document.body.classList.add("gate");
+    $("dot").className = "dot"; $("stTxt").textContent = "non connectée";
+    var ip0 = LS.get("ip", "192.168.1.4"); $("gIp").value = ip0;
+    $("gGo").onclick = function () {
+      var ip = $("gIp").value.trim().replace(/^https?:\/\//, "").replace(/[:\/].*$/, "");
+      if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) return toast("Adresse invalide : ex. 192.168.1.4");
+      LS.set("ip", ip); location.href = "http://" + ip + ":8899/";
+    };
+    if (/[?&]go=1/.test(location.search) && ip0) $("gGo").onclick();
+    return;
+  }
+
+  /* ---------- Envoi des commandes (dans l'ordre, sans en perdre) ---------- */
+  var q = Promise.resolve();
+  function api(path, body) {
+    var p = q.then(function () {
+      return fetch(path, { method: "POST", body: body || "", cache: "no-store" }).then(function (r) { return r.json(); });
+    });
+    q = p.catch(function () {});
+    return p;
+  }
+  function key(k, lng) {
+    buzz(lng ? 35 : 12);
+    return api("/api/key?k=" + encodeURIComponent(k) + (lng ? "&long=1" : "")).then(function (r) {
+      setConn(true);
+      if (r.via === "cle" && !warned) { warned = true; toast("Hors d'Onda TV : active le contrôle IP Sony (onglet ⚙️) pour naviguer partout", 4500); }
+      else if (r.via === "echec") toast("La TV n'a pas accepté la commande (vérifie la clé dans ⚙️)");
+    }).catch(function () { setConn(false); toast("TV injoignable : même Wi-Fi ? Onda TV installé ?"); });
+  }
+  function setConn(on) {
+    connected = on; $("dot").className = "dot " + (on ? "on" : "off");
+    $("stTxt").textContent = on ? (status.model || "TV") : "hors ligne";
+  }
+
+  /* ---------- Boutons (avec répétition quand on reste appuyé) ---------- */
+  function bindHold(el, fire) {
+    var t1, t2, active = false;
+    var start = function (e) { e.preventDefault(); if (active) return; active = true; el.classList.add("down"); fire();
+      if (el.hasAttribute("data-rep")) t1 = setTimeout(function () { t2 = setInterval(fire, 170); }, 420); };
+    var end = function () { if (!active) return; active = false; el.classList.remove("down"); clearTimeout(t1); clearInterval(t2); };
+    el.addEventListener("touchstart", start, { passive: false });
+    el.addEventListener("touchend", end); el.addEventListener("touchcancel", end);
+    el.addEventListener("mousedown", function (e) { if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return; start(e); });
+    el.addEventListener("mouseup", end); el.addEventListener("mouseleave", end);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-k]"), function (el) { bindHold(el, function () { key(el.dataset.k); }); });
+
+  /* OK : appui court = valider, appui long (0,6 s) = OK long (options) */
+  (function () {
+    var b = $("okBtn"), t, long = false, down = false;
+    var s = function (e) { e.preventDefault(); if (down) return; down = true; long = false; b.classList.add("down");
+      t = setTimeout(function () { long = true; b.classList.add("long"); key("Confirm", true); }, 600); };
+    var en = function () { if (!down) return; down = false; clearTimeout(t); b.classList.remove("down", "long"); if (!long) key("Confirm"); };
+    b.addEventListener("touchstart", s, { passive: false }); b.addEventListener("touchend", en); b.addEventListener("touchcancel", function () { down = false; clearTimeout(t); b.classList.remove("down", "long"); });
+    b.addEventListener("mousedown", s); b.addEventListener("mouseup", en);
+  })();
+  $("numT").onclick = function () { $("nums").classList.toggle("on"); buzz(); };
+
+  /* ---------- Onglets ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("nav button"), function (b) {
+    b.onclick = function () {
+      Array.prototype.forEach.call(document.querySelectorAll("nav button"), function (x) { x.classList.toggle("on", x === b); });
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (x) { x.classList.toggle("on", x.id === "t-" + b.dataset.t); });
+      if (b.dataset.t === "apps") loadApps(); if (b.dataset.t === "set") refreshSet();
+      buzz(6);
+    };
+  });
+
+  /* ---------- Pavé tactile ---------- */
+  (function () {
+    var tp = $("tp"), sx, sy, lx, ly, t0, moved, lt, STEP = 46;
+    function mark(x, y, cls, txt) { var r = tp.getBoundingClientRect(), d = document.createElement("div"); d.className = cls; d.style.left = (x - r.left) + "px"; d.style.top = (y - r.top) + "px"; if (txt) { d.textContent = txt; d.style.margin = "-26px -16px"; } tp.appendChild(d); setTimeout(function () { d.remove(); }, 500); }
+    tp.addEventListener("touchstart", function (e) { e.preventDefault(); var p = e.touches[0]; sx = lx = p.clientX; sy = ly = p.clientY; t0 = Date.now(); moved = false;
+      clearTimeout(lt); lt = setTimeout(function () { if (!moved) { moved = true; key("Confirm", true); mark(sx, sy, "ripple"); } }, 650); }, { passive: false });
+    tp.addEventListener("touchmove", function (e) { e.preventDefault(); var p = e.touches[0], dx = p.clientX - lx, dy = p.clientY - ly;
+      if (Math.abs(dx) >= STEP || Math.abs(dy) >= STEP) {
+        moved = true; clearTimeout(lt);
+        if (Math.abs(dx) > Math.abs(dy)) { var n = Math.floor(Math.abs(dx) / STEP); for (var i = 0; i < n; i++) key(dx > 0 ? "Right" : "Left"); lx += (dx > 0 ? 1 : -1) * n * STEP; ly = p.clientY; mark(p.clientX, p.clientY, "trail", dx > 0 ? "›" : "‹"); }
+        else { var m = Math.floor(Math.abs(dy) / STEP); for (var j = 0; j < m; j++) key(dy > 0 ? "Down" : "Up"); ly += (dy > 0 ? 1 : -1) * m * STEP; lx = p.clientX; mark(p.clientX, p.clientY, "trail", dy > 0 ? "⌄" : "⌃"); }
+      } }, { passive: false });
+    tp.addEventListener("touchend", function (e) { clearTimeout(lt); if (!moved && Date.now() - t0 < 600) { key("Confirm"); mark(sx, sy, "ripple"); } });
+  })();
+
+  /* ---------- Texte ---------- */
+  var hist = LS.get("hist", []);
+  function drawHist() { $("hist").innerHTML = ""; hist.forEach(function (h) { var b = document.createElement("button"); b.textContent = h; b.onclick = function () { $("txt").value = h; sendText(true); }; $("hist").appendChild(b); }); }
+  function sendText(enter) {
+    var t = $("txt").value.trim(); if (!t) return toast("Écris d'abord quelque chose");
+    buzz(20);
+    api("/api/text" + (enter ? "?enter=1" : ""), t).then(function (r) {
+      setConn(true);
+      if (r.via === "cle") toast("Ouvre Onda TV, ou active le contrôle IP Sony (⚙️) pour écrire ailleurs", 4000);
+      else toast("Envoyé à la TV ✓");
+    }).catch(function () { setConn(false); toast("TV injoignable"); });
+    hist = [t].concat(hist.filter(function (x) { return x !== t; })).slice(0, 8); LS.set("hist", hist); drawHist();
+  }
+  $("sendT").onclick = function () { sendText(true); }; $("sendT2").onclick = function () { sendText(false); };
+  drawHist();
+
+  /* ---------- Applis ---------- */
+  var appsDone = false;
+  var FAV = ["fr.aliandpro.ondatv", "com.google.android.youtube.tv", "com.netflix.ninja", "com.amazon.amazonvideo.livingroom", "com.disney.disneyplus", "com.canal.android.canal", "fr.francetv.pluzz", "fr.m6.m6replay", "fr.tf1.mytf1"];
+  function loadApps() {
+    if (appsDone) return;
+    fetch("/api/apps", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      appsDone = true; setConn(true);
+      var a = j.apps.filter(function (x) { return x.p !== "com.android.tv.settings" || true; });
+      a.sort(function (x, y) { var i = FAV.indexOf(x.p), k = FAV.indexOf(y.p); if (i < 0) i = 99; if (k < 0) k = 99; return i - k || x.n.localeCompare(y.n, "fr"); });
+      $("apps").innerHTML = "";
+      a.forEach(function (x) {
+        var b = document.createElement("button"); b.className = "app";
+        b.innerHTML = '<img loading="lazy" alt=""><span></span>'; b.querySelector("img").src = "/api/appicon?p=" + encodeURIComponent(x.p); b.querySelector("span").textContent = x.n;
+        b.onclick = function () { buzz(20); api("/api/launch?p=" + encodeURIComponent(x.p)).then(function (r) { toast(r.ok ? "Ouverture de " + x.n + "…" : "Impossible d'ouvrir " + x.n); }); };
+        $("apps").appendChild(b);
+      });
+    }).catch(function () { $("apps").innerHTML = '<p style="color:var(--dim)">TV injoignable.</p>'; });
+  }
+
+  /* ---------- Réglages ---------- */
+  function refreshSet() {
+    fetch("/api/status?test=1", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
+      status = s; setConn(true);
+      $("sInfo").innerHTML = "Modèle : <b style='color:#fff'>" + (s.model || "?") + "</b><br>Adresse : <b style='color:#fff'>" + location.host + "</b><br>" +
+        "Contrôle de toute la TV : " + (s.ircc ? "<b style='color:#34c759'>activé ✓</b>" : "<b style='color:#ff9f0a'>non activé</b> (seulement dans Onda TV)");
+    }).catch(function () { setConn(false); });
+  }
+  $("pskGo").onclick = function () {
+    var v = $("psk").value.trim(); $("pskRes").textContent = "Test en cours…";
+    fetch("/api/psk?v=" + encodeURIComponent(v), { method: "POST" }).then(function (r) { return r.json(); }).then(function (j) {
+      $("pskRes").innerHTML = j.ircc ? "<b style='color:#34c759'>✓ Contrôle de toute la TV activé</b>" : "<b style='color:#ff9f0a'>La TV refuse cette clé.</b> Vérifie le réglage « Contrôle IP » et le code saisi sur la TV.";
+      refreshSet();
+    }).catch(function () { $("pskRes").textContent = "TV injoignable"; });
+  };
+  $("vibT").onclick = function () { vib = !vib; LS.set("vib", vib); this.textContent = "Vibration : " + (vib ? "activée" : "désactivée"); buzz(30); };
+  $("vibT").textContent = "Vibration : " + (vib ? "activée" : "désactivée");
+
+  /* ---------- État ---------- */
+  function poll() {
+    fetch("/api/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) { status = s; setConn(true); $("hdr").textContent = "Télécommande"; })
+      .catch(function () { setConn(false); });
+  }
+  poll(); setInterval(function () { if (!document.hidden) poll(); }, 8000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
+})();
+</script>
+</body>
+</html>
