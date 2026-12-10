@@ -1,8 +1,8 @@
 {
- "code": 50,
- "name": "5.9.1",
+ "code": 51,
+ "name": "5.9.2",
  "apk": "ANDTV.apk",
  "size": 4584738,
- "notes": "Lecteur épuré : plus de bande d'aide en bas, numéro de chaîne discret en haut à droite",
+ "notes": "Guide des programmes sur la télécommande : programme en cours et suivant sous chaque chaîne",
  "date": "2026-12-10"
 }

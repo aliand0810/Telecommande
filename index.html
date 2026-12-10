@@ -407,7 +407,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.9.1</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.9.2</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -689,7 +689,7 @@
     var frag = document.createElement("div");
     frag.innerHTML = part.map(function (c) {
       return '<div class="ch" data-i="' + c.i + '"><span class="no">' + c.no + '</span><span class="lgw">' + (c.logo ? '<img loading="lazy" src="' + esc(c.logo) + '" onerror="this.outerHTML=\'<b>' + ini(c.n) + '</b>\'">' : "<b>" + ini(c.n) + "</b>") +
-        '</span><div class="mt"><div class="nm">' + esc(c.n) + '</div><div class="pg" id="pg' + c.i + '"></div><i class="pb" id="pb' + c.i + '" style="visibility:hidden"><s></s></i></div><button class="go" aria-label="Regarder">▶</button></div>';
+        '</span><div class="mt"><div class="nm">' + esc(c.n) + '</div><div class="pg" id="pg' + c.i + '"><span style="opacity:.45">Guide…</span></div><i class="pb" id="pb' + c.i + '" style="visibility:hidden"><s></s></i></div><button class="go" aria-label="Regarder">▶</button></div>';
     }).join("");
     Array.prototype.slice.call(frag.children).forEach(function (row) {
       var i = +row.dataset.i, c = LIVE[i];
@@ -699,18 +699,22 @@
     });
   }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); wantEpg(+e.target.dataset.i); } }); }, { rootMargin: "200px" });
-  function wantEpg(i) { var c = epgC[i]; if (c && Date.now() - c.at < 300000) return paintNow(i); epgQ.push(i); pumpEpg(); }
+  function wantEpg(i) { var c = epgC[i]; if (c && Date.now() - c.at < 300000) return paintRow(i); epgQ.push(i); pumpEpg(); }
   function pumpEpg() {
     while (epgBusy < 3 && epgQ.length) { var i = epgQ.shift(); epgBusy++;
-      (function (i) { getJ("/api/epg?i=" + i).then(function (a) { epgC[i] = { at: Date.now(), a: Array.isArray(a) ? a : [] }; paintNow(i); }).catch(function () {}).then(function () { epgBusy--; pumpEpg(); }); })(i); }
+      (function (i) { getJ("/api/epg?i=" + i).then(function (a) { epgC[i] = { at: Date.now(), a: Array.isArray(a) ? a : [] }; paintRow(i); }).catch(function () {}).then(function () { epgBusy--; pumpEpg(); }); })(i); }
   }
   function nowOf(a) { var t = Date.now(); for (var k = 0; k < a.length; k++) if (a[k].s <= t && t < a[k].e) return k; return -1; }
-  function paintNow(i) {
+  function paintRow(i) {
     var c = epgC[i], pg = $("pg" + i), pb = $("pb" + i); if (!c || !pg) return;
-    var k = nowOf(c.a); if (k < 0) { pg.textContent = c.a.length ? "À suivre : " + c.a[0].t : ""; return; }
-    var x = c.a[k], pct = 100 * (Date.now() - x.s) / Math.max(1, x.e - x.s);
-    pg.textContent = hm(x.s) + "  " + x.t; pb.style.visibility = "visible"; pb.firstChild.style.width = pct + "%";
+    var k = nowOf(c.a), t = Date.now();
+    if (k < 0) { pg.innerHTML = c.a.length ? "À suivre · " + hm(c.a[0].s) + " " + esc(c.a[0].t) : '<span style="opacity:.5">Pas de guide</span>'; return; }
+    var x = c.a[k], nx = c.a[k + 1], pct = 100 * (t - x.s) / Math.max(1, x.e - x.s);
+    pg.innerHTML = '<b style="color:#fff;font-weight:600">' + esc(x.t) + "</b>" + (nx ? '<br><span style="opacity:.7">' + hm(nx.s) + " " + esc(nx.t) + "</span>" : "");
+    pg.style.whiteSpace = "normal"; pg.style.display = "-webkit-box"; pg.style.webkitLineClamp = "2"; pg.style.webkitBoxOrient = "vertical";
+    pb.style.visibility = "visible"; pb.firstChild.style.width = pct + "%";
   }
+
   function openLive(i) {
     var c = LIVE[i]; buzz(8);
     var head = '<div class="shIn" style="padding-top:22px"><div style="display:flex;gap:14px;align-items:center"><div class="shTop" style="margin:0;padding:0"><div class="lgB">' + (c.logo ? '<img src="' + esc(c.logo) + '">' : "<b style='color:#333;font-size:22px'>" + ini(c.n) + "</b>") + '</div></div>' +
@@ -718,7 +722,7 @@
     openSheet(head + '<div id="lgd"><p class="emp">Chargement du guide…</p></div><button class="play" id="lplay">▶ Regarder sur la TV</button></div>');
     $("lplay").onclick = function () { playOnTv({ type: "live", i: i }, c.n); };
     getJ("/api/epg?full=1&i=" + i).then(function (a) {
-      if (!$("lgd")) return; a = Array.isArray(a) ? a : []; epgC[i] = { at: Date.now(), a: a }; paintNow(i);
+      if (!$("lgd")) return; a = Array.isArray(a) ? a : []; epgC[i] = { at: Date.now(), a: a }; paintRow(i);
       if (!a.length) { $("lgd").innerHTML = '<p class="emp">Pas de guide des programmes pour cette chaîne.</p>'; return; }
       var k = nowOf(a), h = "", t = Date.now();
       if (k >= 0) { var x = a[k];
@@ -984,7 +988,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "5.9.1";
+  var majPoll = null, PAGE_VER = "5.9.2";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
