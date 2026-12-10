@@ -361,8 +361,9 @@
       <h3>📳 Confort</h3>
       <button class="btn alt" id="vibT">Vibration : activée</button>
       <button class="btn alt" id="vibTest">Tester la vibration</button>
+      <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.6</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.6.1</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -403,7 +404,20 @@
   function flushHap() { if (!hapPend) return; var two = hapPend > 1; hapPend = 0; tick(); if (two) setTimeout(tick, 120); }
   document.addEventListener("touchend", flushHap, true);
   document.addEventListener("click", flushHap, true);
+  /* Son de clic (fonctionne sur tous les iPhone) */
+  var snd = LS.get("snd", false), actx = null;
+  function clickSound(strong) {
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = "square"; o.frequency.setValueAtTime(strong ? 1400 : 2200, t); o.frequency.exponentialRampToValueAtTime(600, t + 0.025);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(strong ? 0.22 : 0.14, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.05);
+    } catch (e) {}
+  }
   function buzz(n) {
+    if (snd) clickSound((n || 12) >= 30);
     if (!vib) return;
     if (navigator.vibrate) { try { navigator.vibrate(n || 12); } catch (e) {} return; }
     var ev = window.event && window.event.type;
@@ -560,11 +574,13 @@
   };
   $("vibT").onclick = function () { vib = !vib; LS.set("vib", vib); this.textContent = "Vibration : " + (vib ? "activée" : "désactivée"); buzz(30); };
   $("vibT").textContent = "Vibration : " + (vib ? "activée" : "désactivée");
+  $("sndT").onclick = function () { snd = !snd; LS.set("snd", snd); this.textContent = "Son de clic : " + (snd ? "activé" : "désactivé"); if (snd) clickSound(); };
+  $("sndT").textContent = "Son de clic : " + (snd ? "activé" : "désactivé");
   $("vibTest").onclick = function () { tick(); setTimeout(tick, 150); toast(navigator.vibrate ? "Vibration envoyée" : iosVer() && iosVer() < 18 ? "iOS " + iosVer() + " : vibrations impossibles depuis une page web" : "Tu dois sentir deux petits « tics »"); };
   (function () { var v = iosVer(), el = $("vibInfo"); if (!el) return;
     if (navigator.vibrate) el.innerHTML = "Vibrations disponibles sur ce téléphone ✓";
     else if (!v) el.innerHTML = "Ce navigateur ne permet pas les vibrations.";
-    else if (v >= 18) el.innerHTML = "iPhone sous <b style='color:#34c759'>iOS " + v + "</b> : vibrations possibles ✓<br>Si tu ne sens rien : Réglages → <b style='color:#fff'>Sons et vibrations</b> → tout en bas, active l'interrupteur des vibrations du système (« <b style='color:#fff'>Retour haptique système</b> » ou « <b style='color:#fff'>Vibrations système</b> » selon la version).";
+    else if (v >= 18) el.innerHTML = "Sur iPhone, les vibrations des pages web dépendent d'Apple : elles marchent jusqu'à iOS 26.4, puis Apple les a bloquées à partir d'iOS 26.5. Si « Tester la vibration » ne donne rien, active plutôt le <b style='color:#fff'>son de clic</b>.";
     else el.innerHTML = "iPhone sous <b style='color:#ff9f0a'>iOS " + v + "</b> : Apple n'autorise les vibrations des pages web qu'à partir d'<b style='color:#fff'>iOS 18</b>. Mets ton iPhone à jour (Réglages → Général → Mise à jour logicielle) pour les avoir.";
   })();
 
