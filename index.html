@@ -361,7 +361,8 @@
       <h3>📳 Confort</h3>
       <button class="btn alt" id="vibT">Vibration : activée</button>
       <button class="btn alt" id="vibTest">Tester la vibration</button>
-      <p>Sur iPhone : iOS 18 ou plus, et Réglages → <b style="color:#fff">Sons et vibrations</b> → <b style="color:#fff">Haptique système</b> activé. Le mode silencieux ne bloque pas les vibrations.</p>
+      <p id="vibInfo"></p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.6</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -396,11 +397,20 @@
     document.body.appendChild(l); hapL = l;
   })();
   function tick() { try { hapL.click(); } catch (e) {} }
+  /* iOS n'accepte le retour haptique qu'au moment où le doigt se relève (ou d'un « clic ») :
+     on le met en attente pendant l'appui et on le joue au relâchement. */
+  var hapPend = 0;
+  function flushHap() { if (!hapPend) return; var two = hapPend > 1; hapPend = 0; tick(); if (two) setTimeout(tick, 120); }
+  document.addEventListener("touchend", flushHap, true);
+  document.addEventListener("click", flushHap, true);
   function buzz(n) {
     if (!vib) return;
     if (navigator.vibrate) { try { navigator.vibrate(n || 12); } catch (e) {} return; }
-    tick(); if ((n || 12) >= 30) setTimeout(tick, 90);
+    var ev = window.event && window.event.type;
+    if (ev === "click" || ev === "touchend" || ev === "mouseup") { tick(); if ((n || 12) >= 30) setTimeout(tick, 120); return; }
+    hapPend = Math.max(hapPend, (n || 12) >= 30 ? 2 : 1);
   }
+  function iosVer() { var m = navigator.userAgent.match(/OS (\d+)[_.](\d+)/); return m && /iPhone|iPad|iPod/.test(navigator.userAgent) ? parseFloat(m[1] + "." + m[2]) : 0; }
 
 
   /* ---------- Safari ou appli installée ---------- */
@@ -550,7 +560,13 @@
   };
   $("vibT").onclick = function () { vib = !vib; LS.set("vib", vib); this.textContent = "Vibration : " + (vib ? "activée" : "désactivée"); buzz(30); };
   $("vibT").textContent = "Vibration : " + (vib ? "activée" : "désactivée");
-  $("vibTest").onclick = function () { var v = vib; vib = true; buzz(12); setTimeout(function () { buzz(12); }, 250); vib = v; toast(navigator.vibrate ? "Vibration envoyée" : "Tu dois sentir de petits « tics »"); };
+  $("vibTest").onclick = function () { tick(); setTimeout(tick, 150); toast(navigator.vibrate ? "Vibration envoyée" : iosVer() && iosVer() < 18 ? "iOS " + iosVer() + " : vibrations impossibles depuis une page web" : "Tu dois sentir deux petits « tics »"); };
+  (function () { var v = iosVer(), el = $("vibInfo"); if (!el) return;
+    if (navigator.vibrate) el.innerHTML = "Vibrations disponibles sur ce téléphone ✓";
+    else if (!v) el.innerHTML = "Ce navigateur ne permet pas les vibrations.";
+    else if (v >= 18) el.innerHTML = "iPhone sous <b style='color:#34c759'>iOS " + v + "</b> : vibrations possibles ✓<br>Si tu ne sens rien : Réglages → <b style='color:#fff'>Sons et vibrations</b> → tout en bas, active l'interrupteur des vibrations du système (« <b style='color:#fff'>Retour haptique système</b> » ou « <b style='color:#fff'>Vibrations système</b> » selon la version).";
+    else el.innerHTML = "iPhone sous <b style='color:#ff9f0a'>iOS " + v + "</b> : Apple n'autorise les vibrations des pages web qu'à partir d'<b style='color:#fff'>iOS 18</b>. Mets ton iPhone à jour (Réglages → Général → Mise à jour logicielle) pour les avoir.";
+  })();
 
 
   /* ---------- Plus : sous-onglets ---------- */
