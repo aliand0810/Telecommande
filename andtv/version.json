@@ -1,8 +1,8 @@
 {
- "code": 49,
- "name": "5.9",
+ "code": 50,
+ "name": "5.9.1",
  "apk": "ANDTV.apk",
  "size": 4584738,
- "notes": "Mise à jour intégrée (automatique ou manuelle) depuis la TV ou le téléphone",
+ "notes": "Lecteur épuré : plus de bande d'aide en bas, numéro de chaîne discret en haut à droite",
  "date": "2026-12-10"
 }
