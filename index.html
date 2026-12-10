@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Télécommande">
 <meta name="theme-color" content="#0f0f0f">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
 <title>Télécommande TV · AND TV</title>
 <style>
   :root { --bg: #0f0f0f; --card: #1c1c1e; --key: #2a2a2d; --key2: #36363a; --txt: #f2f2f2; --dim: #9a9aa0; --acc: #ff0033; --ok: #34c759; }
@@ -163,9 +164,31 @@
   .ep div { flex: 1; min-width: 0; } .ep strong { font-size: 13.5px; display: block; } .ep small { color: var(--dim); font-size: 11.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .ep button { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--key); color: #fff; }
   .ep button:active { background: var(--acc); }
+
+  /* ===== Dans Safari (pas installée) : onglets en haut, rien sous la barre de Safari ===== */
+  html, body { height: 100dvh; }
+  body.web header { order: 0; } body.web #inst { order: -1; } body.web nav { order: 1; } body.web main { order: 2; } body.web #gate { order: 2; }
+  body.web nav { border-top: 0; border-bottom: 1px solid #2c2c2e; padding: 0 6px; margin: 4px 12px 0; border-radius: 16px; background: var(--card); }
+  body.web nav button { flex-direction: row; justify-content: center; gap: 4px; padding: 9px 0; font-size: 11.5px; font-weight: 600; }
+  body.web nav button i { font-size: 15px; }
+  body.web nav button.on { background: var(--key2); border-radius: 12px; margin: 4px 0; padding: 5px 0; }
+  body.web main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  body.web #toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+  body.web #sheet { max-height: 82vh; }
+  body.web .play { bottom: 0; }
+  #inst { display: none; align-items: flex-start; gap: 10px; margin: 8px 12px 0; padding: 12px 12px 12px 14px; border-radius: 16px; font-size: 13px; line-height: 1.45; color: #ddd;
+    background: linear-gradient(135deg, rgba(255,0,51,.22), rgba(255,0,51,.06)); border: 1px solid rgba(255,0,51,.35); }
+  #inst .ic { font-size: 24px; } #inst div { flex: 1; } #inst b { color: #fff; }
+  #inst .shr { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #3a3a3c; font-size: 12px; }
+  #inst button { border: 0; background: transparent; color: #aaa; font-size: 16px; padding: 2px 4px; }
+  .ls { display: none; } body.web .lw { display: none; } body.web .ls { display: inline; }
+  body.web.instOn #inst { display: flex; } body.gate #inst { display: none !important; }
+  /* ===== Installée (plein écran) ===== */
+  body.app nav { padding-bottom: max(env(safe-area-inset-bottom), 8px); }
 </style>
 </head>
 <body>
+<div id="inst"><span class="ic">📲</span><div><b>Mets la télécommande en plein écran</b><br>Touche <span class="shr">⬆︎</span> Partager, puis <b>« Sur l'écran d'accueil »</b>. Elle s'ouvrira comme une appli, sans la barre de Safari.</div><button id="instX" aria-label="Fermer">✕</button></div>
 <header>
   <div class="logo">A</div><h1 id="hdr">Télécommande</h1>
   <div class="st"><span class="dot" id="dot"></span><span id="stTxt">connexion…</span></div>
@@ -307,7 +330,7 @@
 </main>
 
 <nav>
-  <button class="on" data-t="remote"><i>🎮</i>Télécommande</button>
+  <button class="on" data-t="remote"><i>🎮</i><span class="lw">Télécommande</span><span class="ls">Touches</span></button>
   <button data-t="live"><i>📡</i>Direct</button>
   <button data-t="vod"><i>🎬</i>Films</button>
   <button data-t="series"><i>🎞️</i>Séries</button>
@@ -326,6 +349,15 @@
   var vib = LS.get("vib", true), connected = false, status = {}, warned = false;
   var tT; function toast(m, ms) { var t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(function () { t.classList.remove("on"); }, ms || 2200); }
   function buzz(n) { if (vib && navigator.vibrate) try { navigator.vibrate(n || 12); } catch (e) {} }
+
+
+  /* ---------- Safari ou appli installée ---------- */
+  (function () {
+    var app = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    document.body.classList.add(app ? "app" : "web");
+    if (!app && Date.now() - LS.get("instX", 0) > 3 * 864e5) document.body.classList.add("instOn");
+    $("instX").onclick = function () { document.body.classList.remove("instOn"); LS.set("instX", Date.now()); };
+  })();
 
   /* ---------- Page ouverte depuis GitHub (https) : écran de connexion ---------- */
   var onTv = location.protocol === "http:" && location.port === "8899";
