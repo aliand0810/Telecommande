@@ -323,6 +323,8 @@
     <div class="card">
       <h3>📳 Confort</h3>
       <button class="btn alt" id="vibT">Vibration : activée</button>
+      <button class="btn alt" id="vibTest">Tester la vibration</button>
+      <p>Sur iPhone : iOS 18 ou plus, et Réglages → <b style="color:#fff">Sons et vibrations</b> → <b style="color:#fff">Haptique système</b> activé. Le mode silencieux ne bloque pas les vibrations.</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -348,7 +350,20 @@
              set: function (k, v) { try { localStorage.setItem("tlc_" + k, JSON.stringify(v)); } catch (e) {} } };
   var vib = LS.get("vib", true), connected = false, status = {}, warned = false;
   var tT; function toast(m, ms) { var t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(function () { t.classList.remove("on"); }, ms || 2200); }
-  function buzz(n) { if (vib && navigator.vibrate) try { navigator.vibrate(n || 12); } catch (e) {} }
+  /* Vibration : Android = navigator.vibrate ; iPhone (iOS 18 ou plus) = petit « tic » haptique de l'interrupteur natif de Safari */
+  var hapL = null;
+  (function () {
+    var l = document.createElement("label"), c = document.createElement("input");
+    c.type = "checkbox"; c.setAttribute("switch", ""); l.appendChild(c);
+    l.setAttribute("aria-hidden", "true"); l.style.cssText = "position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden";
+    document.body.appendChild(l); hapL = l;
+  })();
+  function tick() { try { hapL.click(); } catch (e) {} }
+  function buzz(n) {
+    if (!vib) return;
+    if (navigator.vibrate) { try { navigator.vibrate(n || 12); } catch (e) {} return; }
+    tick(); if ((n || 12) >= 30) setTimeout(tick, 90);
+  }
 
 
   /* ---------- Safari ou appli installée ---------- */
@@ -498,6 +513,7 @@
   };
   $("vibT").onclick = function () { vib = !vib; LS.set("vib", vib); this.textContent = "Vibration : " + (vib ? "activée" : "désactivée"); buzz(30); };
   $("vibT").textContent = "Vibration : " + (vib ? "activée" : "désactivée");
+  $("vibTest").onclick = function () { var v = vib; vib = true; buzz(12); setTimeout(function () { buzz(12); }, 250); vib = v; toast(navigator.vibrate ? "Vibration envoyée" : "Tu dois sentir de petits « tics »"); };
 
 
   /* ---------- Plus : sous-onglets ---------- */
