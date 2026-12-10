@@ -201,10 +201,20 @@
   .seg2 { display: flex; gap: 6px; background: var(--card); padding: 4px; border-radius: 14px; margin: 14px 0; }
   .seg2 button { flex: 1; border: 0; background: transparent; color: var(--dim); padding: 10px 0; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; }
   .seg2 button.on { background: var(--key2); color: #fff; }
+
+  .adbSt { display: flex; align-items: center; gap: 10px; background: #111113; border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 14px; font-weight: 600; }
+  .adbSt .d { width: 10px; height: 10px; border-radius: 50%; background: #888; flex: none; }
+  .adbSt.ok .d { background: #34c759; box-shadow: 0 0 8px #34c759; } .adbSt.wait .d { background: #ff9f0a; animation: pl 1s infinite; } .adbSt.no .d { background: #ff453a; }
+  @keyframes pl { 50% { opacity: .3; } }
+  .tvBox { background: #111113; border: 1px solid #333; border-radius: 14px; padding: 14px; margin-top: 12px; font-size: 13px; color: #ddd; line-height: 1.55; }
+  .tvBox .tvw { background: #2b2b2e; border-radius: 10px; padding: 12px; margin: 8px 0; color: #fff; }
+  .tvBox .tvw .cb { display: inline-block; width: 14px; height: 14px; border: 2px solid #4fc3ff; border-radius: 3px; vertical-align: -2px; margin-right: 6px; background: #4fc3ff; }
+  details.card summary { cursor: pointer; font-size: 14px; color: #ddd; list-style: none; } details.card summary::after { content: " ▾"; color: var(--dim); }
+  details.card[open] summary { margin-bottom: 8px; }
 </style>
 </head>
 <body>
-<div id="inst"><span class="ic">📲</span><div><b>Mets la télécommande en plein écran</b><br>Touche <span class="shr">⬆︎</span> Partager, puis <b>« Sur l'écran d'accueil »</b>. Elle s'ouvrira comme une appli, sans la barre de Safari.</div><button id="instX" aria-label="Fermer">✕</button></div>
+<div id="inst"><span class="ic">📲</span><div><b>Mets la télécommande en plein écran</b><br>Touche <span class="shr">⬆︎</span> Partager, puis <b>« Sur l'écran d'accueil »</b>. Une <b>✕</b> en haut ? Touche d'abord <b>≡</b> → <b>« Ouvrir dans Safari »</b>.</div><button id="instX" aria-label="Fermer">✕</button></div>
 <header>
   <div class="logo">A</div><h1 id="hdr">Télécommande</h1>
   <div class="st"><span class="dot" id="dot"></span><span id="stTxt">connexion…</span></div>
@@ -223,7 +233,7 @@
   <div class="card">
     <h3>Pourquoi passer par la TV ?</h3>
     <p>Pour des raisons de sécurité, un site en https (GitHub) n'a pas le droit d'envoyer des commandes à un appareil de ta maison. Cette page ouvre donc la télécommande hébergée par AND TV sur ta télé (même Wi-Fi obligatoire).</p>
-    <ol><li>Téléphone et TV sur le <b>même Wi-Fi</b></li><li><b>AND TV installé</b> sur la TV (version 5.1 ou plus)</li>
+    <ol><li>Téléphone et TV sur le <b>même Wi-Fi</b></li><li>Pour l'avoir en icône : ajoute à l'écran d'accueil <b>la page de la TV</b> (http://192.168.1.4:8899) depuis Safari, pas cette page GitHub</li><li><b>AND TV installé</b> sur la TV (version 5.1 ou plus)</li>
       <li>Une fois ouverte : Safari → Partager → <b>« Sur l'écran d'accueil »</b></li></ol>
   </div>
 </section>
@@ -328,9 +338,15 @@
       <h3>📺 TV connectée</h3>
       <p id="sInfo">—</p>
     </div>
-    <div class="card">
-      <h3>🔑 Contrôle de toute la TV</h3>
-      <p>Dans <b style="color:#fff">AND TV</b>, tout marche déjà. Pour naviguer aussi dans YouTube, Netflix, les réglages Sony…, active une fois le contrôle IP sur la TV :</p>
+    <div class="card" id="adbCard">
+      <h3>📺 Contrôle de toute la TV</h3>
+      <p>Dans <b style="color:#fff">AND TV</b>, tout marche déjà. Pour piloter aussi YouTube, Netflix, l'accueil Sony ou les réglages, autorise la télécommande <b style="color:#fff">une seule fois</b>, directement sur la TV. Aucun code à taper.</p>
+      <div class="adbSt" id="adbSt"><span class="d"></span><span id="adbTx">Vérification…</span></div>
+      <button class="btn" id="adbGo">Autoriser sur la TV</button>
+      <div id="adbHelp"></div>
+    </div>
+    <details class="card" id="pskCard">
+      <summary><b>Autre méthode : clé Sony (contrôle IP)</b></summary>
       <ol>
         <li>Paramètres → <b>Réseau</b> → <b>Configuration du réseau domestique</b></li>
         <li><b>Contrôle IP</b> → Authentification : <b>Normal et clé pré-partagée</b></li>
@@ -338,9 +354,9 @@
         <li>Saisis le même code ici :</li>
       </ol>
       <input type="tel" id="psk" placeholder="Clé pré-partagée (ex. 0000)" autocomplete="off">
-      <button class="btn" id="pskGo">Enregistrer et tester</button>
+      <button class="btn alt" id="pskGo">Enregistrer et tester</button>
       <p id="pskRes"></p>
-    </div>
+    </details>
     <div class="card">
       <h3>📳 Confort</h3>
       <button class="btn alt" id="vibT">Vibration : activée</button>
@@ -423,7 +439,7 @@
     buzz(lng ? 35 : 12);
     return api("/api/key?k=" + encodeURIComponent(k) + (lng ? "&long=1" : "")).then(function (r) {
       setConn(true);
-      if (r.via === "cle" && !warned) { warned = true; toast("Hors d'AND TV : active le contrôle IP Sony (onglet ⚙️) pour naviguer partout", 4500); }
+      if (r.via === "cle" && !warned) { warned = true; toast("Hors d'AND TV : touche ☰ Plus → ⚙️ Réglages → « Autoriser sur la TV »", 5000); }
       else if (r.via === "echec") toast("La TV n'a pas accepté la commande (vérifie la clé dans ⚙️)");
     }).catch(function () { setConn(false); toast("TV injoignable : même Wi-Fi ? AND TV installé ?"); });
   }
@@ -522,7 +538,7 @@
     fetch("/api/status?test=1", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
       status = s; setConn(true);
       $("sInfo").innerHTML = "Modèle : <b style='color:#fff'>" + (s.model || "?") + "</b><br>Adresse : <b style='color:#fff'>" + location.host + "</b><br>" +
-        "Contrôle de toute la TV : " + (s.ircc ? "<b style='color:#34c759'>activé ✓</b>" : "<b style='color:#ff9f0a'>non activé</b> (seulement dans AND TV)");
+        "Contrôle de toute la TV : " + (s.adb === "ok" || s.ircc ? "<b style='color:#34c759'>activé ✓</b>" : "<b style='color:#ff9f0a'>non activé</b> (seulement dans AND TV)");
     }).catch(function () { setConn(false); });
   }
   $("pskGo").onclick = function () {
@@ -543,7 +559,7 @@
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
-    if (sname === "apps") loadApps(); if (sname === "set") refreshSet();
+    if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
 
@@ -761,6 +777,37 @@
   }
   $("langB").onclick = function () { openTracks("audio"); };
   $("subsB").onclick = function () { openTracks("subs"); };
+
+
+  /* ---------- Autorisation ADB (contrôle de toute la TV) ---------- */
+  var adbPoll = null;
+  function adbShow(st) {
+    var box = $("adbSt"), tx = $("adbTx"), go = $("adbGo"), help = $("adbHelp"); if (!box) return;
+    box.className = "adbSt " + (st === "ok" ? "ok" : st === "pairing" ? "wait" : "no");
+    if (st === "ok") { tx.textContent = "Activé : la télécommande pilote toute la TV ✓"; go.style.display = "none"; help.innerHTML = ""; return; }
+    go.style.display = "";
+    if (st === "pairing") { tx.textContent = "Regarde la TV et valide la fenêtre…"; go.textContent = "En attente de la TV…";
+      help.innerHTML = '<div class="tvBox">Sur la TV, une fenêtre s\'affiche :<div class="tvw"><b>Autoriser le débogage USB ?</b><br><small style="color:#aaa">Empreinte de la clé RSA de l\'ordinateur : …</small><br><br><span class="cb"></span>Toujours autoriser sur cet ordinateur</div>' +
+        '1. Avec la télécommande de la TV, <b>coche « Toujours autoriser »</b><br>2. Puis choisis <b>OK</b>.<br><small style="color:var(--dim)">« Ordinateur » désigne ici AND TV : rien n\'est installé, c\'est seulement l\'autorisation d\'envoyer des touches.</small></div>'; return; }
+    go.textContent = "Autoriser sur la TV";
+    if (st === "nolisten") { tx.textContent = "Le débogage réseau de la TV est désactivé";
+      help.innerHTML = '<div class="tvBox">Sur la TV : Paramètres → <b>Préférences de l\'appareil</b> → <b>Options pour les développeurs</b> → active <b>Débogage USB</b> (et <b>Débogage réseau / ADB réseau</b> s\'il existe).<br><br>Tu ne vois pas « Options pour les développeurs » ? Paramètres → Préférences de l\'appareil → À propos → appuie <b>7 fois</b> sur « Build ».<br><br>Après un redémarrage de la TV, lancer une fois ton raccourci PC « Mettre à jour la TV » le réactive aussi.</div>'; return; }
+    tx.textContent = st === "refused" ? "Pas encore autorisée" : "Pas encore activée";
+    help.innerHTML = '<p>Touche le bouton : une fenêtre d\'autorisation apparaîtra sur la TV.</p>';
+  }
+  function adbCheck() { getJ("/api/status").then(function (s) { status = s; adbShow(s.adb || "off"); return s.adb; }).catch(function () {}); }
+  $("adbGo").onclick = function () {
+    buzz(20); adbShow("pairing");
+    api("/api/adbpair").then(function (r) {
+      adbShow(r.adb === "nolisten" ? "nolisten" : r.adb === "ok" ? "ok" : "pairing");
+      if (r.adb === "ok" || r.adb === "nolisten") return;
+      var n = 0; clearInterval(adbPoll);
+      adbPoll = setInterval(function () { getJ("/api/status").then(function (s) {
+        if (s.adb === "ok") { clearInterval(adbPoll); adbShow("ok"); buzz(40); toast("✓ Contrôle de toute la TV activé"); }
+        else if (s.adb !== "pairing" || ++n > 35) { clearInterval(adbPoll); adbShow(s.adb === "pairing" ? "refused" : s.adb); }
+      }); }, 2000);
+    }).catch(function () { toast("TV injoignable"); adbShow("off"); });
+  };
 
   /* ---------- État ---------- */
   function poll() {
