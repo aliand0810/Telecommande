@@ -211,6 +211,41 @@
   .tvBox .tvw .cb { display: inline-block; width: 14px; height: 14px; border: 2px solid #4fc3ff; border-radius: 3px; vertical-align: -2px; margin-right: 6px; background: #4fc3ff; }
   details.card summary { cursor: pointer; font-size: 14px; color: #ddd; list-style: none; } details.card summary::after { content: " ▾"; color: var(--dim); }
   details.card[open] summary { margin-bottom: 8px; }
+
+  /* ===== Lecture en cours ===== */
+  #np { display: none; position: relative; align-items: center; gap: 10px; margin: 0 10px 8px; padding: 8px 10px; border-radius: 16px; background: #232326; box-shadow: 0 6px 20px rgba(0,0,0,.5); overflow: hidden; flex: none; order: 3; }
+  body.npOn #np { display: flex; } body.gate #np { display: none !important; }
+  body.isWeb #np { order: 1; margin: 8px 12px 0; }
+  #np .npA { width: 44px; height: 44px; border-radius: 10px; background: #3a3a3c center/cover; flex: none; display: grid; place-items: center; }
+  #np .npA.lg { background: linear-gradient(180deg, #ededed, #bcbcbc); } #np .npA img { max-width: 84%; max-height: 70%; }
+  #np .npT { flex: 1; min-width: 0; } #np b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #np small { display: block; font-size: 12px; color: var(--dim); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #np button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: #0f0f0f; flex: none; display: grid; place-items: center; }
+  #np button .ic { width: 18px; height: 18px; }
+  #np .npB { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.1); } #np .npB s { display: block; height: 100%; width: 0; background: var(--acc); transition: width .9s linear; }
+  nav { order: 4; } main { order: 2; } header { order: 0; }
+  .nowArt { width: 48%; max-width: 180px; aspect-ratio: 2/3; margin: 20px auto 0; border-radius: 16px; background: #2a2a2e center/cover; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+  .nowArt.lg { aspect-ratio: 16/10; background: linear-gradient(180deg, #ededed, #bcbcbc); display: grid; place-items: center; box-shadow: 0 16px 40px rgba(0,0,0,.6), inset 0 0 0 2px #000; }
+  .nowArt.lg img { max-width: 80%; max-height: 70%; }
+  .nowT { text-align: center; padding: 16px 18px 0; } .nowT h2 { margin: 0; font-size: 21px; } .nowT .shMeta { margin-top: 4px; }
+  .live1 { display: inline-block; background: var(--acc); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; letter-spacing: .06em; }
+  .scrub { padding: 18px 20px 0; }
+  .scrub input[type=range] { width: 100%; -webkit-appearance: none; appearance: none; height: 28px; background: transparent; margin: 0; }
+  .scrub input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--acc) var(--p, 0%), #3a3a3c var(--p, 0%)); }
+  .scrub input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; margin-top: -8px; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  .scrub .tm { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--dim); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .scrub .tm b { color: #fff; font-size: 14px; }
+  .scrub .tip { text-align: center; font-size: 15px; font-weight: 800; height: 20px; color: #ffd34d; }
+  .ctl { display: flex; align-items: center; justify-content: space-evenly; padding: 10px 14px 4px; }
+  .ctl button { border: 0; background: transparent; color: #fff; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: inherit; position: relative; }
+  .ctl button:active { background: #2a2a2d; }
+  .ctl button small { position: absolute; font-size: 8.5px; font-weight: 900; top: 50%; left: 50%; transform: translate(-50%, -42%); }
+  .scrub input[type=range]:disabled::-webkit-slider-thumb { opacity: 0; }
+  .ctl .big { width: 76px; height: 76px; background: #fff; color: #0f0f0f; } .ctl .big:active { background: #ddd; }
+  .ctl .ic { width: 28px; height: 28px; } .ctl .big .ic { width: 32px; height: 32px; }
+  .ctl button:disabled { opacity: .25; }
+  .nowRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 18px 0; } .nowRow .k { height: 50px; font-size: 13.5px; }
+  .nowVol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 10px 18px 4px; } .nowVol .k { height: 46px; }
 </style>
 </head>
 <body>
@@ -363,7 +398,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.7</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.8</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -377,6 +412,7 @@
   <button data-t="series"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="15" height="12" rx="2"/><path d="M6 3h14a2 2 0 0 1 2 2v10"/><path d="M8 11l4 2-4 2z"/></svg><span>Séries</span></button>
   <button data-t="more"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>Plus</span></button>
 </nav>
+<div id="np"><div class="npA" id="npA"></div><div class="npT"><b id="npTi"></b><small id="npSu"></small></div><button id="npPP" aria-label="Lecture / pause"></button><i class="npB"><s id="npBar"></s></i></div>
 <div id="sheetBg"></div>
 <div id="sheet"><div class="grab"></div><div id="shBody"></div></div>
 <div id="toast"></div>
@@ -609,7 +645,7 @@
     sh.addEventListener("touchend", function (e) { if (sh.scrollTop <= 0 && e.changedTouches[0].clientY - sy > 90) closeSheet(); }); })();
   function playOnTv(body, label) {
     buzz(30);
-    return api("/api/play", JSON.stringify(body)).then(function (r) { if (r.ok) { toast("▶ " + (label || "Lecture") + " sur la TV"); closeSheet(); } else toast("Impossible de lancer la lecture"); })
+    return api("/api/play", JSON.stringify(body)).then(function (r) { if (r.ok) { toast("▶ " + (label || "Lecture") + " sur la TV"); closeSheet(); setTimeout(function () { pollNow(); setTimeout(function () { if (NOW) openNow(); }, 700); }, 1800); } else toast("Impossible de lancer la lecture"); })
       .catch(function () { toast("TV injoignable"); });
   }
   function moreOnScroll(box, fn) { $("t-" + box).dataset.more = "1"; moreFns[box] = fn; }
@@ -840,6 +876,103 @@
       }); }, 2000);
     }).catch(function () { toast("TV injoignable"); adbShow("off"); });
   };
+
+
+  /* ---------- Lecture en cours ---------- */
+  var NI = {
+    play: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+    pause: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor" stroke="none"/></svg>',
+    back: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v5h5"/></svg>',
+    fwd: '<svg class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 3v5h-5"/></svg>',
+    prev: '<svg class="ic" viewBox="0 0 24 24"><path d="M18 5L8 12l10 7z" fill="currentColor"/><path d="M6 5v14"/></svg>',
+    next: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 5l10 7-10 7z" fill="currentColor"/><path d="M18 5v14"/></svg>'
+  };
+  function tfmt(ms) { var s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; s = s % 60;
+    return (h ? h + ":" + ("0" + m).slice(-2) : m) + ":" + ("0" + s).slice(-2); }
+  var NOW = null, nowT = null, nowOpen = false, dragging = false, nowEpg = { ix: -1, at: 0, a: [] };
+  function pollNow() {
+    if (document.hidden) return;
+    getJ("/api/now").then(function (n) { NOW = n.playing ? n : null; paintMini(); if (nowOpen) paintNow(); }).catch(function () {});
+  }
+  function nowLive() { // programme en cours d'une chaîne
+    if (!NOW || !NOW.live || NOW.ix == null) return null;
+    if (nowEpg.ix !== NOW.ix || Date.now() - nowEpg.at > 120000) { nowEpg = { ix: NOW.ix, at: Date.now(), a: nowEpg.ix === NOW.ix ? nowEpg.a : [] };
+      getJ("/api/epg?i=" + NOW.ix).then(function (a) { nowEpg.a = Array.isArray(a) ? a : []; paintMini(); if (nowOpen) paintNow(); }); }
+    var k = nowOf(nowEpg.a); return k >= 0 ? nowEpg.a[k] : null;
+  }
+  function paintMini() {
+    document.body.classList.toggle("npOn", !!NOW && !nowOpen);
+    if (!NOW) return;
+    var a = $("npA"); a.className = "npA" + (NOW.live ? " lg" : "");
+    a.style.backgroundImage = !NOW.live && NOW.logo ? "url('" + NOW.logo.replace(/'/g, "%27") + "')" : "";
+    a.innerHTML = NOW.live && NOW.logo ? '<img src="' + esc(NOW.logo) + '">' : "";
+    $("npTi").textContent = (NOW.live && NOW.no ? NOW.no + " · " : "") + NOW.title;
+    var pr = nowLive(), pct = 0;
+    if (NOW.live) { $("npSu").textContent = pr ? "● En direct · " + pr.t : "● En direct"; if (pr) pct = 100 * (Date.now() - pr.s) / Math.max(1, pr.e - pr.s); }
+    else { $("npSu").textContent = (NOW.paused ? "En pause · " : "") + tfmt(NOW.pos) + (NOW.dur ? " / " + tfmt(NOW.dur) : ""); if (NOW.dur) pct = 100 * NOW.pos / NOW.dur; }
+    $("npBar").style.width = Math.min(100, pct) + "%";
+    $("npPP").innerHTML = NOW.paused ? NI.play : NI.pause;
+  }
+  function ctl(a, v) { buzz(14); return api("/api/ctl?a=" + a + (v != null ? "&v=" + Math.round(v) : "")).then(function () { setTimeout(pollNow, 350); setTimeout(pollNow, 1300); }); }
+  $("npPP").onclick = function (e) { e.stopPropagation(); if (NOW) { NOW.paused = !NOW.paused; paintMini(); } ctl("toggle"); };
+  $("np").onclick = function () { openNow(); };
+  function openNow() {
+    if (!NOW) { toast("Rien n'est en lecture sur la TV"); return; }
+    nowOpen = true; paintMini(); buzz(8);
+    var vod = !NOW.live;
+    openSheet('<div id="nowArt"></div><div class="nowT"><h2 id="nowTi"></h2><div class="shMeta" id="nowMe"></div></div>' +
+      '<div class="scrub"><div class="tip" id="nowTip"></div><input type="range" id="nowR" min="0" max="1000" value="0"><div class="tm"><span id="nowA">0:00</span><b id="nowC"></b><span id="nowB">0:00</span></div></div>' +
+      '<div class="ctl"><button id="nPrev" aria-label="Précédent">' + NI.prev + '</button>' +
+      (vod ? '<button data-by="-30000">' + NI.back + "<small>30</small></button>" : "") +
+      '<button class="big" id="nPP"></button>' +
+      (vod ? '<button data-by="30000">' + NI.fwd + "<small>30</small></button>" : "") +
+      '<button id="nNext" aria-label="Suivant">' + NI.next + "</button></div>" +
+      (vod ? '<div class="ctl" style="padding-top:0"><button data-by="-600000"><b style="font-size:13px">−10 min</b></button><button data-by="-10000"><b style="font-size:13px">−10 s</b></button><button data-by="10000"><b style="font-size:13px">+10 s</b></button><button data-by="600000"><b style="font-size:13px">+10 min</b></button></div>' : "") +
+      '<div class="nowRow"><button class="k" id="nLang">🔊 Langue</button><button class="k" id="nSubs">💬 Sous-titres</button><button class="k" id="nInfo">ⓘ Infos TV</button></div>' +
+      '<div class="nowVol"><button class="k big" data-k="VolumeDown" data-rep>－</button><button class="k" data-k="Mute">Muet</button><button class="k big" data-k="VolumeUp" data-rep>＋</button></div>' +
+      '<div style="height:10px"></div>');
+    Array.prototype.forEach.call($("shBody").querySelectorAll("[data-k]"), function (el) { bindHold(el, function () { key(el.dataset.k); }); });
+    Array.prototype.forEach.call($("shBody").querySelectorAll("[data-by]"), function (b) { b.onclick = function () {
+      var by = +b.dataset.by; if (NOW && NOW.dur) { NOW.pos = Math.max(0, Math.min(NOW.dur - 2000, NOW.pos + by)); paintNow(); } ctl("by", by); }; });
+    $("nPP").onclick = function () { if (NOW) { NOW.paused = !NOW.paused; paintNow(); } ctl("toggle"); };
+    $("nPrev").onclick = function () { ctl("prev"); }; $("nNext").onclick = function () { ctl("next"); };
+    $("nLang").onclick = function () { nowOpen = false; openTracks("audio"); }; $("nSubs").onclick = function () { nowOpen = false; openTracks("subs"); };
+    $("nInfo").onclick = function () { ctl("info"); toast("Infos affichées sur la TV"); };
+    var r = $("nowR");
+    var show = function () { if (!NOW || !NOW.dur) return; var t = r.value / 1000 * NOW.dur; $("nowTip").textContent = "Aller à " + tfmt(t); r.style.setProperty("--p", (r.value / 10) + "%"); };
+    r.addEventListener("input", function () { dragging = true; show(); });
+    r.addEventListener("change", function () { if (NOW && NOW.dur) { var t = r.value / 1000 * NOW.dur; NOW.pos = t; ctl("seek", t); } setTimeout(function () { dragging = false; $("nowTip").textContent = ""; }, 600); });
+    paintNow();
+  }
+  function paintNow() {
+    if (!$("nowTi")) { nowOpen = false; return; }
+    if (!NOW) { $("nowMe").textContent = "La lecture est terminée"; return; }
+    var art = $("nowArt");
+    if (NOW.live) art.outerHTML = '<div id="nowArt" class="nowArt lg">' + (NOW.logo ? '<img src="' + esc(NOW.logo) + '">' : "<b style='color:#333;font-size:30px'>" + ini(NOW.title) + "</b>") + "</div>";
+    else if (art.dataset.u !== NOW.logo) art.outerHTML = '<div id="nowArt" class="nowArt" data-u="' + esc(NOW.logo) + '" style="background-image:url(\'' + esc(NOW.logo) + '\')"></div>';
+    $("nowTi").textContent = (NOW.live && NOW.no ? NOW.no + " · " : "") + NOW.title;
+    var r = $("nowR"), pr = nowLive();
+    if (NOW.live) {
+      $("nowMe").innerHTML = '<span class="live1">EN DIRECT</span>' + (pr ? " &nbsp;" + esc(pr.t) : "") + (NOW.count > 1 ? "" : "");
+      r.disabled = true;
+      if (pr) { var pc = 1000 * (Date.now() - pr.s) / Math.max(1, pr.e - pr.s); r.value = pc; r.style.setProperty("--p", pc / 10 + "%");
+        $("nowA").textContent = hm(pr.s); $("nowB").textContent = hm(pr.e); $("nowC").textContent = "encore " + mins(pr.e - Date.now()); }
+      else { $("nowA").textContent = ""; $("nowB").textContent = ""; $("nowC").textContent = "Pas de guide pour cette chaîne"; r.value = 0; r.style.setProperty("--p", "0%"); }
+    } else {
+      $("nowMe").textContent = [NOW.y, NOW.g, NOW.count > 1 ? "Épisode " + (NOW.idx + 1) + " / " + NOW.count : ""].filter(Boolean).join(" · ") + (NOW.paused ? " · En pause" : "");
+      r.disabled = !NOW.seekable;
+      if (!dragging) { var v = NOW.dur ? 1000 * NOW.pos / NOW.dur : 0; r.value = v; r.style.setProperty("--p", v / 10 + "%"); }
+      $("nowA").textContent = tfmt(NOW.pos); $("nowB").textContent = NOW.dur ? "−" + tfmt(NOW.dur - NOW.pos) : "";
+      $("nowC").textContent = NOW.dur ? tfmt(NOW.dur) : (NOW.busy ? "Chargement…" : "");
+    }
+    $("nPP").innerHTML = NOW.paused ? NI.play : NI.pause;
+    $("nPrev").disabled = $("nNext").disabled = !(NOW.count > 1);
+  }
+  var _close0 = closeSheet; closeSheet = function () { nowOpen = false; _close0(); paintMini(); };
+  $("sheetBg").onclick = closeSheet;
+  setInterval(function () { if (nowOpen) pollNow(); }, 1000);
+  setInterval(function () { if (!nowOpen) pollNow(); }, 4000);
+  pollNow();
 
   /* ---------- État ---------- */
   function poll() {
