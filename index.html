@@ -103,7 +103,7 @@
   /* ===== Direct / Films / Séries ===== */
   .sub { display: none; } .sub.on { display: block; animation: fi .25s ease; }
   .seg { display: flex; gap: 6px; background: var(--card); padding: 4px; border-radius: 14px; margin-bottom: 14px; }
-  .seg button { flex: 1; border: 0; background: transparent; color: var(--dim); padding: 9px 0; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600; }
+  .seg button { flex: 1; border: 0; background: transparent; color: var(--dim); padding: 9px 0; border-radius: 10px; font-family: inherit; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
   .seg button.on { background: var(--key2); color: #fff; }
   .bar { display: flex; gap: 8px; position: sticky; top: -8px; z-index: 3; background: var(--bg); padding: 4px 0 8px; }
   .bar input { flex: 1; padding: 11px 14px; font-size: 16px; border-radius: 12px; background: var(--card); border: 1px solid #2c2c2e; color: #fff; -webkit-user-select: text; user-select: text; }
@@ -252,6 +252,16 @@
   #nowSeas .ep.cur { background: rgba(255,0,51,.12); border-radius: 12px; padding-left: 8px; padding-right: 8px; border-bottom-color: transparent; }
   #nowSeas .ep.cur strong { color: #ff6b81; } #nowSeas .ep.cur button { background: var(--acc); }
   #nowSeas .ep.vu strong { color: #bbb; }
+  /* ===== Affichage (autorisations) ===== */
+  .pmRow { display: flex; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 14px; background: var(--card); margin-bottom: 8px; }
+  .pmRow .nm { flex: 1; min-width: 0; } .pmRow .nm b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pmRow .nm small { color: var(--dim); font-size: 12px; } .pmRow.off .nm b { color: #888; text-decoration: line-through; text-decoration-color: #555; }
+  .pmRow .go { border: 0; background: #2d2d30; color: #ddd; width: 38px; height: 38px; border-radius: 12px; font-size: 18px; flex: none; }
+  .pmRow .lgw { width: 50px; height: 32px; flex: none; border-radius: 7px; background: linear-gradient(180deg, #e9e9e9, #bdbdbd); display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 0 0 1px #000; }
+  .pmRow .lgw img { max-width: 86%; max-height: 80%; } .pmRow .no { width: 30px; text-align: right; color: var(--dim); font-weight: 700; font-size: 13px; flex: none; }
+  .sw { position: relative; width: 52px; height: 32px; border-radius: 16px; background: #3a3a3c; flex: none; border: 0; transition: background .2s; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+  .sw.on { background: #34c759; } .sw.on::after { transform: translateX(20px); }
 </style>
 </head>
 <body>
@@ -344,7 +354,15 @@
   </section>
   <!-- ============ Plus ============ -->
   <section class="tab" id="t-more">
-    <div class="seg" id="seg"><button data-s="touch" class="on">👆 Pavé</button><button data-s="text">⌨️ Texte</button><button data-s="apps">📱 Applis</button><button data-s="set">⚙️ Réglages</button></div>
+    <div class="seg" id="seg"><button data-s="touch" class="on">👆 Pavé</button><button data-s="text">⌨️ Texte</button><button data-s="apps">📱 Applis</button><button data-s="perm">👁 Affichage</button><button data-s="set">⚙️ Réglages</button></div>
+  <!-- ============ Affichage : groupes / chaînes / catégories ============ -->
+  <section class="sub" id="t-perm">
+    <div class="seg2" id="pmV" style="margin-top:0"><button data-v="live" class="on">📡 Chaînes</button><button data-v="vod">🎬 Films</button><button data-v="series">🎞️ Séries</button></div>
+    <div class="bar" style="position:static"><input type="search" id="pmQ" placeholder="🔍 Rechercher un groupe" autocomplete="off"></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn alt" id="pmAll" style="margin:0;height:42px;font-size:14px">☑ Tout afficher</button><button class="btn alt" id="pmNone" style="margin:0;height:42px;font-size:14px">☐ Tout masquer</button></div>
+    <p id="pmInfo" style="font-size:12.5px;color:var(--dim);margin:0 0 8px"></p>
+    <div id="pmList"><p class="emp">Chargement…</p></div>
+  </section>
   <!-- ============ Pavé tactile ============ -->
   <section class="sub" id="t-touch">
     <div class="tp" id="tp"><div class="hint">Glisse le doigt pour te déplacer<br>Touche pour valider · Appui long = OK long<br>Glisse vite pour aller plus loin</div></div>
@@ -413,7 +431,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.9.5</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 6.0</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -642,7 +660,7 @@
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
-    if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
+    if (sname === "perm") pmLoad(); if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
 
@@ -996,7 +1014,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "5.9.5";
+  var majPoll = null, PAGE_VER = "6.0";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1062,6 +1080,63 @@
       var st = row.querySelector("strong"), base = st.textContent.replace(/^▶ En cours · /, "");
       st.textContent = (cur ? "▶ En cours · " : "") + base;
     });
+  }
+
+  /* ---------- Affichage : ce qui est visible dans AND TV ---------- */
+  var PM = { view: "live", q: "", data: null };
+  function pm(body) {
+    return api("/api/perm", JSON.stringify(body)).then(function (r) {
+      if (r.err) { $("pmList").innerHTML = '<p class="emp">' + esc(r.err) + "</p>"; throw new Error(r.err); }
+      return r;
+    });
+  }
+  function pmLoad() { $("pmList").innerHTML = '<p class="emp">Chargement…</p>'; pm({ a: "get", view: PM.view }).then(function (r) { PM.data = r; pmDraw(); }).catch(function () {}); }
+  function pmDraw() {
+    var G = (PM.data && PM.data.groups) || [], live = PM.view === "live";
+    var on = G.filter(function (g) { return g.on; }).length;
+    $("pmInfo").textContent = on + " / " + G.length + (live ? " groupes de chaînes affichés" : PM.view === "vod" ? " catégories de films affichées" : " catégories de séries affichées") + " · ce qui est décoché disparaît d'AND TV et de la télécommande.";
+    var list = G.filter(function (g) { return !PM.q || norm(g.n).indexOf(PM.q) >= 0; });
+    $("pmList").innerHTML = list.length ? list.map(function (g) {
+      return '<div class="pmRow' + (g.on ? "" : " off") + '" data-g="' + esc(g.g) + '"><div class="nm"><b>' + esc(g.n) + "</b><small>" + g.c + (live ? " chaînes" : " titres") +
+        (live && g.off ? " · " + g.off + " masquée" + (g.off > 1 ? "s" : "") : "") + "</small></div>" +
+        (live ? '<button class="go" aria-label="Chaînes">›</button>' : "") + '<button class="sw' + (g.on ? " on" : "") + '" aria-label="Afficher"></button></div>';
+    }).join("") : '<p class="emp">Rien à afficher.</p>';
+    Array.prototype.forEach.call($("pmList").querySelectorAll(".pmRow"), function (row) {
+      var g = row.dataset.g, G0 = G.filter(function (x) { return x.g === g; })[0];
+      row.querySelector(".sw").onclick = function (e) {
+        e.stopPropagation(); buzz(10); var nv = !G0.on; G0.on = nv; this.classList.toggle("on", nv); row.classList.toggle("off", !nv);
+        pm(live ? { a: "lg", g: g, on: nv, view: "live" } : { a: "vg", v: PM.view, g: g, on: nv, view: PM.view }).then(function (r) { PM.data = r; pmDraw(); toast((nv ? "Affiché : " : "Masqué : ") + G0.n); catDirty(); }).catch(function () {});
+      };
+      if (live) row.onclick = function () { pmChannels(g, G0.n); };
+    });
+  }
+  function catDirty() { CAT = null; LIVE = null; }
+  function pmAllSet(on) {
+    buzz(20); if (!on && !confirm("Masquer tout ? Plus rien ne s'affichera dans AND TV pour cette partie.")) return;
+    pm(PM.view === "live" ? { a: "lgall", on: on, view: "live" } : { a: "vgall", v: PM.view, on: on, view: PM.view }).then(function (r) { PM.data = r; pmDraw(); toast(on ? "Tout est affiché" : "Tout est masqué"); catDirty(); }).catch(function () {});
+  }
+  $("pmAll").onclick = function () { pmAllSet(true); }; $("pmNone").onclick = function () { pmAllSet(false); };
+  $("pmQ").addEventListener("input", function () { PM.q = norm(this.value.trim()); pmDraw(); });
+  Array.prototype.forEach.call($("pmV").children, function (b) { b.onclick = function () {
+    buzz(6); PM.view = b.dataset.v; PM.q = ""; $("pmQ").value = ""; $("pmQ").placeholder = PM.view === "live" ? "🔍 Rechercher un groupe" : "🔍 Rechercher une catégorie";
+    Array.prototype.forEach.call($("pmV").children, function (x) { x.classList.toggle("on", x === b); }); pmLoad(); }; });
+  function pmChannels(g, gname) {
+    openSheet('<div class="shIn" style="padding-top:20px"><h2 style="margin:0;font-size:20px">' + esc(gname) + '</h2><div class="shMeta" id="pcInfo">Chaînes du groupe</div>' +
+      '<div style="display:flex;gap:8px;margin:12px 0"><button class="btn alt" id="pcAll" style="margin:0;height:40px;font-size:13.5px">☑ Tout afficher</button><button class="btn alt" id="pcNone" style="margin:0;height:40px;font-size:13.5px">☐ Tout masquer</button></div>' +
+      '<div id="pcList"><p class="emp">Chargement…</p></div></div>');
+    var draw = function (r) {
+      PM.data = r; pmDraw(); if (!$("pcList")) return;
+      var C = r.chs || [], gOn = (r.groups.filter(function (x) { return x.g === g; })[0] || {}).on;
+      $("pcInfo").textContent = C.filter(function (c) { return c.on; }).length + " / " + C.length + " chaînes affichées" + (gOn ? "" : " · groupe masqué : réactive-le pour les voir");
+      $("pcList").innerHTML = C.map(function (c, k) { return '<div class="pmRow' + (c.on ? "" : " off") + '" data-k="' + k + '"><span class="no">' + (c.no || "") + '</span><span class="lgw">' + (c.logo ? '<img src="' + esc(c.logo) + '" onerror="this.remove()">' : "") +
+        '</span><div class="nm"><b>' + esc(c.n) + '</b></div><button class="sw' + (c.on ? " on" : "") + '"></button></div>'; }).join("");
+      Array.prototype.forEach.call($("pcList").children, function (row) { var c = C[+row.dataset.k];
+        row.querySelector(".sw").onclick = function () { buzz(10); var nv = !c.on; c.on = nv; this.classList.toggle("on", nv); row.classList.toggle("off", !nv);
+          pm({ a: "lc", u: c.u, on: nv, g: g, view: "live" }).then(function (r2) { PM.data = r2; pmDraw(); catDirty(); }).catch(function () {}); }; });
+    };
+    $("pcAll").onclick = function () { buzz(20); pm({ a: "lcall", g: g, on: true, view: "live" }).then(function (r) { draw(r); catDirty(); }).catch(function () {}); };
+    $("pcNone").onclick = function () { buzz(20); pm({ a: "lcall", g: g, on: false, view: "live" }).then(function (r) { draw(r); catDirty(); }).catch(function () {}); };
+    pm({ a: "get", view: "live", g: g }).then(draw).catch(function () {});
   }
 
   /* ---------- État ---------- */

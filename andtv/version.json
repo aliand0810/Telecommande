@@ -1,8 +1,8 @@
 {
- "code": 54,
- "name": "5.9.5",
+ "code": 55,
+ "name": "6.0",
  "apk": "ANDTV.apk",
- "size": 4584738,
- "notes": "Installation des mises à jour fiable (méthode adb install), avec le motif en cas d'échec",
+ "size": 4588834,
+ "notes": "Télécommande : gérer l'affichage des groupes, chaînes et catégories films/séries",
  "date": "2026-12-11"
 }
