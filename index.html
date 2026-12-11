@@ -246,6 +246,12 @@
   .ctl button:disabled { opacity: .25; }
   .nowRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 18px 0; } .nowRow .k { height: 50px; font-size: 13.5px; }
   .nowVol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 10px 18px 4px; } .nowVol .k { height: 46px; }
+
+  /* ===== Saisons / épisodes de la série en cours ===== */
+  #nowSeas { padding: 6px 18px 0; } #nowSeas h3 { font-size: 13px; color: var(--dim); letter-spacing: .08em; margin: 18px 0 6px; }
+  #nowSeas .ep.cur { background: rgba(255,0,51,.12); border-radius: 12px; padding-left: 8px; padding-right: 8px; border-bottom-color: transparent; }
+  #nowSeas .ep.cur strong { color: #ff6b81; } #nowSeas .ep.cur button { background: var(--acc); }
+  #nowSeas .ep.vu strong { color: #bbb; }
 </style>
 </head>
 <body>
@@ -407,7 +413,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.9.2</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.9.3</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -817,7 +823,7 @@
       var eps = S[k].eps;
       $("eps").innerHTML = eps.map(function (e, j) { return '<div class="ep" data-j="' + j + '"><div class="th" style="background-image:url(\'' + esc(e.logo || it.logo) + '\')"></div><div><strong>' + esc(e.n) + "</strong><small>" + esc(e.du ? e.du + " · " : "") + esc(e.p || "") + '</small></div><button aria-label="Regarder">▶</button></div>'; }).join("");
       Array.prototype.forEach.call($("eps").children, function (row) { row.onclick = function () {
-        var j = +row.dataset.j, list = eps.map(function (e) { return { n: e.n, u: e.u, logo: e.logo || it.logo, g: "Saison " + S[k].s, p: e.p || "", du: e.du || "" }; });
+        var j = +row.dataset.j, list = eps.map(function (e) { return { n: e.n, u: e.u, logo: e.logo || it.logo, g: "Saison " + S[k].s, p: e.p || "", du: e.du || "", sr: it.u, sn: it.n }; });
         playOnTv({ list: list, index: j }, it.n + " · " + eps[j].n); }; });
     };
     Array.prototype.forEach.call($("seas").children, function (b) { b.onclick = function () { Array.prototype.forEach.call($("seas").children, function (x) { x.classList.toggle("on", x === b); }); show(+b.dataset.k); buzz(6); }; });
@@ -943,7 +949,8 @@
       (vod ? '<div class="ctl" style="padding-top:0"><button data-by="-600000"><b style="font-size:13px">−10 min</b></button><button data-by="-10000"><b style="font-size:13px">−10 s</b></button><button data-by="10000"><b style="font-size:13px">+10 s</b></button><button data-by="600000"><b style="font-size:13px">+10 min</b></button></div>' : "") +
       '<div class="nowRow"><button class="k" id="nLang">🔊 Langue</button><button class="k" id="nSubs">💬 Sous-titres</button><button class="k" id="nInfo">ⓘ Infos TV</button></div>' +
       '<div class="nowVol"><button class="k big" data-k="VolumeDown" data-rep>－</button><button class="k" data-k="Mute">Muet</button><button class="k big" data-k="VolumeUp" data-rep>＋</button></div>' +
-      '<div style="height:10px"></div>');
+      '<div id="nowSeas"></div><div style="height:10px"></div>');
+    nowSeasFor = "";
     Array.prototype.forEach.call($("shBody").querySelectorAll("[data-k]"), function (el) { bindHold(el, function () { key(el.dataset.k); }); });
     Array.prototype.forEach.call($("shBody").querySelectorAll("[data-by]"), function (b) { b.onclick = function () {
       var by = +b.dataset.by; if (NOW && NOW.dur) { NOW.pos = Math.max(0, Math.min(NOW.dur - 2000, NOW.pos + by)); paintNow(); } ctl("by", by); }; });
@@ -972,7 +979,7 @@
         $("nowA").textContent = hm(pr.s); $("nowB").textContent = hm(pr.e); $("nowC").textContent = "encore " + mins(pr.e - Date.now()); }
       else { $("nowA").textContent = ""; $("nowB").textContent = ""; $("nowC").textContent = "Pas de guide pour cette chaîne"; r.value = 0; r.style.setProperty("--p", "0%"); }
     } else {
-      $("nowMe").textContent = [NOW.y, NOW.g, NOW.count > 1 ? "Épisode " + (NOW.idx + 1) + " / " + NOW.count : ""].filter(Boolean).join(" · ") + (NOW.paused ? " · En pause" : "");
+      $("nowMe").textContent = [NOW.sn, NOW.y, NOW.g, NOW.count > 1 ? "Épisode " + (NOW.idx + 1) + " / " + NOW.count : ""].filter(Boolean).join(" · ") + (NOW.paused ? " · En pause" : "");
       r.disabled = !NOW.seekable;
       if (!dragging) { var v = NOW.dur ? 1000 * NOW.pos / NOW.dur : 0; r.value = v; r.style.setProperty("--p", v / 10 + "%"); }
       $("nowA").textContent = tfmt(NOW.pos); $("nowB").textContent = NOW.dur ? "−" + tfmt(NOW.dur - NOW.pos) : "";
@@ -980,6 +987,7 @@
     }
     $("nPP").innerHTML = NOW.paused ? NI.play : NI.pause;
     $("nPrev").disabled = $("nNext").disabled = !(NOW.count > 1);
+    nowSeasons();
   }
   var _close0 = closeSheet; closeSheet = function () { nowOpen = false; _close0(); paintMini(); };
   $("sheetBg").onclick = closeSheet;
@@ -988,7 +996,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "5.9.2";
+  var majPoll = null, PAGE_VER = "5.9.3";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1006,6 +1014,48 @@
   function majRefresh(a, v) { getJ("/api/update" + (a ? "?a=" + a + (v != null ? "&v=" + v : "") : "")).then(majPaint).catch(function () { if ($("majTx")) $("majTx").textContent = "TV en cours de redémarrage…"; majPoll = setTimeout(majRefresh, 3000); }); }
   $("majGo").onclick = function () { buzz(20); majRefresh(this.textContent.indexOf("Mettre") >= 0 ? "install" : "check"); setTimeout(majRefresh, 600); };
   Array.prototype.forEach.call($("majMode").children, function (b) { b.onclick = function () { buzz(8); majRefresh("auto", b.dataset.v); }; });
+
+
+  /* ---------- Série en cours : saisons et épisodes ---------- */
+  var nowSeasFor = "", seasCache = {}, seasPick = null;
+  function nowSeasons() {
+    var box = $("nowSeas"); if (!box || !NOW) return;
+    if (NOW.live || !NOW.sr) { box.innerHTML = ""; nowSeasFor = ""; return; }
+    if (nowSeasFor === NOW.sr) return markCur();
+    nowSeasFor = NOW.sr; seasPick = null;
+    box.innerHTML = '<h3>SAISONS ET ÉPISODES</h3><p class="emp" style="padding:14px">Chargement des épisodes…</p>';
+    var go = function (d) {
+      if (!$("nowSeas") || nowSeasFor !== NOW.sr) return;
+      var S = d.seasons || [];
+      if (!S.length) { box.innerHTML = ""; return; }
+      var cs = 0; S.forEach(function (s, k) { s.eps.forEach(function (e) { if (e.u === NOW.u) cs = k; }); });
+      box.innerHTML = '<h3>' + esc((NOW.sn || "SÉRIE").toUpperCase()) + " · " + S.length + " SAISON" + (S.length > 1 ? "S" : "") + '</h3><div class="chips2" id="nsSeas">' +
+        S.map(function (s, k) { return '<button data-k="' + k + '"' + (k === cs ? ' class="on"' : "") + ">Saison " + esc(s.s) + "<small>" + s.eps.length + "</small></button>"; }).join("") + '</div><div id="nsEps"></div>';
+      var show = function (k) {
+        seasPick = k; var eps = S[k].eps;
+        $("nsEps").innerHTML = eps.map(function (e, j) { return '<div class="ep" data-j="' + j + '" data-u="' + esc(e.u) + '"><div class="th" style="background-image:url(\'' + esc(e.logo || NOW.logo) + '\')"></div><div><strong>' + esc(e.n) + "</strong><small>" + esc(e.du ? e.du + " · " : "") + esc(e.p || "") + '</small></div><button aria-label="Regarder">▶</button></div>'; }).join("");
+        Array.prototype.forEach.call($("nsEps").children, function (row) { row.onclick = function () {
+          var j = +row.dataset.j; if (eps[j].u === NOW.u) { toast("Épisode déjà en lecture"); return; }
+          var list = eps.map(function (e) { return { n: e.n, u: e.u, logo: e.logo || NOW.logo, g: "Saison " + S[k].s, p: e.p || "", du: e.du || "", sr: NOW.sr, sn: NOW.sn }; });
+          buzz(30); api("/api/play", JSON.stringify({ list: list, index: j })).then(function (r) { toast(r.ok ? "▶ " + eps[j].n : "Impossible de lancer l'épisode"); setTimeout(pollNow, 2500); });
+        }; });
+        markCur();
+      };
+      Array.prototype.forEach.call($("nsSeas").children, function (b) { b.onclick = function () { buzz(6); Array.prototype.forEach.call($("nsSeas").children, function (x) { x.classList.toggle("on", x === b); }); show(+b.dataset.k); }; });
+      show(cs);
+    };
+    if (seasCache[NOW.sr]) go(seasCache[NOW.sr]);
+    else getJ("/api/info?u=" + encodeURIComponent(NOW.sr)).then(function (d) { if (d && d.seasons) seasCache[NOW.sr] = d; go(d || {}); }).catch(function () { box.innerHTML = ""; });
+  }
+  function markCur() {
+    var box = $("nsEps"); if (!box || !NOW) return; var seen = true;
+    Array.prototype.forEach.call(box.children, function (row) {
+      var cur = row.dataset.u === NOW.u; if (cur) seen = false;
+      row.classList.toggle("cur", cur); row.classList.toggle("vu", seen && !cur);
+      var st = row.querySelector("strong"), base = st.textContent.replace(/^▶ En cours · /, "");
+      st.textContent = (cur ? "▶ En cours · " : "") + base;
+    });
+  }
 
   /* ---------- État ---------- */
   function poll() {
