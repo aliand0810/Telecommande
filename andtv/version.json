@@ -1,8 +1,8 @@
 {
- "code": 53,
- "name": "5.9.4",
+ "code": 54,
+ "name": "5.9.5",
  "apk": "ANDTV.apk",
  "size": 4584738,
- "notes": "Bouton de mise à jour instantané, avancement en direct",
+ "notes": "Installation des mises à jour fiable (méthode adb install), avec le motif en cas d'échec",
  "date": "2026-12-11"
 }
