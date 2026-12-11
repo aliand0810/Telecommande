@@ -269,6 +269,10 @@
   .nxBan .bt { display: flex; gap: 8px; margin-top: 10px; } .nxBan .bt button { flex: 1; height: 42px; border: 0; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: 14px; }
   .nxBan .go { background: #fff; color: #0f0f0f; } .nxBan .no { background: rgba(255,255,255,.12); color: #fff; }
   .nowPo { margin: 16px 18px 0; padding: 14px; border-radius: 16px; background: var(--card); }
+  .favB { width: 100%; height: 46px; border-radius: 14px; border: 1px solid #444; background: transparent; color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; margin-top: 10px; }
+  .favB.on { background: rgba(255,211,77,.14); border-color: #ffd34d; color: #ffd34d; }
+  .ch .fv { color: #ffd34d; margin-right: 4px; }
+  .po .fvp { position: absolute; top: 30px; right: 7px; color: #ffd34d; font-size: 16px; text-shadow: 0 1px 4px #000; }
 </style>
 </head>
 <body>
@@ -442,7 +446,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 6.1</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 6.2</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -700,22 +704,51 @@
     var on = document.querySelector(".tab.on"); if (on && moreFns[on.id.slice(2)]) moreFns[on.id.slice(2)]();
   }, { passive: true });
 
+  /* ---------- Favoris (partagés avec AND TV) ---------- */
+  var FAVS = {}, FAVL = [];
+  function favSet(list) { FAVL = list || []; FAVS = {}; FAVL.forEach(function (f) { FAVS[f.u] = f.kind || "vod"; }); }
+  function favLoad() { return api("/api/fav", JSON.stringify({ a: "list" })).then(function (r) { if (!r.err) favSet(r.favs); return r; }).catch(function () {}); }
+  function favToggle(item, btn) {
+    buzz(18); var was = !!FAVS[item.u];
+    if (btn) favPaint(btn, !was);
+    return api("/api/fav", JSON.stringify({ a: "toggle", u: item.u, n: item.n, logo: item.logo, kind: item.kind })).then(function (r) {
+      if (r.err) { toast(r.err); if (btn) favPaint(btn, was); return; }
+      favSet(r.favs); if (btn) favPaint(btn, r.on); toast(r.on ? "★ Ajouté aux favoris" : "Retiré des favoris");
+      favRefreshViews();
+    }).catch(function () { toast("TV injoignable"); if (btn) favPaint(btn, was); });
+  }
+  function favPaint(btn, on) { btn.classList.toggle("on", !!on); btn.innerHTML = on ? "★ Favori" : "☆ Ajouter aux favoris"; }
+  function favBtnHtml(u) { return '<button class="favB' + (FAVS[u] ? " on" : "") + '">' + (FAVS[u] ? "★ Favori" : "☆ Ajouter aux favoris") + "</button>"; }
+  function favRefreshViews() {
+    if (LIVE && $("lg") && $("lg").children.length) { liveChips(); if (lG === "\u0001fav") drawLive(); else Array.prototype.forEach.call(document.querySelectorAll(".ch"), function (r) { var c = LIVE[+r.dataset.i]; var st = r.querySelector(".fv"); if (st) st.style.display = FAVS[c.u] ? "" : "none"; }); }
+    ["vod", "series"].forEach(function (v) { if (CAT && CAT[v] && $("vg_" + v).children.length) { drawChips(v); if (V[v].g === "\u0001fav") drawGrid(v); } });
+  }
+
   /* ---------- Chaînes en direct ---------- */
   var LIVE = null, lG = "*", lQ = "", lShown = [], lN = 0, epgC = {}, epgQ = [], epgBusy = 0;
   function loadLive(force) {
     if (LIVE && !force) return;
     getJ("/api/live").then(function (j) {
-      LIVE = j.ch.map(function (r, i) { return { i: i, no: r[0], n: r[1], g: r[2], logo: r[3], _q: norm(r[1]) }; });
+      LIVE = j.ch.map(function (r, i) { return { i: i, no: r[0], n: r[1], g: r[2], logo: r[3], u: r[4] || "", _q: norm(r[1]) }; }); LGROUPS = j.groups;
       if (!LIVE.length) { $("llist").innerHTML = '<p class="emp">Aucune chaîne : ouvre AND TV sur la télé une première fois pour charger ton catalogue.</p>'; return; }
-      var cnt = {}; LIVE.forEach(function (c) { cnt[c.g] = (cnt[c.g] || 0) + 1; });
-      $("lg").innerHTML = '<button data-g="*" class="on">Toutes<small>' + LIVE.length + "</small></button>" + j.groups.map(function (g) { return '<button data-g="' + esc(g) + '">' + esc(g) + "<small>" + cnt[g] + "</small></button>"; }).join("");
-      Array.prototype.forEach.call($("lg").children, function (b) { b.onclick = function () { lG = b.dataset.g; Array.prototype.forEach.call($("lg").children, function (x) { x.classList.toggle("on", x === b); }); drawLive(); buzz(6); }; });
+      favLoad().then(function () { liveChips(); drawLive(); });
+      liveChips();
       drawLive();
     }).catch(function () { $("llist").innerHTML = '<p class="emp">TV injoignable.</p>'; });
   }
   $("lq").addEventListener("input", function () { lQ = norm(this.value.trim()); drawLive(); });
+  var LGROUPS = [];
+  function liveChips() {
+    var cnt = {}; LIVE.forEach(function (c) { cnt[c.g] = (cnt[c.g] || 0) + 1; });
+    var nf = LIVE.filter(function (c) { return FAVS[c.u]; }).length;
+    $("lg").innerHTML = '<button data-g="*">Toutes<small>' + LIVE.length + "</small></button>" + (nf ? '<button data-g="\u0001fav">⭐ Favoris<small>' + nf + "</small></button>" : "") +
+      LGROUPS.map(function (g) { return '<button data-g="' + esc(g) + '">' + esc(g) + "<small>" + cnt[g] + "</small></button>"; }).join("");
+    if (lG === "\u0001fav" && !nf) lG = "*";
+    Array.prototype.forEach.call($("lg").children, function (b) { b.classList.toggle("on", b.dataset.g === lG);
+      b.onclick = function () { lG = b.dataset.g; Array.prototype.forEach.call($("lg").children, function (x) { x.classList.toggle("on", x === b); }); drawLive(); buzz(6); }; });
+  }
   function drawLive() {
-    lShown = LIVE.filter(function (c) { return (lG === "*" || c.g === lG) && (!lQ || c._q.indexOf(lQ) >= 0 || String(c.no) === lQ); });
+    lShown = LIVE.filter(function (c) { return (lG === "*" || (lG === "\u0001fav" ? FAVS[c.u] : c.g === lG)) && (!lQ || c._q.indexOf(lQ) >= 0 || String(c.no) === lQ); });
     lN = 0; $("llist").innerHTML = lShown.length ? "" : '<p class="emp">Aucune chaîne trouvée.</p>'; liveMore();
     moreOnScroll("live", liveMore);
   }
@@ -725,7 +758,7 @@
     var frag = document.createElement("div");
     frag.innerHTML = part.map(function (c) {
       return '<div class="ch" data-i="' + c.i + '"><span class="no">' + c.no + '</span><span class="lgw">' + (c.logo ? '<img loading="lazy" src="' + esc(c.logo) + '" onerror="this.outerHTML=\'<b>' + ini(c.n) + '</b>\'">' : "<b>" + ini(c.n) + "</b>") +
-        '</span><div class="mt"><div class="nm">' + esc(c.n) + '</div><div class="pg" id="pg' + c.i + '"><span style="opacity:.45">Guide…</span></div><i class="pb" id="pb' + c.i + '" style="visibility:hidden"><s></s></i></div><button class="go" aria-label="Regarder">▶</button></div>';
+        '</span><div class="mt"><div class="nm"><span class="fv"' + (FAVS[c.u] ? "" : ' style="display:none"') + '>★</span>' + esc(c.n) + '</div><div class="pg" id="pg' + c.i + '"><span style="opacity:.45">Guide…</span></div><i class="pb" id="pb' + c.i + '" style="visibility:hidden"><s></s></i></div><button class="go" aria-label="Regarder">▶</button></div>';
     }).join("");
     Array.prototype.slice.call(frag.children).forEach(function (row) {
       var i = +row.dataset.i, c = LIVE[i];
@@ -755,7 +788,8 @@
     var c = LIVE[i]; buzz(8);
     var head = '<div class="shIn" style="padding-top:22px"><div style="display:flex;gap:14px;align-items:center"><div class="shTop" style="margin:0;padding:0"><div class="lgB">' + (c.logo ? '<img src="' + esc(c.logo) + '">' : "<b style='color:#333;font-size:22px'>" + ini(c.n) + "</b>") + '</div></div>' +
       '<div><h2 style="margin:0;font-size:21px">' + esc(c.n) + '</h2><div class="shMeta">N° ' + c.no + (c.g ? " · " + esc(c.g) : "") + "</div></div></div>";
-    openSheet(head + '<div id="lgd"><p class="emp">Chargement du guide…</p></div><button class="play" id="lplay">▶ Regarder sur la TV</button></div>');
+    openSheet(head + '<div id="lfav">' + favBtnHtml(c.u) + '</div><div id="lgd"><p class="emp">Chargement du guide…</p></div><button class="play" id="lplay">▶ Regarder sur la TV</button></div>');
+    $("lfav").firstChild.onclick = function () { favToggle({ u: c.u, n: c.n, logo: c.logo, kind: "live" }, this); };
     $("lplay").onclick = function () { playOnTv({ type: "live", i: i }, c.n); };
     getJ("/api/epg?full=1&i=" + i).then(function (a) {
       if (!$("lgd")) return; a = Array.isArray(a) ? a : []; epgC[i] = { at: Date.now(), a: a }; paintRow(i);
@@ -779,7 +813,7 @@
     $("vl_" + view).innerHTML = '<p class="emp">Chargement…</p>';
     getJ("/api/cat").then(function (j) {
       if (j.empty) { ["vod", "series"].forEach(function (v) { $("vl_" + v).innerHTML = '<p class="emp">Ouvre AND TV sur la télé une première fois : ton catalogue de films et séries arrivera ici.</p>'; }); return; }
-      CAT = j; catVer = status.catVer || 1;
+      CAT = j; catVer = status.catVer || 1; favLoad().then(function () { ["vod", "series"].forEach(function (v) { if ($("vg_" + v).children.length) drawChips(v); }); });
       ["vod", "series"].forEach(function (v) { var rows = (j[v] && j[v].rows) || [];
         j[v].items = rows.map(function (r, k) { return { k: k, n: r[0], u: r[1], g: r[2], logo: r[3], r: +r[4] || 0, y: +r[5] || 0, ad: +r[6] || 0, f: r[7], _q: norm(r[0]) }; });
         $("vg_" + v).innerHTML = ""; });
@@ -788,7 +822,7 @@
   }
   function drawChips(view) {
     var d = CAT[view], st = V[view], cnt = {}; d.items.forEach(function (it) { cnt[it.g] = (cnt[it.g] || 0) + 1; });
-    var nf = d.items.filter(function (it) { return it.f; }).length;
+    var nf = d.items.filter(function (it) { return FAVS[it.u]; }).length;
     var ch = [["*", "Tout", d.items.length], ["\u0001new", "🆕 Nouveautés", Math.min(200, d.items.length)]];
     if (nf) ch.push(["\u0001fav", "⭐ Favoris", nf]);
     ch.push(["\u0001top", "🏆 Mieux notés", d.items.filter(function (it) { return it.r >= 7; }).length]);
@@ -800,7 +834,7 @@
   function drawGrid(view) {
     var d = CAT[view], st = V[view], so = $("vs_" + view).value, g = st.g, r = d.items;
     if (g === "\u0001new") { r = r.slice().sort(function (a, b) { return recK(b) - recK(a); }).slice(0, 200); so = "keep"; }
-    else if (g === "\u0001fav") r = r.filter(function (it) { return it.f; });
+    else if (g === "\u0001fav") r = r.filter(function (it) { return FAVS[it.u]; });
     else if (g === "\u0001top") { r = r.filter(function (it) { return it.r >= 7; }); if (so === "def" || so === "new") so = "note"; }
     else if (g !== "*") r = r.filter(function (it) { return it.g === g; });
     if (st.q) r = r.filter(function (it) { return it._q.indexOf(st.q) >= 0; });
@@ -816,7 +850,7 @@
     var box = document.createElement("div");
     box.innerHTML = part.map(function (it) {
       return '<div class="po" data-k="' + it.k + '"><span class="ini">' + ini(it.n) + "</span>" + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.remove()">' : "") +
-        (it.r ? "<em>★ " + (Math.round(it.r * 10) / 10) + "</em>" : "") + (it.y ? "<i>" + it.y + "</i>" : "") + "<span>" + esc(it.n) + "</span></div>"; }).join("");
+        (it.r ? "<em>★ " + (Math.round(it.r * 10) / 10) + "</em>" : "") + (it.y ? "<i>" + it.y + "</i>" : "") + (FAVS[it.u] ? '<b class="fvp">★</b>' : "") + "<span>" + esc(it.n) + "</span></div>"; }).join("");
     Array.prototype.slice.call(box.children).forEach(function (el) { var it = CAT[view].items[+el.dataset.k]; el.onclick = function () { openTitle(view, it); }; $("vl_" + view).appendChild(el); });
   }
   ["vod", "series"].forEach(function (v) {
@@ -827,7 +861,8 @@
     buzz(8); var ser = view === "series";
     openSheet('<div class="shHero" id="shHero" style="background-image:url(\'' + esc(it.logo) + '\')"></div><div class="shTop"><div class="cov" style="background-image:url(\'' + esc(it.logo) + '\')"></div>' +
       '<div><h2>' + esc(it.n) + '</h2><div class="shMeta" id="shMeta">' + [it.y || "", esc(it.g), it.r ? "<b>★ " + (Math.round(it.r * 10) / 10) + "</b>" : ""].filter(Boolean).join(" · ") + "</div></div></div>" +
-      '<div class="shIn"><p id="shPlot" style="color:var(--dim)">Chargement du résumé…</p><div id="shMore"></div>' + (ser ? "" : '<button class="play" id="vplay">▶ Regarder sur la TV</button>') + "</div>");
+      '<div class="shIn"><div id="tfav">' + favBtnHtml(it.u) + '</div><p id="shPlot" style="color:var(--dim)">Chargement du résumé…</p><div id="shMore"></div>' + (ser ? "" : '<button class="play" id="vplay">▶ Regarder sur la TV</button>') + "</div>");
+    $("tfav").firstChild.onclick = function () { favToggle({ u: it.u, n: it.n, logo: it.logo, kind: view === "series" ? "series" : "vod" }, this); };
     var item = { n: it.n, u: it.u, logo: it.logo, g: it.g, r: it.r || "", y: it.y ? String(it.y) : "" };
     if (!ser) $("vplay").onclick = function () { playOnTv({ list: [item], index: 0 }, it.n); };
     getJ("/api/info?u=" + encodeURIComponent(it.u)).then(function (d) {
@@ -978,10 +1013,14 @@
       (vod ? '<button data-by="30000">' + NI.fwd + "<small>30</small></button>" : "") +
       '<button id="nNext" aria-label="Suivant">' + NI.next + "</button></div>" +
       (vod ? '<div class="ctl" style="padding-top:0"><button data-by="-600000"><b style="font-size:13px">−10 min</b></button><button data-by="-10000"><b style="font-size:13px">−10 s</b></button><button data-by="10000"><b style="font-size:13px">+10 s</b></button><button data-by="600000"><b style="font-size:13px">+10 min</b></button></div>' : "") +
+      '<div style="padding:0 18px" id="nfav"></div>' +
       '<div class="nowRow"><button class="k" id="nLang">🔊 Langue</button><button class="k" id="nSubs">💬 Sous-titres</button><button class="k" id="nInfo">ⓘ Infos TV</button></div>' +
       '<div class="nowVol"><button class="k big" data-k="VolumeDown" data-rep>－</button><button class="k" data-k="Mute">Muet</button><button class="k big" data-k="VolumeUp" data-rep>＋</button></div>' +
       '<div id="nowNx"></div><div class="nowPo" id="nowPo"' + (vod ? "" : ' style="display:none"') + '>' + poHtml() + '</div><div id="nowSeas"></div><div style="height:10px"></div>');
     poBind($("nowPo")); poLoad();
+    var fu = NOW.sr || NOW.u, fk = NOW.live ? "live" : NOW.sr ? "series" : "vod", fn = NOW.sr ? NOW.sn : NOW.title;
+    if (fu) { $("nfav").innerHTML = favBtnHtml(fu); favLoad().then(function () { if ($("nfav") && $("nfav").firstChild) favPaint($("nfav").firstChild, FAVS[fu]); });
+      $("nfav").firstChild.onclick = function () { favToggle({ u: fu, n: fn, logo: NOW.logo, kind: fk }, this); }; }
     nowSeasFor = "";
     Array.prototype.forEach.call($("shBody").querySelectorAll("[data-k]"), function (el) { bindHold(el, function () { key(el.dataset.k); }); });
     Array.prototype.forEach.call($("shBody").querySelectorAll("[data-by]"), function (b) { b.onclick = function () {
@@ -1038,7 +1077,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "6.1";
+  var majPoll = null, PAGE_VER = "6.2";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
