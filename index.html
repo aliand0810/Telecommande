@@ -413,7 +413,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.9.3</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 5.9.4</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -996,7 +996,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "5.9.3";
+  var majPoll = null, PAGE_VER = "5.9.4";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1009,10 +1009,17 @@
     var go = $("majGo"); go.disabled = busy; go.textContent = st.available ? "⬇ Mettre à jour maintenant" : "🔍 Rechercher une mise à jour";
     Array.prototype.forEach.call($("majMode").children, function (b) { b.classList.toggle("on", (b.dataset.v === "1") === !!st.auto); });
     $("majHelp").textContent = st.auto ? "Automatique : la TV vérifie au démarrage puis toutes les 6 h, et installe toute seule quand rien n'est en lecture." : "Manuel : rien ne s'installe sans ton accord. Touche le bouton quand une version est disponible.";
-    clearTimeout(majPoll); if (busy || st.state === "confirm") majPoll = setTimeout(majRefresh, 1000);
+    clearTimeout(majPoll); if (busy || st.state === "confirm") majPoll = setTimeout(majRefresh, st.state === "install" ? 2000 : 600);
   }
-  function majRefresh(a, v) { getJ("/api/update" + (a ? "?a=" + a + (v != null ? "&v=" + v : "") : "")).then(majPaint).catch(function () { if ($("majTx")) $("majTx").textContent = "TV en cours de redémarrage…"; majPoll = setTimeout(majRefresh, 3000); }); }
-  $("majGo").onclick = function () { buzz(20); majRefresh(this.textContent.indexOf("Mettre") >= 0 ? "install" : "check"); setTimeout(majRefresh, 600); };
+  function majRefresh(a, v, force) { getJ("/api/update" + (a ? "?a=" + a + (v != null ? "&v=" + v : "") + (force ? "&force=1" : "") : "")).then(majPaint).catch(function () { if ($("majTx")) $("majTx").textContent = "TV en cours de redémarrage…"; majPoll = setTimeout(majRefresh, 3000); }); }
+  $("majGo").onclick = function () {
+    buzz(20); var inst = this.textContent.indexOf("Mettre") >= 0;
+    // réaction immédiate, sans attendre la TV
+    this.disabled = true; this.textContent = inst ? "Téléchargement…" : "Recherche…";
+    $("majSt").className = "adbSt wait"; $("majTx").textContent = inst ? "Démarrage du téléchargement…" : "Recherche d'une nouvelle version…";
+    $("majPb").style.display = ""; $("majPb").firstChild.style.width = "5%";
+    majRefresh(inst ? "install" : "check", null, true);
+  };
   Array.prototype.forEach.call($("majMode").children, function (b) { b.onclick = function () { buzz(8); majRefresh("auto", b.dataset.v); }; });
 
 
