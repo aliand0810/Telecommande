@@ -1,8 +1,8 @@
 {
- "code": 55,
- "name": "6.0",
+ "code": 56,
+ "name": "6.1",
  "apk": "ANDTV.apk",
- "size": 4588834,
- "notes": "Télécommande : gérer l'affichage des groupes, chaînes et catégories films/séries",
+ "size": 4592930,
+ "notes": "Épisode suivant automatique (5 à 30 s), réglable sur la TV et la télécommande",
  "date": "2026-12-11"
 }
