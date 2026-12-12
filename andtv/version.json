@@ -1,8 +1,8 @@
 {
- "code": 69,
- "name": "7.4",
+ "code": 70,
+ "name": "7.5",
  "apk": "ANDTV.apk",
  "size": 10172846,
- "notes": "Code parental : créé et modifié depuis la télécommande du téléphone ; la TV le demande pour ouvrir un contenu bloqué ou à vérifier (saisie avec les chiffres de la télécommande, blocage 1 min après 5 erreurs).",
+ "notes": "Depuis le téléphone : masquer « Continuer à regarder » sur l'accueil d'AND TV, et désactiver l'aperçu automatique des chaînes en direct.",
  "date": "2026-12-12"
 }

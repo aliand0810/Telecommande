@@ -423,6 +423,11 @@
       <h3>▶ Lecture des vidéos</h3>
       <div id="poBox"></div>
     </div>
+    <div class="card" id="uiCard">
+      <h3>🏠 Accueil d'AND TV</h3>
+      <div class="poRow"><div style="flex:1"><b>▶ Afficher « Continuer à regarder »</b><small id="uiTx1"></small></div><button class="sw uiSw" data-k="hideCont" data-inv="1" aria-label="Continuer à regarder"></button></div>
+      <div class="poRow" style="margin-top:14px"><div style="flex:1"><b>📡 Aperçu automatique des chaînes</b><small id="uiTx2"></small></div><button class="sw uiSw" data-k="pvAuto" aria-label="Aperçu automatique"></button></div>
+    </div>
     <div class="card" id="jCard">
       <h3>🔍 Diagnostic de lecture</h3>
       <p>Analyse les dernières lectures de la TV (échecs, erreurs du serveur, moteur utilisé, plantages) et propose des solutions.</p>
@@ -467,7 +472,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.4</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.5</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -696,7 +701,7 @@
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
-    if (sname === "set") { $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
+    if (sname === "set") { uiBind(); uiLoad(); $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
     if (sname === "perm") pmLoad(); if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
@@ -1098,7 +1103,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "7.4";
+  var majPoll = null, PAGE_VER = "7.5";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1364,6 +1369,22 @@
   function jFallback(t) { var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
     var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); toast(ok ? "Rapport copié ✓" : "Copie impossible : fais un appui long sur le texte"); }
   function jLoad() { var b = $("jBox"); if (b) b.innerHTML = "<p>Analyse en cours…</p>"; return getJ("/api/journal").then(function (r) { JREP = r; jPaint(); }).catch(function () { if (b) b.innerHTML = "<p>La TV ne répond pas.</p>"; }); }
+
+  /* ---------- v7.5 : accueil d'AND TV (Continuer à regarder, aperçu automatique) ---------- */
+  var UI = { hideCont: false, pvAuto: true };
+  function uiPaint() {
+    Array.prototype.forEach.call(document.querySelectorAll(".uiSw"), function (b) { var v = !!UI[b.dataset.k]; if (b.dataset.inv) v = !v; b.classList.toggle("on", v); });
+    var a = $("uiTx1"), c = $("uiTx2");
+    if (a) a.textContent = UI.hideCont ? "Masqué : l'accueil, le menu et la barre « Reprendre » ne montrent plus ce que tu regardais." : "Affiché : à l'ouverture, AND TV propose de reprendre ta dernière vidéo ou chaîne.";
+    if (c) c.textContent = UI.pvAuto ? "Activé : dans Directs, la chaîne sélectionnée se lance toute seule en petit." : "Désactivé : rien ne démarre seul, appuie sur OK pour regarder une chaîne.";
+  }
+  function uiLoad(q) { return getJ("/api/ui" + (q || "")).then(function (r) { UI = r; uiPaint(); }).catch(function () {}); }
+  function uiBind() {
+    Array.prototype.forEach.call(document.querySelectorAll(".uiSw"), function (b) { if (b.onclick) return; b.onclick = function () { buzz(12);
+      var nv = !UI[b.dataset.k]; UI[b.dataset.k] = nv; uiPaint();
+      uiLoad("?" + b.dataset.k + "=" + (nv ? 1 : 0)).then(function () { toast(b.dataset.k === "hideCont" ? (UI.hideCont ? "« Continuer à regarder » masqué sur la TV" : "« Continuer à regarder » affiché") : (UI.pvAuto ? "Aperçu automatique activé" : "Aperçu automatique désactivé")); }); }; });
+    uiPaint();
+  }
 
   /* ---------- État ---------- */
   function poll() {
