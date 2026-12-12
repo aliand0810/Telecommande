@@ -1,8 +1,8 @@
 {
- "code": 58,
- "name": "6.3",
+ "code": 59,
+ "name": "6.4",
  "apk": "ANDTV.apk",
- "size": 4592930,
- "notes": "Corrige « Fin de la vidéo » en pleine lecture : les coupures du serveur reprennent automatiquement",
- "date": "2026-12-11"
+ "size": 10127790,
+ "notes": "Menu au centre avec effet verre (Réglages › Menu pour revenir à l'ancien) · 8 nouveaux fonds d'écran photo",
+ "date": "2026-12-12"
 }
