@@ -458,7 +458,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 6.9</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.0</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1089,7 +1089,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "6.9";
+  var majPoll = null, PAGE_VER = "7.0";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1233,11 +1233,11 @@
   }
 
   /* ---------- Contenu sensible (v6.9) : alerte avant lecture + réglages ---------- */
-  var SN = null, snShown = "", snIco = { sex: "🔞", vio: "🔪", vul: "🤬" };
+  var SN = null, snShown = "", snIco = { sex: "🔞", vio: "🔪", vul: "🤬", peur: "👻", drog: "💊" };
   function snChips(res) {
     if (!res) return "";
     var h = "";
-    if (res.age >= 0) h += '<span class="snC ' + (res.age >= 16 ? "r" : "v") + '">' + (res.age >= 18 ? "🔞 18+" : "−" + res.age + " ans") + "</span>";
+    if (res.age >= 0) h += '<span class="snC ' + (res.age >= 16 ? "r" : "v") + '">' + esc(res.ageLbl || (res.age === 0 ? "TP" : "-" + res.age)) + (res.off ? " ✓ officiel" : "") + "</span>";
     (res.fam || []).forEach(function (f) { if (f.lv > 0) h += '<span class="snC ' + (f.lv === 2 ? "o" : "g") + '">' + snIco[f.k] + " " + esc(f.n) + " · " + (f.lv === 2 ? "probable" : "possible") + "</span>"; });
     return h ? '<div class="snCs">' + h + "</div>" : '<p style="margin:8px 0 0">Rien de sensible repéré.</p>';
   }
@@ -1247,11 +1247,12 @@
     nowOpen = false;
     openSheet('<div class="snBox ' + (st === 2 ? "b" : "w") + '"><div class="snI">' + (st === 2 ? "⛔" : "⚠️") + '</div><div class="snK">' + (st === 2 ? "CONTENU BLOQUÉ" : "CONTENU SENSIBLE DÉTECTÉ") + "</div>" +
       '<h3 class="snT">' + esc(n.title) + "</h3>" + snChips(res) + (res && res.genres ? '<p class="snG">Genres : ' + esc(res.genres) + "</p>" : "") + why +
+      (res && res.src && res.src.length ? '<p class="snG">Sources : ' + esc(res.src.join(" · ")) + "</p>" : "") +
       '<button class="btn" data-a="allow">' + (st === 2 ? "🔓 Débloquer pour cette fois" : "▶ Autoriser cette fois") + "</button>" +
       '<button class="btn alt" data-a="always">✓ Toujours autoriser ' + (ser ? "cette série" : n.live ? "cette chaîne" : "ce film") + "</button>" +
       (st === 2 ? "" : '<button class="btn red" data-a="block">⛔ Bloquer ' + (ser ? "cette série" : n.live ? "cette chaîne" : "ce film") + "</button>") +
       '<button class="btn alt" data-a="quit">✕ Quitter la lecture</button>' +
-      '<p class="snN">Analyse faite à partir de la fiche (âge, genres, résumé, catégorie), pas des images. Règle les filtres dans Plus › Réglages › Contenu sensible.</p></div>');
+      '<p class="snN">Analyse faite à partir de la classification officielle (CNC, CSA/Arcom, MPA, FSK), des mots-clés TMDB et de la fiche du fournisseur, pas des images. Règle les filtres dans Plus › Réglages › Contenu sensible.</p></div>');
     Array.prototype.forEach.call(document.querySelectorAll(".snBox [data-a]"), function (b) {
       b.onclick = function () { buzz(14); var a = b.dataset.a; getJ("/api/sens?a=" + a).then(function () {
         toast(a === "allow" ? "Lecture autorisée" : a === "always" ? "Autorisé, la TV ne demandera plus" : a === "block" ? "Bloqué" : "Lecture arrêtée");
@@ -1265,13 +1266,16 @@
   }
   function snHtml() {
     if (!SN) return '<p>Chargement…</p>';
-    var c = SN, fam = [["sex", "🔞 Scènes sexuelles / adulte"], ["vio", "🔪 Violence"], ["vul", "🤬 Langage vulgaire"]];
+    var c = SN, fam = (c.fams || [{ k: "sex", n: "Sexe / nudité" }, { k: "vio", n: "Violence" }, { k: "vul", n: "Langage grossier" }]).map(function (f) { return [f.k, (snIco[f.k] || "") + " " + f.n]; });
     var h = '<div class="poRow"><div style="flex:1"><b>Contrôle avant chaque lecture</b><small>' + (c.on ? "Films, séries et chaînes sont analysés avant de démarrer." : "Désactivé : tout se lance directement.") + '</small></div><button class="sw snOn' + (c.on ? " on" : "") + '"></button></div>';
     fam.forEach(function (f) { h += '<p class="snL">' + f[1] + '</p><div class="seg2 snP" data-f="' + f[0] + '">' +
       [["a", "Autoriser"], ["w", "Me demander"], ["b", "Bloquer"]].map(function (o) { return '<button data-v="' + o[0] + '"' + (c[f[0]] === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>"; });
     h += '<p class="snL">Sensibilité</p><div class="seg2 snS">' + [[2, "Seulement si probable"], [1, "Dès que possible"]].map(function (o) { return '<button data-v="' + o[0] + '"' + (c.seuil === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>";
     h += '<p class="snL">Me prévenir pour les films interdits aux moins de</p><div class="seg2 snA">' + [[12, "12 ans"], [16, "16 ans"], [18, "18 ans"], [99, "Jamais"]].map(function (o) { return '<button data-v="' + o[0] + '"' + (c.age === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>";
     if (c.titles && c.titles.length) h += '<p class="snL">Titres mémorisés</p>' + c.titles.map(function (t) { return '<div class="poRow snTi"><div style="flex:1"><b>' + (t.w === "a" ? "✓ " : "⛔ ") + esc(t.n || t.k) + '</b><small>' + (t.w === "a" ? "Toujours autorisé" : "Toujours bloqué") + '</small></div><button class="btn alt" data-k="' + esc(t.k) + '" style="width:auto;height:36px;margin:0;padding:0 14px;font-size:13px">Oublier</button></div>'; }).join("");
+    h += '<p class="snL">🎬 Classification officielle (TMDB)</p><p style="font-size:12.5px;margin:4px 0 0">' + (c.tmdb ? (c.tmdbOk === 1 ? "✅ Clé TMDB active (" + esc(c.tmdb) + ") : âge officiel France (CNC/CSA), États-Unis et mots-clés de contenu." : "⚠️ Clé TMDB refusée (" + esc(c.tmdb) + "). Vérifie-la.") : "Facultatif mais recommandé : ajoute une clé TMDB gratuite pour obtenir l\'âge officiel français et les mots-clés de contenu. Sans clé : Wikidata (âge US/DE) + fiche du fournisseur.") + '</p>' +
+      '<div style="display:flex;gap:8px;margin-top:8px"><input id="snKey" type="text" autocomplete="off" placeholder="Clé API TMDB (v3) ou jeton v4" style="flex:1;min-width:0"><button class="btn" id="snKeyGo" style="width:auto;margin:0;height:46px;padding:0 16px">OK</button></div>' +
+      '<p style="font-size:12px;margin:6px 0 0">Gratuit : crée un compte sur themoviedb.org → Paramètres → API → « Developer ». ' + (c.tmdb ? '<a href="#" id="snKeyDel" style="color:#ff7a8e">Retirer la clé</a>' : "") + "</p>";
     h += '<p style="font-size:12.5px;margin-top:12px">« Me demander » : la TV affiche un écran d\'attente et la décision se prend ici, sur le téléphone. « Bloquer » ne s\'applique qu\'aux contenus jugés probables.</p>';
     return h;
   }
@@ -1281,6 +1285,8 @@
     Array.prototype.forEach.call(b.querySelectorAll(".snP button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&" + x.parentNode.dataset.f + "=" + x.dataset.v); }; });
     Array.prototype.forEach.call(b.querySelectorAll(".snS button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&seuil=" + x.dataset.v); }; });
     Array.prototype.forEach.call(b.querySelectorAll(".snA button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&age=" + x.dataset.v); }; });
+    var kg = b.querySelector("#snKeyGo"); if (kg) kg.onclick = function () { var v = (b.querySelector("#snKey").value || "").trim(); if (!v) return toast("Colle d'abord ta clé TMDB"); buzz(10); toast("Vérification de la clé…"); snLoad("?a=cfg&tmdb=" + encodeURIComponent(v)).then(function () { toast(SN && SN.tmdbOk === 1 ? "Clé TMDB active ✓" : "Clé refusée par TMDB"); }); };
+    var kd = b.querySelector("#snKeyDel"); if (kd) kd.onclick = function (e) { e.preventDefault(); buzz(10); snLoad("?a=cfg&tmdb="); };
     Array.prototype.forEach.call(b.querySelectorAll(".snTi button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&forget=" + encodeURIComponent(x.dataset.k)); }; });
   }
 

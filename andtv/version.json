@@ -1,8 +1,8 @@
 {
- "code": 64,
- "name": "6.9",
+ "code": 65,
+ "name": "7.0",
  "apk": "ANDTV.apk",
- "size": 10148270,
- "notes": "Contenu sensible : avant chaque film, épisode ou chaîne, AND TV analyse la fiche (âge, genres, résumé, catégorie) et prévient en cas de scènes sexuelles, violence ou langage vulgaire. Autoriser / bloquer depuis la télécommande ; réglages dans Plus › Réglages.",
+ "size": 10156462,
+ "notes": "Contenu sensible amélioré : âge officiel (CNC/CSA via TMDB, MPA/FSK via Wikidata, signalétique du guide TV), mots-clés de contenu TMDB, 5 familles (sexe, violence, langage, peur, drogue). Pictogrammes dans le panneau de droite du mur d'affiches.",
  "date": "2026-12-12"
 }
