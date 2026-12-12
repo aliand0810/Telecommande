@@ -1,8 +1,8 @@
 {
- "code": 67,
- "name": "7.2",
+ "code": 68,
+ "name": "7.3",
  "apk": "ANDTV.apk",
- "size": 10160558,
- "notes": "Menu rapide (appui long sur OK) en fiche : affiche, âge et pictogrammes à gauche, « Regarder » en premier, favoris / épingler / renommer / affichage en accès direct.",
+ "size": 10172846,
+ "notes": "Touches de couleur réorganisées (ROUGE infos, VERT guide, JAUNE directs, BLEU menu) avec légende en bas et anti double appui ; journal et analyse de lecture (TV + télécommande, rapport à copier) ; catalogues : Directs affichés tout de suite, films et séries chargés en arrière-plan.",
  "date": "2026-12-12"
 }

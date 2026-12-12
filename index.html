@@ -281,6 +281,9 @@
   .snG { font-size: 13px; color: var(--dim); margin: 10px 0 0; } .snW { text-align: left; font-size: 13px; color: var(--dim); margin: 10px 0 4px; padding-left: 20px; }
   .snN { font-size: 11.5px; color: var(--dim); margin-top: 12px; } .btn.red { background: #d92d4a; }
   .snL { font-size: 13px; font-weight: 700; color: #fff; margin: 14px 0 0; }
+  .jHs { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; } .jH { display: flex; gap: 10px; background: rgba(255,255,255,.06); padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4; } .jH i { font-style: normal; }
+  .jL { background: rgba(255,255,255,.05); border-radius: 12px; margin-top: 8px; padding: 10px 12px; } .jL summary { list-style: none; cursor: pointer; } .jL summary b { display: block; font-size: 14px; } .jL summary small { color: var(--dim); font-size: 12px; }
+  .jL.ok summary b::before { content: "✅ "; } .jL.ko summary b::before { content: "❌ "; } .jL pre { white-space: pre-wrap; font-size: 11.5px; color: var(--dim); margin: 8px 0 0; max-height: 260px; overflow: auto; }
 </style>
 </head>
 <body>
@@ -420,6 +423,12 @@
       <h3>▶ Lecture des vidéos</h3>
       <div id="poBox"></div>
     </div>
+    <div class="card" id="jCard">
+      <h3>🔍 Diagnostic de lecture</h3>
+      <p>Analyse les dernières lectures de la TV (échecs, erreurs du serveur, moteur utilisé, plantages) et propose des solutions.</p>
+      <button class="btn" id="jGo">Analyser maintenant</button>
+      <div id="jBox"></div>
+    </div>
     <div class="card" id="snCard">
       <h3>🛡 Contenu sensible</h3>
       <div id="snBox"><p>Chargement…</p></div>
@@ -458,7 +467,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.2</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.3</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -687,7 +696,7 @@
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
-    if (sname === "set") { $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); }
+    if (sname === "set") { $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
     if (sname === "perm") pmLoad(); if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
@@ -1089,7 +1098,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "7.2";
+  var majPoll = null, PAGE_VER = "7.3";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1297,6 +1306,52 @@
     var kd = b.querySelector("#snKeyDel"); if (kd) kd.onclick = function (e) { e.preventDefault(); buzz(10); snLoad("?a=cfg&tmdb="); };
     Array.prototype.forEach.call(b.querySelectorAll(".snTi button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&forget=" + encodeURIComponent(x.dataset.k)); }; });
   }
+
+/* v7.3 : analyse du journal de lecture → conseils concrets */
+  function diagHints(rep) {
+  var L = (rep && rep.lectures) || [], dev = (rep && rep.dev) || {}, out = [];
+  var fail = L.filter(function (x) { return /❌|⏹/.test(x.res || ""); }), ok = L.filter(function (x) { return /✅/.test(x.res || ""); });
+  var txt = L.map(function (x) { return x.log || ""; }).join("\n");
+  var has = function (re) { return re.test(txt); };
+  if (!L.length) out.push(["ℹ️", "Aucune lecture enregistrée pour l'instant. Lance un film ou une chaîne, puis reviens ici."]);
+  else out.push([fail.length ? "📊" : "✅", ok.length + " lecture(s) réussie(s), " + fail.length + " échec(s) ou arrêt(s) sur les " + L.length + " dernières."]);
+  if (has(/HTTP 40[13]|\b40[13]\b|Forbidden|Unauthorized/i)) out.push(["🔒", "Le serveur IPTV refuse l'accès (erreur 401/403) : abonnement expiré, ou trop d'appareils connectés en même temps. Ferme la lecture sur les autres appareils."]);
+  if (has(/HTTP 404|\b404\b|introuvable/i)) out.push(["🔗", "Certains liens n'existent plus chez le fournisseur (erreur 404). Recharge le catalogue : Réglages › catalogue › Recharger."]);
+  if (has(/n'a pas envoyé|timeout|timed out|délai|SocketTimeout|Unable to connect|ECONN/i)) out.push(["🐢", "Le serveur répond lentement ou pas du tout. Réessaie plus tard, ou choisis une autre source pour la chaîne."]);
+  if (has(/codec|decoder|Decoder|format non|unsupported|MediaCodec|NO_EXCEEDS_CAPABILITIES/i)) out.push(["🎞️", "Format vidéo non lu par la TV. Mets le moteur sur « Auto » ou « VLC »" + (dev.vlc ? "." : ", après avoir installé VLC depuis le Play Store.")]);
+  if (has(/source \d+/i) && has(/Panne de la source|bascule sur la source/i)) out.push(["🔀", "Des sources de secours ont été utilisées : la source principale de certaines chaînes est instable."]);
+  if (dev.exoCoupe) out.push(["⚙️", "Le moteur ExoPlayer a été coupé après un plantage. Repasse le moteur sur « Auto » pour le réessayer."]);
+  if (rep && rep.plantages) out.push(["💥", "L'appli a planté au moins une fois : le détail est en bas (à m'envoyer)."]);
+  if (dev.ramLibre && dev.ramLibre < 350) out.push(["🧠", "Mémoire de la TV presque pleine (" + dev.ramLibre + " Mo libres). Ferme les autres applis ou redémarre la TV."]);
+  if (out.length === 1 && fail.length) out.push(["🔎", "Pas de cause évidente : ouvre la lecture en échec ci-dessous pour voir le détail."]);
+  return out;
+}
+
+  var JREP = null;
+  function jText(r) {
+    var d = r.dev || {}, t = "RAPPORT AND TV — " + new Date().toLocaleString("fr-FR") + "\nTV : " + d.model + " · Android " + d.android + " · AND TV " + d.app + " · RAM libre " + d.ramLibre + "/" + d.ramTotal + " Mo · moteur " + d.moteur + (d.exoCoupe ? " (ExoPlayer coupé)" : "") + " · VLC " + (d.vlc ? "oui" : "non") + "\n\nANALYSE\n";
+    diagHints(r).forEach(function (h) { t += "- " + h[1] + "\n"; });
+    t += "\nLECTURES\n"; (r.lectures || []).forEach(function (x) { t += "\n[" + x.t + "] " + x.n + " (" + x.k + ", " + (x.eng || "") + ") → " + x.res + (x.tries ? " · " + x.tries + " essai(s)" : "") + "\n" + (x.log || "").trim() + "\n"; });
+    if (r.plantages) t += "\nPLANTAGES\n" + r.plantages;
+    return t;
+  }
+  function jPaint() {
+    var r = JREP, b = $("jBox"); if (!b || !r) return;
+    var L = r.lectures || [];
+    b.innerHTML = '<div class="jHs">' + diagHints(r).map(function (h) { return '<div class="jH"><i>' + h[0] + "</i><span>" + esc(h[1]) + "</span></div>"; }).join("") + "</div>" +
+      (L.length ? '<p class="snL">Dernières lectures</p>' + L.slice(0, 15).map(function (x, i) {
+        return '<details class="jL ' + (/✅/.test(x.res) ? "ok" : /❌/.test(x.res) ? "ko" : "") + '"><summary><b>' + esc(x.n || "?") + "</b><small>" + esc(x.t + " · " + x.k + " · " + (x.eng || "") + " · " + x.res + (x.tries ? " · " + x.tries + " essai(s)" : "")) + "</small></summary><pre>" + esc((x.log || "(pas de détail)").trim()) + "</pre></details>"; }).join("") : "") +
+      (r.plantages ? '<details class="jL ko"><summary><b>💥 Plantages enregistrés</b></summary><pre>' + esc(r.plantages.slice(0, 4000)) + "</pre></details>" : "") +
+      '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="jCopy" style="margin:0">📋 Copier le rapport</button><button class="btn alt" id="jClr" style="margin:0;width:auto;padding:0 16px">🧹 Effacer</button></div>' +
+      '<p style="font-size:12px;margin-top:8px">Le rapport copié peut être collé dans un message pour une analyse détaillée.</p>';
+    $("jCopy").onclick = function () { buzz(12); var t = jText(r), done = function () { toast("Rapport copié ✓"); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, function () { jFallback(t); });
+      else jFallback(t); };
+    $("jClr").onclick = function () { buzz(12); getJ("/api/journal?clear=1").then(function (x) { JREP = x; jPaint(); toast("Journal effacé"); }); };
+  }
+  function jFallback(t) { var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); toast(ok ? "Rapport copié ✓" : "Copie impossible : fais un appui long sur le texte"); }
+  function jLoad() { var b = $("jBox"); if (b) b.innerHTML = "<p>Analyse en cours…</p>"; return getJ("/api/journal").then(function (r) { JREP = r; jPaint(); }).catch(function () { if (b) b.innerHTML = "<p>La TV ne répond pas.</p>"; }); }
 
   /* ---------- État ---------- */
   function poll() {
