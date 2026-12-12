@@ -1,8 +1,8 @@
 {
- "code": 60,
- "name": "6.5",
+ "code": 61,
+ "name": "6.6",
  "apk": "ANDTV.apk",
- "size": 10127790,
- "notes": "Plus fluide (Réglages › Mode fluide) · les touches de couleur ouvrent le menu",
+ "size": 10135982,
+ "notes": "Lecteur : nouveau panneau Options (lignes avec icônes, valeur actuelle à droite, sélection blanche, barre de progression). Langue audio, sous-titres et sources dans le même style.",
  "date": "2026-12-12"
 }
