@@ -1,8 +1,8 @@
 {
- "code": 65,
- "name": "7.0",
+ "code": 66,
+ "name": "7.1",
  "apk": "ANDTV.apk",
- "size": 10156462,
- "notes": "Contenu sensible amélioré : âge officiel (CNC/CSA via TMDB, MPA/FSK via Wikidata, signalétique du guide TV), mots-clés de contenu TMDB, 5 familles (sexe, violence, langage, peur, drogue). Pictogrammes dans le panneau de droite du mur d'affiches.",
+ "size": 10160558,
+ "notes": "Moteur de lecture au choix depuis la télécommande : Automatique (ExoPlayer en priorité, bascule seule sur Android puis VLC, mémorisé par titre), ExoPlayer, Android ou VLC.",
  "date": "2026-12-12"
 }
