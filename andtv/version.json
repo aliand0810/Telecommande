@@ -1,8 +1,8 @@
 {
- "code": 71,
- "name": "7.5.1",
+ "code": 72,
+ "name": "7.6",
  "apk": "ANDTV.apk",
- "size": 10172846,
- "notes": "Correctif : « Continuer à regarder » masque aussi les dernières chaînes et « Vus récemment » ; l'aperçu automatique est coupé à la source ; la télécommande confirme le réglage ou prévient si la TV ne répond pas.",
+ "size": 10181038,
+ "notes": "Signalétique à l'écran pendant la lecture : âge officiel (TP, -10, -12, -16, -18) et pictogrammes (violence, sexe, langage, peur, drogue), 2 styles, 4 positions, réglable et masquable depuis la télécommande.",
  "date": "2026-12-12"
 }
