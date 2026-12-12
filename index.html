@@ -472,7 +472,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.5</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.5.1</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1103,7 +1103,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "7.5";
+  var majPoll = null, PAGE_VER = "7.5.1";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1381,8 +1381,15 @@
   function uiLoad(q) { return getJ("/api/ui" + (q || "")).then(function (r) { UI = r; uiPaint(); }).catch(function () {}); }
   function uiBind() {
     Array.prototype.forEach.call(document.querySelectorAll(".uiSw"), function (b) { if (b.onclick) return; b.onclick = function () { buzz(12);
-      var nv = !UI[b.dataset.k]; UI[b.dataset.k] = nv; uiPaint();
-      uiLoad("?" + b.dataset.k + "=" + (nv ? 1 : 0)).then(function () { toast(b.dataset.k === "hideCont" ? (UI.hideCont ? "« Continuer à regarder » masqué sur la TV" : "« Continuer à regarder » affiché") : (UI.pvAuto ? "Aperçu automatique activé" : "Aperçu automatique désactivé")); }); }; });
+      if (b.dataset.busy) return; b.dataset.busy = "1";
+      var k = b.dataset.k, old = !!UI[k], nv = !old; UI[k] = nv; uiPaint();
+      getJ("/api/ui?" + k + "=" + (nv ? 1 : 0)).then(function (r) {
+        delete b.dataset.busy;
+        if (!r || typeof r[k] !== "boolean") throw new Error("ancienne version");
+        UI = r; uiPaint();
+        if (r[k] !== nv) return toast("La TV n'a pas pris le réglage, réessaie");
+        toast(k === "hideCont" ? (r.hideCont ? "« Continuer à regarder » masqué sur la TV ✓" : "« Continuer à regarder » affiché ✓") : (r.pvAuto ? "Aperçu automatique activé ✓" : "Aperçu automatique désactivé ✓"));
+      }).catch(function () { delete b.dataset.busy; UI[k] = old; uiPaint(); toast("La TV n'a pas répondu : vérifie qu'AND TV est en version 7.5 ou plus (Réglages › Mettre à jour)"); }); }; });
     uiPaint();
   }
 
