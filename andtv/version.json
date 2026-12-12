@@ -1,8 +1,8 @@
 {
- "code": 61,
- "name": "6.6",
+ "code": 62,
+ "name": "6.7",
  "apk": "ANDTV.apk",
  "size": 10135982,
- "notes": "Lecteur : nouveau panneau Options (lignes avec icônes, valeur actuelle à droite, sélection blanche, barre de progression). Langue audio, sous-titres et sources dans le même style.",
+ "notes": "Options du lecteur : ▶ ou OK valide sans fermer le panneau, ◀ revient en arrière ou ferme, fermeture automatique après 5 s sans touche.",
  "date": "2026-12-12"
 }
