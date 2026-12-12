@@ -1,8 +1,8 @@
 {
- "code": 62,
- "name": "6.7",
+ "code": 63,
+ "name": "6.8",
  "apk": "ANDTV.apk",
  "size": 10135982,
- "notes": "Options du lecteur : ▶ ou OK valide sans fermer le panneau, ◀ revient en arrière ou ferme, fermeture automatique après 5 s sans touche.",
+ "notes": "Menu du lecteur : pendant la navigation, aucune touche n'agit plus sur le film (pas de pause, pas de recul) ; protection 2,5 s après la fermeture automatique.",
  "date": "2026-12-12"
 }
