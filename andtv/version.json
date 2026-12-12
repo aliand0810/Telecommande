@@ -1,8 +1,8 @@
 {
- "code": 72,
- "name": "7.6",
+ "code": 73,
+ "name": "7.6.1",
  "apk": "ANDTV.apk",
  "size": 10181038,
- "notes": "Signalétique à l'écran pendant la lecture : âge officiel (TP, -10, -12, -16, -18) et pictogrammes (violence, sexe, langage, peur, drogue), 2 styles, 4 positions, réglable et masquable depuis la télécommande.",
+ "notes": "Correctif : les réglages de la télécommande n'envoient plus de fausse touche (fin du message « La TV n'a pas accepté la commande ») ; le lancement automatique de la dernière chaîne se désactive depuis le téléphone.",
  "date": "2026-12-12"
 }
