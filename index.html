@@ -467,7 +467,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.3</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.4</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1098,7 +1098,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "7.3";
+  var majPoll = null, PAGE_VER = "7.4";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1278,7 +1278,7 @@
     buzz(30); setTimeout(function () { buzz(30); }, 220);
   }
   function snSeen(n) {
-    if (!n || !n.playing || !(n.gate > 0)) { if (snShown && !(n && n.gate > 0)) snShown = ""; return; }
+    if (!n || !n.playing || !(n.gate > 0)) { if (snShown && !(n && n.gate > 0)) { snShown = ""; if (document.querySelector(".snBox")) { closeSheet(); toast("Lecture autorisée sur la TV"); } } return; }
     var id = n.u + "|" + n.gate; if (id === snShown) return; snShown = id; snAlert(n);
   }
   function snHtml() {
@@ -1290,6 +1290,11 @@
     h += '<p class="snL">Sensibilité</p><div class="seg2 snS">' + [[2, "Seulement si probable"], [1, "Dès que possible"]].map(function (o) { return '<button data-v="' + o[0] + '"' + (c.seuil === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>";
     h += '<p class="snL">Me prévenir pour les films interdits aux moins de</p><div class="seg2 snA">' + [[12, "12 ans"], [16, "16 ans"], [18, "18 ans"], [99, "Jamais"]].map(function (o) { return '<button data-v="' + o[0] + '"' + (c.age === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>";
     if (c.titles && c.titles.length) h += '<p class="snL">Titres mémorisés</p>' + c.titles.map(function (t) { return '<div class="poRow snTi"><div style="flex:1"><b>' + (t.w === "a" ? "✓ " : "⛔ ") + esc(t.n || t.k) + '</b><small>' + (t.w === "a" ? "Toujours autorisé" : "Toujours bloqué") + '</small></div><button class="btn alt" data-k="' + esc(t.k) + '" style="width:auto;height:36px;margin:0;padding:0 14px;font-size:13px">Oublier</button></div>'; }).join("");
+    var pinMine = ""; try { pinMine = localStorage.getItem("andtv_pin") || ""; } catch (e) {}
+    h += '<p class="snL">🔑 Code parental</p><p style="font-size:12.5px;margin:4px 0 0">' + (c.pin ? "✅ Code actif (" + c.pinLen + " chiffres). Sans ton téléphone, la TV le demande pour ouvrir un contenu bloqué ou à vérifier : tape-le avec les chiffres de la télécommande de la TV." : "Aucun code. Crée-en un pour pouvoir débloquer un film directement sur la TV, sans ton téléphone.") + "</p>" +
+      (c.pin && pinMine ? '<div class="poRow" style="margin-top:8px"><div style="flex:1"><b id="snPinShow" data-v="' + esc(pinMine) + '">' + pinMine.replace(/./g, "•") + '</b><small>Code enregistré sur ce téléphone</small></div><button class="btn alt" id="snPinEye" style="width:auto;margin:0;height:36px;padding:0 14px;font-size:13px">👁 Afficher</button></div>' : "") +
+      '<div style="display:flex;gap:8px;margin-top:8px"><input id="snPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="' + (c.pin ? "Nouveau code (4 à 8 chiffres)" : "Code de 4 à 8 chiffres") + '" style="flex:1;min-width:0"><button class="btn" id="snPinGo" style="width:auto;margin:0;height:46px;padding:0 16px">' + (c.pin ? "Modifier" : "Créer") + "</button></div>" +
+      (c.pin ? '<p style="font-size:12px;margin:6px 0 0"><a href="#" id="snPinDel" style="color:#ff7a8e">Supprimer le code</a> · 5 erreurs sur la TV = blocage 1 minute.</p>' : "");
     h += '<p class="snL">🎬 Classification officielle (TMDB)</p><p style="font-size:12.5px;margin:4px 0 0">' + (c.tmdb ? (c.tmdbOk === 1 ? "✅ Clé TMDB active (" + esc(c.tmdb) + ") : âge officiel France (CNC/CSA), États-Unis et mots-clés de contenu." : "⚠️ Clé TMDB refusée (" + esc(c.tmdb) + "). Vérifie-la.") : "Facultatif mais recommandé : ajoute une clé TMDB gratuite pour obtenir l\'âge officiel français et les mots-clés de contenu. Sans clé : Wikidata (âge US/DE) + fiche du fournisseur.") + '</p>' +
       '<div style="display:flex;gap:8px;margin-top:8px"><input id="snKey" type="text" autocomplete="off" placeholder="Clé API TMDB (v3) ou jeton v4" style="flex:1;min-width:0"><button class="btn" id="snKeyGo" style="width:auto;margin:0;height:46px;padding:0 16px">OK</button></div>' +
       '<p style="font-size:12px;margin:6px 0 0">Gratuit : crée un compte sur themoviedb.org → Paramètres → API → « Developer ». ' + (c.tmdb ? '<a href="#" id="snKeyDel" style="color:#ff7a8e">Retirer la clé</a>' : "") + "</p>";
@@ -1302,6 +1307,13 @@
     Array.prototype.forEach.call(b.querySelectorAll(".snP button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&" + x.parentNode.dataset.f + "=" + x.dataset.v); }; });
     Array.prototype.forEach.call(b.querySelectorAll(".snS button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&seuil=" + x.dataset.v); }; });
     Array.prototype.forEach.call(b.querySelectorAll(".snA button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&age=" + x.dataset.v); }; });
+    var pg = b.querySelector("#snPinGo"); if (pg) pg.onclick = function () { var v = (b.querySelector("#snPin").value || "").trim();
+      if (!/^\d{4,8}$/.test(v)) return toast("Le code doit faire 4 à 8 chiffres"); buzz(12);
+      snLoad("?a=cfg&pin=" + v).then(function () { if (SN && SN.pin) { try { localStorage.setItem("andtv_pin", v); } catch (e) {} snLoad(); toast("Code parental enregistré ✓"); } else toast("La TV n'a pas accepté le code"); }); };
+    var pdl = b.querySelector("#snPinDel"); if (pdl) pdl.onclick = function (e) { e.preventDefault(); if (!confirm("Supprimer le code parental ?")) return; buzz(12);
+      snLoad("?a=cfg&pin=").then(function () { try { localStorage.removeItem("andtv_pin"); } catch (e) {} toast("Code supprimé"); }); };
+    var eye = b.querySelector("#snPinEye"); if (eye) eye.onclick = function () { var sh = b.querySelector("#snPinShow"); if (!sh) return; buzz(8);
+      var vis = sh.textContent === sh.dataset.v; sh.textContent = vis ? sh.dataset.v.replace(/./g, "•") : sh.dataset.v; eye.textContent = vis ? "👁 Afficher" : "🙈 Masquer"; };
     var kg = b.querySelector("#snKeyGo"); if (kg) kg.onclick = function () { var v = (b.querySelector("#snKey").value || "").trim(); if (!v) return toast("Colle d'abord ta clé TMDB"); buzz(10); toast("Vérification de la clé…"); snLoad("?a=cfg&tmdb=" + encodeURIComponent(v)).then(function () { toast(SN && SN.tmdbOk === 1 ? "Clé TMDB active ✓" : "Clé refusée par TMDB"); }); };
     var kd = b.querySelector("#snKeyDel"); if (kd) kd.onclick = function (e) { e.preventDefault(); buzz(10); snLoad("?a=cfg&tmdb="); };
     Array.prototype.forEach.call(b.querySelectorAll(".snTi button"), function (x) { x.onclick = function () { buzz(10); snLoad("?a=cfg&forget=" + encodeURIComponent(x.dataset.k)); }; });

@@ -1,8 +1,8 @@
 {
- "code": 68,
- "name": "7.3",
+ "code": 69,
+ "name": "7.4",
  "apk": "ANDTV.apk",
  "size": 10172846,
- "notes": "Touches de couleur réorganisées (ROUGE infos, VERT guide, JAUNE directs, BLEU menu) avec légende en bas et anti double appui ; journal et analyse de lecture (TV + télécommande, rapport à copier) ; catalogues : Directs affichés tout de suite, films et séries chargés en arrière-plan.",
+ "notes": "Code parental : créé et modifié depuis la télécommande du téléphone ; la TV le demande pour ouvrir un contenu bloqué ou à vérifier (saisie avec les chiffres de la télécommande, blocage 1 min après 5 erreurs).",
  "date": "2026-12-12"
 }
