@@ -1,8 +1,8 @@
 {
- "code": 63,
- "name": "6.8",
+ "code": 64,
+ "name": "6.9",
  "apk": "ANDTV.apk",
- "size": 10135982,
- "notes": "Menu du lecteur : pendant la navigation, aucune touche n'agit plus sur le film (pas de pause, pas de recul) ; protection 2,5 s après la fermeture automatique.",
+ "size": 10148270,
+ "notes": "Contenu sensible : avant chaque film, épisode ou chaîne, AND TV analyse la fiche (âge, genres, résumé, catégorie) et prévient en cas de scènes sexuelles, violence ou langage vulgaire. Autoriser / bloquer depuis la télécommande ; réglages dans Plus › Réglages.",
  "date": "2026-12-12"
 }
