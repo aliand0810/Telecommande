@@ -1,8 +1,8 @@
 {
- "code": 66,
- "name": "7.1",
+ "code": 67,
+ "name": "7.2",
  "apk": "ANDTV.apk",
  "size": 10160558,
- "notes": "Moteur de lecture au choix depuis la télécommande : Automatique (ExoPlayer en priorité, bascule seule sur Android puis VLC, mémorisé par titre), ExoPlayer, Android ou VLC.",
+ "notes": "Menu rapide (appui long sur OK) en fiche : affiche, âge et pictogrammes à gauche, « Regarder » en premier, favoris / épingler / renommer / affichage en accès direct.",
  "date": "2026-12-12"
 }
