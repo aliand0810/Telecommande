@@ -1,8 +1,8 @@
 {
- "code": 94,
- "name": "9.3",
+ "code": 95,
+ "name": "9.4",
  "apk": "ANDTV.apk",
  "size": 10258862,
- "notes": "9.3 : carte « Profil » dans le menu central (avec l'avatar du profil actif) et raccourci Profil en bas du menu pour changer de profil",
+ "notes": "9.4 : accueil propre à chaque profil — historique, chaînes et films favoris, recherches récentes, bannière et salutation au prénom ; l'aperçu en cours s'arrête au changement de profil",
  "date": "2026-12-13"
 }
