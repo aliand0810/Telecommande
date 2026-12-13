@@ -1,8 +1,8 @@
 {
- "code": 105,
- "name": "10.2.1",
+ "code": 106,
+ "name": "10.4",
  "apk": "ANDTV.apk",
  "size": 13413160,
- "notes": "10.2.1 : retour à la version 10.2 (accueil Enfant jaune de la 10.3 retiré)",
+ "notes": "10.4 : chargement plus rapide (film préchargé pendant l'analyse et l'avertissement), interface au repos pendant la lecture, synchro Sony plus au démarrage d'une vidéo, relief 3D allégé",
  "date": "2026-12-13"
 }
