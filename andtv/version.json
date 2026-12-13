@@ -1,8 +1,8 @@
 {
- "code": 87,
- "name": "8.6",
+ "code": 88,
+ "name": "8.7",
  "apk": "ANDTV.apk",
- "size": 10234286,
- "notes": "Recherche : trouve aussi les films et séries d'un acteur (TMDB avec clé, sinon Wikidata).",
+ "size": 10242478,
+ "notes": "Profils Enfant / Ado / Adulte (Qui regarde ?, code PIN, catalogue rangé selon l'âge) ; la clé TMDB est prise en compte tout de suite.",
  "date": "2026-12-13"
 }
