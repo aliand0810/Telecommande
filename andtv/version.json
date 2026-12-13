@@ -1,8 +1,8 @@
 {
- "code": 86,
- "name": "8.5",
+ "code": 87,
+ "name": "8.6",
  "apk": "ANDTV.apk",
  "size": 10234286,
- "notes": "Menu central en noir et blanc (modèle Contour) : icônes au trait, sélection en cadre blanc, fond transparent flouté.",
+ "notes": "Recherche : trouve aussi les films et séries d'un acteur (TMDB avec clé, sinon Wikidata).",
  "date": "2026-12-13"
 }
