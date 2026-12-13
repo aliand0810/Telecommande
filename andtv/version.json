@@ -1,8 +1,8 @@
 {
- "code": 76,
- "name": "7.7.1",
+ "code": 77,
+ "name": "7.8",
  "apk": "ANDTV.apk",
- "size": 10189230,
- "notes": "Replay : lu dans AND TV avec ExoPlayer (avance / retour), 3 formats d'adresse essayés avant VLC ; nouveau choix « Moteur pour les replays » sur la télécommande.",
+ "size": 10193326,
+ "notes": "Replay sur la télécommande : chaînes avec replay, programmes par jour, envoi sur la TV ; bouton Replays dans la fiche d'une chaîne.",
  "date": "2026-12-13"
 }
