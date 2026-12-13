@@ -1,8 +1,8 @@
 {
- "code": 98,
- "name": "9.7",
+ "code": 99,
+ "name": "9.8",
  "apk": "ANDTV.apk",
- "size": 10262958,
- "notes": "9.7 : lecture plus fiable — correction d'un bug de chargement sur les profils secondaires, pas de double lancement, connexion de l'aperçu libérée avant la lecture, nouvel essai avant de changer de méthode",
+ "size": 11080366,
+ "notes": "9.8 : 100 images de profil (50 portraits, 50 dessins) au choix dans le studio de personnages",
  "date": "2026-12-13"
 }
