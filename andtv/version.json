@@ -1,8 +1,8 @@
 {
- "code": 101,
- "name": "10.0",
+ "code": 102,
+ "name": "10.1",
  "apk": "ANDTV.apk",
  "size": 12274006,
- "notes": "10.0 : avertissement plein écran avant chaque film ou épisode — pictogramme d'âge, message, pictogrammes de contenu, annonce vocale, volume à 30 % pendant l'annonce",
+ "notes": "10.1 : bouton « Mon image » sur « Qui regarde ? », images au premier plan, plus de code PIN pour créer ou gérer les profils (sauf profil plus âgé créé depuis un profil Enfant/Ado)",
  "date": "2026-12-13"
 }
