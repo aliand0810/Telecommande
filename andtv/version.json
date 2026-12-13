@@ -1,8 +1,8 @@
 {
- "code": 84,
- "name": "8.4",
+ "code": 85,
+ "name": "8.4.1",
  "apk": "ANDTV.apk",
  "size": 10230190,
- "notes": "Contenu sensible : un dessin animé ne passe plus en -18 à cause du mot « adultes » dans son résumé ; photos du casting même sans clé TMDB (Wikidata).",
+ "notes": "Lecture : ne reste plus bloquée sur l'analyse du contenu (2,5 s maximum, l'analyse complète continue en arrière-plan).",
  "date": "2026-12-13"
 }
