@@ -498,7 +498,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.7</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.7.1</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1129,7 +1129,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "7.7";
+  var majPoll = null, PAGE_VER = "7.7.1";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1264,6 +1264,9 @@
       exo: "ExoPlayer (renforcé) : meilleur pour les MKV, plusieurs langues et sous-titres.", android: "Android (classique) : le lecteur intégré de la TV, plus léger.", vlc: "VLC : chaque vidéo s'ouvre directement dans VLC." };
     Array.prototype.forEach.call(document.querySelectorAll(".poE button"), function (b) { b.classList.toggle("on", b.dataset.e === (PO.engine || "auto")); if (b.dataset.e === "vlc") { b.disabled = PO.vlc === false; } });
     Array.prototype.forEach.call(document.querySelectorAll(".poEx"), function (t) { t.textContent = (EX[PO.engine || "auto"] || "") + (PO.vlc === false ? " (VLC n'est pas installé sur la TV.)" : ""); });
+    var RX = { auto: "Automatique : ExoPlayer d'abord (avance et retour possibles), puis le moteur Android, puis VLC en dernier recours.", exo: "Toujours ExoPlayer pour les replays.", android: "Toujours le moteur Android pour les replays.", vlc: "Les replays s'ouvrent directement dans VLC (les films et chaînes gardent leur propre moteur)." };
+    Array.prototype.forEach.call(document.querySelectorAll(".poR button"), function (b) { b.classList.toggle("on", b.dataset.e === (PO.engineReplay || "auto")); if (b.dataset.e === "vlc") b.disabled = PO.vlc === false; });
+    Array.prototype.forEach.call(document.querySelectorAll(".poRx"), function (t) { t.textContent = RX[PO.engineReplay || "auto"] || ""; });
     Array.prototype.forEach.call(document.querySelectorAll(".poTx"), function (t) { t.textContent = PO.auto ? "L'épisode suivant démarre seul " + PO.delay + " s après la fin." : "À la fin d'un épisode, la lecture s'arrête (OK pour le suivant)."; });
   }
   function poBind(root) {
@@ -1271,6 +1274,8 @@
     Array.prototype.forEach.call(root.querySelectorAll(".poD button"), function (b) { b.onclick = function () { buzz(8); PO.delay = +b.dataset.d; poPaint(); poLoad("?delay=" + PO.delay); }; });
     Array.prototype.forEach.call(root.querySelectorAll(".sigSw"), function (b) { b.onclick = function () { sigSend("sigOn", UI.sigOn === false); }; });
     if (!UI.hasOwnProperty("sigOn")) uiLoad(); else sigPaint();
+    Array.prototype.forEach.call(root.querySelectorAll(".poR button"), function (b) { b.onclick = function () { if (b.disabled) return; buzz(10); PO.engineReplay = b.dataset.e; poPaint();
+      poLoad("?engineReplay=" + b.dataset.e).then(function () { toast("Moteur des replays : " + b.textContent.replace("🤖 ", "")); }); }; });
     Array.prototype.forEach.call(root.querySelectorAll(".poE button"), function (b) { b.onclick = function () { if (b.disabled) return; buzz(10); PO.engine = b.dataset.e; poPaint();
       poLoad("?engine=" + b.dataset.e).then(function () { toast("Moteur : " + b.textContent.replace("🤖 ", "") + (NOW && !NOW.live ? " · la vidéo redémarre au même endroit" : "")); }); }; });
     poPaint();
@@ -1280,7 +1285,9 @@
       '<div class="seg2 poD" style="margin:8px 0 0"><button data-d="5">5 s</button><button data-d="10">10 s</button><button data-d="20">20 s</button><button data-d="30">30 s</button></div>' +
       '<div class="poRow" style="margin-top:16px"><div style="flex:1"><b>🏷️ Signalétique à l\'écran</b><small>Âge et pictogrammes sur la vidéo</small></div><button class="sw sigSw" aria-label="Signalétique"></button></div>' +
       '<div class="poRow" style="margin-top:16px"><div style="flex:1"><b>⚙️ Moteur de lecture des vidéos</b><small class="poEx"></small></div></div>' +
-      '<div class="seg2 poE" style="margin:8px 0 0"><button data-e="auto">🤖 Auto</button><button data-e="exo">ExoPlayer</button><button data-e="android">Android</button><button data-e="vlc">VLC</button></div>';
+      '<div class="seg2 poE" style="margin:8px 0 0"><button data-e="auto">🤖 Auto</button><button data-e="exo">ExoPlayer</button><button data-e="android">Android</button><button data-e="vlc">VLC</button></div>' +
+      '<div class="poRow" style="margin-top:16px"><div style="flex:1"><b>⏪ Moteur pour les replays</b><small class="poRx"></small></div></div>' +
+      '<div class="seg2 poR" style="margin:8px 0 0"><button data-e="auto">🤖 Auto</button><button data-e="exo">ExoPlayer</button><button data-e="android">Android</button><button data-e="vlc">VLC</button></div>';
   }
 
   /* ---------- Contenu sensible (v6.9) : alerte avant lecture + réglages ---------- */
