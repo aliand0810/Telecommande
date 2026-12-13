@@ -321,9 +321,27 @@
   .sigPos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; } .sigPos button { position: relative; aspect-ratio: 16/9; border-radius: 10px; background: #2c2c2e; border: 2px solid transparent; color: #c7c7cc; }
   .sigPos button.on { border-color: #0a84ff; background: #1d2a3d; color: #fff; } .sigPos i { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #111; } .sigPos span { position: absolute; left: 0; right: 0; bottom: 6px; font-size: 12px; font-weight: 600; }
   .sigChk { display: flex; gap: 8px; margin-top: 6px; } .sigChk button { flex: 1; padding: 10px 4px; border-radius: 10px; background: #2c2c2e; color: #c7c7cc; border: 0; font-size: 13.5px; font-weight: 600; } .sigChk button.on { background: #0a84ff; color: #fff; }
+  /* 9.6 : clavier automatique quand la télé attend un texte */
+  #kbOv { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.6); display: none; align-items: flex-start; justify-content: center; padding: 14vh 14px 0; }
+  body.kb #kbOv { display: flex; }
+  #kbBox { width: 100%; max-width: 520px; background: #18181a; border-radius: 22px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.08); animation: kbIn .22s ease-out; }
+  @keyframes kbIn { from { transform: translateY(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  #kbBox .kt { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; } #kbBox .kt i { font-style: normal; font-size: 22px; }
+  #kbBox .kl { color: var(--dim); font-size: 13px; margin: 4px 0 12px 32px; }
+  #kbIn { width: 100%; box-sizing: border-box; font-size: 20px; padding: 14px 16px; border-radius: 14px; border: 2px solid #fff; background: #0e0e10; color: #fff; outline: none; }
+  #kbBox .kh { font-size: 12.5px; color: var(--dim); margin: 8px 2px 0; } #kbBox .kh b { color: #fff; }
+  #kbBox .kbtn { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+  #kbBox .kbtn button { padding: 13px 6px; border-radius: 12px; border: 0; font-weight: 700; font-size: 14.5px; background: #2a2a2e; color: #fff; }
+  #kbBox .kbtn button.go { background: #fff; color: #000; }
+  #kbLive { font-size: 12px; color: #86efac; margin-top: 8px; min-height: 15px; }
 </style>
 </head>
 <body>
+<div id="kbOv"><div id="kbBox"><div class="kt"><i>⌨️</i>La télé attend un texte</div><div class="kl" id="kbLbl"></div>
+  <input id="kbIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <div class="kh" id="kbHint">Le texte s'écrit en direct sur la télé.</div><div id="kbLive"></div>
+  <div class="kbtn"><button id="kbClr">Effacer</button><button id="kbX">Fermer</button><button class="go" id="kbGo">Valider ↵</button></div></div></div>
+
 <div id="inst"><span class="ic">📲</span><div><b>Mets la télécommande en plein écran</b><br>Touche <span class="shr">⬆︎</span> Partager, puis <b>« Sur l'écran d'accueil »</b>. Une <b>✕</b> en haut ? Touche d'abord <b>≡</b> → <b>« Ouvrir dans Safari »</b>.</div><button id="instX" aria-label="Fermer">✕</button></div>
 <header>
   <div class="logo">A</div><h1 id="hdr">Télécommande</h1>
@@ -533,7 +551,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 8.2</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 9.6</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1277,7 +1295,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "8.2";
+  var majPoll = null, PAGE_VER = "9.6";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1608,6 +1626,38 @@
   }
   poll(); setInterval(function () { if (!document.hidden) poll(); }, 8000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
+  /* ---------- 9.6 : clavier automatique quand la télé attend un texte ---------- */
+  (function () {
+    var seq = -1, on = false, shut = 0, liveT = null, sent = "", iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var inp = $("kbIn");
+    function openKb(k) {
+      $("kbLbl").textContent = k.label || "Texte"; inp.type = k.pw ? "password" : "text"; inp.value = k.val || ""; sent = inp.value; $("kbLive").textContent = "";
+      $("kbHint").innerHTML = iOS ? "👆 <b>Touche le champ</b> pour faire apparaître le clavier de l'iPhone. Le texte s'écrit en direct sur la télé." : "Le texte s'écrit en direct sur la télé.";
+      document.body.classList.add("kb"); try { buzz(30); } catch (e) {}
+      setTimeout(function () { try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }, 60);
+    }
+    function closeKb() { document.body.classList.remove("kb"); try { inp.blur(); } catch (e) {} }
+    function push(enter) {
+      var t = inp.value; if (!enter && t === sent) return; sent = t;
+      api("/api/text" + (enter ? "?enter=1" : ""), t).then(function () { $("kbLive").textContent = enter ? "✓ Validé sur la télé" : "✓ « " + (inp.type === "password" ? "••••" : t) + " » sur la télé"; })
+        .catch(function () { $("kbLive").textContent = "TV injoignable"; });
+      if (enter && t.trim()) { hist = [t.trim()].concat(hist.filter(function (x) { return x !== t.trim(); })).slice(0, 8); LS.set("hist", hist); drawHist(); }
+    }
+    inp.addEventListener("input", function () { clearTimeout(liveT); liveT = setTimeout(function () { push(false); }, 350); });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); clearTimeout(liveT); push(true); } });
+    $("kbGo").onclick = function () { clearTimeout(liveT); push(true); };
+    $("kbClr").onclick = function () { inp.value = ""; push(false); inp.focus(); };
+    $("kbX").onclick = function () { closeKb(); shut = seq; };
+    function kpoll() {
+      if (document.hidden) return;
+      getJ("/api/kbd").then(function (k) {
+        if (k.on && k.seq !== shut && (k.seq !== seq || !on)) { seq = k.seq; on = true; openKb(k); }
+        else if (!k.on && on) { on = false; setTimeout(function () { if (!on) closeKb(); }, 600); }
+        if (k.on) seq = k.seq;
+      }).catch(function () {});
+    }
+    setInterval(kpoll, 1000); kpoll();
+  })();
 })();
 </script>
 </body>

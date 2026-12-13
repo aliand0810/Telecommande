@@ -1,8 +1,8 @@
 {
- "code": 96,
- "name": "9.5",
+ "code": 97,
+ "name": "9.6",
  "apk": "ANDTV.apk",
- "size": 10258862,
- "notes": "9.5 : les flèches n'ouvrent plus jamais le menu ; touches de couleur adaptées à chaque page (accueil, directs, films, séries, fiche, recherche, replay, réglages) ; doublons retirés",
+ "size": 10262958,
+ "notes": "9.6 : quand un champ de saisie est sélectionné sur la télé, la télécommande du téléphone ouvre toute seule sa fenêtre de saisie ; texte en direct sur la télé",
  "date": "2026-12-13"
 }
