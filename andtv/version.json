@@ -1,8 +1,8 @@
 {
- "code": 74,
- "name": "7.6.2",
+ "code": 75,
+ "name": "7.7",
  "apk": "ANDTV.apk",
- "size": 10185134,
- "notes": "Signalétique : âge estimé (TP, -10, -12, -16, -18, marqué INDICATIF) quand aucune classification officielle n'est disponible, pour que le badge s'affiche sur la plupart des films, séries et chaînes.",
- "date": "2026-12-12"
+ "size": 10189230,
+ "notes": "Replay : détection automatique du replay (catch-up) de tes chaînes, nouvelle page Replay (chaînes, jours, programmes passés), accès depuis le menu et l'appui long sur une chaîne.",
+ "date": "2026-12-13"
 }
