@@ -471,6 +471,7 @@
       <div class="poRow"><div style="flex:1"><b>▶ Afficher « Continuer à regarder »</b><small id="uiTx1"></small></div><button class="sw uiSw" data-uk="hideCont" data-inv="1" aria-label="Continuer à regarder"></button></div>
       <div class="poRow" style="margin-top:14px"><div style="flex:1"><b>📺 Lancer la dernière chaîne à l'ouverture</b><small id="uiTx3"></small></div><button class="sw uiSw" data-uk="bootTv" aria-label="Lancer la dernière chaîne"></button></div>
       <div class="poRow" style="margin-top:14px"><div style="flex:1"><b>📡 Aperçu automatique des chaînes</b><small id="uiTx2"></small></div><button class="sw uiSw" data-uk="pvAuto" aria-label="Aperçu automatique"></button></div>
+      <div class="poRow" style="margin-top:14px"><div style="flex:1"><b>▶ OK lance directement les films et séries</b><small>Désactivé : OK ouvre d'abord la fiche (casting, bande-annonce, recommandés, Ma liste).</small></div><button class="sw uiSw" data-uk="okDirect" aria-label="OK lance directement"></button></div>
     </div>
     <div class="card" id="sigCard">
       <h3>🏷️ Signalétique pendant la lecture</h3>
@@ -532,7 +533,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.9</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 8.2</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1276,7 +1277,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "7.9";
+  var majPoll = null, PAGE_VER = "8.2";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
