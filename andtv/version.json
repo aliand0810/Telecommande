@@ -1,8 +1,8 @@
 {
- "code": 95,
- "name": "9.4",
+ "code": 96,
+ "name": "9.5",
  "apk": "ANDTV.apk",
  "size": 10258862,
- "notes": "9.4 : accueil propre à chaque profil — historique, chaînes et films favoris, recherches récentes, bannière et salutation au prénom ; l'aperçu en cours s'arrête au changement de profil",
+ "notes": "9.5 : les flèches n'ouvrent plus jamais le menu ; touches de couleur adaptées à chaque page (accueil, directs, films, séries, fiche, recherche, replay, réglages) ; doublons retirés",
  "date": "2026-12-13"
 }
