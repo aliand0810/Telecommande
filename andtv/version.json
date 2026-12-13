@@ -1,8 +1,8 @@
 {
- "code": 80,
- "name": "8.0",
+ "code": 81,
+ "name": "8.1",
  "apk": "ANDTV.apk",
- "size": 10209710,
- "notes": "Recherche globale : le Rechercher du menu cherche dans les directs, films et séries en même temps (filtres, récents, sans accents, numéro de chaîne).",
+ "size": 10213806,
+ "notes": "Bande-annonce dans la fiche des films et séries (touche rouge) : sur le côté ou en plein écran, pause, son, choix mémorisé.",
  "date": "2026-12-13"
 }
