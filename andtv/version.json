@@ -1,8 +1,8 @@
 {
- "code": 78,
- "name": "7.8.1",
+ "code": 79,
+ "name": "7.9",
  "apk": "ANDTV.apk",
- "size": 10193326,
- "notes": "Replay télécommande : la liste des chaînes est redemandée à la TV à chaque ouverture et reconstruite si elle manque.",
+ "size": 10205614,
+ "notes": "Infos techniques : 4K ou non, qualités du flux, codec, HDR, écran (taille, dalle, image), audio (format, canaux, sortie) et lecteur conseillé — sur la TV (bleu) et la télécommande (📊 Technique).",
  "date": "2026-12-13"
 }

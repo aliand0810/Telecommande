@@ -127,6 +127,19 @@
   .rpQ button { border: 0; background: #2c2c2e; color: #fff; border-radius: 12px; padding: 12px 4px; font: 600 14px inherit; font-family: inherit; }
   .rpSub { font-size: 12.5px; color: var(--dim); letter-spacing: .06em; text-transform: uppercase; margin: 20px 0 2px; font-weight: 700; }
   .lRp { width: 100%; margin-top: 10px; border: 0; border-radius: 14px; padding: 13px; background: #2c2c2e; color: #fff; font: 600 15px inherit; font-family: inherit; }
+  .tcHero { display: flex; gap: 14px; align-items: center; padding: 22px 0 6px; }
+  .tcBadge { flex: none; min-width: 76px; height: 76px; border-radius: 18px; display: grid; place-items: center; font-weight: 800; font-size: 25px; letter-spacing: -.02em; background: #2c2c2e; color: #fff; padding: 0 10px; }
+  .tcBadge.k4 { background: linear-gradient(135deg, #ffd36b, #ff8a3d); color: #1a1100; }
+  .tcHero h2 { margin: 0; font-size: 19px; line-height: 1.25; } .tcHero small { color: var(--dim); font-size: 13px; }
+  .tcSec { background: #1c1c1e; border-radius: 16px; padding: 4px 14px; margin-top: 12px; }
+  .tcSec h3 { margin: 12px 0 4px; font-size: 13px; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
+  .tcR { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #2c2c2e; font-size: 14.5px; line-height: 1.45; } .tcSec h3 + .tcR { border-top: 0; }
+  .tcR span { flex: none; width: 38%; color: var(--dim); } .tcR b { flex: 1; font-weight: 600; }
+  .tcR.ok b { color: #5fd38a; } .tcR.warn b { color: #ffbf5c; }
+  .tcRec { margin-top: 12px; border-radius: 16px; padding: 14px; background: rgba(10,132,255,.13); border: 1px solid rgba(10,132,255,.35); font-size: 14px; line-height: 1.5; }
+  .tcRec b { font-size: 16px; display: block; margin-bottom: 3px; }
+  .tcBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .tcBtns button { border: 0; border-radius: 14px; padding: 13px 8px; background: #2c2c2e; color: #fff; font: 600 14px inherit; font-family: inherit; } .tcBtns button.pri { background: #0a84ff; }
   .emp { color: var(--dim); text-align: center; padding: 30px 10px; font-size: 14px; line-height: 1.6; }
   .ch { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-radius: 14px; }
   .ch:active { background: var(--card); }
@@ -259,7 +272,7 @@
   .ctl .big { width: 76px; height: 76px; background: #fff; color: #0f0f0f; } .ctl .big:active { background: #ddd; }
   .ctl .ic { width: 28px; height: 28px; } .ctl .big .ic { width: 32px; height: 32px; }
   .ctl button:disabled { opacity: .25; }
-  .nowRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 18px 0; } .nowRow .k { height: 50px; font-size: 13.5px; }
+  .nowRow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 18px 0; } .nowRow .k { height: 50px; font-size: 13.5px; }
   .nowVol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 10px 18px 4px; } .nowVol .k { height: 46px; }
 
   /* ===== Saisons / épisodes de la série en cours ===== */
@@ -519,7 +532,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.8.1</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.9</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -881,6 +894,35 @@
     }).catch(function () { if ($("lgd")) $("lgd").innerHTML = '<p class="emp">Guide indisponible.</p>'; });
   }
 
+  /* ---------- 7.9 Infos techniques de la lecture en cours ---------- */
+  var tcT = null;
+  function openTech() {
+    buzz(8); clearInterval(tcT);
+    openSheet('<div class="shIn" id="tcBox"><p class="emp">Lecture des informations sur la TV…</p></div>');
+    var go = function () { if (!$("tcBox") || !document.body.classList.contains("sh")) { clearInterval(tcT); return; }
+      getJ("/api/tech").then(paintTech).catch(function () { if ($("tcBox")) $("tcBox").innerHTML = '<p class="emp">TV injoignable.</p>'; }); };
+    go(); tcT = setInterval(go, 2500);
+  }
+  function paintTech(t) {
+    var box = $("tcBox"); if (!box) return;
+    if (!t || t.ok === false || !t.secs) { box.innerHTML = '<p class="emp">' + esc((t && t.err) || (t && !t.secs ? "AND TV sur la télé doit être en version 7.9 pour afficher ces informations." : "Informations indisponibles.")) + "</p>"; return; }
+    var badge = t.w ? (t.is4k ? "4K" : (t.h >= 1000 ? "1080p" : t.h >= 700 ? "720p" : t.h + "p")) : "…";
+    var h = '<div class="tcHero"><div class="tcBadge' + (t.is4k ? " k4" : "") + '">' + badge + '</div><div><h2>' + esc(t.title || "") + "</h2><small>" +
+      (t.w ? (t.is4k ? "Diffusé en 4K Ultra HD" : "Pas en 4K · " + esc(t.res)) : "Image en attente") + " · actualisé en continu</small></div></div>";
+    t.secs.forEach(function (s) {
+      if (s.t === "Lecteur") return;
+      h += '<div class="tcSec"><h3>' + esc(s.i + "  " + s.t) + "</h3>" + s.rows.map(function (r) { return '<div class="tcR ' + esc(r[2] || "") + '"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("") + "</div>";
+    });
+    var lec = t.secs.filter(function (s) { return s.t === "Lecteur"; })[0], same = t.rec === t.cur;
+    h += '<div class="tcRec"><b>▶ Lecteur conseillé : ' + esc(t.recName) + (same ? " ✓" : "") + "</b>" + esc(t.why.charAt(0).toUpperCase() + t.why.slice(1)) + "." +
+      (lec ? lec.rows.filter(function (r) { return r[0] === "Moteur en cours" || r[0] === "Décodeur vidéo"; }).map(function (r) { return '<div style="margin-top:6px;color:var(--dim)">' + esc(r[0]) + " : " + esc(r[1]) + "</div>"; }).join("") : "") + "</div>";
+    h += '<div class="tcBtns">' + (same ? "" : '<button class="pri" id="tcUse">Utiliser ' + esc(t.recName) + "</button>") + '<button id="tcTv"' + (same ? ' style="grid-column:1/-1"' : "") + ">📺 Afficher sur la TV</button></div>";
+    box.innerHTML = h;
+    $("tcTv").onclick = function () { ctl("tech"); toast("Infos techniques affichées sur la TV"); };
+    if ($("tcUse")) $("tcUse").onclick = function () { buzz(15);
+      api("/api/ctl?a=" + encodeURIComponent("eng:" + t.rec)).then(function () { toast("Moteur changé : " + t.recName + " (la lecture redémarre)"); }).catch(function () { toast("TV injoignable"); }); };
+  }
+
   /* ---------- 7.8 Replay : choisir un programme passé et l'envoyer sur la TV ---------- */
   var RPL = null, rpQ = "", RPP = {};
   var JOURS = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
@@ -1170,7 +1212,7 @@
       '<button id="nNext" aria-label="Suivant">' + NI.next + "</button></div>" +
       (vod ? '<div class="ctl" style="padding-top:0"><button data-by="-600000"><b style="font-size:13px">−10 min</b></button><button data-by="-10000"><b style="font-size:13px">−10 s</b></button><button data-by="10000"><b style="font-size:13px">+10 s</b></button><button data-by="600000"><b style="font-size:13px">+10 min</b></button></div>' : "") +
       '<div style="padding:0 18px" id="nfav"></div>' +
-      '<div class="nowRow"><button class="k" id="nLang">🔊 Langue</button><button class="k" id="nSubs">💬 Sous-titres</button><button class="k" id="nInfo">ⓘ Infos TV</button></div>' +
+      '<div class="nowRow"><button class="k" id="nLang">🔊 Langue</button><button class="k" id="nSubs">💬 Sous-titres</button><button class="k" id="nInfo">ⓘ Infos TV</button><button class="k" id="nTech">📊 Technique</button></div>' +
       '<div class="nowVol"><button class="k big" data-k="VolumeDown" data-rep>－</button><button class="k" data-k="Mute">Muet</button><button class="k big" data-k="VolumeUp" data-rep>＋</button></div>' +
       '<div id="nowNx"></div><div class="nowPo" id="nowPo"' + (vod ? "" : ' style="display:none"') + '>' + poHtml() + '</div><div id="nowSeas"></div><div style="height:10px"></div>');
     poBind($("nowPo")); poLoad();
@@ -1185,6 +1227,7 @@
     $("nPrev").onclick = function () { ctl("prev"); }; $("nNext").onclick = function () { ctl("next"); };
     $("nLang").onclick = function () { nowOpen = false; openTracks("audio"); }; $("nSubs").onclick = function () { nowOpen = false; openTracks("subs"); };
     $("nInfo").onclick = function () { ctl("info"); toast("Infos affichées sur la TV"); };
+    $("nTech").onclick = function () { nowOpen = false; openTech(); };
     var r = $("nowR");
     var show = function () { if (!NOW || !NOW.dur) return; var t = r.value / 1000 * NOW.dur; $("nowTip").textContent = "Aller à " + tfmt(t); r.style.setProperty("--p", (r.value / 10) + "%"); };
     r.addEventListener("input", function () { dragging = true; show(); });
@@ -1233,7 +1276,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "7.8.1";
+  var majPoll = null, PAGE_VER = "7.9";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
