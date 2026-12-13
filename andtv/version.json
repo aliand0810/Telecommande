@@ -1,8 +1,8 @@
 {
- "code": 91,
- "name": "9.0",
+ "code": 92,
+ "name": "9.1",
  "apk": "ANDTV.apk",
  "size": 10254766,
- "notes": "9.0 : bande-annonce en colonne fixe à droite (modèle B) avec barre de commandes « Contour » (style 3), progression en direct ; le profil d'un acteur s'ouvre sous la vidéo sans être masqué",
+ "notes": "9.1 : bande-annonce plus fluide — qualité Fluide par défaut (HD au choix), la vidéo n'est plus recalée à chaque mise à jour, interface au calme pendant la lecture, mise en veille de l'interface en plein écran",
  "date": "2026-12-13"
 }
