@@ -519,7 +519,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.8</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 7.8.1</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -886,19 +886,27 @@
   var JOURS = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
   function rpDayLbl(k) { if (k === 0) return "Aujourd'hui"; if (k === 1) return "Hier"; var t = new Date(Date.now() - k * 86400000); return JOURS[t.getDay()] + " " + t.getDate(); }
   function rpDayOf(ts) { var a = new Date(); a.setHours(0, 0, 0, 0); return Math.max(0, Math.ceil((a.getTime() - ts) / 86400000)); }
-  function rpEnsure(force) {
-    if (RPL && !force) return Promise.resolve(RPL);
-    return getJ("/api/replay").then(function (j) { RPL = j && j.ch ? j : { ch: [] }; RPL.ch.forEach(function (c) { c._q = norm(c.n); }); return RPL; });
+  function rpOld() { var v = String(status.ver || "").split(".").map(Number); return v.length && v[0] > 0 && (v[0] < 7 || (v[0] === 7 && (v[1] || 0) < 8)); }
+  function rpEnsure(force, fresh) {
+    if (RPL && RPL.ch.length && !force) return Promise.resolve(RPL);
+    return getJ("/api/replay" + (fresh ? "?fresh=1" : "")).then(function (j) { RPL = j && j.ch ? j : { ch: [], old: !j || !j.ch }; RPL.ch.forEach(function (c) { c._q = norm(c.n); }); return RPL; });
   }
-  function loadRp(force) {
-    if (RPL && !force) return drawRp();
-    rpEnsure(true).then(drawRp).catch(function () { $("rplist").innerHTML = '<p class="emp">TV injoignable.</p>'; });
+  function loadRp(force) {   // la liste est redemandée à chaque ouverture de l'onglet (jamais figée vide)
+    if (!RPL || !RPL.ch.length) $("rplist").innerHTML = '<p class="emp">Recherche des chaînes avec replay sur la TV…</p>';
+    else drawRp();
+    rpEnsure(true, force || !RPL || !RPL.ch.length).then(drawRp).catch(function () {
+      $("rpSum").textContent = "";
+      $("rplist").innerHTML = rpOld() ? '<p class="emp">AND TV sur la télé est en version ' + esc(status.ver) + ' : le Replay sur le téléphone demande la <b>version 7.8</b>.<br>Mets AND TV à jour (☰ Plus → ⚙️ Réglages → Mise à jour), puis reviens ici.</p>'
+        : '<p class="emp">La TV ne répond pas. Vérifie qu\'AND TV est ouvert et que le téléphone est sur le même Wi-Fi.</p><button class="lRp" id="rpRe">🔄 Réessayer</button>';
+      if ($("rpRe")) $("rpRe").onclick = function () { buzz(8); loadRp(true); }; });
   }
   $("rpq").addEventListener("input", function () { rpQ = norm(this.value.trim()); drawRp(); });
   function drawRp() {
     var L = RPL.ch, box = $("rplist");
     if (!L.length) { $("rpSum").textContent = "Aucune chaîne avec replay trouvée.";
-      box.innerHTML = '<p class="emp">Aucune chaîne avec replay pour l\'instant.<br>Ouvre AND TV sur la télé (la liste se met à jour au chargement du catalogue), puis touche « Actualiser ».<br>Si ton fournisseur ne propose pas le replay, cette liste reste vide.</p><button class="lRp" id="rpRe">🔄 Actualiser</button>';
+      box.innerHTML = '<p class="emp">' + (RPL.old || rpOld() ? "AND TV sur la télé n'est pas encore en version 7.8 : mets-le à jour (☰ Plus → ⚙️ Réglages → Mise à jour)." :
+        RPL.app === false ? "AND TV n'est pas ouvert sur la télé : lance-le, attends que tes chaînes s'affichent, puis touche « Actualiser »." :
+        "La TV n'a pas encore préparé la liste. Sur la télé, ouvre une fois ⏪ Replay dans AND TV, puis touche « Actualiser ».<br>Si ton fournisseur ne propose pas le replay, cette liste reste vide.") + '</p><button class="lRp" id="rpRe">🔄 Actualiser</button>';
       $("rpRe").onclick = function () { buzz(8); box.innerHTML = '<p class="emp">Chargement…</p>'; loadRp(true); }; return; }
     var maxD = L.reduce(function (m, c) { return Math.max(m, c.ar); }, 0);
     $("rpSum").textContent = L.length + " chaîne" + (L.length > 1 ? "s" : "") + " avec replay · jusqu'à " + maxD + " jour" + (maxD > 1 ? "s" : "") + " en arrière" + (RPL.name ? " · " + RPL.name : "");
@@ -1225,7 +1233,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "7.8";
+  var majPoll = null, PAGE_VER = "7.8.1";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";

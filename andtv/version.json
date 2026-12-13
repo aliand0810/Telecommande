@@ -1,8 +1,8 @@
 {
- "code": 77,
- "name": "7.8",
+ "code": 78,
+ "name": "7.8.1",
  "apk": "ANDTV.apk",
  "size": 10193326,
- "notes": "Replay sur la télécommande : chaînes avec replay, programmes par jour, envoi sur la TV ; bouton Replays dans la fiche d'une chaîne.",
+ "notes": "Replay télécommande : la liste des chaînes est redemandée à la TV à chaque ouverture et reconstruite si elle manque.",
  "date": "2026-12-13"
 }
