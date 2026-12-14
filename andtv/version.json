@@ -1,8 +1,8 @@
 {
- "code": 116,
- "name": "11.4",
+ "code": 117,
+ "name": "11.5",
  "apk": "ANDTV.apk",
- "size": 13466408,
- "notes": "11.4 : démarrage sans échec (affichage remis par défaut si l'interface plante), écran jamais vide au changement de page, Réinitialiser l'affichage (télé + téléphone)",
+ "size": 13470504,
+ "notes": "11.5 : Sport — « En ce moment sur tes chaînes sport » (logo, numéro, programme en cours, foot uniquement ou tout le sport), choisir ses chaînes sport, détail et classement mieux rangés",
  "date": "2026-12-14"
 }
