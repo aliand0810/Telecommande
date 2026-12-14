@@ -1,8 +1,8 @@
 {
- "code": 109,
- "name": "10.7",
+ "code": 110,
+ "name": "10.8",
  "apk": "ANDTV.apk",
- "size": 13429544,
- "notes": "10.7 : réglages de la télécommande rangés en 5 familles, sections dépliables, valeur actuelle visible et recherche",
+ "size": 13437736,
+ "notes": "10.8 : catalogues — colle un lien (get.php, M3U, lien de chaîne ou e-mail du fournisseur) : serveur, utilisateur et mot de passe trouvés tout seuls · modifier un catalogue · tester le compte (expiration, connexions) · tout aussi depuis le téléphone",
  "date": "2026-12-14"
 }

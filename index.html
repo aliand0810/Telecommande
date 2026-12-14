@@ -362,6 +362,19 @@
   .accSub { margin-top: 12px; padding: 12px; border-radius: 12px; background: #202024; } .accSub summary { cursor: pointer; }
   .accNo { text-align: center; color: rgba(255,255,255,.5); padding: 20px 0; } .accVer { text-align: center; font-size: 11px; opacity: .5; margin: 6px 0 20px; }
   #cfCard p[style*="font-size:11px"] { display: none; }
+
+  /* 10.8 : catalogues */
+  #ctTx, #ctName, .ctF input, .ctF select { width: 100%; box-sizing: border-box; background: #1c1c20; color: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 11px 12px; font: inherit; font-size: 14px; resize: vertical; }
+  #ctName { margin-top: 10px; } .ctRow { display: flex; gap: 8px; margin-top: 8px; } .ctRow .btn { flex: 1; margin: 0; }
+  .ctD { display: flex; gap: 10px; align-items: center; padding: 10px 12px; margin-top: 8px; border-radius: 12px; background: rgba(46,230,160,.1); border: 1px solid rgba(46,230,160,.3); }
+  .ctD i { font-style: normal; font-size: 20px; } .ctD b { display: block; font-size: 14px; } .ctD small { display: block; font-size: 12px; color: rgba(255,255,255,.65); word-break: break-all; }
+  .ctD.ex { background: rgba(255,200,0,.08); border-color: rgba(255,200,0,.3); } .ctNo { color: #fca5a5; font-size: 13px; margin-top: 8px; }
+  .ctC { background: #202024; border-radius: 14px; padding: 12px; margin-top: 8px; } .ctC.on { box-shadow: inset 0 0 0 2px #2ee6a0; }
+  .ctC .h { display: flex; align-items: center; gap: 8px; } .ctC .h b { flex: 1; font-size: 15px; } .ctC .tag { font-size: 11px; padding: 2px 7px; border-radius: 99px; background: #2ee6a0; color: #000; font-weight: 700; }
+  .ctC small { display: block; font-size: 12px; color: rgba(255,255,255,.55); margin-top: 3px; word-break: break-all; }
+  .ctC .bt { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .ctC .bt button { flex: 1 1 auto; border: 0; border-radius: 10px; padding: 9px 10px; background: #2c2c31; color: #fff; font: inherit; font-size: 13px; }
+  .ctC .bt button.del { color: #fca5a5; } .ctT { font-size: 12.5px; margin-top: 8px; } .ctT.ok { color: #86efac; } .ctT.no { color: #fca5a5; }
+  .ctF { margin-top: 10px; display: grid; gap: 8px; } .ctF label { font-size: 12px; color: rgba(255,255,255,.55); margin-bottom: -4px; } .ctPw { display: flex; gap: 6px; } .ctPw input { flex: 1; } .ctPw button { border: 0; border-radius: 10px; background: #2c2c31; color: #fff; padding: 0 12px; }
 </style>
 </head>
 <body>
@@ -508,6 +521,21 @@
       <h3>📺 TV connectée</h3>
       <p id="sInfo">—</p>
     </div>
+    <div class="card" id="ctCard">
+      <h3>📚 Mes catalogues</h3>
+      <p class="thP">Colle le lien de ton fournisseur (ou tout le texte de l'e-mail) : serveur, utilisateur et mot de passe sont trouvés tout seuls.</p>
+      <textarea id="ctTx" rows="3" placeholder="http://serveur.com:8080/get.php?username=…&password=…&type=m3u_plus" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="ctRow"><button class="btn alt" id="ctPaste">📋 Coller</button><button class="btn alt" id="ctClr">Effacer</button></div>
+      <div id="ctDet"></div>
+      <div id="ctNew" style="display:none">
+        <input id="ctName" placeholder="Nom du catalogue" autocomplete="off">
+        <div class="poRow" style="margin-top:10px"><div style="flex:1"><b>L'utiliser tout de suite sur la télé</b></div><button class="sw on" id="ctUse" aria-label="Utiliser tout de suite"></button></div>
+        <button class="btn" id="ctGo">➕ Créer sur la télé</button>
+      </div>
+      <p class="thOk" id="ctOk"></p>
+      <h3 style="margin-top:16px">Catalogues de la télé</h3>
+      <div id="ctList"><p style="color:var(--dim)">Chargement…</p></div>
+    </div>
     <div class="card" id="poCard">
       <h3>▶ Lecture des vidéos</h3>
       <div id="poBox"></div>
@@ -590,7 +618,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 10.7</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 10.8</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -820,7 +848,7 @@
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
-    if (sname === "set") { thLoad(); uiBind(); sigBind(); uiLoad(); $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
+    if (sname === "set") { ctLoad(); thLoad(); uiBind(); sigBind(); uiLoad(); $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
     if (sname === "perm") pmLoad(); if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
@@ -1334,7 +1362,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "10.7";
+  var majPoll = null, PAGE_VER = "10.8";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1698,6 +1726,59 @@
     setInterval(kpoll, 1000); kpoll();
   })();
 
+  /* ---------- 10.8 : catalogues depuis le téléphone ---------- */
+  var CT = null, ctEd = null, ctTm = 0, ctPoll = 0;
+  function ctE(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function ctPost(o) { return fetch("/api/cats", { method: "POST", body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  function ctPaint() {
+    var L = $("ctList"); if (!L) return;
+    if (!CT || CT.err) { L.innerHTML = '<p style="color:var(--dim)">' + ctE(CT && CT.err || "TV injoignable") + "</p>"; return; }
+    if (!CT.cats.length) { L.innerHTML = '<p style="color:var(--dim)">Aucun catalogue sur la télé pour l\'instant : colle ton lien juste au-dessus.</p>'; return; }
+    L.innerHTML = CT.cats.map(function (c) { var t = c.test, e = ctEd === c.id;
+      return '<div class="ctC' + (c.active ? " on" : "") + '" data-id="' + c.id + '"><div class="h"><b>' + (c.fav ? "★ " : "") + ctE(c.name) + "</b>" + (c.active ? '<span class="tag">ACTIF</span>' : "") + "</div>" +
+        "<small>" + (c.type === "xtream" ? "Xtream · " + ctE(c.server) + " · " + ctE(c.user) : "M3U · " + ctE(c.url)) + "</small>" +
+        (c.n ? "<small>" + c.n.live + " directs · " + c.n.vod + " films · " + c.n.series + " séries</small>" : "") +
+        (t ? '<p class="ctT ' + (t.wait ? "" : t.ok ? "ok" : "no") + '">' + (t.wait ? "🔌 Test en cours…" : ctE(t.msg)) + "</p>" : "") +
+        (e ? '<div class="ctF"><label>Nom</label><input data-f="name" value="' + ctE(c.name) + '">' +
+          (c.type === "xtream" ? '<label>Serveur</label><input data-f="server" value="' + ctE(c.server) + '" autocapitalize="off"><label>Utilisateur</label><input data-f="user" value="' + ctE(c.user) + '" autocapitalize="off">' +
+            '<label>Mot de passe</label><div class="ctPw"><input data-f="pass" type="password" value="' + ctE(c.pass) + '" autocapitalize="off"><button data-a="eye">👁</button></div>' +
+            '<label>Format des directs</label><select data-f="fmt"><option value="m3u8"' + (c.fmt !== "ts" ? " selected" : "") + '>HLS .m3u8 (recommandé)</option><option value="ts"' + (c.fmt === "ts" ? " selected" : "") + ">MPEG-TS .ts</option></select>"
+          : '<label>Lien M3U</label><input data-f="url" value="' + ctE(c.url) + '" autocapitalize="off"><label>Guide XMLTV (optionnel)</label><input data-f="epg" value="' + ctE(c.epg) + '" autocapitalize="off">') +
+          '<div class="bt"><button data-a="save">✓ Enregistrer</button><button data-a="cancel">Annuler</button></div></div>'
+        : '<div class="bt">' + (c.active ? "" : '<button data-a="use">▶ Utiliser</button>') + '<button data-a="edit">✏️ Modifier</button><button data-a="test">🔌 Tester</button><button data-a="del" class="del">🗑</button></div>') + "</div>"; }).join("");
+  }
+  function ctSet(r, msg) { if (r && r.cats) CT = r; ctPaint(); if (msg != null) $("ctOk").textContent = msg; }
+  function ctLoad() {
+    ctPost({}).then(function (r) { ctSet(r); }).catch(function () { CT = { err: "TV injoignable" }; ctPaint(); });
+    var B = $("ctList"); if (!B || B.dataset.b) return; B.dataset.b = 1;
+    var tx = $("ctTx");
+    var det = function () { clearTimeout(ctTm); var v = tx.value.trim(); if (!v) { $("ctDet").innerHTML = ""; $("ctNew").style.display = "none"; return; }
+      ctTm = setTimeout(function () { ctPost({ text: v }).then(function (r) { ctSet(r); var f = r.found || [];
+        $("ctDet").innerHTML = f.length ? f.map(function (o) { return '<div class="ctD' + (o.exists ? " ex" : "") + '"><i>' + (o.type === "xtream" ? "🔑" : "📄") + "</i><div><b>" + ctE(o.name) + "</b><small>" +
+          (o.type === "xtream" ? "Serveur " + ctE(o.server) + "<br>Utilisateur " + ctE(o.user) + " · mot de passe trouvé · directs en " + (o.fmt === "ts" ? ".ts" : ".m3u8") : "Playlist M3U · " + ctE(o.url)) +
+          (o.exists ? "<br>⚠️ Déjà sur la télé : « " + ctE(o.exists) + " »" : "") + "</small></div></div>"; }).join("") : '<p class="ctNo">Je ne trouve ni lien M3U ni identifiants. Vérifie que le lien est complet (il commence par http).</p>';
+        var fresh = f.filter(function (o) { return !o.exists; }); $("ctNew").style.display = fresh.length ? "" : "none";
+        if (fresh.length && !$("ctName").dataset.t) $("ctName").value = fresh.length > 1 ? "" : fresh[0].name; $("ctName").placeholder = fresh.length > 1 ? fresh.length + " catalogues : noms automatiques" : "Nom du catalogue";
+        $("ctGo").textContent = fresh.length > 1 ? "➕ Créer les " + fresh.length + " catalogues sur la télé" : "➕ Créer sur la télé"; }).catch(function () { $("ctDet").innerHTML = '<p class="ctNo">TV injoignable.</p>'; }); }, 350); };
+    tx.addEventListener("input", function () { $("ctName").dataset.t = ""; det(); });
+    $("ctName").addEventListener("input", function () { this.dataset.t = 1; });
+    $("ctPaste").onclick = function () { try { navigator.clipboard.readText().then(function (t) { tx.value = t; det(); }).catch(function () { tx.focus(); $("ctOk").textContent = "Appuie longuement dans la case puis « Coller »."; }); } catch (e) { tx.focus(); $("ctOk").textContent = "Appuie longuement dans la case puis « Coller »."; } };
+    $("ctClr").onclick = function () { tx.value = ""; $("ctName").value = ""; $("ctName").dataset.t = ""; det(); $("ctOk").textContent = ""; };
+    $("ctUse").onclick = function () { this.classList.toggle("on"); };
+    $("ctGo").onclick = function () { $("ctOk").textContent = "…";
+      ctPost({ text: tx.value, apply: true, name: $("ctName").value.trim(), use: $("ctUse").classList.contains("on") }).then(function (r) { var m = r.made || [];
+        tx.value = ""; $("ctName").value = ""; $("ctName").dataset.t = ""; $("ctDet").innerHTML = ""; $("ctNew").style.display = "none";
+        ctSet(r, m.length ? "✓ Créé sur la télé : " + m.join(", ") + " — les chaînes se chargent." : "Rien de nouveau à créer."); try { buzz(20); } catch (e) {} }).catch(function () { $("ctOk").textContent = "TV injoignable"; }); };
+    B.addEventListener("click", function (e) { var b = e.target.closest("button[data-a]"); if (!b) return; var card = b.closest(".ctC"), id = card.dataset.id, a = b.dataset.a;
+      if (a === "edit") { ctEd = id; ctPaint(); return; } if (a === "cancel") { ctEd = null; ctPaint(); return; }
+      if (a === "eye") { var pw = card.querySelector('[data-f="pass"]'); pw.type = pw.type === "password" ? "text" : "password"; return; }
+      if (a === "save") { var ed = { id: id }; [].forEach.call(card.querySelectorAll("[data-f]"), function (x) { ed[x.dataset.f] = x.value.trim(); }); ctEd = null;
+        ctPost({ edit: ed }).then(function (r) { ctSet(r, "✓ « " + (r.saved || ed.name) + " » modifié sur la télé"); }); return; }
+      if (a === "use") { ctPost({ use: id }).then(function (r) { ctSet(r, "✓ Catalogue actif sur la télé"); }); return; }
+      if (a === "del") { var nm0 = card.querySelector(".h b").textContent; if (!confirm("Supprimer « " + nm0 + " » de la télé ?")) return; ctPost({ del: id }).then(function (r) { ctSet(r, "Catalogue supprimé"); }); return; }
+      if (a === "test") { ctPost({ test: id }).then(function (r) { ctSet(r); clearInterval(ctPoll); var n = 0;
+        ctPoll = setInterval(function () { ctPost({}).then(function (r2) { ctSet(r2); var c = r2.cats.filter(function (x) { return x.id === id; })[0]; if (++n > 12 || !c || !c.test || !c.test.wait) clearInterval(ctPoll); }); }, 1200); }); } });
+  }
   /* ---------- 10.5 : interface de la télé ---------- */
   var TH = null;
   function thPaint() {
@@ -1744,6 +1825,8 @@
   if (tvc) tvc.id = "tvCard"; if (conf) conf.id = "cfCard";
   var adb = $("adbCard"), psk = $("pskCard"); if (adb && psk) { psk.classList.remove("card"); psk.classList.add("accSub"); adb.appendChild(psk); }
   var G = [
+    ["Catalogues", "📚", [
+      ["ctCard", "📚", "Mes catalogues", "Coller un lien, modifier, tester", function () { var n = sec.querySelectorAll("#ctList .ctC").length, a = sec.querySelector("#ctList .ctC.on .h b"); return a ? a.textContent.replace(/^★ /, "") : n ? n + " catalogue(s)" : ""; }, "catalogue playlist m3u xtream lien serveur utilisateur mot de passe abonnement fournisseur iptv"]]],
     ["Apparence de la télé", "🎨", [
       ["thCard", "🎨", "Interface", "Couleurs et modèle d'AND TV", function () { var o = sec.querySelector("#thList .thIt.on b"); return o ? o.textContent : ""; }, "interface couleur thème modèle sport action humour horreur enfant orangé"],
       ["vitCard", "🆕", "Vitrine de l'accueil", "Nouveaux arrivages selon le profil", function () { var o = sec.querySelector("#vitList button.on"); return o ? o.textContent.replace(/^\S+\s/, "") : ""; }, "vitrine nouveautés arrivages genre accueil"],
@@ -1794,6 +1877,7 @@
   $("accQ").oninput = filt; $("accX").onclick = function () { $("accQ").value = ""; [].forEach.call(wrap.querySelectorAll(".acc"), function (x) { x.classList.remove("on"); }); filt(); };
   $("accAll").onclick = function () { [].forEach.call(wrap.querySelectorAll(".acc:not(.hid)"), function (x) { x.classList.add("on"); }); };
   $("accNone").onclick = function () { [].forEach.call(wrap.querySelectorAll(".acc"), function (x) { x.classList.remove("on"); }); try { localStorage.setItem(LS, ""); } catch (e) {} };
+
 })();
 </script>
 </body>
