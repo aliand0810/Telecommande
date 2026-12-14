@@ -1,8 +1,8 @@
 {
- "code": 112,
- "name": "11.0",
+ "code": 113,
+ "name": "11.1",
  "apk": "ANDTV.apk",
  "size": 13445928,
- "notes": "11.0 : import M3U intelligent (directs, films, séries séparés selon la source, épisodes regroupés par saison) · écran Import par catalogue · niveaux de nettoyage · mots à effacer écrits à la main + suggestions",
+ "notes": "11.1 : changement de chaîne — logo de la chaîne + barre de recharge (modèle B) au lieu du cercle",
  "date": "2026-12-14"
 }
