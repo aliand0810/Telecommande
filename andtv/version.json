@@ -1,8 +1,8 @@
 {
- "code": 110,
- "name": "10.8",
+ "code": 111,
+ "name": "10.9",
  "apk": "ANDTV.apk",
- "size": 13437736,
- "notes": "10.8 : catalogues — colle un lien (get.php, M3U, lien de chaîne ou e-mail du fournisseur) : serveur, utilisateur et mot de passe trouvés tout seuls · modifier un catalogue · tester le compte (expiration, connexions) · tout aussi depuis le téléphone",
+ "size": 13441832,
+ "notes": "10.9 : réglage du menu réparé (fonctionne avec toutes les interfaces) · 6 façons : Icônes, Automatique, Toujours ouvert, En haut, Masqué, Au centre · aide du bas discrète (quelques secondes / toujours / jamais), plus rien de caché",
  "date": "2026-12-14"
 }
