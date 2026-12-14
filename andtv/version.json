@@ -1,8 +1,8 @@
 {
- "code": 115,
- "name": "11.3",
+ "code": 116,
+ "name": "11.4",
  "apk": "ANDTV.apk",
  "size": 13466408,
- "notes": "11.3 : dépannage (rafraîchir, actualiser, nettoyer, grand nettoyage, redémarrer) sur la télé et depuis le téléphone · réparation automatique si l'interface reste bloquée · journal des erreurs · correctif Sport (plus de saut vers le menu)",
+ "notes": "11.4 : démarrage sans échec (affichage remis par défaut si l'interface plante), écran jamais vide au changement de page, Réinitialiser l'affichage (télé + téléphone)",
  "date": "2026-12-14"
 }

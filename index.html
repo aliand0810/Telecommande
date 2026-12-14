@@ -532,6 +532,7 @@
         <button data-rp="clean"><i>🧹</i><b>Nettoyer et actualiser</b><small>Vide le cache puis recharge</small></button>
         <button data-rp="deep"><i>🧽</i><b>Grand nettoyage</b><small>+ re-télécharge les catalogues</small></button>
         <button data-rp="restart"><i>♻️</i><b>Redémarrer AND TV</b><small>Ferme tout et relance</small></button>
+        <button data-rp="ui" style="grid-column:1/-1"><i>🧯</i><b>Réinitialiser l'affichage</b><small>Menu, interface, couleurs, vitrine et sport par défaut — catalogues, profils et favoris gardés</small></button>
       </div>
       <p class="thP" style="margin-top:10px">Tes catalogues, profils, favoris et réglages sont gardés.</p>
       <details id="rpLogW"><summary>📋 Journal des erreurs</summary><div id="rpLog"></div><button class="btn alt" id="rpLogX" style="margin-top:8px">Vider le journal</button></details>
@@ -644,7 +645,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 11.3</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 11.4</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1388,7 +1389,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "11.3";
+  var majPoll = null, PAGE_VER = "11.4";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
