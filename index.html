@@ -334,6 +334,13 @@
   #kbBox .kbtn button { padding: 13px 6px; border-radius: 12px; border: 0; font-weight: 700; font-size: 14.5px; background: #2a2a2e; color: #fff; }
   #kbBox .kbtn button.go { background: #fff; color: #000; }
   #kbLive { font-size: 12px; color: #86efac; margin-top: 8px; min-height: 15px; }
+  /* 10.5 : interface de la télé */
+  #thList { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #thList .thIt { margin: 0; padding: 8px; gap: 8px; } #thList .thIt .sw3 { width: 40px; height: 34px; } #thList .thIt b { font-size: 13.5px; } #thList .thIt small { font-size: 11px; display: block; line-height: 1.2; } #thList .thIt .ck { font-size: 15px; }
+  .thP { color: var(--dim); font-size: 13px; margin: 0 0 10px; }
+  .thIt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 14px; border: 0; background: #222226; color: #fff; text-align: left; font: inherit; }
+  .thIt.on { background: #fff; color: #111; } .thIt .sw3 { display: flex; flex: none; width: 58px; height: 40px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+  .thIt .sw3 i { flex: 1; } .thIt b { display: block; font-size: 15px; } .thIt small { font-size: 12px; opacity: .65; } .thIt .ck { margin-left: auto; font-size: 18px; }
+  .thSeg { margin-top: 6px; } .thOk { color: #86efac; font-size: 12.5px; min-height: 16px; margin: 8px 0 0; }
 </style>
 </head>
 <body>
@@ -484,6 +491,14 @@
       <h3>▶ Lecture des vidéos</h3>
       <div id="poBox"></div>
     </div>
+    <div class="card" id="thCard">
+      <h3>🎨 Interface de la télé</h3>
+      <p class="thP" id="thTx">Touche un modèle : la télé change aussitôt.</p>
+      <div id="thList"><p style="color:var(--dim)">Chargement…</p></div>
+      <div class="seg2 thSeg" id="thSeg"><button data-sc="all">Tous les profils</button><button data-sc="me">Seulement ce profil</button></div>
+      <div class="poRow" style="margin-top:12px"><div style="flex:1"><b>🧸 Profils Enfant : interface Enfant automatique</b><small>Sauf si le profil a choisi son interface fétiche</small></div><button class="sw" id="thKid" aria-label="Interface Enfant automatique"></button></div>
+      <p class="thOk" id="thOk"></p>
+    </div>
     <div class="card" id="uiCard">
       <h3>🏠 Accueil d'AND TV</h3>
       <div class="poRow"><div style="flex:1"><b>▶ Afficher « Continuer à regarder »</b><small id="uiTx1"></small></div><button class="sw uiSw" data-uk="hideCont" data-inv="1" aria-label="Continuer à regarder"></button></div>
@@ -551,7 +566,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 9.6</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 10.5</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -781,7 +796,7 @@
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
-    if (sname === "set") { uiBind(); sigBind(); uiLoad(); $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
+    if (sname === "set") { thLoad(); uiBind(); sigBind(); uiLoad(); $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
     if (sname === "perm") pmLoad(); if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
@@ -1295,7 +1310,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "9.6";
+  var majPoll = null, PAGE_VER = "10.5";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1658,6 +1673,31 @@
     }
     setInterval(kpoll, 1000); kpoll();
   })();
+
+  /* ---------- 10.5 : interface de la télé ---------- */
+  var TH = null;
+  function thPaint() {
+    var L = $("thList"); if (!L || !TH) return;
+    if (TH.err) { L.innerHTML = '<p style="color:var(--dim)">' + TH.err + "</p>"; return; }
+    L.innerHTML = TH.list.map(function (t) { var on = t.id === TH.chosen;
+      return '<button class="thIt' + (on ? " on" : "") + '" data-th="' + t.id + '"><span class="sw3">' + t.sw.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</span><span><b>" + t.n + "</b><small>" + (t.id === "auto" && on ? "En ce moment : " + TH.curName : t.s) + '</small></span><span class="ck">' + (on ? "✓" : "") + "</span></button>"; }).join("");
+    [].forEach.call(document.querySelectorAll("#thSeg button"), function (b) { b.classList.toggle("on", b.dataset.sc === TH.scope); if (b.dataset.sc === "me") b.textContent = "Seulement " + (TH.me || "ce profil"); });
+    var k = $("thKid"); if (k) k.classList.toggle("on", !!TH.kidAuto);
+    $("thTx").textContent = "Profil actif sur la télé : " + (TH.me || "—") + " · touche un modèle, la télé change aussitôt.";
+  }
+  function thSend(o) {
+    $("thOk").textContent = "…";
+    return fetch("/api/theme", { method: "POST", body: JSON.stringify(o) }).then(function (r) { return r.json(); })
+      .then(function (r) { TH = r; thPaint(); $("thOk").textContent = r.err ? r.err : "✓ Appliqué sur la télé : " + r.curName; try { buzz(15); } catch (e) {} })
+      .catch(function () { $("thOk").textContent = "TV injoignable"; });
+  }
+  function thLoad() {
+    getJ("/api/theme").then(function (r) { TH = r; thPaint(); }).catch(function () { TH = { err: "TV injoignable" }; thPaint(); });
+    var L = $("thList"); if (L && !L.dataset.b) { L.dataset.b = 1;
+      L.addEventListener("click", function (e) { var b = e.target.closest(".thIt"); if (b) thSend({ set: b.dataset.th, scope: TH && TH.scope }); });
+      [].forEach.call(document.querySelectorAll("#thSeg button"), function (b) { b.onclick = function () { thSend({ scope: b.dataset.sc }); }; });
+      $("thKid").onclick = function () { thSend({ kidAuto: !(TH && TH.kidAuto) }); }; }
+  }
 })();
 </script>
 </body>
