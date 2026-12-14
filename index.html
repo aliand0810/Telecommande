@@ -342,6 +342,26 @@
   .thIt.on { background: #fff; color: #111; } .thIt .sw3 { display: flex; flex: none; width: 58px; height: 40px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
   .thIt .sw3 i { flex: 1; } .thIt b { display: block; font-size: 15px; } .thIt small { font-size: 12px; opacity: .65; } .thIt .ck { margin-left: auto; font-size: 18px; }
   .thSeg { margin-top: 6px; } .thOk { color: #86efac; font-size: 12.5px; min-height: 16px; margin: 8px 0 0; }
+  /* 10.7 : réglages en familles dépliables */
+  .accTop { padding: 4px 0 10px; }
+  .accSearch { display: flex; align-items: center; gap: 8px; background: #1c1c20; border-radius: 14px; padding: 0 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .accSearch input { flex: 1; min-width: 0; background: none; border: 0; color: #fff; font: inherit; font-size: 15px; padding: 13px 0; outline: none; -webkit-appearance: none; }
+  .accSearch button { border: 0; background: none; color: rgba(255,255,255,.5); font-size: 15px; display: none; } .accTop.q .accSearch button { display: block; }
+  .accTools { display: flex; justify-content: flex-end; gap: 14px; margin-top: 8px; } .accTools button { border: 0; background: none; color: rgba(255,255,255,.55); font: inherit; font-size: 12.5px; padding: 2px 0; }
+  .accGrp { margin-bottom: 18px; } .accGrp.hid { display: none; }
+  .accGT { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0 4px 8px; } .accGT i { font-style: normal; font-size: 14px; }
+  .acc { background: #17171a; border-radius: 16px; margin-bottom: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); } .acc.hid { display: none; }
+  .accH { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; color: #fff; font: inherit; text-align: left; padding: 13px 14px; }
+  .accI { flex: none; width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 19px; background: #26262b; }
+  .accTx { flex: 1; min-width: 0; } .accTx b { display: block; font-size: 15.5px; } .accTx small { display: block; font-size: 12px; color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .accV { flex: none; max-width: 34%; font-size: 12.5px; color: #86efac; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .accC { flex: none; font-size: 22px; color: rgba(255,255,255,.4); transition: transform .2s; } .acc.on .accC { transform: rotate(90deg); }
+  .acc.on { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); } .acc.on .accI { background: var(--key2, #e50914); }
+  .accB { display: none; padding: 0 12px 12px; } .acc.on .accB { display: block; }
+  .accB > .accCard { margin: 0; background: none; box-shadow: none; padding: 4px 2px 0; border: 0; } .accHide { display: none !important; }
+  .accSub { margin-top: 12px; padding: 12px; border-radius: 12px; background: #202024; } .accSub summary { cursor: pointer; }
+  .accNo { text-align: center; color: rgba(255,255,255,.5); padding: 20px 0; } .accVer { text-align: center; font-size: 11px; opacity: .5; margin: 6px 0 20px; }
+  #cfCard p[style*="font-size:11px"] { display: none; }
 </style>
 </head>
 <body>
@@ -570,7 +590,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 10.6</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 10.7</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1314,7 +1334,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "10.6";
+  var majPoll = null, PAGE_VER = "10.7";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1705,6 +1725,75 @@
       $("thKid").onclick = function () { thSend({ kidAuto: !(TH && TH.kidAuto) }); };
       $("vitList").addEventListener("click", function (e) { var b = e.target.closest("button[data-vit]"); if (b) thSend({ vit: b.dataset.vit }); }); }
   }
+})();
+</script>
+<script>
+/* 10.7 : Réglages de la télécommande rangés en familles, sections dépliables + recherche */
+(function () {
+  var sec = document.getElementById("t-set"); if (!sec || sec.dataset.acc) return; sec.dataset.acc = 1;
+  var $ = function (id) { return document.getElementById(id); };
+  var txt = function (id) { var e = $(id); return e ? (e.textContent || "").replace(/\s+/g, " ").trim() : ""; };
+  var swOn = function (sel) { return [].filter.call(sec.querySelectorAll(sel), function (b) { return b.classList.contains("on"); }).length; };
+  // on découpe la carte Interface : la partie « Vitrine » devient sa propre section
+  var th = $("thCard"), vit = document.createElement("div"); vit.className = "card"; vit.id = "vitCard";
+  if (th) { var h = [].filter.call(th.querySelectorAll("h3"), function (x) { return /Vitrine/.test(x.textContent); })[0];
+    if (h) { var n = h; var mv = []; while (n && n.id !== "thOk") { mv.push(n); n = n.nextElementSibling; } mv.forEach(function (x) { vit.appendChild(x); }); h.style.marginTop = "0"; th.parentNode.insertBefore(vit, th.nextSibling);
+      var vo = document.createElement("p"); vo.className = "thOk"; vo.id = "vitOk"; vit.appendChild(vo); var to = $("thOk");
+      if (to) new MutationObserver(function () { vo.textContent = to.textContent; }).observe(to, { childList: true, characterData: true, subtree: true }); } }
+  var tvc = sec.querySelector(".card:not([id])"), conf = [].filter.call(sec.querySelectorAll(".card:not([id])"), function (c) { return /Confort/.test(c.textContent); })[0];
+  if (tvc) tvc.id = "tvCard"; if (conf) conf.id = "cfCard";
+  var adb = $("adbCard"), psk = $("pskCard"); if (adb && psk) { psk.classList.remove("card"); psk.classList.add("accSub"); adb.appendChild(psk); }
+  var G = [
+    ["Apparence de la télé", "🎨", [
+      ["thCard", "🎨", "Interface", "Couleurs et modèle d'AND TV", function () { var o = sec.querySelector("#thList .thIt.on b"); return o ? o.textContent : ""; }, "interface couleur thème modèle sport action humour horreur enfant orangé"],
+      ["vitCard", "🆕", "Vitrine de l'accueil", "Nouveaux arrivages selon le profil", function () { var o = sec.querySelector("#vitList button.on"); return o ? o.textContent.replace(/^\S+\s/, "") : ""; }, "vitrine nouveautés arrivages genre accueil"],
+      ["uiCard", "🏠", "Accueil", "Continuer à regarder, démarrage, aperçus", function () { var n = sec.querySelectorAll("#uiCard .uiSw").length; return swOn("#uiCard .uiSw") + " / " + n + " activées"; }, "accueil continuer regarder dernière chaîne aperçu ok fiche"]]],
+    ["Lecture", "▶", [
+      ["poCard", "▶", "Lecture des vidéos", "Moteur, qualité, reprise", function () { return ""; }, "lecture vidéo moteur buffer reprise qualité"],
+      ["sigCard", "🏷️", "Signalétique", "Âge et pictogrammes à l'écran", function () { var b = sec.querySelector("#sigCard .sigSw"); return b && b.classList.contains("on") ? "Affichée" : "Masquée"; }, "signalétique âge pictogramme csa avertissement"],
+      ["snCard", "🛡", "Contenu sensible", "Contrôle parental et analyse", function () { return ""; }, "sensible parental contrôle pin enfant"]]],
+    ["Télé & connexion", "📺", [
+      ["tvCard", "📺", "TV connectée", "Modèle, adresse, état", function () { var e = $("sInfo"), t = e ? (e.innerText || e.textContent || "") : ""; return t.split(/\n|Adresse/)[0].replace(/^Modèle\s*:\s*/, "").trim().slice(0, 30); }, "tv connectée adresse ip modèle sony"],
+      ["adbCard", "🔓", "Contrôle de toute la TV", "YouTube, Netflix, accueil Sony", function () { return txt("adbTx"); }, "contrôle autoriser adb youtube netflix sony clé ip"]]],
+    ["Entretien", "🛠", [
+      ["majCard", "🔄", "Mise à jour d'AND TV", "Version et mode de mise à jour", function () { return txt("majTx"); }, "mise à jour version apk automatique manuel"],
+      ["jCard", "🔍", "Diagnostic de lecture", "Comprendre un problème de lecture", function () { return ""; }, "diagnostic erreur bug lecture plantage"]]],
+    ["Ce téléphone", "📳", [
+      ["cfCard", "📳", "Confort", "Vibration et son des touches", function () { return txt("vibT").replace(/^Vibration : /, "Vibration "); }, "vibration son clic confort écran accueil"]]]
+  ];
+  var LS = "accOpen", open = (function () { try { return localStorage.getItem(LS) || ""; } catch (e) { return ""; } })();
+  var top = document.createElement("div"); top.className = "accTop";
+  top.innerHTML = '<div class="accSearch"><span>🔍</span><input id="accQ" type="text" enterkeyhint="search" placeholder="Chercher un réglage (ex. vibration, interface, âge…)" autocomplete="off"><button id="accX" aria-label="Effacer">✕</button></div>' +
+    '<div class="accTools"><button id="accAll">Tout déplier</button><button id="accNone">Tout replier</button></div>';
+  var wrap = document.createElement("div"); wrap.className = "accWrap";
+  G.forEach(function (g) {
+    var gr = document.createElement("div"); gr.className = "accGrp"; gr.innerHTML = '<div class="accGT"><i>' + g[1] + "</i>" + g[0] + "</div>";
+    g[2].forEach(function (s) {
+      var c = $(s[0]); if (!c) return;
+      var it = document.createElement("div"); it.className = "acc"; it.dataset.id = s[0]; it.dataset.k = (s[2] + " " + s[3] + " " + s[5]).toLowerCase();
+      it.innerHTML = '<button class="accH"><span class="accI">' + s[1] + '</span><span class="accTx"><b>' + s[2] + "</b><small>" + s[3] + '</small></span><span class="accV"></span><span class="accC">›</span></button><div class="accB"></div>';
+      c.classList.add("accCard"); var h3 = c.querySelector(":scope > h3"); if (h3) h3.classList.add("accHide");
+      it.querySelector(".accB").appendChild(c); it._sum = s[4];
+      it.querySelector(".accH").onclick = function () { var was = it.classList.contains("on"); [].forEach.call(wrap.querySelectorAll(".acc.on"), function (x) { if (!$("accQ").value) x.classList.remove("on"); });
+        it.classList.toggle("on", !was); try { localStorage.setItem(LS, was ? "" : s[0]); } catch (e) {} try { navigator.vibrate && navigator.vibrate(8); } catch (e) {}
+        if (!was) setTimeout(function () { it.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); };
+      if (open === s[0]) it.classList.add("on");
+      gr.appendChild(it);
+    });
+    wrap.appendChild(gr);
+  });
+  sec.insertBefore(wrap, sec.firstChild); sec.insertBefore(top, wrap);
+  var ver = document.createElement("p"); ver.className = "accVer"; ver.textContent = txt("cfCard").match(/version [\d.]+/) ? "Télécommande AND TV · " + txt("cfCard").match(/version [\d.]+/)[0] : ""; sec.appendChild(ver);
+  function sums() { [].forEach.call(wrap.querySelectorAll(".acc"), function (it) { var v = ""; try { v = it._sum() || ""; } catch (e) {} var e = it.querySelector(".accV"); if (e.textContent !== v) e.textContent = v; }); }
+  var mt = 0; new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(sums, 150); }).observe(sec, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"], characterData: true });
+  sums();
+  function filt() { var q = $("accQ").value.trim().toLowerCase(), any = false;
+    [].forEach.call(wrap.querySelectorAll(".acc"), function (it) { var hit = !q || it.dataset.k.indexOf(q) >= 0 || it.querySelector(".accB").textContent.toLowerCase().indexOf(q) >= 0; it.classList.toggle("hid", !hit); if (q) it.classList.toggle("on", hit); if (hit) any = true; });
+    [].forEach.call(wrap.querySelectorAll(".accGrp"), function (g) { g.classList.toggle("hid", !g.querySelector(".acc:not(.hid)")); });
+    top.classList.toggle("q", !!q); var no = $("accNo"); if (!any && !no) { wrap.insertAdjacentHTML("beforeend", '<p class="accNo" id="accNo">Aucun réglage ne correspond.</p>'); } else if (any && no) no.remove(); }
+  $("accQ").oninput = filt; $("accX").onclick = function () { $("accQ").value = ""; [].forEach.call(wrap.querySelectorAll(".acc"), function (x) { x.classList.remove("on"); }); filt(); };
+  $("accAll").onclick = function () { [].forEach.call(wrap.querySelectorAll(".acc:not(.hid)"), function (x) { x.classList.add("on"); }); };
+  $("accNone").onclick = function () { [].forEach.call(wrap.querySelectorAll(".acc"), function (x) { x.classList.remove("on"); }); try { localStorage.setItem(LS, ""); } catch (e) {} };
 })();
 </script>
 </body>
