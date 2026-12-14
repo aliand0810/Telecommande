@@ -336,6 +336,9 @@
   #kbLive { font-size: 12px; color: #86efac; margin-top: 8px; min-height: 15px; }
   /* 10.5 : interface de la télé */
   #thList { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #thList .thIt { margin: 0; padding: 8px; gap: 8px; } #thList .thIt .sw3 { width: 40px; height: 34px; } #thList .thIt b { font-size: 13.5px; } #thList .thIt small { font-size: 11px; display: block; line-height: 1.2; } #thList .thIt .ck { font-size: 15px; }
+  .rpG { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .rpG button { border: 0; border-radius: 14px; background: #222226; color: #fff; padding: 12px; text-align: left; font: inherit; display: grid; gap: 2px; }
+  .rpG button:active { background: #fff; color: #111; } .rpG i { font-style: normal; font-size: 22px; } .rpG b { font-size: 14px; } .rpG small { font-size: 11.5px; opacity: .6; }
+  #rpLogW summary { cursor: pointer; font-size: 13.5px; margin-top: 8px; } #rpLog { font-size: 12px; white-space: pre-wrap; color: rgba(255,255,255,.75); margin-top: 8px; max-height: 260px; overflow: auto; }
   .vitL { display: flex; flex-wrap: wrap; gap: 6px; } .vitL button { border: 0; border-radius: 99px; padding: 8px 12px; background: #222226; color: #fff; font: inherit; font-size: 13px; } .vitL button.on { background: #fff; color: #111; font-weight: 700; }
   .thP { color: var(--dim); font-size: 13px; margin: 0 0 10px; }
   .thIt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 14px; border: 0; background: #222226; color: #fff; text-align: left; font: inherit; }
@@ -521,6 +524,19 @@
       <h3>📺 TV connectée</h3>
       <p id="sInfo">—</p>
     </div>
+    <div class="card" id="rpCard">
+      <h3>🩺 Dépannage de la télé</h3>
+      <p class="thP" id="rpSt">Si AND TV bug ou se fige sur la télé : ça marche même quand l'écran de la télé ne répond plus.</p>
+      <div class="rpG">
+        <button data-rp="reload"><i>🔄</i><b>Actualiser l'écran</b><small>Recharge l'interface</small></button>
+        <button data-rp="clean"><i>🧹</i><b>Nettoyer et actualiser</b><small>Vide le cache puis recharge</small></button>
+        <button data-rp="deep"><i>🧽</i><b>Grand nettoyage</b><small>+ re-télécharge les catalogues</small></button>
+        <button data-rp="restart"><i>♻️</i><b>Redémarrer AND TV</b><small>Ferme tout et relance</small></button>
+      </div>
+      <p class="thP" style="margin-top:10px">Tes catalogues, profils, favoris et réglages sont gardés.</p>
+      <details id="rpLogW"><summary>📋 Journal des erreurs</summary><div id="rpLog"></div><button class="btn alt" id="rpLogX" style="margin-top:8px">Vider le journal</button></details>
+      <p class="thOk" id="rpOk"></p>
+    </div>
     <div class="card" id="spCard">
       <h3>⚽ Sport</h3>
       <p class="thP">Tes sports, compétitions et équipes pour la rubrique Sport de la télé.</p>
@@ -628,7 +644,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 11.2</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 11.3</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -858,7 +874,7 @@
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
-    if (sname === "set") { spoLoad(); ctLoad(); thLoad(); uiBind(); sigBind(); uiLoad(); $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
+    if (sname === "set") { rpLoad(); spoLoad(); ctLoad(); thLoad(); uiBind(); sigBind(); uiLoad(); $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
     if (sname === "perm") pmLoad(); if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
@@ -1372,7 +1388,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "11.2";
+  var majPoll = null, PAGE_VER = "11.3";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1736,6 +1752,22 @@
     setInterval(kpoll, 1000); kpoll();
   })();
 
+  /* ---------- 11.3 : dépannage de la télé ---------- */
+  function rpPost(o) { return fetch("/api/repair", { method: "POST", body: JSON.stringify(o || {}) }).then(function (r) { return r.json(); }); }
+  function rpLoad() {
+    rpPost({}).then(function (r) { var ui = r.ui === "ok" ? "✅ Interface de la télé : OK" : r.ui === "en panne" ? "⚠️ Interface de la télé en panne : touche « Nettoyer et actualiser »" : "⚠️ Interface figée ou fermée : touche « Redémarrer AND TV »";
+      $("rpSt").textContent = ui + (r.cache != null ? " · cache " + (r.cache > 1048576 ? (r.cache / 1048576).toFixed(1) + " Mo" : Math.round(r.cache / 1024) + " Ko") : "");
+      var E = (r.js && r.js.errs) || [], L = E.map(function (e) { return new Date(e.t).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " · " + e.m; }).join("\n");
+      $("rpLog").textContent = (L || r.crash) ? (L + (r.crash ? (L ? "\n\n" : "") + r.crash : "")) : "Aucune erreur enregistrée 👍";
+      document.querySelector("#rpLogW summary").textContent = "📋 Journal des erreurs (" + (E.length + ((r.crash || "").match(/\d\d\/\d\d \d\d:\d\d:\d\d — /g) || []).length) + ")"; })
+      .catch(function () { $("rpSt").textContent = "⚠️ TV injoignable : vérifie qu'elle est allumée et sur le même Wi-Fi."; });
+    var c = $("rpCard"); if (!c || c.dataset.b) return; c.dataset.b = 1;
+    c.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-rp]"); if (!b) return; var m = b.dataset.rp;
+      if (m === "deep" && !confirm("Grand nettoyage : tes catalogues seront re-téléchargés (plus long). Continuer ?")) return;
+      $("rpOk").textContent = "…"; rpPost({ mode: m }).then(function (r) { $("rpOk").textContent = "✓ " + (r.ok || "Fait"); try { buzz(20); } catch (e) {} setTimeout(rpLoad, m === "restart" ? 6000 : 4000); })
+        .catch(function () { $("rpOk").textContent = "TV injoignable"; }); });
+    $("rpLogX").onclick = function () { rpPost({ clearLog: true }).then(function () { $("rpLog").textContent = "Journal vidé"; setTimeout(rpLoad, 800); }); };
+  }
   /* ---------- 11.2 : sport ---------- */
   var SPO = null;
   function spoPost(o) { return fetch("/api/sport", { method: "POST", body: JSON.stringify(o || {}) }).then(function (r) { return r.json(); }); }
@@ -1870,6 +1902,7 @@
       ["tvCard", "📺", "TV connectée", "Modèle, adresse, état", function () { var e = $("sInfo"), t = e ? (e.innerText || e.textContent || "") : ""; return t.split(/\n|Adresse/)[0].replace(/^Modèle\s*:\s*/, "").trim().slice(0, 30); }, "tv connectée adresse ip modèle sony"],
       ["adbCard", "🔓", "Contrôle de toute la TV", "YouTube, Netflix, accueil Sony", function () { return txt("adbTx"); }, "contrôle autoriser adb youtube netflix sony clé ip"]]],
     ["Entretien", "🛠", [
+      ["rpCard", "🩺", "Dépannage de la télé", "Actualiser, nettoyer, redémarrer", function () { var t = txt("rpSt"); return /OK/.test(t) ? "OK" : /panne|figée/.test(t) ? "À réparer" : ""; }, "dépannage bug figé lent actualiser rafraîchir nettoyer cache redémarrer erreur plantage"],
       ["majCard", "🔄", "Mise à jour d'AND TV", "Version et mode de mise à jour", function () { return txt("majTx"); }, "mise à jour version apk automatique manuel"],
       ["jCard", "🔍", "Diagnostic de lecture", "Comprendre un problème de lecture", function () { return ""; }, "diagnostic erreur bug lecture plantage"]]],
     ["Ce téléphone", "📳", [
