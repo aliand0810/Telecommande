@@ -1,8 +1,8 @@
 {
- "code": 131,
- "name": "12.9",
+ "code": 132,
+ "name": "13.0",
  "apk": "ANDTV.apk",
- "size": 13572974,
- "notes": "12.9 : mur d'affiches avec pochettes seules (infos sur le côté), panneau de détails sombre et lisible, textes et menus plus lisibles partout",
+ "size": 13577070,
+ "notes": "13.0 : touche i pendant la lecture = fiche du programme/film/série + tableau technique en direct (définition, débit réseau réel avec courbe, réserve, images perdues, temps de démarrage, son, moteur, écran, source)",
  "date": "2026-12-15"
 }
