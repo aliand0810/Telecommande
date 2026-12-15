@@ -1,10 +1,10 @@
 {
  "pkg": "fr.szd.tvami",
  "label": "SZD TV ami",
- "code": 9098,
- "name": "9.7-ami",
+ "code": 9099,
+ "name": "9.7-ami.2",
  "apk": "SZD-TV-ami.apk",
  "size": 11591225,
- "notes": "Version ami de SZD TV+ (Armel), sans serveur, à côté d AND TV : identifiant fr.szd.tvami, télécommande sur le port 8898",
+ "notes": "SZD TV ami se met maintenant à jour tout seul depuis GitHub (et via AND TV › Autres applis)",
  "date": "2026-12-15"
 }

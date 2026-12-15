@@ -544,6 +544,7 @@
       <div class="poRow"><div style="flex:1"><b>SZD TV ami</b><br><small id="apSt" style="color:var(--dim)">…</small></div></div>
       <div class="rpG" style="margin-top:10px"><button data-ap="install"><i>📥</i><b id="apIb">Installer sur la télé</b><small>La télé peut demander de confirmer</small></button>
         <button data-ap="open"><i>▶️</i><b>Ouvrir sur la télé</b><small>Retour : touche Accueil puis AND TV</small></button></div>
+      <div class="poRow" style="margin-top:10px"><div style="flex:1"><b>Mises à jour automatiques</b><br><small style="color:var(--dim)">Vérifiées toutes les 6 h sur ton GitHub, installées en silence</small></div><button class="sw" id="apAu" aria-label="Mises à jour automatiques"></button></div>
       <p class="thP" style="margin-top:10px">Sa propre télécommande : <a id="apRc" href="#">adresse de la télé, port 8898</a></p>
       <p class="thOk" id="apOk"></p>
     </div>
@@ -654,7 +655,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 12.2</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 12.3</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1398,7 +1399,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "12.2";
+  var majPoll = null, PAGE_VER = "12.3";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1783,12 +1784,14 @@
   function apPost(a) { return fetch("/api/app?d=szd" + (a ? "&a=" + a : ""), { method: "POST", cache: "no-store" }).then(function (r) { return r.json(); }); }
   function apPaint(r) { var v = r.latest || {}, st = r.state;
     $("apSt").textContent = st === "download" ? "Téléchargement " + (r.progress || 0) + " %" : st === "install" || st === "confirm" || st === "error" || st === "done" ? r.msg : r.installed ? "✓ Installée sur la télé (" + (r.name || "") + ")" + (v.code > r.code ? " · nouvelle version " + v.name : "") : v.name ? "Pas encore installée · version " + v.name : "Fiche introuvable sur GitHub";
+    $("apAu").classList.toggle("on", r.auto !== false);
     $("apIb").textContent = r.installed ? (v.code > r.code ? "Mettre à jour" : "Réinstaller") : "Installer sur la télé";
     clearTimeout(apT); if (st === "download" || st === "install" || st === "confirm") apT = setTimeout(function () { apPost().then(apPaint).catch(function () {}); }, 1500); }
   function apLoad() {
     apPost().then(apPaint).catch(function () { $("apSt").textContent = "TV injoignable"; });
     var rc = $("apRc"); if (rc) rc.href = location.protocol === "http:" && location.hostname ? "http://" + location.hostname + ":8898/" : "#";
     var c = $("apCard"); if (!c || c.dataset.b) return; c.dataset.b = 1;
+    $("apAu").onclick = function () { var on = !$("apAu").classList.contains("on"); try { buzz(12); } catch (e) {} apPost("auto&v=" + (on ? 1 : 0)).then(apPaint).catch(function () {}); };
     c.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-ap]"); if (!b) return; var a = b.dataset.ap; try { buzz(15); } catch (e) {}
       $("apOk").textContent = a === "install" ? "📥 La télé télécharge SZD TV ami… regarde l'écran de la télé" : "▶️ Ouverture…";
       apPost(a).then(function (r) { if (a === "open") $("apOk").textContent = r.ok ? "✓ Ouvert sur la télé" : "Pas encore installée"; else apPaint(r); }).catch(function () { $("apOk").textContent = "TV injoignable"; }); });
