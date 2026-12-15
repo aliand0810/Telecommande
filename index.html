@@ -535,6 +535,9 @@
         <button data-rp="ui" style="grid-column:1/-1"><i>🧯</i><b>Réinitialiser l'affichage</b><small>Menu, interface, couleurs, vitrine et sport par défaut — catalogues, profils et favoris gardés</small></button>
       </div>
       <p class="thP" style="margin-top:10px">Tes catalogues, profils, favoris et réglages sont gardés.</p>
+      <button class="btn" id="dgGo" style="margin-top:10px">📋 Copier le diagnostic complet</button>
+      <p class="thP" style="font-size:12px">Version, écran (4K…), réglages, erreurs, lectures et plantages : colle-le ensuite dans ton message à Claude.</p>
+      <pre id="dgTx" style="display:none;white-space:pre-wrap;font-size:11px;max-height:220px;overflow:auto;background:rgba(255,255,255,.06);padding:10px;border-radius:10px;user-select:text;-webkit-user-select:text"></pre>
       <details id="rpLogW"><summary>📋 Journal des erreurs</summary><div id="rpLog"></div><button class="btn alt" id="rpLogX" style="margin-top:8px">Vider le journal</button></details>
       <p class="thOk" id="rpOk"></p>
     </div>
@@ -666,7 +669,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 12.8</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 13.3</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1410,7 +1413,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "12.8";
+  var majPoll = null, PAGE_VER = "13.3";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -1790,6 +1793,22 @@
         .catch(function () { $("rpOk").textContent = "TV injoignable"; }); });
     $("rpLogX").onclick = function () { rpPost({ clearLog: true }).then(function () { $("rpLog").textContent = "Journal vidé"; setTimeout(rpLoad, 800); }); };
   }
+  /* ---------- 13.3 : diagnostic complet à copier ---------- */
+  function dgText(dg, jr) { var L = ["DIAGNOSTIC AND TV — " + new Date().toLocaleString("fr-FR"), "Appli : " + (dg.app || "?") + " · télécommande " + PAGE_VER, "TV : " + (dg.tv || "?") + " · Android " + (dg.android || "?"), "Écran : " + (dg.ecran || "?"), "Mémoire : " + (dg.memoire || "?")];
+    var it = dg.interface || {}; if (typeof it === "object") Object.keys(it).forEach(function (k) { L.push(k + " : " + (typeof it[k] === "string" ? it[k] : JSON.stringify(it[k]))); });
+    L.push("Réglages lecteur : " + JSON.stringify(dg.reglages || {}));
+    var lec = (jr && jr.lectures) || []; if (lec.length) { L.push("", "DERNIÈRES LECTURES"); lec.slice(0, 12).forEach(function (x) { L.push("[" + x.t + "] " + x.n + " (" + x.k + ", " + (x.eng || "") + ") → " + x.res + "\n" + String(x.log || "").trim().slice(0, 600)); }); }
+    if (dg.plantages) L.push("", "PLANTAGES", dg.plantages);
+    return L.join("\n"); }
+  function dgCopy(t) { var done = function () { $("rpOk").textContent = "✓ Diagnostic copié : colle-le dans ton message à Claude"; };
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(done, function () { dgFallback(t, done); });
+    dgFallback(t, done); }
+  function dgFallback(t, done) { var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.focus(); ta.select(); try { ta.setSelectionRange(0, t.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+    if (ok) done(); else $("rpOk").textContent = "Copie automatique impossible : fais un appui long sur le texte ci-dessous → Tout sélectionner → Copier"; }
+  document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("#dgGo"); if (!b) return; try { buzz(15); } catch (e) {} $("rpOk").textContent = "Récupération du diagnostic…";
+    Promise.all([fetch("/api/diag", { cache: "no-store" }).then(function (r) { return r.json(); }), fetch("/api/journal", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (r) {
+      var t = dgText(r[0], r[1]), p = $("dgTx"); p.textContent = t; p.style.display = "block"; dgCopy(t); }).catch(function () { $("rpOk").textContent = "La TV ne répond pas : vérifie qu'AND TV est à jour (13.3) et ouvert."; }); });
   /* ---------- 12.7 : profils protégés par code ---------- */
   function plPost(o) { return fetch("/api/proflock", { method: "POST", body: o ? JSON.stringify(o) : "", cache: "no-store" }).then(function (r) { return r.json(); }); }
   function plPaint(r) { if (!r || r.err) { if (r && r.profiles === undefined) $("plList").innerHTML = '<p class="thP">' + ((r && r.err) || "TV injoignable") + "</p>"; return; }
