@@ -1,8 +1,8 @@
 {
- "code": 129,
- "name": "12.7",
+ "code": 130,
+ "name": "12.8",
  "apk": "ANDTV.apk",
  "size": 13572974,
- "notes": "12.7 : profils protégés par code — choisis sur la télécommande (Réglages › Profils protégés par code) ou sur la télé (Réglages › Profils)",
+ "notes": "12.8 : avertissement et signalétique activables par classification (Tout public, -10, -12, -16, -18, non classé), avertissement plein écran et annonce audio désactivables",
  "date": "2026-12-15"
 }

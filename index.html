@@ -615,6 +615,10 @@
         <p class="snL">Taille</p><div class="seg2 sigSeg" data-uk="sigSize"><button data-v="n">Normale</button><button data-v="s">Discrète</button></div>
         <p class="snL">Contenu</p><div class="seg2 sigSeg" data-uk="sigContent"><button data-v="all">Âge + pictogrammes</button><button data-v="age">Âge seul</button></div>
         <p class="snL">Sur</p><div class="sigChk"><button data-uk="sigFilm">🎬 Films</button><button data-uk="sigSerie">📺 Séries</button><button data-uk="sigLive">📡 Directs</button></div>
+        <p class="snL">Selon la classification <small>(décoche pour ne rien afficher : ni avertissement, ni pictogramme)</small></p>
+        <div class="sigChk"><button data-uk="ageTp">Tout public</button><button data-uk="age10">-10</button><button data-uk="age12">-12</button><button data-uk="age16">-16</button><button data-uk="age18">-18</button><button data-uk="ageNc">Non classé</button></div>
+        <p class="snL">Avant un film ou un épisode</p>
+        <div class="sigChk"><button data-uk="sigFull">🖥 Avertissement plein écran</button><button data-uk="sigVoice">🔊 Annonce audio</button></div>
         <p style="font-size:12px;margin-top:10px">L'âge vient de la classification officielle (CNC, signalétique CSA/Arcom du guide TV) ; les pictogrammes de l'analyse du contenu. Chaque changement s'applique tout de suite sur la TV, même pendant une vidéo.</p>
       </div>
     </div>
@@ -662,7 +666,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 12.7</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 12.8</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1406,7 +1410,7 @@
   pollNow();
 
   /* ---------- Mise à jour d'AND TV ---------- */
-  var majPoll = null, PAGE_VER = "12.7";
+  var majPoll = null, PAGE_VER = "12.8";
   function majPaint(st) {
     if (!$("majSt")) return;
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
