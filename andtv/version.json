@@ -1,8 +1,8 @@
 {
- "code": 120,
- "name": "11.8",
+ "code": 121,
+ "name": "11.9",
  "apk": "ANDTV.apk",
- "size": 13482792,
- "notes": "11.8 : repris de SZD TV+ — badges de qualité, Zapping, Français uniquement, numéros TNT, Directs en Liste/Tuiles/Favoris, fond aux couleurs de l'affiche, optimisations",
+ "size": 13490984,
+ "notes": "11.9 : profil Jeunesse (Quel âge as-tu ? 3-6 / 7-10 / 11+ / Tous ensemble), pavé du code parent à l'écran, tri automatique des chaînes en panne (la télé teste seule, rien n'est supprimé)",
  "date": "2026-12-15"
 }
