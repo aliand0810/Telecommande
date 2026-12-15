@@ -1,8 +1,8 @@
 {
- "code": 130,
- "name": "12.8",
+ "code": 131,
+ "name": "12.9",
  "apk": "ANDTV.apk",
  "size": 13572974,
- "notes": "12.8 : avertissement et signalétique activables par classification (Tout public, -10, -12, -16, -18, non classé), avertissement plein écran et annonce audio désactivables",
+ "notes": "12.9 : mur d'affiches avec pochettes seules (infos sur le côté), panneau de détails sombre et lisible, textes et menus plus lisibles partout",
  "date": "2026-12-15"
 }
