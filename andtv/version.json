@@ -1,8 +1,8 @@
 {
- "code": 132,
- "name": "13.0",
+ "code": 133,
+ "name": "13.1",
  "apk": "ANDTV.apk",
  "size": 13577070,
- "notes": "13.0 : touche i pendant la lecture = fiche du programme/film/série + tableau technique en direct (définition, débit réseau réel avec courbe, réserve, images perdues, temps de démarrage, son, moteur, écran, source)",
+ "notes": "13.1 : P+ = chaîne suivante (1 → 2), P− = précédente ; débit renforcé contre les coupures (grande réserve, haute qualité dès le départ, mode Qualité maximale) ; meilleure version de chaque chaîne + autres versions en secours",
  "date": "2026-12-15"
 }
