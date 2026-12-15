@@ -1,8 +1,8 @@
 {
- "code": 122,
- "name": "12.0",
+ "code": 123,
+ "name": "12.1",
  "apk": "ANDTV.apk",
  "size": 13548398,
- "notes": "12.0 : style façon Apple TV (option), onglets Accueil/Directs/Films/Séries/Sport en haut, météo dans la barre du haut (Open-Meteo, ville au choix)",
+ "notes": "12.1 : l'accueil montre aussi les combats UFC, le tennis et la NBA de tes sportifs suivis (pas seulement le foot)",
  "date": "2026-12-15"
 }
