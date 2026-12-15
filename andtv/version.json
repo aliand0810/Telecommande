@@ -1,8 +1,8 @@
 {
- "code": 119,
- "name": "11.7",
+ "code": 120,
+ "name": "11.8",
  "apk": "ANDTV.apk",
- "size": 13478696,
- "notes": "11.7 : correctif Sport — les résultats se chargent jour par jour (le service refusait les plages de dates), bouton Réessayer",
- "date": "2026-12-14"
+ "size": 13482792,
+ "notes": "11.8 : repris de SZD TV+ — badges de qualité, Zapping, Français uniquement, numéros TNT, Directs en Liste/Tuiles/Favoris, fond aux couleurs de l'affiche, optimisations",
+ "date": "2026-12-15"
 }
