@@ -1,8 +1,8 @@
 {
- "code": 136,
- "name": "13.4",
+ "code": 137,
+ "name": "13.5",
  "apk": "ANDTV.apk",
  "size": 13581166,
- "notes": "13.4 : corrige le plantage « mémoire pleine » pendant la lecture (réserve adaptée à la mémoire de la télé + mémoire étendue) et le plantage du bouton Retour",
- "date": "2026-12-15"
+ "notes": "13.5 : mode léger pour télé peu puissante (plus de flous ni ombres lourdes), corrige les blocages dans les Films",
+ "date": "2026-12-19"
 }
