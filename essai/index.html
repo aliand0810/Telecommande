@@ -2085,6 +2085,10 @@ body.axApple.axTabsOn #ytTitle { display: none !important; }
 body.ambon .vb.vm-nfx ~ *, .vb.vm-nfx .vsSens { }
 body.lite .nxBg i { transition: none; }
 body.lite .nxC, body.lite .nxBill { transition: none; }
+body.lite .nxRows, body.lite .nxStrip { scroll-behavior: auto; }
+body.lite .nxN { -webkit-text-stroke: 0; color: #2e2e2e; }
+body.lite .nxC.nxTop.focus .nxN { color: #6b6b6b; }
+body.lite .nxC.focus .vp { box-shadow: 0 0 0 .22vw #fff; }
 /* ===== 13.6 Directs façon Apple TV ===== */
 #live .tvG { height: 100%; display: flex; flex-direction: column; overflow: hidden; padding: 0 2.4vw; color: #fff; font-family: Inter, Roboto, sans-serif; }
 .tvTop { flex: none; height: 40vh; display: flex; gap: 2.4vw; align-items: stretch; padding: .4vh 0 1.6vh; box-sizing: border-box; }
@@ -8411,14 +8415,14 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function card(it, i, top) {
     var p = resMap[it.u], ini = esc(initials(nm(it)));
     return '<div class="vc nxC f' + (top ? " nxTop" : "") + '" data-u="' + esc(it.u) + '">' + (top ? '<b class="nxN">' + (i + 1) + "</b>" : "") +
-      '<div class="vp">' + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>") +
+      '<div class="vp">' + (it.logo ? '<img decoding="async" data-src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>") +
       (it.ad && Date.now() / 1000 - it.ad < 21 * 86400 ? '<span class="nxNew">NOUVEAU</span>' : "") +
       (p ? '<span class="nxProg"><i style="width:' + p + '%"></i></span>' : "") + '</div><div class="vt">' + esc(nm(it)) + "</div></div>";
   }
   function nxRows(view, shown) {
     var st = browse[view], by = {}, R = [], ser = view === "series", seen = {};
     shown.forEach(function (it) { by[it.u] = it; });
-    function add(t, arr, top, max) { arr = arr.filter(Boolean).slice(0, max || 40); if (arr.length >= (top ? 3 : 1)) R.push([t, arr, top]); }
+    function add(t, arr, top, max) { arr = arr.filter(Boolean).slice(0, max || 25); if (arr.length >= (top ? 3 : 1)) R.push([t, arr, top]); }
     loadRes();
     add("Reprendre la lecture", Object.keys(resMap).map(function (u) { return by[u]; }).concat(recent.map(function (r) { return by[r.u]; })).filter(function (it) { if (!it || seen[it.u]) return false; seen[it.u] = 1; return true; }), false, 30);
     add("Ma liste", myListHere().map(function (x) { return by[x.u]; }));
@@ -8430,8 +8434,8 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     add("Mes favoris", shown.filter(function (it) { return isFav(it.u); }));
     var groups = {}, order = [];
     shown.forEach(function (it) { if (!groups[it.g]) { groups[it.g] = []; order.push(it.g); } groups[it.g].push(it); });
-    var nG = st.rows || 10;
-    order.slice(0, nG).forEach(function (g) { R.push([gnm(g), groups[g].slice(0, 40), false, g, groups[g].length]); });
+    var nG = st.rows || 8;
+    order.slice(0, nG).forEach(function (g) { R.push([gnm(g), groups[g].slice(0, 25), false, g, groups[g].length]); });
     return { rows: R, more: Math.max(0, order.length - nG) };
   }
   function bill(view) {
@@ -8444,15 +8448,24 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     var st = browse[view], d = nxRows(view, shown), h = bill(view) + '<div class="nxRows" id="nxRows_' + view + '">';
     d.rows.forEach(function (r, i) {
       var id = "nx_" + view + "_" + i; lists[id] = r[1];
-      h += '<div class="nxRow' + (r[2] ? " nxRowTop" : "") + '"><div class="nxT">' + esc(r[0]) + (r[4] > 40 ? '<small>' + r[4] + " titres</small>" : "") + '</div><div class="row nxStrip" id="' + id + '">' +
+      h += '<div class="nxRow' + (r[2] ? " nxRowTop" : "") + '"><div class="nxT">' + esc(r[0]) + (r[4] > 25 ? '<small>' + r[4] + " titres</small>" : "") + '</div><div class="row nxStrip" id="' + id + '">' +
         r[1].map(function (it, k) { return card(it, k, r[2]); }).join("") +
-        (r[3] && r[4] > 40 ? '<div class="vc nxC nxMore f" data-vg="' + esc(r[3]) + '"><div class="vp"><span>Tout voir<b>' + r[4] + "</b></span></div></div>" : "") + "</div></div>";
+        (r[3] && r[4] > 25 ? '<div class="vc nxC nxMore f" data-vg="' + esc(r[3]) + '"><div class="vp"><span>Tout voir<b>' + r[4] + "</b></span></div></div>" : "") + "</div></div>";
     });
     if (d.more) h += '<div class="nxRow"><div class="btn f vmoreRows" data-vx="rows">+ ' + d.more + " autres catégories</div></div>";
     body.className = "vbBody b-nfx"; body.innerHTML = h + '<div class="nxPad"></div></div>';
+    nxImgs(view);
     var f = d.rows[0] && d.rows[0][1][0]; st.lastIt = st.lastIt && shown.indexOf(st.lastIt) >= 0 ? st.lastIt : f;
     if (st.lastIt) vmInfoSoon(view, st.lastIt);
   }
+  /* images chargées seulement autour de la rangée active (et libérées loin d'elle) : la mémoire de la télé reste basse */
+  function nxImgs(view) { var w = $(view); if (!w) return; var rows = w.querySelectorAll(".nxRow"), f = focused && focused.closest && focused.closest(".nxRow"), fi = 0;
+    for (var i = 0; i < rows.length; i++) if (rows[i] === f) fi = i;
+    for (var j = 0; j < rows.length; j++) { var st = rows[j].querySelector(".nxStrip"); if (!st) continue; var d = j - fi, ims = st.querySelectorAll("img[data-src]"), ix = +st.dataset.ix || 0;
+      for (var k = 0; k < ims.length; k++) { var im = ims[k], on = d >= -1 && d <= 2 && k >= ix - 2 && k <= ix + 10;
+        if (on) { if (!im.getAttribute("src")) im.setAttribute("src", im.getAttribute("data-src")); }
+        else if ((d < -2 || d > 4) && im.getAttribute("src")) im.removeAttribute("src"); } } }
+  window.nxImgs = nxImgs;
   var _fill = vmFill;
   vmFill = function (view) {
     var st = browse[view], body = $("vbody_" + view);
@@ -8494,6 +8507,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     if (strip) { var k = Array.prototype.indexOf.call(strip.children, el); strip.dataset.ix = k; strip.scrollLeft = k <= 0 ? 0 : el.offsetLeft - strip.firstElementChild.offsetLeft - (el.closest(".nxRowTop") ? 0 : 0); }
     var bl = el.closest(".nxBill"); if (bl) { var rr = bl.parentNode.querySelector(".nxRows"); if (rr) rr.scrollTop = 0; }
     var vb = el.closest(".vb"); if (vb) { vb.classList.toggle("nxUp", !!rows); vb.classList.toggle("nxRowsOn", !!rows); }
+    if (rows || bl) { clearTimeout(NX.t); NX.t = setTimeout(function () { nxImgs(cur); }, 140); }
   };
   var _act = activate;
   activate = function (el) {
