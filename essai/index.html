@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AND TV — version web (essai)</title>
+<meta name="claude:search" content="Aperçu interactif de l'interface télé AND TV, une appli IPTV : accueil, directs avec guide, films, séries, sport et réglages, avec un catalogue de démonstration. On s'y déplace aux flèches du clavier comme avec une télécommande. Fond sombre façon Apple TV, affiches et pictogrammes de qualité.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +12,6 @@
 <meta name="apple-mobile-web-app-title" content="AND TV">
 <meta name="theme-color" content="#08080b">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="claude:search" content="Aperçu interactif de l'interface télé AND TV, une appli IPTV : accueil, directs avec guide, films, séries, sport et réglages, avec un catalogue de démonstration. On s'y déplace aux flèches du clavier comme avec une télécommande. Fond sombre façon Apple TV, affiches et pictogrammes de qualité.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; color: #fff; font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
@@ -2024,6 +2024,67 @@ body.axApple.axTabsOn #ytTitle { display: none !important; }
   body.lite [class*="Bg"], body.lite .wside, body.lite .vp, body.lite .card, body.lite .vc, body.lite .qrA, body.lite .fgAv.big, body.lite .hbT img { filter: none !important; }
   body.lite .vc.focus .vp, body.lite .vc.wall.focus .vp, body.lite .card.focus, body.lite .hbP.focus, body.lite .qrC.focus, body.lite .fgP.focus { box-shadow: 0 0 0 .22vw #fff !important; }
   body.lite .wside { box-shadow: none !important; } body.lite .vc, body.lite .card, body.lite .hbP, body.lite .hbC, body.lite .qrC { transition-duration: .08s !important; }
+/* ===== 13.6 style streaming ===== */
+#vod .vb.vm-nfx, #series .vb.vm-nfx { position: relative; padding: 0; background: #141414; }
+.vb.vm-nfx .vbTop2 { position: absolute; z-index: 5; right: 2.6vw; top: 0; left: auto; padding: .6vh 0 0 !important; background: none; }
+.vb.vm-nfx .vbTop2 .vchips, .vb.vm-nfx .vbTop2 [data-vx="sort"] { display: none; }
+.vb.vm-nfx .vbTop2 .f { opacity: .55; transform: scale(.85); }
+.vb.vm-nfx .vbTop2 .f.focus { opacity: 1; }
+.vbBody.b-nfx { position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #141414; }
+.nxBill { position: relative; flex: none; height: 56vh; transition: height .35s ease; overflow: hidden; }
+.vb.nxUp .nxBill { height: 46vh; }
+.vb.nxRowsOn .nxBtns { display: none; }
+.vb.nxRowsOn .nxPlot { -webkit-line-clamp: 2; }
+.vb.nxRowsOn .nxInfo { top: 6vh; }
+.nxBg, .nxBg i { position: absolute; inset: 0; }
+.nxBg { left: 30%; }
+.nxBg i { background: center 20% / cover no-repeat; opacity: 0; transition: opacity .6s ease; }
+.nxBg i.on { opacity: 1; }
+.nxBg i.poster { background-size: cover; background-position: center 25%; filter: saturate(1.1); }
+.nxShade { position: absolute; inset: 0; background: linear-gradient(90deg, #141414 30%, rgba(20,20,20,.85) 42%, rgba(20,20,20,.2) 70%, rgba(20,20,20,0) 100%), linear-gradient(0deg, #141414 0%, rgba(20,20,20,0) 35%); }
+.nxInfo { position: absolute; left: 4vw; top: 8vh; width: 42vw; }
+.nxKind { display: flex; align-items: center; gap: .6vw; font: 700 .95vw/1 Inter, Roboto, sans-serif; letter-spacing: .32em; color: rgba(255,255,255,.78); }
+.nxDot { width: .9vw; height: .9vw; border-radius: 2px; background: #e50914; display: inline-block; }
+.nxTitle { margin: 1.4vh 0 1.4vh; font: 900 3.6vw/1.02 Inter, Roboto, sans-serif; letter-spacing: -.02em; color: #fff; text-shadow: 0 .3vh 2vh rgba(0,0,0,.5); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nxMeta { display: flex; flex-wrap: wrap; align-items: center; gap: .9vw; font: 600 1.05vw/1 Inter, Roboto, sans-serif; color: #d2d2d2; }
+.nxScore { color: #46d369; font-weight: 800; }
+.nxBox { border: 1px solid rgba(255,255,255,.55); padding: .25vh .45vw; border-radius: 3px; font-size: .85vw; color: #fff; }
+.nxPlot { margin-top: 1.8vh; font: 400 1.1vw/1.45 Inter, Roboto, sans-serif; color: #e5e5e5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 38vw; }
+.nxBtns { display: flex; gap: .8vw; margin-top: 2.6vh; }
+.nxB { display: flex; align-items: center; justify-content: center; gap: .5vw; height: 5.4vh; padding: 0 1.8vw; border-radius: .35vw; background: rgba(109,109,110,.7); color: #fff; font: 700 1.15vw/1 Inter, Roboto, sans-serif; transition: transform .15s, background .15s; }
+.nxB.nxPlay { background: #fff; color: #000; }
+.nxB.nxRound { width: 5.4vh; padding: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); background: rgba(42,42,42,.6); font-size: 1.5vw; }
+.nxB.focus { transform: scale(1.08); box-shadow: 0 0 0 .25vw #fff; }
+.nxB.nxPlay.focus { background: #fff; }
+.nxB:not(.nxPlay).focus { background: rgba(255,255,255,.92); color: #000; }
+.nxRows { position: relative; flex: 1; overflow: hidden; margin-top: -7vh; z-index: 2; scroll-behavior: smooth; }
+.nxRow { padding: 0 0 1.2vh; }
+.nxT { padding: 0 4vw; margin-bottom: .9vh; font: 700 1.45vw/1.2 Inter, Roboto, sans-serif; color: #e5e5e5; display: flex; align-items: baseline; gap: 1vw; }
+.nxT small { font-size: .85vw; font-weight: 500; color: #8c8c8c; }
+.nxStrip { display: flex; gap: .55vw; overflow: hidden; padding: 1.6vh 4vw 2vh; margin: -1.6vh 0 -1vh; scroll-behavior: smooth; flex-wrap: nowrap; }
+.nxC { flex: none; width: 8.4vw; position: relative; transition: transform .2s ease; }
+.nxC .vp { width: 100%; height: 12.6vw; border-radius: .3vw; overflow: hidden; position: relative; background: #2a2a2a; box-shadow: none; }
+.nxC .vp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nxC .vp .ini { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 2vw Inter, sans-serif; color: rgba(255,255,255,.6); background: linear-gradient(160deg,#3a3a3a,#1c1c1c); }
+.nxC .vt { display: none; }
+.nxC.focus { transform: scale(1.1); z-index: 3; }
+.nxC.focus .vp { box-shadow: 0 0 0 .22vw #fff, 0 1vh 3vh rgba(0,0,0,.7); }
+.nxC.focus .vt { display: block; position: absolute; left: 0; right: 0; top: 100%; margin-top: .6vh; font: 600 .78vw/1.2 Inter, sans-serif; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nxNew { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #e50914; color: #fff; font: 800 .62vw/1 Inter, sans-serif; letter-spacing: .06em; padding: .45vh .5vw; border-radius: .2vw .2vw 0 0; white-space: nowrap; }
+.nxProg { position: absolute; left: 6%; right: 6%; bottom: 5%; height: .45vh; background: rgba(255,255,255,.35); }
+.nxProg i { display: block; height: 100%; background: #e50914; }
+.nxC.nxTop { width: 14.2vw; display: flex; align-items: flex-end; }
+.nxC.nxTop .vp { width: 8.4vw; margin-left: auto; }
+.nxN { position: absolute; left: -.4vw; bottom: -1.2vw; font: 900 13vw/1 Inter, Roboto, sans-serif; letter-spacing: -.08em; color: #141414; -webkit-text-stroke: .22vw #595959; z-index: 0; }
+.nxC.nxTop .vp { z-index: 1; }
+.nxC.nxTop.focus .nxN { -webkit-text-stroke-color: #fff; }
+.nxMore .vp { display: flex; align-items: center; justify-content: center; text-align: center; font: 600 1vw/1.4 Inter, sans-serif; color: #fff; background: #2a2a2a; }
+.nxMore .vp b { display: block; font-size: 1.6vw; }
+.nxRows .vmoreRows { margin: 1vh 4vw; }
+.nxPad { height: 40vh; }
+body.ambon .vb.vm-nfx ~ *, .vb.vm-nfx .vsSens { }
+body.lite .nxBg i { transition: none; }
+body.lite .nxC, body.lite .nxBill { transition: none; }
 </style>
 </head>
 <body>
@@ -8276,6 +8337,134 @@ setBuild = function () { _sb135(); if (SET.sec !== "ax" || !$("setPane")) return
   $("setPane").insertAdjacentHTML("afterbegin", '<div class="sgrp">Fluidité</div><div class="sRow f" data-lite="1"><i>🪶</i><div class="tx"><b>Mode léger (télé peu puissante)</b><small>Sans flous, ombres ni fond teinté animé : plus rapide et plus de blocage dans les Films. Conseillé pour ta télé.</small></div><span class="ssw' + (on ? " on" : "") + '"></span></div>'); };
 var _sa135 = setAct;
 setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S("lite") !== false)); liteApply(); toast(S("lite") !== false ? "🪶 Mode léger activé" : "Mode léger désactivé"); renderCatalogs(); setFocus(document.querySelector("[data-lite]")); };
+
+/* ===== 13.6 : Films & Séries en style streaming (grand bandeau + rangées horizontales, façon Netflix) ===== */
+(function () {
+  VMODES.unshift(["nfx", "🍿", "Style streaming", "Grand bandeau du titre sélectionné + rangées qui défilent (façon Netflix)"]);
+  if (!vmOpt.nfx136) { vmOpt.nfx136 = 1; vmOpt.vod = "nfx"; vmOpt.series = "nfx"; S("vmOpt", vmOpt); }
+  var NX = { t: 0 };
+  function nxOn(view) { var st = browse[view]; return vmMode(view, st.eps) === "nfx" && !st.eps && (st.g || "*") === "*" && !st.q; }
+  var _vmMode = vmMode;
+  vmMode = function (view, eps) { var m = _vmMode(view, eps); if (m === "nfx" && (eps || (browse[view] && ((browse[view].g || "*") !== "*" || browse[view].q)))) return eps ? "paysage" : "affiches"; return m; };
+  function card(it, i, top) {
+    var p = resMap[it.u], ini = esc(initials(nm(it)));
+    return '<div class="vc nxC f' + (top ? " nxTop" : "") + '" data-u="' + esc(it.u) + '">' + (top ? '<b class="nxN">' + (i + 1) + "</b>" : "") +
+      '<div class="vp">' + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>") +
+      (it.ad && Date.now() / 1000 - it.ad < 21 * 86400 ? '<span class="nxNew">NOUVEAU</span>' : "") +
+      (p ? '<span class="nxProg"><i style="width:' + p + '%"></i></span>' : "") + '</div><div class="vt">' + esc(nm(it)) + "</div></div>";
+  }
+  function nxRows(view, shown) {
+    var st = browse[view], by = {}, R = [], ser = view === "series", seen = {};
+    shown.forEach(function (it) { by[it.u] = it; });
+    function add(t, arr, top, max) { arr = arr.filter(Boolean).slice(0, max || 40); if (arr.length >= (top ? 3 : 1)) R.push([t, arr, top]); }
+    loadRes();
+    add("Reprendre la lecture", Object.keys(resMap).map(function (u) { return by[u]; }).concat(recent.map(function (r) { return by[r.u]; })).filter(function (it) { if (!it || seen[it.u]) return false; seen[it.u] = 1; return true; }), false, 30);
+    add("Ma liste", myListHere().map(function (x) { return by[x.u]; }));
+    var dated = shown.filter(function (it) { return yearOf(it) || it.ad; });
+    var top = shown.filter(function (it) { return it.r >= 6; }).sort(function (a, b) { return b.r - a.r; });
+    add("Top 10 des " + (ser ? "séries" : "films") + " aujourd'hui", (dated.length ? byRecent(dated).slice(0, 60) : shown).filter(function (it) { return it.r; }).sort(function (a, b) { return b.r - a.r; }).slice(0, 10), true);
+    add("Nouveautés", dated.length ? byRecent(dated) : []);
+    add("Les mieux notés", top);
+    add("Mes favoris", shown.filter(function (it) { return isFav(it.u); }));
+    var groups = {}, order = [];
+    shown.forEach(function (it) { if (!groups[it.g]) { groups[it.g] = []; order.push(it.g); } groups[it.g].push(it); });
+    var nG = st.rows || 10;
+    order.slice(0, nG).forEach(function (g) { R.push([gnm(g), groups[g].slice(0, 40), false, g, groups[g].length]); });
+    return { rows: R, more: Math.max(0, order.length - nG) };
+  }
+  function bill(view) {
+    return '<div class="nxBill" id="nxBill_' + view + '"><div class="nxBg"><i></i><i></i></div><div class="nxShade"></div>' +
+      '<div class="nxInfo"><div class="nxKind"></div><div class="nxTitle"></div><div class="nxMeta"></div><div class="nxPlot"></div>' +
+      '<div class="nxBtns"><div class="nxB nxPlay f" data-nx="play">▶ Lecture</div><div class="nxB f" data-nx="info">ⓘ Plus d\'infos</div><div class="nxB nxRound f" data-nx="list" title="Ma liste">＋</div></div></div>' +
+      '<div id="vsTxt_' + view + '" style="display:none"></div></div>';
+  }
+  function fill(view, body, shown) {
+    var st = browse[view], d = nxRows(view, shown), h = bill(view) + '<div class="nxRows" id="nxRows_' + view + '">';
+    d.rows.forEach(function (r, i) {
+      var id = "nx_" + view + "_" + i; lists[id] = r[1];
+      h += '<div class="nxRow' + (r[2] ? " nxRowTop" : "") + '"><div class="nxT">' + esc(r[0]) + (r[4] > 40 ? '<small>' + r[4] + " titres</small>" : "") + '</div><div class="row nxStrip" id="' + id + '">' +
+        r[1].map(function (it, k) { return card(it, k, r[2]); }).join("") +
+        (r[3] && r[4] > 40 ? '<div class="vc nxC nxMore f" data-vg="' + esc(r[3]) + '"><div class="vp"><span>Tout voir<b>' + r[4] + "</b></span></div></div>" : "") + "</div></div>";
+    });
+    if (d.more) h += '<div class="nxRow"><div class="btn f vmoreRows" data-vx="rows">+ ' + d.more + " autres catégories</div></div>";
+    body.className = "vbBody b-nfx"; body.innerHTML = h + '<div class="nxPad"></div></div>';
+    var f = d.rows[0] && d.rows[0][1][0]; st.lastIt = st.lastIt && shown.indexOf(st.lastIt) >= 0 ? st.lastIt : f;
+    if (st.lastIt) vmInfoSoon(view, st.lastIt);
+  }
+  var _fill = vmFill;
+  vmFill = function (view) {
+    var st = browse[view], body = $("vbody_" + view);
+    if (body && (view === "vod" || view === "series") && vmOpt[view] === "nfx" && !st.eps) $(view).querySelector(".vb").classList.toggle("vm-nfx", nxOn(view));
+    if (!body || !nxOn(view)) return _fill(view);
+    st.inCats = false; var shown = vmShown(view); st.shown = shown; lists["vbody_" + view] = shown;
+    if (!shown.length) return _fill(view);
+    fill(view, body, shown);
+  };
+  /* bandeau : titre, note, année, durée, résumé, image de fond en fondu */
+  var bgN = 0, bgU = "";
+  function paint(view, it, d) {
+    var b = $("nxBill_" + view); if (!b || !it) return; d = d || {};
+    var ser = isSerU(it.u), q = ""; try { q = qlOf(nm(it)) || ""; } catch (e) {}
+    var a = null; try { a = agOf(it); } catch (e) {}
+    b.querySelector(".nxKind").innerHTML = '<span class="nxDot"></span>' + (ser ? "SÉRIE" : "FILM") + (it.g ? " · " + esc(gnm(it.g)).toUpperCase() : "");
+    b.querySelector(".nxTitle").textContent = nm(it);
+    var r = d.r || it.r, m = [];
+    if (r) m.push('<b class="nxScore">★ ' + esc(r) + "</b>");
+    if (d.y || yearOf(it)) m.push(esc(d.y || yearOf(it)));
+    if (a != null && a > 0) m.push('<span class="nxBox">' + a + "+</span>"); else if (a === 0) m.push('<span class="nxBox">TP</span>');
+    if (d.du || it.du) m.push(esc(d.du || it.du)); if (d.se) m.push(d.se + " saison" + (d.se > 1 ? "s" : ""));
+    if (q) m.push('<span class="nxBox">' + esc(String(q).replace(/^.*\b(4K|UHD|FHD|FULL HD|HD|SD|HEVC)\b.*$/i, "$1").toUpperCase()) + "</span>");
+    b.querySelector(".nxMeta").innerHTML = m.join("");
+    b.querySelector(".nxPlot").innerHTML = d.p || it.p ? esc(d.p || it.p) : (d.ge ? esc(d.ge) : "");
+    var lb = b.querySelector('[data-nx="list"]'); if (lb) lb.textContent = inList(it.u) ? "✓" : "＋";
+    var u = d.bd || it.logo || ""; if (u && u !== bgU) { bgU = u; var L = b.querySelectorAll(".nxBg i"), on = L[bgN % 2], off = L[(bgN + 1) % 2]; bgN++;
+      on.classList.toggle("poster", !d.bd);
+      var im = new Image(); im.onload = function () { if (bgU !== u) return; on.style.backgroundImage = "url('" + cssu(u) + "')"; on.classList.add("on"); off.classList.remove("on"); }; im.src = u; }
+  }
+  var _vp = vmPaint;
+  vmPaint = function (view, it, d) { _vp(view, it, d); if ($("nxBill_" + view)) paint(view, it, d); };
+  /* défilement à la manière d'un service de streaming : la rangée active remonte sous le bandeau, la carte active reste à gauche */
+  var _sf = setFocus;
+  setFocus = function (el) {
+    _sf(el); if (!el || !el.closest) return;
+    var rows = el.closest(".nxRows"), strip = el.closest(".nxStrip");
+    if (rows) { var row = el.closest(".nxRow"); rows.scrollTop = Math.max(0, row.offsetTop - 4); }
+    if (strip) { var k = Array.prototype.indexOf.call(strip.children, el); strip.dataset.ix = k; strip.scrollLeft = k <= 0 ? 0 : el.offsetLeft - strip.firstElementChild.offsetLeft - (el.closest(".nxRowTop") ? 0 : 0); }
+    var bl = el.closest(".nxBill"); if (bl) { var rr = bl.parentNode.querySelector(".nxRows"); if (rr) rr.scrollTop = 0; }
+    var vb = el.closest(".vb"); if (vb) { vb.classList.toggle("nxUp", !!rows); vb.classList.toggle("nxRowsOn", !!rows); }
+  };
+  var _act = activate;
+  activate = function (el) {
+    if (el && el.dataset && el.dataset.nx) { var st = browse[cur], it = st.lastIt || vmCurIt; if (!it) return;
+      var lst = (function () { for (var k in lists) if (k.indexOf("nx_" + cur + "_") === 0 && lists[k].indexOf(it) >= 0) return lists[k]; return st.shown; })();
+      if (el.dataset.nx === "play") { if (!isSerU(it.u)) return play(it, lst);
+        var c = document.querySelector('#' + cur + ' .nxStrip [data-u="' + CSS.escape(it.u) + '"]'); if (!c) return; _act(c);
+        var n = 0; (function w() { if (FI.on && FI.eps && FI.eps.length) { var R = seriesResume(FI.eps); return play(R.it, FI.eps); } if (++n < 60) setTimeout(w, 100); })(); return; }
+      if (el.dataset.nx === "info") return openFiche(it, lst);
+      if (el.dataset.nx === "list") { listToggle(it); el.textContent = inList(it.u) ? "✓" : "＋"; return; } }
+    return _act(el);
+  };
+  /* ▲ depuis la 1re rangée → boutons du bandeau ; ▼ depuis le bandeau → carte active de la 1re rangée */
+  var _mf = moveFocus;
+  moveFocus = function (dir) {
+    var f = focused;
+    if (f && f.closest && (dir === "U" || dir === "D")) {
+      var rows = f.closest(".nxRows"), bl = f.closest(".nxBill");
+      if (rows && dir === "U") { var row = f.closest(".nxRow"), prev = row && row.previousElementSibling;
+        if (!prev) { var b = $(cur).querySelector(".nxPlay"); if (b) return setFocus(b); }
+        else { var c = prev.querySelector(".nxStrip"); var t = (c && c.querySelector(".f")) || prev.querySelector(".f"); if (c) { var i = Math.min(rowIx(c), c.children.length - 1); t = c.children[i] || t; } if (t) return setFocus(t); } }
+      if (rows && dir === "D") { var row2 = f.closest(".nxRow"), nx = row2 && row2.nextElementSibling;
+        while (nx && !nx.querySelector(".f")) nx = nx.nextElementSibling;
+        if (nx) { var c2 = nx.querySelector(".nxStrip"), t2 = nx.querySelector(".f"); if (c2) t2 = c2.children[Math.min(rowIx(c2), c2.children.length - 1)] || t2; return setFocus(t2); } return; }
+      if (bl && dir === "D") { var first = $(cur).querySelector(".nxStrip .f"); if (first) return setFocus(first); }
+    }
+    return _mf(dir);
+  };
+  function nxIdx(el) { return 0; }
+  function rowIx(c) { return +(c && c.dataset.ix) || 0; }
+  var _vf = vmFirst;
+  vmFirst = function (v) { var w = $(v); if (w && w.querySelector(".nxBill")) return w.querySelector(".nxPlay"); return _vf(v); };
+})();
 
 window.__andOk = 1;
 try { localStorage.removeItem("onda_booting"); } catch (e) {}
