@@ -2144,6 +2144,8 @@ body #live .tvR.row2, body #live .tvR.row2.focus, body.yt #live .tvR.row2.focus,
 body #live .tvR.row2.focus .tvCell:not(.now):not(.tvNone) { color: #fff; }
 #live .tvG { background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.72) 55%, rgba(0,0,0,.82)); margin: 0 -2.4vw; padding: 0 4.8vw; }
 
+.vLangT.on { background: rgba(0,85,164,.35); }
+.vb.vm-nfx .vbTop2 .vLangT { opacity: .8; }
 </style>
 </head>
 <body>
@@ -8620,6 +8622,64 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   window.addEventListener("resize", nowLine);
   /* Réglages ▸ Affichage : remettre la vue Apple TV */
   window.tvLiveSet = function (on) { S("tvLive", !!on); if (cur === "live") { var d = data[activeId]; if (d) showLive(d.live); } };
+})();
+
+/* ===== 13.6 : Films & séries en français — quand le catalogue indique la langue, seule la version française est montrée ;
+   un titre en langue étrangère sans version française est masqué (rien n'est supprimé, un appui suffit pour tout revoir) ===== */
+(function () {
+  if (AX.vfr == null) { AX.vfr = true; axSave(); }
+  var FR = /^(FR|FRA|FRE|FRENCH|TRUEFRENCH|VF|VFF|VFQ|VFI|VF2|QC|QUEBEC|BE|BEL|CH|SUISSE|MULTI|FRANCE|FRANCAIS)$/;
+  var VO = /^(VOSTFR|VOST|VOSTA|SUBFR|VO)$/;
+  var XX = /^(EN|ENG|ENGLISH|UK|GB|US|USA|AR|ARA|ARAB|ARABIC|ARABE|ARABES|DE|GER|GERMAN|ALLEMAND|ES|ESP|SPA|SPANISH|ESPAGNOL|LAT|LATINO|IT|ITA|ITALIAN|ITALIEN|PT|POR|BR|TR|TUR|TURK|TURC|TURQUE|NL|PL|RO|RU|GR|SE|NO|DK|FI|AL|ALB|KU|KURD|IR|PERSIAN|IN|HINDI|INDIA|PK|AF|AFR|AFRICA|JP|KR|KOREAN|CN|CHINESE|EXYU|YU|HU|CZ|BG|HR|RS|IL|ENGLAIS|ANGLAIS)$/;
+  var NOISE = /^(4K|UHD|FHD|HD|SD|HEVC|H265|HDR|VIP|3D|NEW|PREMIUM|VOD|NETFLIX|DISNEY|PRIME|APPLE|HBO|PARAMOUNT|CANAL|TOP|MOVIES?|FILMS?|SERIES?|KIDS)$/;
+  function cls(code) { code = code.replace(/[^A-Z0-9]/g, ""); if (!code || NOISE.test(code)) return ""; if (VO.test(code)) return "V"; if (FR.test(code)) return "F"; if (XX.test(code)) return "X"; return ""; }
+  function norm(s) { return String(s || "").normalize ? String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase() : String(s || "").toUpperCase(); }
+  /* nom : seulement les étiquettes (|EN|, EN:, [VOSTFR], (VF), MULTI…) pour ne pas confondre « It » ou « Us » avec une langue */
+  function ofName(n) { n = norm(n); var m, r = "";
+    if (/\b(VOSTFR|VOSTA|SUBFR)\b/.test(n)) return "V";
+    if (/\b(TRUEFRENCH|FRENCH|VFF|VFQ|VFI|MULTI)\b/.test(n)) return "F";
+    m = /^\s*[\[|(]?\s*([A-Z]{2,7}(?:-[A-Z]{2})?)\s*[\]|)]\s*/.exec(n) || /^\s*([A-Z]{2,4})\s*[:|]\s*/.exec(n) || /^\s*([A-Z]{2,3})\s+-\s+/.exec(n);
+    if (m) { r = cls(m[1]); if (r) return r; }
+    var re = /[\[|(]\s*([A-Z]{2,7})\s*[\]|)]/g; while ((m = re.exec(n))) { r = cls(m[1]); if (r) return r; }
+    if (/\(\s*VF\s*\)|\bVF\s*$/.test(n)) return "F"; if (/\(\s*VO\s*\)|\bVO\s*$/.test(n)) return "V";
+    return ""; }
+  /* catégorie : on lit tous les mots (|FR| ACTION, FILMS ARABES, ENGLISH MOVIES, VOD FR…) */
+  var gMemo = {};
+  function ofGroup(g) { if (!g) return ""; if (gMemo[g] != null) return gMemo[g]; var w = norm(g).split(/[^A-Z0-9]+/), f = "", x = "";
+    for (var i = 0; i < w.length; i++) { var c = cls(w[i]); if (c === "V") { f = f || ""; x = "V"; } else if (c === "F") f = "F"; else if (c === "X" && !x) x = "X"; }
+    return (gMemo[g] = f && x !== "V" ? "F" : x || f); }
+  window.vLang = function (it) { if (it._vl != null) return it._vl; var r = ofName(it.n) || ofGroup(it.g) || ""; try { Object.defineProperty(it, "_vl", { value: r, writable: true, configurable: true }); } catch (e) { it._vl = r; } return r; };
+  /* le catalogue est concerné s'il propose au moins un titre en français ET des titres en langue étrangère */
+  function filt(src) {
+    if (!AX.vfr || !src || !src.length) return src;
+    if (src.__vfIn) return src;
+    if (src.__vfOut && src.__vfOut.n === src.length) return src.__vfOut.a;
+    var f = 0, x = 0, out = [];
+    for (var i = 0; i < src.length; i++) { var l = vLang(src[i]); if (l === "F") f++; else if (l) x++; }
+    if (!f || !x) out = src; else for (var j = 0; j < src.length; j++) { var l2 = src[j]._vl; if (!l2 || l2 === "F") out.push(src[j]); }
+    if (!out.length) out = src;
+    try { Object.defineProperty(src, "__vfOut", { value: { n: src.length, a: out, hid: src.length - out.length }, writable: true, configurable: true }); if (out !== src) { Object.defineProperty(out, "__vfIn", { value: 1, configurable: true }); Object.defineProperty(out, "__vfSrc", { value: src, configurable: true }); } } catch (e) {}
+    return out; }
+  window.vfrHidden = function (src) { return src && src.__vfOut ? src.__vfOut.hid : 0; };
+  var _sb = showBrowser;
+  showBrowser = function (view, items, title, isEp) {
+    var src = items; if ((view === "vod" || view === "series") && !isEp) items = filt(items);
+    var r = _sb.call(this, view, items, title, isEp);
+    if ((view === "vod" || view === "series") && !isEp) { var top = $(view).querySelector(".vbTop2"), md = top && top.querySelector('[data-vx="mode"]');
+      var o0 = src && (src.__vfOut || (src.__vfSrc && src.__vfSrc.__vfOut)), has = o0 ? o0.hid : 0, any = has || (src && src.some && src.some(function (it) { return it._vl === "X" || it._vl === "V"; }));
+      if (md && (any || !AX.vfr)) md.insertAdjacentHTML("beforebegin", '<div class="vtool f vLangT' + (AX.vfr ? " on" : "") + '" data-vx="vlang">' + (AX.vfr ? "🇫🇷" : "🌐") + "<small>" + (AX.vfr ? "Français" + (has ? " · " + kfmt(has) + " masqués" : "") : "Toutes les langues") + "</small></div>"); }
+    return r; };
+  var _act = activate;
+  activate = function (el) {
+    if (el && el.dataset && el.dataset.vx === "vlang") { AX.vfr = !AX.vfr; axSave(); var st = browse[cur], d = data[activeId]; st.lim = 0; st.idx = 0; st.g = null;
+      if (d) showBrowser(cur, d[cur], st.title, false); setFocus($(cur).querySelector('[data-vx="vlang"]'));
+      toast(AX.vfr ? "🇫🇷 Films et séries en français : les titres sans version française sont masqués" : "🌐 Toutes les langues affichées"); return; }
+    return _act(el); };
+  /* Réglages ▸ Chaînes et confort */
+  var _b = setBuild;
+  setBuild = function () { _b(); if (SET.sec !== "ax" || !$("setPane") || $("setPane").querySelector('[data-axo="vfr"]')) return;
+    var fr = $("setPane").querySelector('[data-axo="fr"]'), h = '<div class="sRow f" data-axo="vfr"><i>🎬</i><div class="tx"><b>Films et séries en français</b><small>Si le catalogue indique la langue : version française seulement, titres étrangers sans VF masqués</small></div><span class="ssw' + (AX.vfr ? " on" : "") + '"></span></div>';
+    if (fr) fr.insertAdjacentHTML("afterend", h); else $("setPane").insertAdjacentHTML("beforeend", h); };
 })();
 
 window.__andOk = 1;
