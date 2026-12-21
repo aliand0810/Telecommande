@@ -2173,6 +2173,44 @@ body.axApple .fbtns .fvers .fver.focus { background: #fff !important; color: #00
 .tCard b { font: 700 1.05vw/1.2 Inter, Roboto, sans-serif; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .tCard i { font: 500 .8vw/1 Inter, sans-serif; opacity: .7; }
 .vVer, .vrate, .vnew { z-index: 3; }
+
+/* ===== 14.3 barre du haut : ligne 1 fixe + ligne 2 adaptée à la page ===== */
+body.hb { --hbg: #0b0c10; }
+body.hb.axApple #topbar { background: var(--hbg) !important; height: 10.6vh !important; min-height: 0 !important; padding: 0 3.4vw !important; box-sizing: border-box !important; display: flex !important; align-items: center !important; gap: 0 !important; top: 0 !important; left: 0 !important; right: 0 !important; }
+body.hb #topbar > div:not([id]), body.hb #ytTitle { display: none !important; }
+body.hb.axApple #ncBtn { height: 5.8vh !important; width: 5.8vh !important; min-width: 0 !important; padding: 0 !important; margin: 0 1.6vw 0 0 !important; border-radius: 1.6vh !important; background: #fff !important; display: flex; align-items: center; justify-content: center; flex: none; }
+body.hb.axApple #ncBtn .lg { width: auto !important; height: auto !important; background: none !important; color: #0b0c10 !important; font: 800 2.9vh/1 Inter, Roboto, sans-serif !important; margin: 0 !important; }
+body.hb #ncBtn > :not(.lg) { display: none !important; }
+body.hb.axApple #ncBtn.focus { box-shadow: 0 0 0 .22vw var(--hbg), 0 0 0 .44vw #fff !important; transform: none !important; }
+body.hb.axApple #axTabs { gap: 0; margin: 0; height: 100%; }
+body.hb.axApple.axTabsOn .axTab { position: relative; font: 600 1.35vw/1 Inter, Roboto, sans-serif; padding: 1.5vh 1.05vw !important; border-radius: 1.2vh; background: none; color: rgba(255,255,255,.66); }
+body.hb.axApple .axTab.on { color: #fff; background: none; }
+body.hb.axApple .axTab.on::after { content: ""; position: absolute; left: 1.05vw; right: 1.05vw; bottom: -.7vh; height: .45vh; border-radius: 1vh; background: #fff; }
+body.hb.axApple.axTabsOn .axTab.focus { background: #fff !important; color: #0b0c10 !important; transform: none; box-shadow: none; }
+body.hb.axApple.axTabsOn #ytSearch { width: auto !important; min-width: 0 !important; height: 5.2vh !important; flex: none !important; margin: 0 0 0 auto !important; padding: 0 1.2vw !important; gap: .6vw !important; display: flex !important; align-items: center; background: rgba(255,255,255,.1) !important; color: #fff !important; font: 500 1.1vw/1 Inter, Roboto, sans-serif !important; opacity: 1 !important; }
+body.hb.axApple.axTabsOn #ytSearch.focus { background: #fff !important; color: #0b0c10 !important; transform: none; box-shadow: none; }
+body.hb #ytSearch svg { width: 1.45vw; height: 1.45vw; display: block; }
+body.hb #axMeteo { flex-direction: row; align-items: center; gap: .55vw; margin: 0 .5vw 0 .9vw; padding: 1vh .8vw; border-radius: 1.2vh; line-height: 1; white-space: nowrap; }
+body.hb #axMeteo svg { width: 1.9vw !important; height: 1.9vw !important; margin: 0 !important; display: block; } body.hb #axMeteo b { font: 600 1.25vw/1 Inter, Roboto, sans-serif; }
+body.hb.axTabsOn #axMeteo span { font: 500 1vw/1 Inter, Roboto, sans-serif; opacity: .65; max-width: none; }
+body.hb #clock { margin: 0 !important; padding: 0 0 0 1.2vw !important; border-left: 1px solid rgba(255,255,255,.18); height: auto !important; } body.hb #clock b { font: 600 1.6vw/1.2 Inter, Roboto, sans-serif !important; }
+body.hb #ytSearch { order: 1; } body.hb #axMeteo { order: 2; } body.hb #clock { order: 3; }
+body.hb #ytAv { order: 4; margin: 0 0 0 1.2vw !important; flex: none; }
+body.hb.axApple #main { top: 11.4vh !important; }
+body.hb.hb2on.axApple #main { top: 18.6vh !important; }
+#hb2 { display: none; }
+body.hb.hb2on #hb2 { display: flex; position: fixed; left: 0; right: 0; top: 10.6vh; height: 7.4vh; z-index: 19; align-items: center; padding: 0 3.4vw; box-sizing: border-box; background: #0b0c10; border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; }
+#hb2 .hL { flex: 1; min-width: 0; display: flex; gap: .45vw; overflow: hidden; } #hb2 .hR { flex: none; display: flex; gap: .55vw; padding-left: 1vw; }
+.h2i { flex: none; display: flex; align-items: center; gap: .5vw; height: 4.7vh; padding: 0 1vw; border-radius: .7vw; font: 500 1.15vw/1 Inter, Roboto, sans-serif; color: rgba(255,255,255,.76); white-space: nowrap; box-sizing: border-box; }
+.h2i svg { width: 1.2vw; height: 1.2vw; display: block; flex: none; } .h2i small { font: 500 .95vw/1 Inter, Roboto, sans-serif; opacity: .65; }
+.h2i.on { background: rgba(255,255,255,.17); color: #fff; font-weight: 600; } .h2i.cat { background: rgba(255,255,255,.92); color: #0b0c10; font-weight: 600; margin-right: .4vw; }
+.hR .h2i { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); color: #fff; }
+body .h2i.f.focus { background: #fff !important; color: #0b0c10 !important; transform: none !important; box-shadow: none !important; } body .h2i.cat.focus { box-shadow: 0 0 0 .2vw #0b0c10, 0 0 0 .42vw #fff !important; }
+body.hb.hb2on #home .ytChips, body.hb.hb2on .vbTop2, body.hb.hb2on #live .tvBar, body.hb.hb2on #sport .spHead > .spChips:first-child { display: none !important; }
+body.hb.hb2on #sport .spHead { margin-bottom: .6vh; }
+body.hb.hb2on #live .tvTop { height: 39vh; }
+body.hb.hb2on .nxBill { height: 52vh; } body.hb.hb2on .vb.nxUp .nxBill { height: 42vh; } body.hb.hb2on .nxInfo { top: 5vh; } body.hb.hb2on .vb.nxRowsOn .nxInfo { top: 3.4vh; }
+body.hb #wall.logoW i { top: -13vh !important; height: 113vh !important; }
 </style>
 </head>
 <body>
@@ -9138,6 +9176,96 @@ activate = function (el) {
 };
 setInterval(function () { try { if (cur !== "sport" || document.hidden || SP.sp !== "foot" || SP.mine || SP.prefs) return; var o = FT.D[FT.lg]; if (!o) return; if (FT.sel >= 0) ftHero(FT.sel, true);
   if (o.live && Date.now() - o.at > 60e3) ftLoad(FT.lg, true); } catch (x) {} }, 30000);
+
+/* ===== 14.3 : barre du haut en deux lignes. La 2e ligne reprend les boutons d'origine de la page (toujours présents, simplement cachés) :
+   un appui déclenche exactement la même action qu'avant. ===== */
+var HB = { sig: "", src: [], back: null };
+(function () {
+  function sv(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; }
+  var IC = { se: sv('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
+    cat: sv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/>'),
+    sort: sv('<path d="M8 5v14M8 19l-3-3M8 19l3-3M16 19V5M16 5l-3 3M16 5l3 3"/>'), lang: sv('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>'),
+    star: sv('<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z"/>'), view: sv('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 14h17M9 14v5M15 14v5"/>'),
+    q: sv('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>') };
+  var SKY = { soleil: "Soleil", eclaircies: "Éclaircies", nuages: "Nuageux", brouillard: "Brouillard", pluie: "Pluie", neige: "Neige", orage: "Orage" };
+  function on() { return !!(AX.apple && AX.tabs) && ncMode() && !!$("axTabs"); }
+  function clean(t) { return String(t || "").replace(/^[^0-9A-Za-zÀ-ÿ+←]+/, "").replace(/\s+/g, " ").trim(); }
+  function txt(e) { var c = e.querySelector(".vct"), t = clean((c || e).textContent); if (/^Nouveautés/.test(t)) return "Nouveautés"; if (t === "Les mieux notés") return "Mieux notés";
+    return t.length > 4 && t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t === "INFO" ? "Info" : t; }
+  function add(L, side, e, label, o) { o = o || {}; L.push({ e: e, r: side === "R", l: label, n: o.n || "", ic: o.ic || "", on: o.on != null ? o.on : e.classList.contains("on"), cat: !!o.cat }); }
+  /* boutons de la page en cours */
+  function items() {
+    var L = [], V = $(cur), i, a, e;
+    if (!V) return L;
+    if (cur === "home") { a = V.querySelectorAll(".ytChips > .f"); for (i = 0; i < a.length; i++) add(L, "L", a[i], txt(a[i])); }
+    else if (cur === "live") { var P = $("tvPills"); if (!P) return L; a = P.querySelectorAll(".f");
+      e = P.querySelector('[data-tg="\u0002"]'); if (e) add(L, "L", e, "Catégories", { ic: IC.cat, cat: true, on: false });
+      for (i = 0; i < a.length; i++) { var t = a[i].dataset.tg; if (t == null || /^[\u0002\u0003\u0004\u0005]$/.test(t)) continue; add(L, "L", a[i], t === "*" ? "Toutes" : txt(a[i])); }
+      e = P.querySelector('[data-dv="fav"]'); if (e) add(L, "R", e, "Favoris", { ic: IC.star });
+      e = P.querySelector('[data-tg="\u0004"]'); if (e) add(L, "R", e, AX.lfr ? "Français" : "Toutes langues", { ic: IC.lang });
+      e = P.querySelector('[data-tg="\u0005"]'); if (e) add(L, "R", e, { "4k": "4K", fhd: "Full HD et +", hd: "HD et +" }[QL.f] || "Qualité", { ic: IC.q }); }
+    else if ((cur === "vod" || cur === "series") && V.dataset.episodes !== "1") { var T = V.querySelector(".vbTop2"); if (!T) return L;
+      e = T.querySelector(".vcAll"); if (e) add(L, "L", e, "Catégories", { ic: IC.cat, cat: true, on: false });
+      a = T.querySelectorAll(".vchips .vchip"); var sel = -1; for (i = 0; i < a.length; i++) if (a[i].classList.contains("on")) sel = i;
+      for (i = 0; i < a.length && i < 26; i++) { var n = a[i].querySelector(".vcn"); add(L, "L", a[i], txt(a[i]), { n: i === sel && n ? n.textContent : "" }); }
+      if (sel >= 26) { var n2 = a[sel].querySelector(".vcn"), it = L.splice(1, 0, null); L[1] = { e: a[sel], r: false, l: txt(a[sel]), n: n2 ? n2.textContent : "", ic: "", on: true, cat: false }; }
+      e = T.querySelector('[data-vx="vlang"]'); if (e) add(L, "R", e, AX.vfr ? "Français" : "Toutes langues", { ic: IC.lang });
+      e = T.querySelector('[data-vx="sort"]'); if (e) add(L, "R", e, clean((e.querySelector("small") || e).textContent).replace(/^Ordre du fournisseur$/, "Trier"), { ic: IC.sort, on: false });
+      e = T.querySelector('[data-vx="mode"]'); if (e) add(L, "R", e, "Affichage", { ic: IC.view, on: false }); }
+    else if (cur === "sport") { a = V.querySelectorAll(".spHead > .spChips:first-child > .f"); for (i = 0; i < a.length; i++) { var d = a[i].dataset, rt = d.fgp != null || d.sppref != null; add(L, rt ? "R" : "L", a[i], d.sp === "hub" && !/←/.test(a[i].textContent) ? "À la une" : d.sppref != null ? "Préférences" : /←/.test(a[i].textContent) ? a[i].textContent.trim() : txt(a[i]), { ic: d.fgp != null ? IC.star : "" }); } }
+    return L; }
+  function html(x, i) { return '<div class="h2i f' + (x.on ? " on" : "") + (x.cat ? " cat" : "") + '" data-h2="' + i + '">' + x.ic + "<span>" + esc(x.l) + "</span>" + (x.n ? "<small>" + esc(x.n) + "</small>" : "") + "</div>"; }
+  function box() { var b = $("hb2"); if (!b) { b = document.createElement("div"); b.id = "hb2"; $("topbar").parentNode.insertBefore(b, $("topbar").nextSibling); } return b; }
+  function inB() { return !!(focused && focused.dataset && focused.dataset.h2 != null); }
+  window.hbSync = function () {
+    var O = on(), B = document.body; B.classList.toggle("hb", O); if (!O) { B.classList.remove("hb2on"); return; }
+    var L = items(), b = box(), s = cur + "|" + L.map(function (x) { return x.l + (x.on ? "*" : "") + (x.r ? ">" : "") + x.n; }).join("|"); HB.src = L;
+    if (s !== HB.sig) { var had = inB(), k = had ? focused.dataset.h2 : null, lab = had ? focused.querySelector("span").textContent : ""; HB.sig = s;
+      b.innerHTML = L.map(function (x, i) { return x.cat ? html(x, i) : ""; }).join("") + '<div class="hL">' + L.map(function (x, i) { return x.r || x.cat ? "" : html(x, i); }).join("") + '</div><div class="hR">' + L.map(function (x, i) { return x.r ? html(x, i) : ""; }).join("") + "</div>";
+      show(b.querySelector(".h2i.on"));
+      if (had && L.length) { var same = [].filter.call(b.querySelectorAll(".h2i"), function (e) { return e.querySelector("span").textContent === lab; })[0]; _set(same || b.querySelector('[data-h2="' + k + '"]') || b.querySelector(".h2i")); } }
+    var was = B.classList.contains("hb2on"); if (was !== L.length > 0) B.classList.toggle("hb2on", L.length > 0); };
+  function show(e) { var p = e && e.parentNode; if (p && p.className === "hL") p.scrollLeft = Math.max(0, e.offsetLeft - p.offsetLeft - p.clientWidth / 3); }
+  function cur2() { var b = $("hb2"); return document.body.classList.contains("hb2on") && b ? b.querySelector(".hL .h2i.on") || b.querySelector(".hL .h2i") || b.querySelector(".h2i") : null; }
+  function hidden(e) { return e.closest && document.body.classList.contains("hb2on") && (e.closest("#home .ytChips") || e.closest(".vbTop2") || e.closest("#live .tvBar") || e.closest("#sport .spHead > .spChips:first-child")); }
+  var _set = setFocus;
+  setFocus = function (el) {
+    if (el && hidden(el)) { hbSync(); var i = -1; HB.src.forEach(function (x, k) { if (x.e === el) i = k; }); el = $("hb2").querySelector('[data-h2="' + i + '"]') || cur2(); if (!el) return; }
+    var r = _set.call(this, el); if (inB()) show(focused); else if (focused && focused.closest && focused.closest("#" + cur)) HB.back = focused; return r; };
+  var _mv = moveFocus;
+  moveFocus = function (dir) {
+    if (!document.body.classList.contains("hb") || anyOverlay() || ncOn || !focused || !document.body.contains(focused)) return _mv.apply(this, arguments);
+    if (inB()) { var A0 = [].slice.call($("hb2").querySelectorAll(".h2i")), i = A0.indexOf(focused);
+      if (dir === "L" || dir === "R") { var n = A0[i + (dir === "R" ? 1 : -1)]; if (n) setFocus(n); return; }
+      if (dir === "U") return setFocus(document.querySelector(".axTab.on") || $("ncBtn"));
+      return down(); }
+    if (focused.closest("#topbar")) { if (dir === "U") return; if (dir === "D") { var c = cur2(); return c ? setFocus(c) : down(); }
+      var T = [].filter.call(document.querySelectorAll("#topbar .f"), function (e) { return e.offsetWidth > 0; }).sort(function (x, y) { return x.getBoundingClientRect().left - y.getBoundingClientRect().left; }), t = T[T.indexOf(focused) + (dir === "R" ? 1 : -1)];
+      if (t) setFocus(t); return; }
+    var f0 = focused, r = _mv.apply(this, arguments);
+    if (dir === "U" && inB() && cur2()) setFocus(cur2());
+    else if (dir === "U" && focused && f0.closest("#main") && (focused === f0 && !(f0.closest(".nxRows")) || focused.closest("#topbar"))) { var c2 = cur2(); if (c2) setFocus(c2); else if (focused === f0) setFocus(document.querySelector(".axTab.on") || $("ncBtn")); }
+    return r; };
+  function down() { var k = HB.back; if (k && document.body.contains(k) && k.closest("#" + cur) && !hidden(k) && visible(k)) return setFocus(k);
+    var a = $(cur).querySelectorAll(".f"), H = innerHeight; for (var i = 0; i < a.length; i++) if (!hidden(a[i]) && visible(a[i]) && a[i].getBoundingClientRect().top < H) return setFocus(a[i]); }
+  var _vf = vmFirst; vmFirst = function (v) { var f = _vf.apply(this, arguments); if (!f || !hidden(f)) return f;
+    var a = $(v).querySelectorAll(v === "live" ? "#grid_live .f" : ".f"); for (var i = 0; i < a.length; i++) if (!hidden(a[i]) && visible(a[i])) return a[i]; return cur2() || f; };
+  var _ac = activate;
+  activate = function (el) {
+    if (!(el && el.dataset && el.dataset.h2 != null)) { var r0 = _ac.apply(this, arguments); return r0; }
+    var x = HB.src[+el.dataset.h2], v = cur; if (!x) return; if (!document.body.contains(x.e)) { HB.sig = ""; hbSync(); x = HB.src[+el.dataset.h2]; if (!x) return; }
+    if (v === "home" && !x.e.dataset.act) { $("home").scrollTop = 0; return down(); }
+    var r = _ac.call(this, x.e); hbSync(); return r; };
+  var _go = go; go = function () { HB.back = null; var r = _go.apply(this, arguments); hbSync(); return r; };
+  var _b1 = showBrowser; showBrowser = function () { var r = _b1.apply(this, arguments); hbSync(); return r; };
+  var _b2 = showLive; showLive = function () { var r = _b2.apply(this, arguments); hbSync(); return r; };
+  var _b3 = spRender; spRender = function () { var r = _b3.apply(this, arguments); hbSync(); return r; };
+  var _ap = axAppleApply; axAppleApply = function () { _ap.apply(this, arguments); var y = $("ytSearch"); if (y && on()) y.innerHTML = IC.se + "<span>Rechercher</span>"; if (typeof mtPaint === "function") mtPaint(); hbSync(); };
+  var _mt = mtPaint; mtPaint = function () { _mt.apply(this, arguments); var w = $("axMeteo"), d = MT.d; if (!on() || !w || !d || !d.ok || w.style.display === "none") return;
+    w.innerHTML = mtSvg(d.sky, "mC") + "<b>" + d.t + "°</b><span>" + (SKY[d.sky] || "") + "</span>"; };
+  setInterval(function () { if (!document.hidden) try { hbSync(); } catch (e) {} }, 900);
+  try { axAppleApply(); } catch (e) {}
+})();
 </script>
 <script src="demo-player.js"></script>
 <script src="web.js"></script>
