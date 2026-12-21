@@ -8462,9 +8462,9 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function nxImgs(view) { var w = $(view); if (!w) return; var rows = w.querySelectorAll(".nxRow"), f = focused && focused.closest && focused.closest(".nxRow"), fi = 0;
     for (var i = 0; i < rows.length; i++) if (rows[i] === f) fi = i;
     for (var j = 0; j < rows.length; j++) { var st = rows[j].querySelector(".nxStrip"); if (!st) continue; var d = j - fi, ims = st.querySelectorAll("img[data-src]"), ix = +st.dataset.ix || 0;
-      for (var k = 0; k < ims.length; k++) { var im = ims[k], on = d >= -1 && d <= 2 && k >= ix - 2 && k <= ix + 10;
+      for (var k = 0; k < ims.length; k++) { var im = ims[k], on = d >= -1 && d <= 3 && k >= ix - 3 && k <= ix + 14;
         if (on) { if (!im.getAttribute("src")) im.setAttribute("src", im.getAttribute("data-src")); }
-        else if ((d < -2 || d > 4) && im.getAttribute("src")) im.removeAttribute("src"); } } }
+        else if ((d < -4 || d > 7) && im.getAttribute("src")) im.removeAttribute("src"); } } }
   window.nxImgs = nxImgs;
   var _fill = vmFill;
   vmFill = function (view) {
@@ -8725,6 +8725,40 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   setBuild = function () { _b(); if (SET.sec !== "ax" || !$("setPane") || $("setPane").querySelector('[data-axo="lfr"]')) return;
     var v = $("setPane").querySelector('[data-axo="vfr"]'), h = '<div class="sRow f" data-axo="lfr"><i>📡</i><div class="tx"><b>Directs en français</b><small>Si le catalogue indique la langue des chaînes : chaînes étrangères masquées</small></div><span class="ssw' + (AX.lfr ? " on" : "") + '"></span></div>';
     if (v) v.insertAdjacentHTML("afterend", h); else $("setPane").insertAdjacentHTML("beforeend", h); };
+})();
+
+/* ===== 13.7 : cache disque des affiches (côté Android) + préchargement de toutes les images du catalogue ===== */
+(function () {
+  if (AX.imgc == null) { AX.imgc = true; axSave(); }
+  var PF = { t: 0, done: {} };
+  function urls(d) { var seen = {}, out = [];
+    function add(u) { if (u && !seen[u] && /^https?:/.test(u)) { seen[u] = 1; out.push(u); } }
+    try { var v = d.vod || [], s = d.series || [], l = d.byNo || d.live || [];
+      (typeof byRecent === "function" ? byRecent(v.slice(0, 30000)) : v).forEach(function (it) { add(it.logo); });
+      s.forEach(function (it) { add(it.logo); }); l.forEach(function (it) { add(it.logo); }); } catch (e) {}
+    return out.slice(0, 40000); }
+  function go(id) { var d = data[id]; if (!d || !AX.imgc || !A.imgPrefetch || PF.done[id]) return; PF.done[id] = 1;
+    try { A.imgPrefetch(JSON.stringify(urls(d))); } catch (e) {} }
+  window.imgPrefetchNow = function () { PF.done = {}; go(activeId); };
+  var _in = install; install = function (id, d) { var r = _in.apply(this, arguments); clearTimeout(PF.t); PF.t = setTimeout(function () { go(id); }, 25000); return r; };
+  setTimeout(function () { if (activeId && data[activeId]) go(activeId); }, 30000);
+  function st() { try { return JSON.parse(A.imgStats ? A.imgStats() : "{}"); } catch (e) { return {}; } }
+  window.imgStatsTxt = function () { var s = st(); if (s.n == null) return "Indisponible dans l'aperçu web";
+    return s.n + " images · " + s.mb + " / " + s.cap + " Mo · " + (s.usb ? "sur la clé USB / le disque branché" : "dans la mémoire de la TV") + (s.q ? " · préchargement " + s.d + " / " + s.q : ""); };
+  /* Réglages ▸ Chaînes et confort */
+  var _b = setBuild;
+  setBuild = function () { _b(); if (SET.sec !== "ax" || !$("setPane") || $("setPane").querySelector('[data-axo="imgc"]')) return;
+    $("setPane").insertAdjacentHTML("beforeend", '<div class="sgrp">Images des films, séries et chaînes</div>' +
+      '<div class="sRow f" data-axo="imgc"><i>🖼️</i><div class="tx"><b>Cache des affiches</b><small id="imgcTx">' + esc(imgStatsTxt()) + '</small></div><span class="ssw' + (AX.imgc ? " on" : "") + '"></span></div>' +
+      '<div class="sRow f" data-imgc="pf"><i>⬇️</i><div class="tx"><b>Précharger toutes les images maintenant</b><small>Télécharge en tâche de fond toutes les affiches du catalogue (pause pendant les vidéos)</small></div></div>' +
+      '<div class="sRow f" data-imgc="clr"><i>🧹</i><div class="tx"><b>Vider le cache des images</b><small>Libère la place ; les images se rechargeront au fur et à mesure</small></div></div>'); };
+  var _sa = setAct;
+  setAct = function (el) { var k = el.dataset.imgc;
+    if (k === "pf") { imgPrefetchNow(); toast("⬇️ Préchargement des images lancé en tâche de fond"); return; }
+    if (k === "clr") { try { A.imgClear(); } catch (e) {} toast("🧹 Cache des images vidé"); return; }
+    if (el.dataset.axo === "imgc") { var r = _sa(el); try { A.imgOn(!!AX.imgc); } catch (e) {} if (AX.imgc) imgPrefetchNow(); return r; }
+    return _sa(el); };
+  setInterval(function () { var t = $("imgcTx"); if (t) t.textContent = imgStatsTxt(); }, 3000);
 })();
 
 window.__andOk = 1;
