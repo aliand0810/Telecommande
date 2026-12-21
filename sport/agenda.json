@@ -1,0 +1,138 @@
+{
+ "maj": "2026-12-21",
+ "ev": [
+  {
+   "id": "x-paul-doumbe",
+   "sp": "boxe",
+   "org": "Boxe",
+   "a": "Jake Paul",
+   "b": "Cédric Doumbé",
+   "t": 1798138800000,
+   "tm": 1,
+   "pre": 1798113600000,
+   "place": "Coca-Cola Arena",
+   "city": "Dubaï",
+   "info": "Poids lourds-légers · 8 rounds",
+   "tv": "Prime Video et DAZN, en paiement à la séance",
+   "st": "pre",
+   "f": [
+    {
+     "a": "Jake Paul",
+     "b": "Cédric Doumbé",
+     "w": "Poids lourds-légers",
+     "fr": 1
+    },
+    {
+     "a": "Chantelle Cameron",
+     "b": "Mikaela Mayer",
+     "w": "Super-welters, titre mondial"
+    },
+    {
+     "a": "Yokasta Valle",
+     "b": "Brook Sibrian",
+     "w": "Poids pailles, titre WBC"
+    },
+    {
+     "a": "Mizuki Hiruta",
+     "b": "Stephanie Silva",
+     "w": "Super-mouches, titre WBO"
+    },
+    {
+     "a": "Tammara Thibeault",
+     "b": "Melinda Watpool",
+     "w": "Poids moyens, titre WBO"
+    },
+    {
+     "a": "Alistair Overeem",
+     "b": "Errol Zimmerman",
+     "w": "Poids lourds"
+    },
+    {
+     "a": "Albina Moldazhanova",
+     "b": "Hélène Connart",
+     "w": "Super-légers"
+    },
+    {
+     "a": "Nelvie Tiafack",
+     "b": "Seun Salami",
+     "w": "Poids lourds"
+    },
+    {
+     "a": "Avious Griffin",
+     "b": "Jhan Carlos Ubarnes",
+     "w": "Poids welters"
+    },
+    {
+     "a": "Anahit Aroyan",
+     "b": "Sharadene Fortuin",
+     "w": "Poids coqs"
+    },
+    {
+     "a": "Jahmal Harvey",
+     "b": "Craig Morgan",
+     "w": "Poids légers"
+    },
+    {
+     "a": "Skye Nicolson",
+     "b": "Narymane Benloucif",
+     "w": "Super-coqs"
+    },
+    {
+     "a": "Keshan Jacoby Koaly",
+     "b": "Luan Medeiros",
+     "w": "Poids légers"
+    },
+    {
+     "a": "Noah Villaverde",
+     "b": "Pedro Da Silva Conceição",
+     "w": "Poids welters"
+    }
+   ]
+  },
+  {
+   "id": "x-oktagon-100",
+   "sp": "mma",
+   "org": "Oktagon 100",
+   "a": "Krzysztof Jotko",
+   "b": "Makhmud Muradov",
+   "t": 1798560000000,
+   "tm": 1,
+   "place": "O2 Arena",
+   "city": "Prague",
+   "info": "Titre des poids moyens",
+   "tv": "Oktagon.tv, en paiement à la séance",
+   "st": "pre",
+   "f": [
+    {
+     "a": "Krzysztof Jotko",
+     "b": "Makhmud Muradov",
+     "w": "Poids moyens, titre"
+    },
+    {
+     "a": "Tomasz Narkun",
+     "b": "Karlos Vémola",
+     "w": "Mi-lourds"
+    },
+    {
+     "a": "Josef Hála",
+     "b": "Vladimír Lengál",
+     "w": ""
+    }
+   ]
+  },
+  {
+   "id": "x-dubois-parker",
+   "sp": "boxe",
+   "org": "Boxe",
+   "a": "Daniel Dubois",
+   "b": "Joseph Parker",
+   "t": 1801335600000,
+   "tm": 0,
+   "place": "Co-op Live",
+   "city": "Manchester",
+   "info": "Poids lourds",
+   "st": "pre",
+   "f": []
+  }
+ ]
+}

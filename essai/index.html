@@ -2211,6 +2211,42 @@ body.hb.hb2on #sport .spHead { margin-bottom: .6vh; }
 body.hb.hb2on #live .tvTop { height: 39vh; }
 body.hb.hb2on .nxBill { height: 52vh; } body.hb.hb2on .vb.nxUp .nxBill { height: 42vh; } body.hb.hb2on .nxInfo { top: 5vh; } body.hb.hb2on .vb.nxRowsOn .nxInfo { top: 3.4vh; }
 body.hb #wall.logoW i { top: -13vh !important; height: 113vh !important; }
+
+/* ===== 14.4 Sport : à la une, combats, jour par jour ===== */
+#sport.cbOn { background: #0b0c10; }
+#sport .cbW { color: #fff; font-family: Inter, Roboto, sans-serif; padding: 0 .6vw 5vh; }
+.cbW h2 { font: 700 1.45vw/1 Inter, Roboto, sans-serif; margin: 0 0 1.3vh; letter-spacing: -.01em; }
+.cbA { display: flex; align-items: center; justify-content: center; border-radius: 50%; width: 3.5vw; height: 3.5vw; font: 700 1.15vw/1 Inter, Roboto, sans-serif; color: #fff; flex: none; background: linear-gradient(145deg, var(--b), var(--a)); box-sizing: border-box; }
+.cbA.r { margin-left: -.35vw; box-shadow: 0 0 0 .22vw #191b22; filter: brightness(.84); } body.lite .cbA.r { filter: none; }
+.cb-boxe { --a: #7a1420; --b: #d8323f; } .cb-mma { --a: #4a2a06; --b: #e08a1c; } .cb-foot { --a: #0d3b2a; --b: #35c983; } .cb-basket { --a: #54230c; --b: #f7935c; } .cb-rugby { --a: #14324f; --b: #62aef0; } .cb-tennis { --a: #3f4a0a; --b: #c3dc3c; }
+.cbH { display: flex; align-items: center; gap: 2.2vw; height: 26vh; border-radius: 1.2vw; padding: 0 2.4vw; margin-bottom: 2vh; background: radial-gradient(ellipse at 78% 50%, #5b2a33 0, rgba(91,42,51,0) 48%), linear-gradient(100deg, #1d1c1d 0, #1c1a1f 55%, #3f2140 100%); }
+.cbH .cbA { width: 7.2vw; height: 7.2vw; font-size: 2.4vw; } .cbH .cbA.r { margin-left: -.9vw; box-shadow: 0 0 0 .3vw #1c1b1d; }
+.cbDuo { display: flex; flex: none; } .cbHi { flex: 1; min-width: 0; }
+.cbK { display: flex; align-items: center; gap: .8vw; font: 500 1.05vw/1 Inter, Roboto, sans-serif; color: rgba(255,255,255,.78); } .cbK b { font: 700 .95vw/1 Inter, Roboto, sans-serif; color: #fff; background: var(--b); padding: .55vh .7vw; border-radius: .4vw; } .cbK b.cbLv { background: #e50914; }
+.cbH h1, .cbC h1 { font: 800 2.7vw/1.1 Inter, Roboto, sans-serif; letter-spacing: -.02em; margin: 1.1vh 0 .9vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cbHw { font: 600 1.2vw/1.1 Inter, Roboto, sans-serif; } .cbHw span { font-weight: 500; color: rgba(255,255,255,.72); margin-left: 1vw; } .cbHp { font: 500 1vw/1.1 Inter, Roboto, sans-serif; color: rgba(255,255,255,.72); margin: .9vh 0 1.5vh; }
+.cbBs { display: flex; gap: .7vw; } .cbB { font: 600 1.05vw/1 Inter, Roboto, sans-serif; padding: 1.25vh 1.2vw; border-radius: .6vw; background: rgba(255,255,255,.14); color: #fff; white-space: nowrap; }
+body .cbB.f.focus { background: #fff !important; color: #0b0c10 !important; transform: none; box-shadow: none; }
+.cbCd { flex: none; display: flex; gap: 1.1vw; align-items: flex-end; font: 500 1vw/1 Inter, Roboto, sans-serif; color: rgba(255,255,255,.75); text-align: center; } .cbCd b { display: block; font: 800 3vw/1.1 Inter, Roboto, sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+.cbR { display: flex; gap: .9vw; margin: 0 -.3vw 1.9vh; padding: .3vw; overflow: hidden; } .cbE { flex: none; width: 14.35vw; min-width: 0; background: #191b22; border-radius: .9vw; padding: 1.2vh .9vw 1.3vh; box-sizing: border-box; }
+.cbT { display: flex; justify-content: space-between; align-items: center; gap: .3vw; height: 2.2vh; font: 600 .88vw/1 Inter, Roboto, sans-serif; color: var(--b); white-space: nowrap; } .cbT span { overflow: hidden; text-overflow: ellipsis; }
+.cbFr { flex: none; font: 600 .8vw/1 Inter, Roboto, sans-serif; color: #fff; background: #2350c8; padding: .45vh .45vw; border-radius: .3vw; white-space: nowrap; }
+.cbE .cbDuo { margin: 1vh 0 .9vh; } .cbN { font: 700 1.12vw/1.2 Inter, Roboto, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cbN i { font-style: normal; opacity: .55; margin: 0 .3vw; } .cbD { font: 600 1vw/1.1 Inter, Roboto, sans-serif; margin-top: .6vh; } .cbI { font: 500 .88vw/1.2 Inter, Roboto, sans-serif; color: rgba(255,255,255,.62); margin-top: .5vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body .cbE.f.focus { background: #2a2d38 !important; box-shadow: 0 0 0 .2vw #fff !important; transform: none; }
+.cbJ { display: flex; gap: .9vw; } .cbDy { flex: 1; min-width: 0; } .cbDy h3 { font: 600 1vw/1 Inter, Roboto, sans-serif; color: rgba(255,255,255,.72); margin: 0 .5vw .7vh; }
+.cbL { display: grid; grid-template-columns: 3.3vw 1fr; row-gap: .4vh; padding: .7vh .5vw; border-top: 1px solid rgba(255,255,255,.1); font: 600 .98vw/1.15 Inter, Roboto, sans-serif; border-radius: 0; } .cbL b { font-variant-numeric: tabular-nums; } .cbL b.on { color: #ff5a5f; } .cbL span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cbL small { grid-column: 2; font: 500 .84vw/1 Inter, Roboto, sans-serif; color: var(--b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body .cbL.f.focus { background: #fff !important; color: #0b0c10 !important; border-radius: .5vw; border-color: transparent; transform: none; box-shadow: none; } .cbL.focus small { color: rgba(0,0,0,.6); }
+.cbNo { font: 500 1vw/1.5 Inter, Roboto, sans-serif; color: rgba(255,255,255,.62); padding: 1vh .5vw; }
+.cb2 { display: flex; gap: 2vw; } .cbLs { width: 27vw; flex: none; } .cbS { display: flex; gap: 1vw; align-items: center; padding: 1.05vh 1vw; border-radius: .7vw; margin-bottom: .4vh; }
+.cbS .d { width: 5.2vw; flex: none; } .cbS .d b { display: block; font: 700 1.08vw/1.25 Inter, Roboto, sans-serif; } .cbS small { display: block; font: 500 .9vw/1.25 Inter, Roboto, sans-serif; opacity: .68; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cbS .n { flex: 1; min-width: 0; } .cbS .n b { display: block; font: 700 1.15vw/1.3 Inter, Roboto, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cbS.on { background: rgba(255,255,255,.12); } body .cbS.f.focus { background: #fff !important; color: #0b0c10 !important; transform: none; box-shadow: none; }
+.cbRs { font: 500 1.02vw/1.3 Inter, Roboto, sans-serif; padding: .8vh 1vw; } .cbRs small { display: block; font: 500 .88vw/1.4 Inter, Roboto, sans-serif; opacity: .62; }
+.cbC { flex: 1; min-width: 0; background: #15171e; border-radius: 1.1vw; padding: 2vh 1.6vw 1.4vh; align-self: flex-start; } .cbCh { display: flex; justify-content: space-between; align-items: flex-end; gap: 1vw; margin-bottom: 1.5vh; font: 500 1vw/1.2 Inter, Roboto, sans-serif; color: rgba(255,255,255,.75); } .cbCh > div:first-child { min-width: 0; } .cbC h1 { font-size: 2.3vw; color: #fff; margin: .6vh 0 .7vh; }
+.cbF { display: flex; align-items: center; justify-content: space-between; padding: .95vh .9vw; border-top: 1px solid rgba(255,255,255,.09); } .cbF.mn { background: rgba(255,255,255,.07); border: 0; border-radius: .8vw; padding: 1.5vh .9vw; } .cbF.mn + .cbF { border-top: 0; }
+.cbF .p { display: flex; align-items: center; gap: .8vw; width: 37%; min-width: 0; } .cbF .p.r { justify-content: flex-end; text-align: right; } .cbF .p b { display: block; font: 700 1.12vw/1.25 Inter, Roboto, sans-serif; } .cbF .p.w b::after { content: " ✓"; color: #46d369; } .cbF .p small { font: 500 .9vw/1.2 Inter, Roboto, sans-serif; opacity: .62; } .cbF .cbA { width: 3.1vw; height: 3.1vw; font-size: 1vw; margin: 0; box-shadow: none; }
+.cbF .m { flex: 1; display: flex; flex-direction: column; gap: .5vh; align-items: center; text-align: center; font: 500 .95vw/1.2 Inter, Roboto, sans-serif; color: rgba(255,255,255,.75); }
+.cbMo { font: 600 1vw/1 Inter, Roboto, sans-serif; padding: 1.5vh .9vw; color: rgba(255,255,255,.8); border-top: 1px solid rgba(255,255,255,.09); } body .cbMo.f.focus { background: #fff !important; color: #0b0c10 !important; border-radius: .6vw; transform: none; box-shadow: none; }
+body.hb #axMeteo { border: 0; }
 </style>
 </head>
 <body>
@@ -7539,15 +7575,15 @@ function spAlert(m) {
   var L = S("sportAlerts") || [], k = L.findIndex ? L.findIndex(function (a) { return a.id === m.id; }) : -1;
   if (k >= 0) { L.splice(k, 1); S("sportAlerts", L); toast("Rappel annulé"); return; }
   var ch = SP.found && SP.found[0] ? SP.found[0].it : null;
-  L.push({ id: m.id, t: m.t, n: m.a.n + " – " + m.b.n, ch: ch ? { u: ch.u, n: nm(ch) } : null }); S("sportAlerts", L.filter(function (a) { return a.t > Date.now() - 3 * 3600000; }));
+  L.push({ id: m.id, ic: m.ic, t: m.t, n: m.a.n + " – " + m.b.n, ch: ch ? { u: ch.u, n: nm(ch) } : null }); S("sportAlerts", L.filter(function (a) { return a.t > Date.now() - 3 * 3600000; }));
   spAlReg(); toast("🔔 Je te préviens 10 min avant " + m.a.n + " – " + m.b.n + (ch ? " (sur " + nm(ch) + ")" : ""));
 }
 function spAlReg() { if (spPref().alert === false) return; (S("sportAlerts") || []).forEach(function (a) { var w = a.t - 600000; if (w > Date.now() && !SP.reg[a.id]) { SP.reg[a.id] = 1;
-  try { A.alertAt("⚽ Dans 10 min : " + a.n + (a.ch ? " · sur " + a.ch.n : ""), w); } catch (e) {} } }); }
+  try { A.alertAt((a.ic || "⚽") + " Dans 10 min : " + a.n + (a.ch ? " · sur " + a.ch.n : ""), w); } catch (e) {} } }); }
 setInterval(function () { if (spPref().alert === false) return; var now = Date.now(), L = S("sportAlerts") || [], ch = false;
   L.forEach(function (a) { if (!a.shown && now >= a.t - 600000 && now < a.t + 1800000) { a.shown = 1; ch = true; spBanner(a); } }); if (ch) S("sportAlerts", L); }, 20000);
 function spBanner(a) { var b = $("spAl"); if (!b) { b = document.createElement("div"); b.id = "spAl"; document.body.appendChild(b); }
-  b.innerHTML = "<b>⚽ Bientôt : " + esc(a.n) + "</b><span>Coup d'envoi à " + spHm(a.t) + (a.ch ? " · sur " + esc(a.ch.n) : "") + "</span>" + (a.ch ? '<div class="btn f prim" data-spalgo="1">▶ Mettre la chaîne</div>' : "") + '<div class="btn f" data-spalx="1">Fermer</div>';
+  b.innerHTML = "<b>" + (a.ic || "⚽") + " Bientôt : " + esc(a.n) + "</b><span>" + (a.ic ? "Début" : "Coup d'envoi") + " à " + spHm(a.t) + (a.ch ? " · sur " + esc(a.ch.n) : "") + "</span>" + (a.ch ? '<div class="btn f prim" data-spalgo="1">▶ Mettre la chaîne</div>' : "") + '<div class="btn f" data-spalx="1">Fermer</div>';
   b.className = "on"; SP.al = a; var f = b.querySelector(".btn"); if (f) setFocus(f); clearTimeout(SP.alT); SP.alT = setTimeout(function () { b.className = ""; }, 60000); }
 function spPlayU(u) { var d = activeId && data[activeId], it = d && (d.map ? d.map[u] : d.live.filter(function (x) { return x.u === u; })[0]); if (it) play(it, d.live); else toast("Chaîne introuvable dans le catalogue actif"); }
 /* ---- accueil : mes matchs ---- */
@@ -8246,7 +8282,7 @@ activate = function (el) { var d = el && el.dataset;
 function normalizeFighterName(n) { return String(n || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9' -]/g, " ").replace(/['-]/g, " ").replace(/\s+/g, " ").trim(); }
 function slugifyFighter(n) { return normalizeFighterName(n).replace(/ /g, "-"); }
 var FG = { list: S("fighters") || [], ev: null, at: 0, q: "", res: [], busy: false };
-var FG_LOCAL = [{ id: "loc-paul-doumbe", ev: "Jake Paul vs Cédric Doumbé", org: "Boxe · MVP", d: "2026-12-24", t: "", lieu: "Coca-Cola Arena, Dubaï", a: "Jake Paul", b: "Cédric Doumbé" }];
+var FG_LOCAL = [{ id: "loc-paul-doumbe", ev: "Jake Paul vs Cédric Doumbé", org: "Boxe · MVP", d: "2026-12-24", t: "19:00:00", lieu: "Coca-Cola Arena, Dubaï", a: "Jake Paul", b: "Cédric Doumbé" }];
 function fgSave() { S("fighters", FG.list); FG.at = 0; }
 function fgHas(n) { var k = normalizeFighterName(n); return FG.list.some(function (x) { return normalizeFighterName(x) === k; }); }
 function fgIni(n) { var p = String(n || "?").trim().split(/\s+/); return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
@@ -9255,7 +9291,7 @@ var HB = { sig: "", src: [], back: null };
     if (!(el && el.dataset && el.dataset.h2 != null)) { var r0 = _ac.apply(this, arguments); return r0; }
     var x = HB.src[+el.dataset.h2], v = cur; if (!x) return; if (!document.body.contains(x.e)) { HB.sig = ""; hbSync(); x = HB.src[+el.dataset.h2]; if (!x) return; }
     if (v === "home" && !x.e.dataset.act) { $("home").scrollTop = 0; return down(); }
-    var r = _ac.call(this, x.e); hbSync(); return r; };
+    var r = activate(x.e); hbSync(); return r; };
   var _go = go; go = function () { HB.back = null; var r = _go.apply(this, arguments); hbSync(); return r; };
   var _b1 = showBrowser; showBrowser = function () { var r = _b1.apply(this, arguments); hbSync(); return r; };
   var _b2 = showLive; showLive = function () { var r = _b2.apply(this, arguments); hbSync(); return r; };
@@ -9265,6 +9301,185 @@ var HB = { sig: "", src: [], back: null };
     w.innerHTML = mtSvg(d.sky, "mC") + "<b>" + d.t + "°</b><span>" + (SKY[d.sky] || "") + "</span>"; };
   setInterval(function () { if (!document.hidden) try { hbSync(); } catch (e) {} }, 900);
   try { axAppleApply(); } catch (e) {}
+})();
+
+/* ===== 14.4 : Sport — page « À la une », pages Boxe et MMA, toujours à jour =====
+   Sources gratuites, lues directement par la télé : ESPN (UFC, PFL, foot, Top 14, NBA) et TheSportsDB (boxe, Oktagon, KSW…).
+   Un petit fichier en ligne (sport/agenda.json) corrige les heures et complète les cartes ; copie de secours ci-dessous. */
+var CB = { ev: [], day: [], res: [], fix: [], sel: "", all: false, at: 0, busy: false, err: false, scan: S("cbScan") || {} };
+(function () {
+  var E = "https://site.api.espn.com/apis/site/v2/sports/", H = 3600000, DAY = 24 * H;
+  var LOCAL = [{"id":"x-paul-doumbe","sp":"boxe","org":"Boxe","a":"Jake Paul","b":"Cédric Doumbé","t":1798138800000,"tm":1,"pre":1798113600000,"place":"Coca-Cola Arena","city":"Dubaï","info":"Poids lourds-légers · 8 rounds","tv":"Prime Video et DAZN, en paiement à la séance","st":"pre","f":[{"a":"Jake Paul","b":"Cédric Doumbé","w":"Poids lourds-légers","fr":1},{"a":"Chantelle Cameron","b":"Mikaela Mayer","w":"Super-welters, titre mondial"},{"a":"Yokasta Valle","b":"Brook Sibrian","w":"Poids pailles, titre WBC"},{"a":"Mizuki Hiruta","b":"Stephanie Silva","w":"Super-mouches, titre WBO"},{"a":"Tammara Thibeault","b":"Melinda Watpool","w":"Poids moyens, titre WBO"},{"a":"Alistair Overeem","b":"Errol Zimmerman","w":"Poids lourds"},{"a":"Albina Moldazhanova","b":"Hélène Connart","w":"Super-légers"},{"a":"Nelvie Tiafack","b":"Seun Salami","w":"Poids lourds"},{"a":"Avious Griffin","b":"Jhan Carlos Ubarnes","w":"Poids welters"},{"a":"Anahit Aroyan","b":"Sharadene Fortuin","w":"Poids coqs"},{"a":"Jahmal Harvey","b":"Craig Morgan","w":"Poids légers"},{"a":"Skye Nicolson","b":"Narymane Benloucif","w":"Super-coqs"},{"a":"Keshan Jacoby Koaly","b":"Luan Medeiros","w":"Poids légers"},{"a":"Noah Villaverde","b":"Pedro Da Silva Conceição","w":"Poids welters"}]},{"id":"x-oktagon-100","sp":"mma","org":"Oktagon 100","a":"Krzysztof Jotko","b":"Makhmud Muradov","t":1798560000000,"tm":1,"place":"O2 Arena","city":"Prague","info":"Titre des poids moyens","tv":"Oktagon.tv, en paiement à la séance","st":"pre","f":[{"a":"Krzysztof Jotko","b":"Makhmud Muradov","w":"Poids moyens, titre"},{"a":"Tomasz Narkun","b":"Karlos Vémola","w":"Mi-lourds"},{"a":"Josef Hála","b":"Vladimír Lengál","w":""}]},{"id":"x-dubois-parker","sp":"boxe","org":"Boxe","a":"Daniel Dubois","b":"Joseph Parker","t":1801335600000,"tm":0,"place":"Co-op Live","city":"Manchester","info":"Poids lourds","st":"pre","f":[]}];
+  var WC = { Flyweight: "Poids mouches", Bantamweight: "Poids coqs", Featherweight: "Poids plumes", Lightweight: "Poids légers", Welterweight: "Mi-moyens", Middleweight: "Poids moyens", "Light Heavyweight": "Mi-lourds", Heavyweight: "Poids lourds", "W Strawweight": "Poids pailles, femmes", "W Flyweight": "Poids mouches, femmes", "W Bantamweight": "Poids coqs, femmes", "W Featherweight": "Poids plumes, femmes", "Catch Weight": "Poids intermédiaire", Catchweight: "Poids intermédiaire" };
+  var TN = { "PSG": "Paris SG", "Paris Saint-Germain": "Paris SG", "AS Monaco": "Monaco", "Stade Rennais": "Rennes", "Internazionale": "Inter Milan", "AC Milan": "Milan AC", "Atlético": "Atlético Madrid", "Barcelona": "Barcelone", "Seville": "Séville", "Valencia": "Valence", "Bayern Munich": "Bayern", "Napoli": "Naples", "AS Roma": "Rome", "Tottenham Hotspur": "Tottenham", "Manchester City": "Man. City", "Manchester United": "Man. United", "Wolverhampton Wanderers": "Wolverhampton", "Le Havre AC": "Le Havre", "AJ Auxerre": "Auxerre", "Philadelphia": "Philadelphie", "New Orleans": "La Nouvelle-Orléans", "Clermont Auvergne": "Clermont", "Stade Toulousain": "Toulouse" };
+  var LG = [["foot", "soccer", "fra.1", "Ligue 1", 3], ["foot", "soccer", "uefa.champions", "Ligue des champions", 4], ["foot", "soccer", "eng.1", "Premier League", 2], ["foot", "soccer", "esp.1", "Liga", 2], ["foot", "soccer", "ita.1", "Serie A", 1], ["rugby", "rugby", "270559", "Top 14", 2], ["basket", "basketball", "nba", "NBA", 2]];
+  var BIG = /paris saint|marseille|lyon|monaco|lille|lens|real madrid|barcelona|atl[eé]tico|liverpool|arsenal|manchester|chelsea|tottenham|bayern|dortmund|juventus|inter|milan|napoli|toulous|la rochelle|racing 92|clermont|lakers|celtics|knicks|warriors|spurs|thunder/i;
+  function ns(s) { return normalizeFighterName(s); }
+  function last(n) { n = String(n || "").trim(); var m = /(?:^|\s)((?:Saint|St\.?|Van|De|Da|Dos|Del|Di|El|Le|La|Ben)\s+\S+)$/i.exec(n); return m && n !== m[1] ? m[1] : n.split(/\s+/).pop(); }
+  function ini(n) { return fgIni(n); }
+  function ymd(t) { var d = new Date(t); return d.getUTCFullYear() + ("0" + (d.getUTCMonth() + 1)).slice(-2) + ("0" + d.getUTCDate()).slice(-2); }
+  function hm(t) { var d = new Date(t), m = d.getMinutes(); return d.getHours() + " h" + (m ? " " + ("0" + m).slice(-2) : ""); }
+  function dt(t, o) { return new Date(t).toLocaleDateString("fr-FR", o); }
+  function dShort(e) { var o = spDayOf(e.t); return (o === 0 ? "Aujourd'hui" : o === 1 ? "Demain" : cap(dt(e.t, { weekday: "short", day: "numeric", month: "short" }))) + (e.tm ? ", " + hm(e.t) : ""); }
+  function dLong(t) { var o = spDayOf(t); return o === 0 ? "Aujourd'hui" : o === 1 ? "Demain" : cap(dt(t, { weekday: "long", day: "numeric", month: "long" })); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function rec(s) { var p = String(s || "").split("-"); return p.length < 2 ? "" : p[0] + " v. " + p[1] + " d." + (+p[2] ? " " + p[2] + " n." : ""); }
+  function live(e) { return e.st === "in" || (e.tm && e.t <= Date.now() && Date.now() - e.t < 5 * H && e.st !== "post"); }
+  function nFr(e) { return (e.f || []).filter(function (f) { return f.fr; }).length || (e.fr ? 1 : 0); }
+  function frTag(n) { return n ? '<em class="cbFr" style="font-style:normal">' + n + (n > 1 ? " Français" : " Français") + "</em>" : ""; }
+
+  /* ---------- lecture des sources ---------- */
+  /* on ne garde que le résultat utile, jamais la réponse complète (mémoire de la télé) */
+  var KEEP = {};
+  function pull(u, ttl, fn) { var c = KEEP[u]; if (c && Date.now() - c.at < ttl) return Promise.resolve(c.v); return get(u).then(function (b) { var v = fn(JSON.parse(b)); KEEP[u] = { at: Date.now(), v: v }; return v; }).catch(function (e) { if (c) return c.v; throw e; }); }
+  function espnEv(e, org, lg) {
+    var C = (e.competitions || []).slice().reverse(), ts = C.map(function (c) { return Date.parse(c.date); }).filter(Boolean), v = (e.venues || [])[0] || (C[0] || {}).venue || {}, nmE = String(e.name || ""), m = /:\s*(.+?)\s+vs\.?\s+(.+)$/i.exec(nmE);
+    var f = C.map(function (c) { var P = c.competitors || [], a = P[1] || {}, b = P[0] || {}, A0 = a.athlete || {}, B0 = b.athlete || {}, fr = function (x) { return x.flag && /France/.test(x.flag.alt || ""); }, st = c.status || {};
+      return { a: A0.displayName || "?", b: B0.displayName || "?", ra: rec(((a.records || [])[0] || {}).summary), rb: rec(((b.records || [])[0] || {}).summary), w: WC[(c.type || {}).abbreviation] || (c.type || {}).abbreviation || "", fr: fr(A0) || fr(B0) ? 1 : 0, wa: a.winner ? 1 : 0, wb: b.winner ? 1 : 0, r: (st.type || {}).state === "post" ? st.period || 0 : 0, st: (st.type || {}).state || "" }; });
+    if (!f.length) return null; var mx = Math.max.apply(null, ts), mn = Math.min.apply(null, ts), n = /UFC (\d+)/.exec(nmE), allPost = f.every(function (x) { return x.st === "post"; }), anyIn = f.some(function (x) { return x.st === "in" || x.st === "post"; });
+    return { id: "e" + e.id, sp: "mma", org: n ? "UFC " + n[1] : lg === "pfl" ? "PFL" : org, a: f[0].a, b: f[0].b, t: mx, tm: 1, pre: mn < mx ? mn : 0, place: v.fullName || "", city: (v.address || {}).city || "", f: f, st: allPost ? "post" : anyIn ? "in" : "pre", nm: nmE.split(":")[0] };
+  }
+  function espnMma(lg, org) {
+    return pull(E + "mma/" + lg + "/scoreboard", 100000, function (j) { return { cal: ((((j.leagues || [])[0] || {}).calendar) || []).filter(function (c) { return c && c.startDate; }).map(function (c) { return { startDate: c.startDate, label: c.label }; }), ev: (j.events || []).map(function (e) { return espnEv(e, org, lg); }).filter(Boolean) }; }).then(function (j) {
+      var out = j.ev.slice(), cal = j.cal, now = Date.now();
+      var fut = cal.filter(function (c) { return Date.parse(c.startDate) > now - 8 * H; }).slice(0, 6), seq = Promise.resolve();
+      fut.forEach(function (c, i) { var t = Date.parse(c.startDate), m = /^(.*?):\s*(.+?)\s+vs\.?\s+(.+?)(?:\s+\d)?$/i.exec(c.label || "");
+        if (out.some(function (x) { return Math.abs(x.t - t) < 20 * H; })) return;
+        seq = seq.then(function () { return pull(E + "mma/" + lg + "/scoreboard?dates=" + ymd(t - 12 * H), 3 * H, function (k) { return (k.events || []).length ? espnEv(k.events[0], org, lg) : null; }).then(function (x) { if (x) out.push(x); else throw 0; })
+          .catch(function () { if (m) out.push({ id: "c" + lg + t, sp: "mma", org: /UFC \d+/.test(m[1]) ? m[1] : org, a: m[2], b: m[3], t: t, tm: 1, f: [], st: "pre" }); }); }); });
+      return seq.then(function () { return out; }); }).catch(function () { CB.err = true; return []; });
+  }
+  var OKL = /box|\bufc|mma|\bpfl|ksw|one champ|one fight|cage|\bares\b|hexagone|bellator|glory|rizin|brave|oktagon|kick/i, NOL = /wwe|aew|njpw|aaa|cmll|revpro|wrest|catch|tna|roh\b|noah|stardom/i;
+  function tsdEv(x) {
+    var lgN = x.strLeague || "", n = String(x.strEvent || ""); if (NOL.test(lgN) || !OKL.test(lgN)) return null;
+    var m = /^(.+?)\s+vs\.?\s+(.+)$/i.exec(n.replace(/^.*:\s*/, "")); if (!m) return null; var a = m[1], org = "", k = /^(.*\d+)\s+(\D.*)$/.exec(a); if (k) { org = k[1]; a = k[2]; }
+    var known = x.strTime && !/^00:00/.test(x.strTime), box = /box/i.test(lgN), t = Date.parse(x.dateEvent + "T" + (known ? x.strTime : "19:00:00") + "Z"); if (!t) return null;
+    return { id: "t" + x.idEvent, sp: box ? "boxe" : "mma", org: box ? (org || "Boxe") : org || lgN, a: a, b: m[2], t: t, tm: known ? 1 : 0, place: x.strVenue || "", city: x.strCity || "", f: [], st: /finished|FT/i.test(x.strStatus || "") ? "post" : "pre" };
+  }
+  /* même affiche ? (mêmes noms de famille, à 2 jours près) */
+  function same(x, y) { if (Math.abs(x.t - y.t) > 2 * DAY) return false; var k = function (n) { return ns(last(n)).split(" ").pop(); }, a = k(x.a), b = k(x.b), c = k(y.a), d = k(y.b); return !!a && !!b && ((a === c && b === d) || (a === d && b === c)); }
+  function merge() {
+    var out = [], put = function (e, strong) { var i = -1; out.some(function (o, k) { if (same(o, e)) { i = k; return true; } return false; }); if (i < 0) { out.push(e); return; } if (strong) return;
+        var o = out[i]; ["place", "city", "pre"].forEach(function (k) { if (!o[k] && e[k]) o[k] = e[k]; }); if (!(o.f || []).length && (e.f || []).length) o.f = e.f; else if ((e.f || []).length > (o.f || []).length) o.f = e.f; if (e.st !== "pre" && e.id.charAt(0) === "e") o.st = e.st; if (!o.tm && e.tm) { o.t = e.t; o.tm = 1; } };
+    (CB.fix.length ? CB.fix : LOCAL).forEach(function (e) { put(JSON.parse(JSON.stringify(e))); }); (CB.espn || []).forEach(function (e) { put(e); });
+    for (var d in CB.scan) (CB.scan[d].L || []).forEach(function (e) { put(e); });
+    var now = Date.now(); CB.ev = out.filter(function (e) { return e.st !== "post" && (e.t > now - 6 * H || (!e.tm && spDayOf(e.t) >= 0)); }).sort(function (x, y) { return x.t - y.t; });
+    CB.res = out.filter(function (e) { return e.st === "post" && e.f && e.f.length && now - e.t < 45 * DAY; }).sort(function (x, y) { return y.t - x.t; });
+  }
+  function fixes() { return get("https://aliand0810.github.io/Telecommande/sport/agenda.json?j=" + ymd(Date.now())).then(function (b) { var j = JSON.parse(b); if (j && j.ev) CB.fix = j.ev; }).catch(function () {}); }
+  function fights(force) {
+    if (!force && Date.now() - CB.at < 10 * 60000) return Promise.resolve(); if (CB.busy) return Promise.resolve(); CB.busy = true; CB.err = false;
+    return Promise.all([fixes(), espnMma("ufc", "UFC"), espnMma("pfl", "PFL")]).then(function (r) { var L = r[1].concat(r[2]); if (L.length) { CB.espn = L; try { S("cbEspn", L); } catch (e) {} } CB.at = Date.now(); CB.busy = false; merge(); }, function () { CB.busy = false; }); }
+  /* boxe et autres organisations : un jour à la fois, tranquillement, gardé 12 h */
+  var scanT = 0;
+  function scan() {
+    clearTimeout(scanT); if (document.hidden) { scanT = setTimeout(scan, 30000); return; } var today = new Date(); today.setUTCHours(12, 0, 0, 0); var want = null, keep = {};
+    for (var i = 0; i < 45; i++) { var k = new Date(+today + i * DAY).toISOString().slice(0, 10); if (CB.scan[k]) keep[k] = CB.scan[k]; if (!want && (!CB.scan[k] || Date.now() - CB.scan[k].at > 12 * H)) want = k; }
+    CB.scan = keep; if (!want) { scanT = setTimeout(scan, H); return; }
+    get("https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=" + want + "&s=Fighting").then(function (b) { var L = ((JSON.parse(b).events) || []).map(tsdEv).filter(Boolean); CB.scan[want] = { at: Date.now(), L: L }; S("cbScan", CB.scan); CB.bad = 0; if (L.length) { merge(); soft(); } scanT = setTimeout(scan, 3200); },
+      function () { CB.bad = (CB.bad || 0) + 1; scanT = setTimeout(scan, Math.min(600000, 20000 * CB.bad)); }).catch(function () { CB.scan[want] = { at: Date.now(), L: [] }; scanT = setTimeout(scan, 5000); });
+  }
+  /* autres sports : jour par jour */
+  function conv(E0, L) { return (E0 || []).map(function (e) { var c = (e.competitions || [])[0] || {}, P = c.competitors || [], h = P.filter(function (x) { return x.homeAway === "home"; })[0] || P[0], a = P.filter(function (x) { return x !== h; })[0], t = Date.parse(e.date), S0 = (e.status || {}).type || {};
+      if (!h || !a || !t || (L[0] === "basket" && new Date(t).getHours() < 12)) return null;
+      return { id: String(e.id), sp: L[0], lg: L[2], ln: L[3], t: t, st: S0.state || "pre", ha: (h.team || {}).displayName, aa: (a.team || {}).displayName, a: team(h, L[0]), b: team(a, L[0]), sc: S0.state === "in" ? (h.score || 0) + " – " + (a.score || 0) : "", big: BIG.test(e.name || "") ? 1 : 0, mx: L[4] }; }).filter(Boolean); }
+  function team(c, sp) { var t = (c || {}).team || {}, n = sp === "basket" ? (t.location === "Los Angeles" || t.location === "LA" ? "LA " + (t.name || "") : t.location || t.displayName) : t.shortDisplayName || t.displayName; return TN[t.displayName] || TN[n] || n || "?"; }
+  function daysLoad(force) {
+    if (!force && CB.dAt && Date.now() - CB.dAt < 5 * 60000) return Promise.resolve(); if (CB.dBusy) return Promise.resolve(); CB.dBusy = true; var out = [], seq = Promise.resolve(), now = Date.now(), okN = 0, today = spYmd(new Date());
+    LG.forEach(function (L) { seq = seq.then(function () { var base = E + L[1] + "/" + L[2] + "/scoreboard";
+      return pull(base, 85000, function (j) { return { cal: ((((j.leagues || [])[0] || {}).calendar) || []).filter(function (x) { return typeof x === "string"; }).map(function (x) { return x.slice(0, 10).replace(/-/g, ""); }), ev: conv(j.events, L) }; }).then(function (j) { okN++;
+        var cal = j.cal, nx = cal.filter(function (d) { return d >= today; });
+        if (L[0] === "basket") { nx = []; for (var i = 0; i < 6; i++) nx.push(spYmd(new Date(now + i * DAY))); } nx = nx.filter(function (d, i) { return nx.indexOf(d) === i; }).slice(0, L[0] === "basket" ? 6 : 3);
+        var all = j.ev.slice(), s2 = Promise.resolve(); nx.forEach(function (d) { s2 = s2.then(function () { return pull(base + "?dates=" + d, d === today ? 85000 : H, function (k) { return conv(k.events, L); }).then(function (k) { all = all.concat(k); }).catch(function () {}); }); });
+        return s2.then(function () { var seen = {}; all.forEach(function (e) { if (seen[e.id] || e.st === "post" || e.t < now - 5 * H || e.t > now + 21 * DAY) return; seen[e.id] = 1; out.push(e); }); }); }).catch(function () {}); }); });
+    return seq.then(function () { CB.dBusy = false; if (okN) { CB.day = out; CB.dAt = Date.now(); S("cbDay", out); } else CB.err = true; });
+  }
+  function byDay() {
+    var now = Date.now(), T = (spPref().teams || []).map(function (x) { return x.toLowerCase(); }), D = {}, all = CB.day.filter(function (e) { return e.t > now - 4 * H; }).concat(CB.ev.map(function (e) { return { cb: e.id, sp: e.sp, ln: (e.sp === "boxe" ? "Boxe" : e.org) + (e.city ? " · " + e.city : ""), t: e.t, tm: e.tm, a: last(e.a), b: last(e.b), big: 2, st: live(e) ? "in" : "pre", sc: "" }; }));
+    all.forEach(function (e) { var d = spDayOf(e.t); if (d < 0) { if (e.st !== "in") return; d = 0; } if (d > 21) return; (D[d] = D[d] || []).push(e); });
+    return Object.keys(D).map(Number).sort(function (a, b) { return a - b; }).slice(0, 5).map(function (d) { var cnt = {}, L = D[d].map(function (e) { e.w = (e.st === "in" ? 8 : 0) + (e.big || 0) * 2 + (e.ha && (T.indexOf(e.ha.toLowerCase()) >= 0 || T.indexOf((e.aa || "").toLowerCase()) >= 0) ? 20 : 0) + (e.lg === "fra.1" || e.lg === "uefa.champions" ? 1 : 0); return e; }).sort(function (a, b) { return b.w - a.w || a.t - b.t; });
+        L = L.filter(function (e) { if (e.cb) return true; cnt[e.lg] = (cnt[e.lg] || 0) + 1; return cnt[e.lg] <= e.mx; }).slice(0, 3).sort(function (a, b) { return a.t - b.t; }); return { d: d, L: L }; });
+  }
+
+  /* ---------- affichage ---------- */
+  function av(n, c) { return '<span class="cbA ' + (c || "") + '">' + esc(ini(n)) + "</span>"; }
+  function duo(e) { return '<div class="cbDuo">' + av(e.a) + av(e.b, "r") + "</div>"; }
+  function chips() { var p = spPref(), on = SPORTS.filter(function (x) { return p.sports.indexOf(x[0]) >= 0; }), c = function (id, l) { return '<div class="spChip f' + (SP.sp === id ? " on" : "") + '" data-sp="' + id + '">' + l + "</div>"; };
+    return '<div class="spHead"><div class="spChips">' + c("hub", "🏟️ Accueil sport") + on.map(function (x) { return c(x[0], x[1] + " " + x[2]); }).join("") + '<div class="spChip f" data-sppref="1">⭐ Préférences</div><div class="spChip f" data-fgp="1">★ Mes combattants</div></div></div>'; }
+  function hasAl(e) { return (S("sportAlerts") || []).some(function (a) { return a.id === e.id; }); }
+  function btns(e, card) { return '<div class="cbBs"><div class="cbB f" data-cbx="where" data-cbi="' + esc(e.id) + '" data-cbk="w">Où regarder</div>' + (card ? '<div class="cbB f" data-cbx="card" data-cbi="' + esc(e.id) + '" data-cbk="c">Carte complète</div>' : "") + (e.t > Date.now() && e.tm ? '<div class="cbB f" data-cbx="bell" data-cbi="' + esc(e.id) + '" data-cbk="b">' + (hasAl(e) ? "Rappel activé" : "Me prévenir") + "</div>" : "") + "</div>"; }
+  function count(e) { if (live(e)) return ""; if (!e.tm) { var d = spDayOf(e.t); return '<div class="cbCd"><div>dans<b>' + d + "</b>jour" + (d > 1 ? "s" : "") + "</div></div>"; } var s = Math.max(0, e.t - Date.now()), j = Math.floor(s / DAY), h = Math.floor(s % DAY / H), m = Math.floor(s % H / 60000), c = function (n, l) { return "<div><b>" + n + "</b>" + l + (n > 1 ? "s" : "") + "</div>"; };
+    return '<div class="cbCd" id="cbCd" data-t="' + e.t + '"><span>dans</span>' + (j ? c(j, "jour") + c(h, "heure") : c(h, "heure") + c(m, "minute")) + "</div>"; }
+  function heroEv() { var F = CB.ev.filter(function (e) { return e.b; }), mine = F.filter(function (e) { return FG.list.length && fgMatch(e.a + " " + e.b).length && e.t - Date.now() < 14 * DAY; })[0]; return mine || F.filter(live)[0] || F.filter(function (e) { return e.t - Date.now() < 30 * DAY; })[0]; }
+  function hub() {
+    var h = heroEv(), rest = CB.ev.filter(function (e) { return e !== h && e.b; }).slice(0, 12), J = byDay(), o = "";
+    if (h) o += '<div class="cbH cb-' + h.sp + '">' + duo(h) + '<div class="cbHi"><div class="cbK">' + (live(h) ? '<b class="cbLv">En direct</b>' : "") + "<b>" + (h.sp === "boxe" ? "Boxe" : esc(h.org)) + "</b>" + esc(h.info || (h.f && h.f[0] && h.f[0].w) || "") + frTag(nFr(h)) + "</div><h1>" + esc(h.a) + " – " + esc(h.b) + '</h1><div class="cbHw">' + dLong(h.t) + (h.tm ? ", " + hm(h.t) : "") + "<span>" + esc([h.place, h.city].filter(Boolean).join(", ")) + '</span></div><div class="cbHp">' + [h.pre ? "Préliminaires à " + hm(h.pre) : "", h.tv || "", h.tm ? "" : "heure pas encore annoncée"].filter(Boolean).map(esc).join(" · ") + "</div>" + btns(h, true) + "</div>" + count(h) + "</div>";
+    if (rest.length) o += '<h2>Prochains combats</h2><div class="cbR">' + rest.map(function (e) { return '<div class="cbE f cb-' + e.sp + '" data-cbx="card" data-cbi="' + esc(e.id) + '" data-cbk="' + esc(e.id) + '"><div class="cbT"><span>' + (e.sp === "boxe" ? "Boxe" : "MMA · " + esc(e.org)) + "</span>" + frTag(nFr(e)) + "</div>" + duo(e) + '<div class="cbN">' + esc(last(e.a)) + "<i>–</i>" + esc(last(e.b)) + '</div><div class="cbD">' + dShort(e) + '</div><div class="cbI">' + esc([e.city || e.place, e.tm ? (e.f || []).length > 7 ? e.f.length + " combats" : "" : "heure à venir"].filter(Boolean).join(" · ")) + "</div></div>"; }).join("") + "</div>";
+    if (J.length) o += '<h2>Jour par jour</h2><div class="cbJ">' + J.map(function (d) { return '<div class="cbDy"><h3>' + (d.d < 2 ? spDayLbl(d.d) : cap(dt(+new Date() + d.d * DAY, d.d < 7 ? { weekday: "long", day: "numeric" } : { weekday: "short", day: "numeric", month: "long" }))) + "</h3>" + d.L.map(function (e) { var k = e.cb || e.id; return '<div class="cbL f cb-' + e.sp + '" data-cbx="' + (e.cb ? "card" : "day") + '" data-cbi="' + esc(k) + '" data-cbk="d' + esc(k) + '"><b' + (e.st === "in" ? ' class="on"' : "") + ">" + (e.st === "in" ? "Direct" : e.tm === 0 ? "—" : spHm(e.t)) + "</b><span>" + esc(e.a) + (e.sc && !spPref().hide ? " " + esc(e.sc) + " " : " – ") + esc(e.b) + "</span><small>" + esc(e.ln) + "</small></div>"; }).join("") + "</div>"; }).join("") + "</div>";
+    if (!o) o = CB.dAt || CB.err ? '<div class="cbNo">' + (CB.err ? "Les services de résultats ne répondent pas. Vérifie la connexion internet de la télé." : "Rien d'annoncé dans les prochaines semaines.") + '</div><div class="cbBs"><div class="cbB f" data-cbx="again" data-cbk="a">Réessayer</div></div>' : '<div class="secLoad"><div class="spin"></div><b>Chargement du programme…</b></div>';
+    return o; }
+  function card(e) {
+    if (!e) return ""; var F = (e.f || []).slice(), lim = CB.all ? F.length : 7, wh = []; if (!CB.all && F.length > lim) for (var q = lim; q < F.length; q++) if (F[q].fr && !F[lim - 1].fr) { F.splice(lim - 1, 0, F.splice(q, 1)[0]); break; }
+    if (e.tm) wh.push((e.pre ? "Carte principale " : "") + dLong(e.t).toLowerCase() + " à " + hm(e.t)); else wh.push(dLong(e.t) + ", heure pas encore annoncée"); if (e.pre) wh.push("préliminaires " + (spDayOf(e.pre) !== spDayOf(e.t) ? dt(e.pre, { weekday: "long" }) + " " : "") + "à " + hm(e.pre));
+    return '<div class="cbCh"><div><div>' + esc([e.sp === "boxe" ? "Boxe" : e.org, e.place, e.city].filter(Boolean).join(" · ")) + "</div><h1>" + esc(last(e.a)) + " – " + esc(last(e.b)) + "</h1><div>" + esc(cap(wh.join(" · "))) + (e.tv ? "<br>" + esc(e.tv) : "") + "</div></div>" + btns(e) + "</div>" +
+      (F.length ? F.slice(0, lim).map(function (f, i) { return '<div class="cbF' + (i ? "" : " mn") + '"><div class="p' + (f.wa ? " w" : "") + '">' + av(f.a) + "<div><b>" + esc(f.a) + "</b><small>" + esc(f.ra || "") + '</small></div></div><div class="m">' + esc(f.w || "") + (f.fr ? frTag(1) : "") + '</div><div class="p r' + (f.wb ? " w" : "") + '"><div><b>' + esc(f.b) + "</b><small>" + esc(f.rb || "") + "</small></div>" + av(f.b) + "</div></div>"; }).join("") + (F.length > lim ? '<div class="cbMo f" data-cbx="more" data-cbk="m">Encore ' + (F.length - lim) + " combat" + (F.length - lim > 1 ? "s" : "") + "</div>" : "")
+        : '<div class="cbF mn"><div class="p">' + av(e.a) + "<div><b>" + esc(e.a) + '</b></div></div><div class="m">' + esc(e.info || "") + '</div><div class="p r"><div><b>' + esc(e.b) + "</b></div>" + av(e.b) + '</div></div><div class="cbNo">Le reste de la carte n\'est pas encore publié.</div>'); }
+  function lst() { return CB.ev.filter(function (e) { return e.sp === SP.sp && e.b; }); }
+  function pane() {
+    var L = lst(), s = L.filter(function (e) { return e.id === CB.sel; })[0] || L[0]; CB.sel = s ? s.id : "";
+    var R = []; CB.res.filter(function (e) { return e.sp === SP.sp; }).forEach(function (e) { e.f.forEach(function (f, i) { if ((f.wa || f.wb) && (i < 2 || f.fr)) R.push([f, e]); }); });
+    var hide = spPref().hide;
+    return '<div class="cb2 cb-' + SP.sp + '"><div class="cbLs"><h2>À venir</h2>' + (L.length ? L.slice(0, R.length ? 6 : 9).map(function (e) { return '<div class="cbS f' + (e.id === CB.sel ? " on" : "") + '" data-cbx="sel" data-cbi="' + esc(e.id) + '" data-cbk="' + esc(e.id) + '"><div class="d"><b>' + (spDayOf(e.t) < 2 ? spDayLbl(spDayOf(e.t)).replace("Aujourd'hui", "Auj.") : dt(e.t, { day: "numeric", month: "short" })) + "</b><small>" + (live(e) ? "en direct" : e.tm ? hm(e.t) : "à venir") + '</small></div><div class="n"><small>' + esc([e.sp === "boxe" && e.org === "Boxe" ? "" : e.org, e.city || e.place].filter(Boolean).join(" · ")) + "</small><b>" + esc(last(e.a)) + " – " + esc(last(e.b)) + "</b></div>" + frTag(nFr(e)) + "</div>"; }).join("") : '<div class="cbNo">' + (CB.at ? "Aucun combat annoncé pour l'instant." : "Chargement…") + "</div>") +
+      '<div class="cbS f" data-cbx="tv" data-cbk="tv"><div class="n"><b>En ce moment sur mes chaînes</b></div></div>' +
+      (R.length && !hide ? '<h2 style="margin:1.8vh 0 .6vh">Derniers résultats</h2>' + R.slice(0, 3).map(function (x) { var f = x[0], e = x[1]; return '<div class="cbRs"><b>' + esc(f.wa ? f.a : f.b) + "</b> bat " + esc(f.wa ? f.b : f.a) + "<small>" + esc(e.nm || e.org) + " · " + dt(e.t, { day: "numeric", month: "long" }) + (f.r ? " · " + (f.r === 1 ? "1er" : f.r + "e") + " round" : "") + "</small></div>"; }).join("") : "") + '</div><div class="cbC" id="cbCard">' + (s ? card(s) : '<div class="cbNo">Choisis un combat à gauche.</div>') + "</div></div>"; }
+  function mode() { return cur === "sport" && !SP.prefs && !SP.fgOn && (SP.sp === "hub" || ((SP.sp === "boxe" || SP.sp === "mma") && !SP.cbTv)); }
+  function paint(first) {
+    var V = $("sport"); if (!V || !mode()) return; var inn = focused && focused.closest && focused.closest(".cbW"), k = inn && focused.dataset ? focused.dataset.cbk : null, rs = V.querySelector(".cbR"), sl = rs ? rs.scrollLeft : 0, st = V.scrollTop, body = SP.sp === "hub" ? hub() : pane();
+    if (body === CB.html && V.querySelector(".cbW") && CB.hs === SP.sp && !first) return; CB.html = body; CB.hs = SP.sp; V.classList.add("cbOn"); V.innerHTML = chips() + '<div class="cbW">' + body + "</div>"; rs = V.querySelector(".cbR"); if (rs) rs.scrollLeft = sl; V.scrollTop = st; if (window.hbSync) hbSync();
+    if (inn) { var a = V.querySelectorAll(".cbW [data-cbk]"), t = null; for (var i = 0; i < a.length; i++) if (a[i].dataset.cbk === k) { t = a[i]; break; } setFocus(t || a[0] || document.querySelector(".axTab.on")); }
+    else if (first && !(focused && focused.closest && focused.closest("#hb2, #topbar, #navC"))) { var f = V.querySelector(".cbW .f"); if (f) setFocus(f); } }
+  var sT = 0; function soft() { clearTimeout(sT); sT = setTimeout(function () { try { paint(); } catch (e) {} }, 400); }
+  function open(first) { merge(); paint(first); fights().then(soft); daysLoad().then(soft); if (!CB.sc) { CB.sc = 1; scan(); } }
+  var _r = spRender; spRender = function () { var V = $("sport"); SP.fgOn = 0; if (SP.hubInit !== 1) { SP.hubInit = 1; if (!SP.wantId) SP.sp = "hub"; } if (mode()) { spMenu(); SP.quiet = null; SP.req++; var same2 = CB.hs === SP.sp && V.querySelector(".cbW"); open(!same2); return; } CB.hs = ""; if (V) V.classList.remove("cbOn"); if (SP.cbFt && SP.sp === "foot" && !SP.prefs) { if (!SP.mine) footLg(); } SP.cbFt = 0; return _r.apply(this, arguments); };
+  var _pf = fgPanel; fgPanel = function () { CB.hs = ""; SP.fgOn = 1; var V = $("sport"); if (V) V.classList.remove("cbOn"); return _pf.apply(this, arguments); };
+  function find(id) { return CB.ev.filter(function (e) { return e.id === id; })[0]; }
+  /* « Où regarder » : on cherche dans le guide des chaînes */
+  function where(e, sp) {
+    var o = SP.sp, m = { id: e.id, t: e.t, a: { n: e.a, s: last(e.a) }, b: { n: e.b, s: last(e.b) } }, tv = e.tv ? " · " + e.tv : ""; if (spDayOf(e.t) > 3) return toast("📺 " + (e.tv || "Le guide de tes chaînes ne va pas encore jusqu'à cette date : réessaie la veille"));
+    toast("🔎 Recherche dans le guide de tes chaînes…"); SP.sp = sp; var p; try { p = spFind(m); } catch (x) { p = Promise.resolve([]); } SP.sp = o;
+    p.then(function (r) { var x = r && r[0], now = Date.now(); if (!x) return toast("Pas trouvé dans le guide de tes chaînes" + tv); if (x.p.s <= now && x.p.e >= now) { var d = data[activeId]; toast("▶ " + nm(x.it)); play(x.it, d ? d.live : [x.it]); } else { SP.found = r; toast("📺 " + nm(x.it) + " · " + spDayLbl(spDayOf(x.p.s)) + " à " + spHm(x.p.s)); } }, function () { toast("Pas trouvé dans le guide de tes chaînes" + tv); }); }
+  /* onglet Foot : on ouvre la compétition choisie qui joue le plus tôt (et plus une compétition en pause) */
+  function footLg() { var P = spPref().comps || [], n = Date.now(), L = CB.day.filter(function (e) { return e.sp === "foot" && (e.st === "in" || e.t > n - 2 * H); }).sort(function (a, b) { return a.t - b.t; }), g = L.filter(function (e) { return P.indexOf(e.lg) >= 0; })[0] || L[0]; if (g && !L.some(function (e) { return e.lg === SP.lg && e.t - g.t < 3 * DAY; })) SP.lg = g.lg; }
+  var _a = activate;
+  activate = function (el) { var d = el && el.dataset; if (d && d.sp && cur === "sport") { SP.cbTv = false; CB.all = false; if (d.sp === "foot") SP.cbFt = 1; if (d.sp === "boxe" || d.sp === "mma" || d.sp === "hub") { SP.sp = d.sp; SP.prefs = false; SP.mine = false; CB.hs = ""; return spRender(); } }
+    if (!d || !d.cbx) return _a.apply(this, arguments); var e = d.cbi ? find(d.cbi) : null, k = d.cbx;
+    if (k === "again") { CB.at = 0; CB.dAt = 0; CB.err = false; CB.html = ""; toast("Nouvel essai…"); return open(); }
+    if (k === "tv") { SP.cbTv = true; CB.hs = ""; return spRender(); }
+    if (k === "more") { CB.all = true; paint(); var fc = $("sport").querySelector('.cbC .cbB'); if (fc) setFocus(fc); return; }
+    if (k === "day") { var g = CB.day.filter(function (x) { return x.id === d.cbi; })[0]; if (!g) return; if (g.sp === "foot") { SP.sp = "foot"; SP.lg = g.lg; SP.mine = false; SP.day = spDayOf(g.t); SP.wantId = g.id; CB.hs = ""; return spRender(); } return where({ id: g.id, a: g.ha || g.a, b: g.aa || g.b, t: g.t }, g.sp); }
+    if (!e) return; if (k === "where") return where(e, e.sp);
+    if (k === "bell") { SP.found = null; spAlert({ id: e.id, t: e.t, a: { n: e.a }, b: { n: e.b }, ic: "🥊" }); return paint(); }
+    if (k === "card") { CB.sel = e.id; CB.all = false; SP.sp = e.sp; SP.cbTv = false; CB.hs = ""; paint(true); var t = $("sport").querySelector(".cbS.on"); if (t) setFocus(t); return; }
+    if (k === "sel") { CB.sel = e.id; var b = $("sport").querySelector(".cbC .cbB"); if (b) setFocus(b); } };
+  var _f = setFocus, selT = 0;
+  setFocus = function (el) { var r = _f.apply(this, arguments), d = focused && focused.dataset; if (d && d.cbx === "sel" && d.cbi !== CB.sel) { clearTimeout(selT); var id = d.cbi; selT = setTimeout(function () { var e = find(id), c = $("cbCard"); if (!e || !c) return; CB.sel = id; CB.all = false; c.innerHTML = card(e); [].forEach.call($("sport").querySelectorAll(".cbS"), function (x) { x.classList.toggle("on", x.dataset.cbi === id); }); CB.html = ""; }, 130); }
+    if (d && d.cbk && focused.classList.contains("cbE")) { var p = focused.parentNode; p.scrollLeft = Math.max(0, focused.offsetLeft - p.offsetLeft - p.clientWidth * .4); } return r; };
+  var _m = moveFocus;
+  moveFocus = function (dir) { if (cur === "sport" && focused && focused.dataset && focused.dataset.cbx && !anyOverlay() && !ncOn) { var c = focused.classList;
+      if (c.contains("cbS")) { if (dir === "L") return; if (dir === "R") { var b = $("sport").querySelector(".cbC .cbB"); if (b) setFocus(b); return; } if (dir === "D") { var n = focused.nextElementSibling; if (n && n.classList.contains("cbS")) setFocus(n); return; } if (dir === "U") { var p = focused.previousElementSibling; if (p && p.classList.contains("cbS")) return setFocus(p); } }
+      else if (focused.closest(".cbC")) { if (dir === "L" && !focused.previousElementSibling || c.contains("cbMo") && dir === "L") return setFocus($("sport").querySelector(".cbS.on")); if (dir === "D") { var mo = $("sport").querySelector(".cbMo"); if (mo && focused !== mo) return setFocus(mo); $("sport").scrollTop += innerHeight * .4; return; } if (dir === "U" && $("sport").scrollTop > 0 && !c.contains("cbMo")) { $("sport").scrollTop = Math.max(0, $("sport").scrollTop - innerHeight * .4); return; } if (dir === "U" && c.contains("cbMo")) return setFocus($("sport").querySelector(".cbC .cbB")); }
+      else if (c.contains("cbE") && (dir === "L" || dir === "R")) { var s = dir === "R" ? focused.nextElementSibling : focused.previousElementSibling; if (s) setFocus(s); return; }
+      else if (c.contains("cbB") && (dir === "L" || dir === "R")) { var s0 = dir === "R" ? focused.nextElementSibling : focused.previousElementSibling; if (s0) setFocus(s0); return; }
+      else if (c.contains("cbB") && dir === "D") { var e0 = $("sport").querySelector(".cbE") || $("sport").querySelector(".cbL"); if (e0) setFocus(e0); return; }
+      else if (c.contains("cbE") && dir === "D") { var j0 = null, bd = 1e9, x0 = focused.getBoundingClientRect().left; [].forEach.call($("sport").querySelectorAll(".cbDy"), function (y) { var z = Math.abs(y.getBoundingClientRect().left - x0); if (z < bd) { bd = z; j0 = y; } }); j0 = j0 && j0.querySelector(".f"); if (j0) setFocus(j0); return; }
+      else if (c.contains("cbE") && dir === "U") { var hb = $("sport").querySelector(".cbH .cbB"); if (hb) return setFocus(hb); }
+      else if (c.contains("cbL") && dir === "U" && !(focused.previousElementSibling && focused.previousElementSibling.classList.contains("cbL"))) { var x1 = focused.getBoundingClientRect().left, B = null, q = 1e9; [].forEach.call($("sport").querySelectorAll(".cbE"), function (y) { var r = y.getBoundingClientRect(), z = Math.abs(r.left - x1); if (r.left > -5 && r.right < innerWidth + 5 && z < q) { q = z; B = y; } }); if (B) return setFocus(B); } }
+    return _m.apply(this, arguments); };
+  /* compte à rebours et scores en direct */
+  setInterval(function () { if (document.hidden || cur !== "sport" || !mode()) return; var lv = CB.day.some(function (e) { return e.st === "in" || (e.t < Date.now() && Date.now() - e.t < 4 * H); }) || CB.ev.some(live); if (lv) { if (Date.now() - (CB.dAt || 0) > 90000) daysLoad(true).then(soft); if (Date.now() - CB.at > 120000) fights(true).then(soft); } else open(false); paint(); }, 45000);
+  CB.espn = S("cbEspn") || []; CB.day = S("cbDay") || []; merge();
+  setTimeout(function () { if (!CB.sc && S("sportPref") !== null) { CB.sc = 1; scan(); } }, 120000);
+  window.cbTest = { last: last, tsd: tsdEv, same: same };
 })();
 </script>
 <script src="demo-player.js"></script>
