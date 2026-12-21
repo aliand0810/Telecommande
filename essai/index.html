@@ -2278,6 +2278,23 @@ body #menu.af .it.afR.big { background: rgba(255,255,255,.09); padding: 1.7vh 1v
 .cbDl .cbTp { position: absolute; left: 17vw; right: 17vw; top: 1.4vh; bottom: 1vh; display: flex; flex-direction: column; justify-content: center; gap: .55vh; } .cbTp .cbTr { display: flex; align-items: center; justify-content: space-between; font: 500 .95vw/1 Inter, Roboto, sans-serif; color: rgba(255,255,255,.7); padding: .75vh .3vw; border-bottom: 1px solid rgba(255,255,255,.12); } .cbTp .cbTr:last-child { border: 0; } .cbTp .cbTr b { width: 38%; font: 600 1.12vw/1 Inter, Roboto, sans-serif; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; } .cbTp .cbTr b:last-child { text-align: right; } .cbTp .cbTr b.up { color: #5fe3a1; } .cbTp .cbTr span { flex: 1; text-align: center; }
 .cbDl .cbNm { z-index: 2; position: absolute; left: .8vw; bottom: 1.2vh; display: flex; align-items: center; gap: .6vw; background: rgba(8,9,13,.86); padding: .8vh .9vw .8vh .6vw; border-radius: .6vw; font: 700 1.15vw/1.15 Inter, Roboto, sans-serif; white-space: nowrap; max-width: 15vw; box-sizing: border-box; } .cbDl .cbNm.r { left: auto; right: .8vw; } .cbDl .cbNm small { display: block; font: 500 .85vw/1.25 Inter, Roboto, sans-serif; color: rgba(255,255,255,.75); } .cbDl .cbNm > div { min-width: 0; overflow: hidden; } .cbDl .cbNm b, .cbDl .cbNm small { overflow: hidden; text-overflow: ellipsis; }
 .cbFs { flex: 1; overflow: hidden; padding-bottom: 6vh; } .cbF { border-radius: .7vw; padding: .75vh .8vw; } .cbF.on { background: rgba(255,255,255,.09); border-color: transparent; } .cbF.on + .cbF { border-top-color: transparent; } body .cbF.f.focus { background: #fff !important; color: #0b0c10 !important; transform: none; box-shadow: none; } .cbF.focus .m { color: rgba(0,0,0,.65); } .cbF .cbA { width: 3vw; height: 3vw; } .cbF.focus .cbFl { box-shadow: 0 0 0 .15vw #fff; }
+
+/* ===== 15.1 Réglages : ajouter une chaîne, un film ou une série non affichés ===== */
+#setPane.nad { overflow: hidden !important; display: flex; flex-direction: column; padding-bottom: 0 !important; }
+.nadH { flex: none; padding: 0 .3vw 1.2vh; } .nadH h2 { font: 700 1.9vw/1.1 Inter, Roboto, sans-serif; margin: 0 0 .7vh; } .nadH p { font: 500 1.05vw/1.35 Inter, Roboto, sans-serif; color: rgba(255,255,255,.72); margin: 0; }
+.nadB { flex: none; display: flex; align-items: center; gap: .6vw; padding: 0 .3vw 1.2vh; }
+.nadT { font: 600 1.15vw/1 Inter, Roboto, sans-serif; padding: 1.25vh 1.2vw; border-radius: .7vw; background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); white-space: nowrap; flex: none; } .nadT small { font-size: .95vw; opacity: .7; margin-left: .4vw; font-variant-numeric: tabular-nums; } .nadT.on { background: rgba(255,255,255,.26); color: #fff; }
+.nadB.s .nadT { font-size: 1vw; padding: 1.05vh 1vw; font-weight: 500; } .nadB.s .nadT.on { font-weight: 600; } .nadB .sp { flex: 1; }
+input.nadQ { width: 17vw; box-sizing: border-box; font: 500 1.05vw/1 Inter, Roboto, sans-serif !important; padding: 1.2vh 1vw !important; border-radius: .7vw !important; border: 0 !important; background: rgba(255,255,255,.1) !important; color: #fff !important; } input.nadQ::placeholder { color: rgba(255,255,255,.65); } input.nadQ.focus { background: #fff !important; color: #0b0c10 !important; } input.nadQ.focus::placeholder { color: rgba(0,0,0,.55); }
+body .nadT.f.focus { background: #fff !important; color: #0b0c10 !important; transform: none; box-shadow: none; }
+.nadL { flex: 1; min-height: 0; overflow: hidden; background: rgba(16,18,24,.82); border-radius: 1vw 1vw 0 0; padding: .6vh .5vw 0; position: relative; }
+.nadR { display: flex; align-items: center; gap: 1.1vw; padding: .8vh 1vw; border-radius: .7vw; height: 7.4vh; box-sizing: border-box; } .nadR + .nadR { margin-top: .2vh; }
+.nadP { flex: none; width: 4.4vw; height: 5.4vh; border-radius: .4vw; background: rgba(255,255,255,.09); display: flex; align-items: center; justify-content: center; overflow: hidden; font: 700 .95vw/1 Inter, Roboto, sans-serif; color: rgba(255,255,255,.8); } .nadP img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; } .nadL.po .nadP { width: 2.4vw; } .nadL.po .nadP img { width: 100%; height: 100%; object-fit: cover; }
+.nadN { flex: 1; min-width: 0; font: 600 1.2vw/1.25 Inter, Roboto, sans-serif; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .nadN small { display: block; font: 500 .95vw/1.3 Inter, Roboto, sans-serif; color: rgba(255,255,255,.62); overflow: hidden; text-overflow: ellipsis; }
+.nadA { flex: none; min-width: 8vw; text-align: center; box-sizing: border-box; font: 600 1.02vw/1 Inter, Roboto, sans-serif; padding: 1.15vh 1vw; border-radius: .6vw; background: rgba(255,255,255,.14); color: #fff; } .nadR.in .nadA { background: #1f8f5a; }
+body .nadR.f.focus { background: #fff !important; transform: none; box-shadow: none; } .nadR.focus .nadN { color: #0b0c10; } .nadR.focus .nadN small { color: rgba(0,0,0,.62); } .nadR.focus .nadA { background: #0b0c10; } .nadR.in.focus .nadA { background: #1f8f5a; } .nadR.focus .nadP { background: rgba(0,0,0,.1); color: #222; }
+.nadE { font: 500 1.1vw/1.5 Inter, Roboto, sans-serif; color: rgba(255,255,255,.75); padding: 4vh 2vw; }
+.nadOn .setKeys { display: none !important; }
 </style>
 </head>
 <body>
@@ -2388,7 +2405,8 @@ var epgMap = S("epgMap") || {};             // url chaîne -> { url: guide XMLTV
 var logos = S("logos") || {};               // url chaîne -> logo trouvé dans le guide
 var GUIDES_FR = { tnt: { n: "Guide TNT France (léger)", url: "https://xmltvfr.fr/xmltv/xmltv_tnt.xml.gz" },
                   fr: { n: "Guide France complet (≈400 chaînes, plus lourd)", url: "https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz" } };   // groupes / chaînes décochés pour la source TV
-function tvIn(it) { return !tvEx.g[it.g] && !tvEx.c[it.u]; }
+var ADD = S("addIt") || {}, ADV = 0;   // 15.1 : titres ajoutés un par un (passent devant tous les filtres)
+function tvIn(it) { return !!ADD[it.u] || !tvEx.g[it.g] && !tvEx.c[it.u]; }
 var hideEx = S("hideEx"); if (hideEx == null) hideEx = true; var tvVer = 0;
 function vis(x) { return !hideEx || tvIn(x); }
 function byNoV(d) {   // chaînes visibles, triées par numéro (les décochées sont masquées)
@@ -4394,8 +4412,8 @@ showBrowser = function (view, items, title, isEpisodes) {
   var st = browse[view], el = $(view);
   if (isEpisodes && !st.eps) { st.prev = { g: st.g, q: st.q, idx: st.idx, lim: st.lim, rows: st.rows }; st.g = null; st.q = ""; st.idx = 0; st.lim = 0; }
   if (!isEpisodes && st.eps && st.prev) { for (var k in st.prev) st[k] = st.prev[k]; st.prev = null; }
-  if (!isEpisodes) { var hk = JSON.stringify(vHid[view]), src0 = items;
-    if (src0._hk !== hk) { var vis0 = Object.keys(vHid[view]).length ? src0.filter(function (it) { return !vHid[view][it.g]; }) : src0;
+  if (!isEpisodes) { var hk = JSON.stringify(vHid[view]) + ADV, src0 = items;
+    if (src0._hk !== hk) { var vis0 = Object.keys(vHid[view]).length ? src0.filter(function (it) { return !vHid[view][it.g] || ADD[it.u]; }) : src0;
       try { Object.defineProperty(src0, "_hk", { value: hk, writable: true, configurable: true }); Object.defineProperty(src0, "_hv", { value: vis0, writable: true, configurable: true }); } catch (e) {} }
     items = src0._hv || src0; }
   if (isEpisodes && st.wantG) { st.g = st.wantG; st.wantG = null; }
@@ -5074,8 +5092,8 @@ function ytHome() {
   h += ytRow("rowMyL", "🔖", "Ma liste à regarder", myListHere(), "vod");
   h += ytRow("rowFL", "📡", fl.length ? "En direct · tes chaînes favorites" : "En direct · tes dernières chaînes", nowLive, "live");
   if (d) {
-    var nv = vSpecial("vod", d.vod.filter(function (it) { return !vHid.vod[it.g]; })).filter(function (x) { return x[0] === "\u0001new"; })[0];
-    var ns = vSpecial("series", d.series.filter(function (it) { return !vHid.series[it.g]; })).filter(function (x) { return x[0] === "\u0001new"; })[0];
+    var nv = vSpecial("vod", d.vod.filter(function (it) { return !vHid.vod[it.g] || ADD[it.u]; })).filter(function (x) { return x[0] === "\u0001new"; })[0];
+    var ns = vSpecial("series", d.series.filter(function (it) { return !vHid.series[it.g] || ADD[it.u]; })).filter(function (x) { return x[0] === "\u0001new"; })[0];
     h += ytRow("rowNewV", "🆕", "Nouveautés · films", nv ? nv[1].slice(0, 30) : [], "vod", '<div class="card vod f ymore" data-act="govod"><div class="pic"><span class="ini">Tout voir ›</span></div><div class="nm">Films &amp; vidéos</div></div>');
     h += ytRow("rowNewS", "🎞️", "Nouveautés · séries", ns ? ns[1].slice(0, 30) : [], "vod", '<div class="card vod f ymore" data-act="goseries"><div class="pic"><span class="ini">Tout voir ›</span></div><div class="nm">Séries</div></div>');
   }
@@ -5411,7 +5429,7 @@ function remoteCatSave() {
   var d = data[activeId], c = cat(activeId); if (!d || !c) return;
   var fv = {}; favs.forEach(function (f) { fv[f.u] = 1; });
   var pack = function (view) {
-    var hid = vHid[view] || {}, arr = (d[view] || []).filter(function (it) { return !hid[it.g]; });
+    var hid = vHid[view] || {}, arr = (d[view] || []).filter(function (it) { return !hid[it.g] || ADD[it.u]; });
     var G = {}, order = [];
     var rows = arr.map(function (it) {
       var g = gnm(it.g) || ""; if (g && !G[g]) { G[g] = 1; order.push(g); }
@@ -5794,8 +5812,8 @@ function gsNorm(s) { s = String(s || "").toLowerCase(); try { s = s.normalize("N
 function gsSrc() {
   var d = activeId && data[activeId]; if (!d) return null;
   var live = byNoV(d), vod = d.vod || [], ser = d.series || [], hv = vHid.vod || {}, hs = vHid.series || {};
-  if (Object.keys(hv).length) vod = vod.filter(function (it) { return !hv[it.g]; });
-  if (Object.keys(hs).length) ser = ser.filter(function (it) { return !hs[it.g]; });
+  if (Object.keys(hv).length) vod = vod.filter(function (it) { return !hv[it.g] || ADD[it.u]; });
+  if (Object.keys(hs).length) ser = ser.filter(function (it) { return !hs[it.g] || ADD[it.u]; });
   return { live: live, vod: vod, series: ser };
 }
 function gsIndex() {
@@ -7092,7 +7110,7 @@ function vitTxt(it) {   // la catégorie du fournisseur passe en premier ; le ge
 function vitItems(gid) {
   var d = activeId && data[activeId]; if (!d) return [];
   var g = vitG(gid), rx = g[3];
-  var pool = d.vod.filter(function (it) { return !vHid.vod[it.g]; }).concat(d.series.filter(function (it) { return !vHid.series[it.g]; }));
+  var pool = d.vod.filter(function (it) { return !vHid.vod[it.g] || ADD[it.u]; }).concat(d.series.filter(function (it) { return !vHid.series[it.g] || ADD[it.u]; }));
   var m = rx ? pool.filter(function (it) { return rx.test(vitTxt(it)); }) : pool;
   var dated = m.filter(function (it) { return yearOf(it) || it.ad; });
   return byRecent(dated.length >= 6 ? dated : m).slice(0, 40);
@@ -7771,11 +7789,11 @@ function axIsFr(it, live) { var g = it.g || "", n = it.n || "";
   return /\[(FR|QC)\]|FRENCH|FRANCE|FRAN[CÇ]AIS|\bFR\b|\bVF\b|VOSTFR/i.test(g); }
 function axFrWrap(d) {
   if (!d || typeof d !== "object" || d.__axFr) return; d.__axFr = 1;
-  ["live", "vod", "series", "byNo"].forEach(function (k) { var live = k === "live" || k === "byNo", src = null, out = null;
+  ["live", "vod", "series", "byNo"].forEach(function (k) { var live = k === "live" || k === "byNo", src = null, out = null, av0 = 0;
     (function def() { var desc = Object.getOwnPropertyDescriptor(d, k); if (!desc) return; if (desc.get && desc.get.axFr) return;
       var inner = desc.get, val = desc.value, set = desc.set;
       var get = function () { var a = inner ? inner.call(d) : val; var now = Object.getOwnPropertyDescriptor(d, k); if (now && now.get !== get) { def(); return d[k]; }
-        if (!AX.fr || !a || !a.filter) return a; if (a !== src) { src = a; out = a.filter(function (it) { return axIsFr(it, live); }); if (!out.length) out = a; } return out; };
+        if (!AX.fr || !a || !a.filter) return a; if (a !== src || av0 !== ADV) { av0 = ADV; src = a; out = a.filter(function (it) { return axIsFr(it, live) || ADD[it.u]; }); if (!out.length) out = a; } return out; };
       get.axFr = true; Object.defineProperty(d, k, { configurable: true, enumerable: true, get: get, set: function (v) { if (set) set.call(d, v); else val = v; src = null; } }); })(); });
 }
 (function () { var _in = install; install = function (id, d) { var r = _in.apply(this, arguments); try { axFrWrap(d); } catch (e) {} return r; }; try { for (var k in data) axFrWrap(data[k]); } catch (e) {} })();
@@ -7975,7 +7993,7 @@ function hlDeadKeys(L) { var g = {}; L.forEach(function (it) { var k = HL_KEY(it
 function hlHidden(L) { if (!HL.on) return {}; var g = hlDeadKeys(L), h = {}; L.forEach(function (it) { if (hlState(it.u) === "dead") { var k = HL_KEY(it); if (g[k].dead >= g[k].all) h[it.u] = 1; } }); return h; }
 /* masquage dans les Directs (rien n'est supprimé) */
 var _sl119 = showLive;
-showLive = function (items) { var L = items; try { if (HL.on && items && items.length) { var h = hlHidden(secRaw(data[activeId], "live") || items); if (Object.keys(h).length) L = items.filter(function (it) { return !h[it.u]; }); } } catch (e) {} return _sl119.call(this, L); };
+showLive = function (items) { var L = items; try { if (HL.on && items && items.length) { var h = hlHidden(secRaw(data[activeId], "live") || items); if (Object.keys(h).length) L = items.filter(function (it) { return !h[it.u] || ADD[it.u]; }); } } catch (e) {} return _sl119.call(this, L); };
 /* le testeur */
 var HL_IDLE = Date.now(); document.addEventListener("keydown", function () { HL_IDLE = Date.now(); }, true);
 function hlTest(it, cb) {
@@ -8294,8 +8312,8 @@ function qlPicto(q) { return q ? '<span class="qlP ql-' + q + '">' + (q === "4k"
 /* filtres des Directs : 4K · Full HD · HD et « une seule version par chaîne : la meilleure » */
 var _sl125 = showLive;
 showLive = function (items) { var L = items || [];
-  try { if (QL.f) L = L.filter(function (it) { var r = qlRank(it); return QL.f === "4k" ? r >= 4 : QL.f === "fhd" ? r >= 3 : r >= 2; });
-    if (QL.best) { var best = {}; L.forEach(function (it) { var k = HL_KEY(it), b = best[k]; if (!b || qlRank(it) > qlRank(b)) best[k] = it; }); L = L.filter(function (it) { return best[HL_KEY(it)] === it; }); } } catch (e) {}
+  try { if (QL.f) L = L.filter(function (it) { if (ADD[it.u]) return true; var r = qlRank(it); return QL.f === "4k" ? r >= 4 : QL.f === "fhd" ? r >= 3 : r >= 2; });
+    if (QL.best) { var best = {}; L.forEach(function (it) { var k = HL_KEY(it), b = best[k]; if (!b || qlRank(it) > qlRank(b)) best[k] = it; }); L = L.filter(function (it) { return best[HL_KEY(it)] === it || ADD[it.u]; }); } } catch (e) {}
   var r = _sl125.call(this, L);
   try { var bar = document.querySelector("#live .dvBar"); if (bar && !bar.querySelector("[data-qlf]")) bar.insertAdjacentHTML("beforeend", '<span class="qlSep"></span>' + [["4k", "4K"], ["fhd", "Full HD"], ["hd", "HD et +"]].map(function (x) { return '<div class="dvB f' + (QL.f === x[0] ? " fOn" : "") + '" data-qlf="' + x[0] + '">' + qlPicto(x[0] === "hd" ? "hd" : x[0]) + (x[0] === "hd" ? " et +" : "") + "</div>"; }).join("") +
       '<div class="dvB f' + (QL.best ? " fOn" : "") + '" data-qlb="1">★ Meilleure version</div>'); } catch (e) {}
@@ -8813,12 +8831,12 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function filt(src) {
     if (!AX.vfr || !src || !src.length) return src;
     if (src.__vfIn) return src;
-    if (src.__vfOut && src.__vfOut.n === src.length) return src.__vfOut.a;
+    if (src.__vfOut && src.__vfOut.n === src.length && src.__vfOut.v === ADV) return src.__vfOut.a;
     var f = 0, x = 0, out = [];
     for (var i = 0; i < src.length; i++) { var l = vLang(src[i]); if (l === "F") f++; else if (l) x++; }
-    if (!f || !x) out = src; else for (var j = 0; j < src.length; j++) { var l2 = src[j]._vl; if (!l2 || l2 === "F") out.push(src[j]); }
+    if (!f || !x) out = src; else for (var j = 0; j < src.length; j++) { var l2 = src[j]._vl; if (!l2 || l2 === "F" || ADD[src[j].u]) out.push(src[j]); }
     if (!out.length) out = src;
-    try { Object.defineProperty(src, "__vfOut", { value: { n: src.length, a: out, hid: src.length - out.length }, writable: true, configurable: true }); if (out !== src) { Object.defineProperty(out, "__vfIn", { value: 1, configurable: true }); Object.defineProperty(out, "__vfSrc", { value: src, configurable: true }); } } catch (e) {}
+    try { Object.defineProperty(src, "__vfOut", { value: { n: src.length, v: ADV, a: out, hid: src.length - out.length }, writable: true, configurable: true }); if (out !== src) { Object.defineProperty(out, "__vfIn", { value: 1, configurable: true }); Object.defineProperty(out, "__vfSrc", { value: src, configurable: true }); } } catch (e) {}
     return out; }
   window.vfrHidden = function (src) { return src && src.__vfOut ? src.__vfOut.hid : 0; };
   var _sb = showBrowser;
@@ -8848,12 +8866,12 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   var last = { src: null, out: null, hid: 0 };
   function filt(src) {
     if (!AX.lfr || !src || !src.length) { last.hid = 0; return src; }
-    if (last.src === src && last.n === src.length) return last.out;
+    if (last.src === src && last.n === src.length && last.v === ADV) return last.out;
     var f = 0, x = 0, out = [];
     for (var i = 0; i < src.length; i++) { var l = vLang(src[i]); if (l === "F") f++; else if (l) x++; }
-    if (!f || !x) out = src; else for (var j = 0; j < src.length; j++) { var l2 = src[j]._vl; if (!l2 || l2 === "F") out.push(src[j]); }
+    if (!f || !x) out = src; else for (var j = 0; j < src.length; j++) { var l2 = src[j]._vl; if (!l2 || l2 === "F" || ADD[src[j].u]) out.push(src[j]); }
     if (!out.length) out = src;
-    last = { src: src, n: src.length, out: out, hid: src.length - out.length, any: x > 0 && f > 0 }; return out; }
+    last = { src: src, v: ADV, n: src.length, out: out, hid: src.length - out.length, any: x > 0 && f > 0 }; return out; }
   var _sl = showLive;
   showLive = function (items) {
     var r = _sl.call(this, filt(items)), p = $("tvPills");
@@ -8916,7 +8934,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   if (!S("nav138")) { S("nav138", 1); if (["auto", "cache", "fixe"].indexOf(navOpt.mode || "auto") >= 0) { navOpt.mode = "centre"; S("navOpt", navOpt); try { applyNav(); } catch (e) {} } }
   /* 2. pages gardées en mémoire : revenir sur Films / Séries / Directs ne reconstruit plus tout */
   function vkey(v) { var d = data[activeId]; if (!d) return "";
-    var L = v === "live" ? d.live : d[v]; return [activeId, v, (L || []).length, JSON.stringify(vmOpt), AX.vfr, AX.lfr, AX.fr, AX.grp, HL.on, HL.pass ? HL.pass.n : 0, hideEx, tvVer, AFF.only, QL.f, QL.best, nmVer, favs.length, (typeof myList !== "undefined" ? myList.length : 0),
+    var L = v === "live" ? d.live : d[v]; return [activeId, v, (L || []).length, JSON.stringify(vmOpt), AX.vfr, AX.lfr, AX.fr, AX.grp, HL.on, HL.pass ? HL.pass.n : 0, hideEx, tvVer, ADV, AFF.only, QL.f, QL.best, nmVer, favs.length, (typeof myList !== "undefined" ? myList.length : 0),
       (typeof PROF !== "undefined" && PROF ? PROF.id : ""), S("tvLive"), browse[v] && browse[v].g, browse[v] && browse[v].q].join("|"); }
   function mark(v) { var e = $(v); if (e) e.dataset.pk = vkey(v); }
   var _sb = showBrowser; showBrowser = function (view, items, title, isEp) { var r = _sb.apply(this, arguments); if (!isEp && (view === "vod" || view === "series")) mark(view); else if (isEp) { var e = $(view); if (e) e.dataset.pk = ""; } return r; };
@@ -9544,13 +9562,14 @@ var AFF = { only: false, dirty: false, test: null };
   function D() { return activeId && data[activeId]; }
   function raw(v) { var d = D(), L = d ? secRaw(d, v) || [] : []; return typeof profRestricted === "function" && profRestricted() ? L.filter(profKeep(v)) : L; }
   function deadMap(L) { var on = HL.on; if (AFF.dk === L && AFF.dn === (HL.pass ? HL.pass.n : 0) + "|" + (AFF.tn || 0)) return AFF.dm; HL.on = true; var g = hlDeadKeys(L), h = {}; L.forEach(function (it) { if (hlState(it.u) === "dead" && g[HL_KEY(it)].dead >= g[HL_KEY(it)].all) h[it.u] = 1; }); HL.on = on; AFF.dk = L; AFF.dn = (HL.pass ? HL.pass.n : 0) + "|" + (AFF.tn || 0); AFF.dm = h; return h; }
+  window.affDead = deadMap;
   function liveN() { var L = raw("live"), dm = deadMap(L), c = { all: L.length, dead: 0, lang: 0, ex: 0, q: 0, shown: 0 }, fr = 0, x = 0, i, it, l, S1 = [];
     for (i = 0; i < L.length; i++) { l = vLang(L[i]); if (l === "F") fr++; else if (l) x++; } var lg = fr && x;
     for (i = 0; i < L.length; i++) { it = L[i]; var a = dm[it.u], b = lg && it._vl && it._vl !== "F", e = !tvIn(it), r = qlRank(it), q = QL.f && !(QL.f === "4k" ? r >= 4 : QL.f === "fhd" ? r >= 3 : r >= 2); if (a) c.dead++; if (b) c.lang++; if (e) c.ex++; if (q) c.q++;
-      if (!(a && HL.on) && !(b && AX.lfr) && !(e && hideEx) && !q && !(AX.fr && !axIsFr(it, true))) S1.push(it); }
+      if (ADD[it.u] || !(a && HL.on) && !(b && AX.lfr) && !(e && hideEx) && !q && !(AX.fr && !axIsFr(it, true))) S1.push(it); }
     if (QL.best) { var k = {}, n = 0; S1.forEach(function (y) { var z = HL_KEY(y); if (!k[z]) { k[z] = 1; n++; } }); c.best = S1.length - n; c.shown = n; } else c.shown = S1.length; return c; }
   function vodN(v) { var L = raw(v), c = { all: L.length, lang: 0, hid: 0, shown: 0 }, fr = 0, x = 0, i, l; for (i = 0; i < L.length; i++) { l = vLang(L[i]); if (l === "F") fr++; else if (l) x++; } var lg = fr && x, H = vHid[v] || {};
-    for (i = 0; i < L.length; i++) { var b = lg && L[i]._vl && L[i]._vl !== "F", e = !!H[L[i].g]; if (b) c.lang++; if (e) c.hid++; if (!(b && AX.vfr) && !e && !(AX.fr && !axIsFr(L[i], false))) c.shown++; }
+    for (i = 0; i < L.length; i++) { var b = lg && L[i]._vl && L[i]._vl !== "F", e = !!H[L[i].g]; if (b) c.lang++; if (e) c.hid++; if (ADD[L[i].u] || !(b && AX.vfr) && !e && !(AX.fr && !axIsFr(L[i], false))) c.shown++; }
     c.cat = Object.keys(H).length; return c; }
   function n(x) { return String(x).replace(/\B(?=(\d{3})+$)/g, " "); }
   /* « Tout afficher » : on retient les réglages d'avant pour pouvoir y revenir */
@@ -9570,6 +9589,7 @@ var AFF = { only: false, dirty: false, test: null };
     function head(t) { h += '<div class="afH">' + t + "</div>"; }
     h += '<div class="afT"><b>' + n(c.shown) + "</b>" + W + " affichées sur ".replace("affichées", v === "vod" ? "affichés" : "affichées") + n(c.all) + '<div class="br"><i style="width:' + (c.all ? Math.max(1, c.shown / c.all * 100) : 0) + '%"></i></div></div>';
     row("Tout afficher", all ? "Tout le catalogue est visible" : n(c.all - c.shown) + " " + W + (v === "vod" ? " masqués" : " masquées") + " en ce moment", null, all, function () { setAll(v); }, 1);
+    if (c.all > c.shown) row("Choisir une par une", "La liste de ce qui n'est pas affiché, pour ajouter seulement ce qu'il te faut", null, null, function () { AFF.dirty = false; $("menu").classList.remove("af"); nadOpen(v); return false; });
     if (live) {
       head("Afficher aussi");
       row("Chaînes non disponibles", c.dead ? "Repérées en panne par la télé" : "Aucune repérée en panne pour l'instant", c.dead, !HL.on, function () { HL.on = !HL.on; save(); });
@@ -9607,6 +9627,59 @@ var AFF = { only: false, dirty: false, test: null };
   var _pk = vmModePicker, picker = function (v) { menuBack = null; _pk(v); }; vmModePicker = function (v) { if (browse[v] && browse[v].eps) return _pk(v); return panel(v); };
   var _a = activate; activate = function (el) { var d = el && el.dataset; if (d && d.tg != null && cur === "live") { if (d.tg === "\u0006") return panel("live"); if (d.tg === "\u0007") return; if (AFF.only) { AFF.only = false; } } return _a.apply(this, arguments); };
   var _g = go; go = function (v) { if (v !== "live" && AFF.only) { AFF.only = false; var e = $("live"); if (e) { e.dataset.vkey = ""; e.dataset.pk = ""; } } return _g.apply(this, arguments); };
+})();
+
+/* ===== 15.1 : Réglages ▸ « Ajouter du contenu » — la liste de tout ce qui n'est pas affiché, et un choix titre par titre.
+   Un titre ajouté passe devant tous les filtres (panne, langue, catégorie masquée, décoché). On peut le retirer au même endroit. ===== */
+var NAD = { v: "live", r: "", g: "", q: "", n: 0, L: [], k: "" };
+(function () {
+  SETS.splice(1, 0, ["nad", "➕", "Ajouter du contenu", "Chaînes, films et séries non affichés"]);
+  var RN = { dead: "En panne", lang: { live: "Étrangères", vod: "Étrangers", series: "Étrangères" }, off: { live: "Décochées", vod: "Catégories masquées", series: "Catégories masquées" }, mine: "Mes ajouts" }, R1 = { dead: "En panne", lang: "Langue étrangère", off: { live: "Décochée", vod: "Catégorie masquée", series: "Catégorie masquée" } };
+  function kn(x) { return String(x).replace(/\B(?=(\d{3})+$)/g, " "); }
+  function raw(v) { var d = activeId && data[activeId], L = d ? secRaw(d, v) || [] : []; return typeof profRestricted === "function" && profRestricted() ? L.filter(profKeep(v)) : L; }
+  /* tout ce qui n'est pas affiché, avec la raison */
+  function build(v) {
+    var L = raw(v), key = [activeId, v, L.length, HL.on, AX.lfr, AX.vfr, AX.fr, hideEx, tvVer, HL.pass ? HL.pass.n : 0, JSON.stringify(vHid[v] || 0)].join("|"); if (NAD["c" + v] && NAD["c" + v].k === key && NAD["c" + v].s === L) return NAD["c" + v];
+    var out = [], c = { dead: 0, lang: 0, off: 0 }, fr = 0, x = 0, i, it, l, dead = v === "live" ? window.affDead(L) : {}, H = vHid[v] || {}, flt = v === "live" ? AX.lfr : AX.vfr;
+    for (i = 0; i < L.length; i++) { l = vLang(L[i]); if (l === "F") fr++; else if (l) x++; } var lg = fr && x;
+    for (i = 0; i < L.length; i++) { it = L[i]; var r = v === "live" && HL.on && dead[it.u] ? "dead" : v === "live" ? (hideEx && (tvEx.g[it.g] || tvEx.c[it.u]) ? "off" : "") : H[it.g] ? "off" : ""; if (!r && ((lg && flt && it._vl && it._vl !== "F") || (AX.fr && !axIsFr(it, v === "live")))) r = "lang"; if (r) { out.push([it, r]); c[r]++; } }
+    var mine = L.filter(function (z) { return ADD[z.u]; }); return (NAD["c" + v] = { k: key, s: L, L: out, c: c, mine: mine }); }
+  function shown() { var B = build(NAD.v), q = norm(NAD.q), L = NAD.r === "mine" ? B.s.filter(function (z) { return ADD[z.u]; }).map(function (z) { return [z, ""]; }) : B.L; return L.filter(function (a) { return (NAD.r === "" || NAD.r === "mine" || a[1] === NAD.r) && (!NAD.g || a[0].g === NAD.g) && (!q || norm(nm(a[0])).indexOf(q) >= 0); }); }
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function why(a) { var r = a[1], t = r === "off" ? R1.off[NAD.v] : R1[r] || "Ajouté par toi"; return t; }
+  function rowH(a, i) { var it = a[0], inn = !!ADD[it.u], t = nm(it); return '<div class="nadR f' + (inn ? " in" : "") + '" data-nad="' + i + '"><div class="nadP">' + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.parentNode.textContent=\'' + esc(initials(t)).replace(/'/g, "") + "'\">" : esc(initials(t))) + '</div><div class="nadN">' + esc(t) + "<small>" + esc(why(a)) + (it.g ? " · " + esc(gnm(it.g)) : "") + '</small></div><span class="nadA">' + (inn ? "Ajouté" : "Ajouter") + "</span></div>"; }
+  function chip(k, v, l, n, on) { return '<div class="nadT f' + (on ? " on" : "") + '" data-nad' + k + '="' + v + '">' + l + (n != null ? "<small>" + kn(n) + "</small>" : "") + "</div>"; }
+  function word(n) { return NAD.v === "vod" ? (n > 1 ? "films" : "film") : NAD.v === "live" ? (n > 1 ? "chaînes" : "chaîne") : (n > 1 ? "séries" : "série"); }
+  function listH() { NAD.L = shown(); NAD.n = Math.min(60, NAD.L.length); return NAD.L.length ? NAD.L.slice(0, NAD.n).map(rowH).join("") : '<div class="nadE">' + (NAD.q ? "Rien ne correspond à cette recherche." : NAD.r === "mine" ? "Tu n'as encore rien ajouté." : NAD.v === "vod" ? "Tous les films du catalogue sont déjà affichés." : NAD.v === "live" ? "Toutes les chaînes du catalogue sont déjà affichées." : "Toutes les séries du catalogue sont déjà affichées.") + "</div>"; }
+  function paint(fs) {
+    var P = $("setPane"); if (!P || SET.sec !== "nad") return; var d = activeId && data[activeId]; P.classList.add("nad"); P.parentNode.classList.add("nadOn"); if (!d) { P.innerHTML = '<div class="nadE">Chargement du catalogue…</div>'; ensure(activeId).then(function (x) { if (x) paint(fs); }); return; }
+    var B = build(NAD.v), c = B.c, V = [["live", "Chaînes"], ["vod", "Films"], ["series", "Séries"]], nA = 0; B.s.forEach(function (z) { if (ADD[z.u]) nA++; }); if (NAD.r === "mine" && !nA) NAD.r = "";
+    P.innerHTML = '<div class="nadH"><h2>Ajouter du contenu</h2><p>Ce que ton fournisseur propose et que l\'appli n\'affiche pas. OK pour ajouter, OK encore pour retirer.</p></div>' +
+      '<div class="nadB">' + V.map(function (x) { return chip("v", x[0], x[1], build(x[0]).L.length, x[0] === NAD.v); }).join("") + '<span class="sp"></span><input class="f nadQ" id="nadQ" placeholder="Rechercher" autocomplete="off" value="' + esc(NAD.q) + '"></div>' +
+      '<div class="nadB s">' + chip("r", "", "Tout", null, NAD.r === "") + (c.dead ? chip("r", "dead", RN.dead, c.dead, NAD.r === "dead") : "") + (c.lang ? chip("r", "lang", RN.lang[NAD.v], c.lang, NAD.r === "lang") : "") + (c.off ? chip("r", "off", RN.off[NAD.v], c.off, NAD.r === "off") : "") + (nA ? chip("r", "mine", RN.mine, nA, NAD.r === "mine") : "") + '<span class="sp"></span>' + chip("g", "1", NAD.g ? esc(gnm(NAD.g)) : "Toutes les catégories", null, !!NAD.g) + (NAD.r !== "mine" && (NAD.g || NAD.q) ? chip("a", "1", "Tout ajouter", null, false) : "") + "</div>" +
+      '<div class="nadL' + (NAD.v === "live" ? "" : " po") + '" id="nadL">' + listH() + "</div>";
+    var qi = $("nadQ"); qi.addEventListener("input", function () { NAD.q = qi.value; clearTimeout(NAD.t); NAD.t = setTimeout(function () { var l = $("nadL"); if (l) { l.innerHTML = listH(); l.scrollTop = 0; } }, 250); });
+    if (fs) setFocus(P.querySelector(fs) || P.querySelector(".nadR") || P.querySelector(".nadT.on")); }
+  var _b = setBuild; setBuild = function () { _b.apply(this, arguments); if (SET.sec === "nad" && $("setPane")) paint(); else if ($("setPane")) $("setPane").classList.remove("nad"); };
+  var tS = 0;
+  function changed() { S("addIt", ADD); ADV++; tvVer++; clearTimeout(tS); tS = setTimeout(function () { var d = activeId && data[activeId]; if (d) try { saveIndex(d); } catch (e) {} }, 1500); ["live", "vod", "series", "home"].forEach(function (v) { var e = $(v); if (e) { e.dataset.vkey = ""; e.dataset.pk = ""; } }); }
+  function toggle(it, on) { if (on) ADD[it.u] = 1; else delete ADD[it.u]; }
+  function groups() { var c = {}, o = []; (NAD.r === "mine" ? shown() : build(NAD.v).L).forEach(function (a) { if (NAD.r && NAD.r !== "mine" && a[1] !== NAD.r) return; var g = a[0].g; if (!c[g]) { c[g] = 0; o.push(g); } c[g]++; });
+    var bk = focused; menuItems = [["Toutes les catégories", function () { NAD.g = ""; paint("[data-nadg]"); }]].concat(o.map(function (g) { return [gnm(g) + "  ·  " + kn(c[g]), function () { NAD.g = g; paint("[data-nadg]"); }]; }));
+    $("menuTitle").textContent = "Choisir une catégorie"; $("menuItems").innerHTML = menuItems.map(function (x) { return '<div class="it f">' + esc(x[0]) + "</div>"; }).join(""); $("menu").classList.add("on"); menuBack = bk; setFocus($("menuItems").children[Math.max(0, o.indexOf(NAD.g) + 1)]); }
+  var _sa = setAct; setAct = function (el) { var d = el.dataset;
+    if (d.nadv != null) { NAD.v = d.nadv; NAD.r = ""; NAD.g = ""; paint('[data-nadv="' + d.nadv + '"]'); return true; }
+    if (d.nadr != null) { NAD.r = d.nadr; NAD.g = ""; paint('[data-nadr="' + d.nadr + '"]'); return true; }
+    if (d.nadg != null) { groups(); return true; }
+    if (d.nada != null) { var L = NAD.L.filter(function (a) { return !ADD[a[0].u]; }); if (L.length > 500) { toast("Plus de 500 titres : choisis une catégorie plus petite, ou utilise Tout afficher"); return true; } L.forEach(function (a) { toggle(a[0], true); }); changed(); toast(L.length + " " + word(L.length) + (NAD.v === "vod" ? (L.length > 1 ? " ajoutés" : " ajouté") : L.length > 1 ? " ajoutées" : " ajoutée")); paint(".nadR"); return true; }
+    if (d.nad != null) { var a = NAD.L[+d.nad]; if (!a) return true; var on = !ADD[a[0].u]; toggle(a[0], on); changed(); el.classList.toggle("in", on); el.querySelector(".nadA").textContent = on ? "Ajouté" : "Ajouter"; toast(nm(a[0]) + (on ? " : ajouté à ton catalogue" : " : retiré")); return true; }
+    return _sa.apply(this, arguments); };
+  var _sf = setFocus; setFocus = function (el) { var r = _sf.apply(this, arguments); if (focused && focused.dataset && focused.dataset.nad != null) { var l = $("nadL"), i = +focused.dataset.nad; if (l) { if (i > NAD.n - 12 && NAD.n < NAD.L.length) { var n0 = NAD.n; NAD.n = Math.min(NAD.L.length, n0 + 60); l.insertAdjacentHTML("beforeend", NAD.L.slice(n0, NAD.n).map(function (a, k) { return rowH(a, n0 + k); }).join("")); } l.scrollTop = Math.max(0, focused.offsetTop - l.clientHeight * .4); } } return r; };
+  var _mv = moveFocus; moveFocus = function (dir) { if (cur === "catalogs" && focused && focused.dataset && focused.dataset.nad != null && !anyOverlay()) { var s = dir === "D" ? focused.nextElementSibling : dir === "U" ? focused.previousElementSibling : null; if (dir === "R") return; if (dir === "D" || s) { if (s) setFocus(s); return; } if (dir === "U") return setFocus($("setPane").querySelector(".nadB.s .on") || $("setPane").querySelector(".nadB.s .f")); }
+    else if (cur === "catalogs" && dir === "D" && focused && focused.closest && focused.closest(".nadB.s") && !anyOverlay()) { var f = $("nadL") && $("nadL").querySelector(".nadR"); if (f) return setFocus(f); }
+    return _mv.apply(this, arguments); };
+  /* ouverture directe depuis le panneau « Affichage » */
+  window.nadOpen = function (v) { NAD.v = v; NAD.r = ""; NAD.g = ""; NAD.q = ""; SET.sec = "nad"; go("catalogs"); paint(".nadR"); };
 })();
 </script>
 <script src="demo-player.js"></script>
