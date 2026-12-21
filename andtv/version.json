@@ -1,8 +1,8 @@
 {
- "code": 140,
- "name": "13.7",
+ "code": 141,
+ "name": "13.8",
  "apk": "ANDTV.apk",
  "size": 13597550,
- "notes": "13.7 : cache disque des affiches (images réduites, chargement instantané), préchargement de toutes les images, défilement plus fluide",
+ "notes": "13.8 : menu de gauche retiré, Films/Séries/Directs préparés à l'avance (ouverture instantanée), affiches en meilleure qualité, fiche plus rapide",
  "date": "2026-12-21"
 }
