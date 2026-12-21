@@ -2157,12 +2157,17 @@ body.lite #wall i { animation: none; transform: none; transition: none; }
 body.lite #bgfx, body.lite .vitBar, body.lite #wall3d { display: none !important; }
 body.lite .av3c svg, body.lite .av3sh, body.lite .avBlink, body.lite .av3c, body.lite .vsPoster img.pin, body.lite #navEdge, body.lite .fHs.fLv small { animation: none !important; }
 /* 14.0 versions regroupées */
-.vVer { position: absolute; left: .35vw; top: .35vw; z-index: 2; background: rgba(0,0,0,.82); color: #fff; font: 600 .68vw/1 Inter, sans-serif; padding: .3vw .45vw; border-radius: .3vw; white-space: nowrap; }
-.vVer b { color: #ffd60a; margin-right: .35vw; }
+.vVer { position: absolute; right: .4vw; top: .4vw; z-index: 2; background: rgba(0,0,0,.55); color: #fff; font: 700 .6vw/1 Inter, sans-serif; letter-spacing: .04em; padding: .22vw .38vw; border-radius: .25vw; white-space: nowrap; }
 .vc.wall .vVer { display: none; }
-.fvers { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .7vw; margin-top: .6vh; }
-.fvers em { flex: 1 0 100%; font-style: normal; font-size: .95vw; opacity: .65; }
-.fvers .fver { min-width: 0; } .fvers .fver.on { outline: .15vw solid rgba(255,255,255,.55); }
+.fvers { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; margin-top: .4vh; }
+.fvers em { font-style: normal; font-size: .95vw; margin-right: 1.1vw; color: rgba(255,255,255,.55); }
+body.axApple .fbtns { gap: .8vw !important; }
+body.axApple .fbtns .fb { font-size: 1.2vw !important; padding: 1.2vh 1.5vw !important; }
+body.axApple .fbtns .fvers .fver { position: relative; background: none !important; border-radius: .4vw !important; padding: .6vh .8vw !important; font-size: 1vw !important; font-weight: 600 !important; color: rgba(255,255,255,.55) !important; box-shadow: none !important; }
+body.axApple .fbtns .fvers .fver small { display: inline !important; font-size: .75vw !important; opacity: .7; margin-left: .3vw; }
+body.axApple .fbtns .fvers .fver.on { color: #fff !important; }
+body.axApple .fbtns .fvers .fver.on::after { content: ""; position: absolute; left: .8vw; right: .8vw; bottom: 0; height: .15vw; background: currentColor; border-radius: 1vw; }
+body.axApple .fbtns .fvers .fver.focus { background: #fff !important; color: #000 !important; transform: none !important; }
 </style>
 </head>
 <body>
@@ -8389,10 +8394,13 @@ var _sb131 = setBuild;
 setBuild = function () { _sb131(); if (SET.sec !== "play" || !$("setPane")) return;
   $("setPane").insertAdjacentHTML("beforeend", '<div class="sgrp">Débit et qualité · contre les coupures</div>' + NET_M.map(function (m) { var on = NET.mode === m[0];
       return '<div class="sRow f" data-netm="' + m[0] + '"><i>' + m[1] + '</i><div class="tx"><b>' + m[2] + "</b><small>" + m[3] + '</small></div><span class="ssw' + (on ? " on" : "") + '"></span></div>'; }).join("") +
+    '<div class="sRow f" data-ahead="1"><i>⏬</i><div class="tx"><b>Avance de chargement des films et séries : ' + ({ "180": "3 minutes", "60": "1 minute", "0": "désactivée" }[aheadGet()] || "3 minutes") + '</b><small>Le film se charge à l\'avance sur la télé et absorbe les coupures. OK pour changer</small></div></div>' +
     '<div class="sRow f" data-netb="1"><i>📶</i><div class="tx"><b>Toujours la meilleure version de la chaîne</b><small>Si une chaîne existe en SD, HD, Full HD ou 4K, AND TV lance la meilleure qui marche ; les autres servent de secours si elle coupe</small></div><span class="ssw' + (NET.best ? " on" : "") + '"></span></div>' +
     '<div class="note" style="margin:1vh 0 2vh">Le nouveau réglage s\'applique à la prochaine chaîne ou au prochain film. Pour voir ce que donne ta connexion : touche i pendant la lecture → tuile « Réseau (réel) ».</div>'); };
+function aheadGet() { try { return (A.uiStr && A.uiStr("aheadSec")) || S("aheadSec") || "180"; } catch (e) { return "180"; } }
 var _sa131 = setAct;
 setAct = function (el) { var d = el.dataset;
+  if (d.ahead) { var na = { "180": "60", "60": "0", "0": "180" }[aheadGet()] || "180"; S("aheadSec", na); try { A.uiSetS("aheadSec", na); } catch (e) {} toast("⏬ Avance : " + { "180": "3 minutes", "60": "1 minute", "0": "désactivée" }[na]); renderCatalogs(); setFocus(document.querySelector("[data-ahead]")); return; }
   if (d.netm) { NET.mode = d.netm; try { A.uiSetS("netMode", d.netm); } catch (e) {} toast("Débit : " + NET_M.filter(function (m) { return m[0] === d.netm; })[0][2]); renderCatalogs(); setFocus(document.querySelector('[data-netm="' + d.netm + '"]')); return; }
   if (d.netb) { NET.best = !NET.best; S("netBest", NET.best); toast(NET.best ? "📶 Meilleure version des chaînes" : "Version choisie dans la liste"); renderCatalogs(); setFocus(document.querySelector("[data-netb]")); return; }
   return _sa131(el); };
@@ -8867,15 +8875,19 @@ var GRP = { v: 0, m: {} };
   var _vi = vitItems; vitItems = function (g) { return dd(_vi(g)); };
   var _gf = gsFind; gsFind = function (q) { var r = _gf(q); r.vod = dd(r.vod); r.series = dd(r.series); return r; };
   /* pastille « 4K · 3 versions » */
-  window.vBadge = function (it) { var L = vers(it); if (L.length < 2) return ""; var q = fQual(L[0]); return '<span class="vVer">' + (q && QL.txt[q] ? "<b>" + QL.txt[q] + "</b>" : "") + L.length + " versions</span>"; };
+  window.vBadge = function (it) { var L = vers(it); if (L.length < 2) return ""; var q = fQual(L[0]); return q && QL.txt[q] ? '<span class="vVer">' + (q === "fhd" ? "Full HD" : QL.txt[q]) + "</span>" : ""; };
   var _vb = vBadges; vBadges = function (it) { return _vb(it) + (it && it._gid ? vBadge(it) : ""); };
   /* fiche : reprend la version commencée, sinon la meilleure ; toutes les versions en boutons */
   var _of = openFiche, exact = false;
   openFiche = function (it, arr, sub) { if (!exact && it) { it = fullItem(it); var L = vers(it); if (L.length > 1) { loadRes(); var ser = isSerU(it.u), p = L.filter(function (x) { return ser ? recent.some(function (r) { return r.sr === x.u; }) : resMap[x.u]; })[0]; it = p || L[0]; } } return _of(it, arr, sub); };
+  /* 14.1 : titre sans « 4K », « FHD »… : la qualité est déjà affichée à part (film et série regroupés seulement) */
+  var _nm = nm, NT = /(^|[\s\-–|])[\[(]?(4K|UHD|FHD|FULL ?HD|HD|SD|HEVC|X26[45]|H\.?26[45]|2160P|1080P|720P|HDCAM|HDTS|HDR10?|MULTI)[\])]?(?=$|[\s\-–|])/gi;
+  nm = function (it) { var t = _nm(it); if (!it || !it._gid || !AX.grp || names[it.u]) return t; if (it._nt && it._nt[0] === t) return it._nt[1]; var c = t.replace(NT, " ").replace(NT, " ").replace(/\s+/g, " ").replace(/[\s\-–|]+$/, "").trim() || t; try { Object.defineProperty(it, "_nt", { value: [t, c], writable: true, configurable: true }); } catch (e) {} return c; };
   function vLab(x, i, L) { var q = fQual(x), s = String(x.n || "").toUpperCase(), t = [], m = /\b(MULTI|TRUEFRENCH|VFF|VFQ|VOSTFR)\b/.exec(s); if (m) t.push(m[1]); if (/\bHDR/.test(s)) t.push("HDR"); if (q !== "hevc" && /\b(HEVC|X265|H\.?265)\b/.test(s)) t.push("HEVC");
     var e = /\.(mkv|mp4|avi)$/i.exec(x.u); if (e) t.push(e[1].toUpperCase()); if (isSerU(x.u) || !t.length) t.push(gnm(x.g));
-    return '<div class="fb f fver' + (x === FI.it ? " on" : "") + '" data-fb="ver' + i + '"><span>' + (q === "cam" ? "Filmé en salle" : q ? QL.txt[q] : "Qualité non précisée") + (x === FI.it ? " ✓" : "") + "<small>" + esc(t.join(" · ")) + "</small></span></div>"; }
-  var _fb = fBtns; fBtns = function () { var h = _fb(), L = FI.it ? vers(FI.it) : []; if (L.length < 2) return h; return h + '<div class="fvers"><em>' + L.length + " versions · de la meilleure image à la moins bonne</em>" + L.slice(0, 8).map(vLab).join("") + "</div>"; };
+    return '<div class="fb f fver' + (x === FI.it ? " on" : "") + '" data-fb="ver' + i + '"><span>' + (q === "cam" ? "Salle" : q === "fhd" ? "Full HD" : q ? QL.txt[q] : "Autre") + (same(x, L) ? " <small>" + esc(t.join(" · ")) + "</small>" : "") + "</span></div>"; }
+  function same(x, L) { var q = fQual(x); return L.filter(function (y) { return fQual(y) === q; }).length > 1; }
+  var _fb = fBtns; fBtns = function () { var h = _fb(), L = FI.it ? vers(FI.it) : []; if (L.length < 2) return h; return h + '<div class="fvers"><em>Qualité</em>' + L.slice(0, 8).map(vLab).join("") + "</div>"; };
   var _fa = ficheAct; ficheAct = function (el) { var m = /^ver(\d+)$/.exec(el.dataset.fb || ""); if (!m) return _fa(el); var x = vers(FI.it)[+m[1]]; if (!x) return true;
     if (!FI.ser) { FI.it = x; play(x, [x]); ficheSoft(); return true; }
     if (x === FI.it) return true; var bk = FI.back, sk = FI.stack; exact = true; try { openFiche(x); } finally { exact = false; } FI.back = bk; FI.stack = sk; setFocus($("fiche").querySelector('[data-fb="ver' + m[1] + '"]') || $("fiche").querySelector(".fb")); return true; };
