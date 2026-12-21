@@ -1,8 +1,8 @@
 {
- "code": 141,
- "name": "13.8",
+ "code": 142,
+ "name": "13.9",
  "apk": "ANDTV.apk",
- "size": 13597550,
- "notes": "13.8 : menu de gauche retiré, Films/Séries/Directs préparés à l'avance (ouverture instantanée), affiches en meilleure qualité, fiche plus rapide",
+ "size": 13601646,
+ "notes": "13.9 : télé beaucoup moins chargée (fond fixe, plus d'animation permanente), fiches ouvertes sans blocage, affiches qui ne se bloquent plus entre elles, lecteur ExoPlayer réactivé",
  "date": "2026-12-21"
 }
