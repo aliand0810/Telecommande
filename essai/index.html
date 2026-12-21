@@ -2168,6 +2168,11 @@ body.axApple .fbtns .fvers .fver small { display: inline !important; font-size: 
 body.axApple .fbtns .fvers .fver.on { color: #fff !important; }
 body.axApple .fbtns .fvers .fver.on::after { content: ""; position: absolute; left: .8vw; right: .8vw; bottom: 0; height: .15vw; background: currentColor; border-radius: 1vw; }
 body.axApple .fbtns .fvers .fver.focus { background: #fff !important; color: #000 !important; transform: none !important; }
+/* 14.2 carte de titre quand aucune pochette n'existe */
+.tCard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7vh; padding: .8vw; text-align: center; color: #fff; box-sizing: border-box; }
+.tCard b { font: 700 1.05vw/1.2 Inter, Roboto, sans-serif; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.tCard i { font: 500 .8vw/1 Inter, sans-serif; opacity: .7; }
+.vVer, .vrate, .vnew { z-index: 3; }
 </style>
 </head>
 <body>
@@ -3549,7 +3554,7 @@ function ficheIndex() {
       if (fBld !== B) return; var t = Date.now();
       while (i < n && Date.now() - t < 12) { var it = i < V.length ? V[i] : R[i - V.length], x = fkey(nm(it)); i++;
         if (x) { if (!B.m[x]) { B.m[x] = []; var f = x.split(" ")[0]; (B.w[f] = B.w[f] || []).push(x); } B.m[x].push(it); }
-        var gk = gKey(it); if (gk) (B.g[gk[0]] = B.g[gk[0]] || []).push([it, gk[1]]); else it._gid = 0; }
+        if (it.u) posterFixed(it); var gk = gKey(it); if (gk) (B.g[gk[0]] = B.g[gk[0]] || []).push([it, gk[1]]); else it._gid = 0; }
       if (i < n) return setTimeout(step, Date.now() - HL_IDLE > 1500 ? 16 : 60);
       fIdx = B; fBld = null; try { grpDone(B.g); } catch (e) {} B.g = null; if (FI.on) { try { ficheCastRecs(); } catch (e) {} }
     })();
@@ -4451,7 +4456,7 @@ function vmDetails(it, cb) {
   get(xApi(c, q[0], q[1])).then(JSON.parse).then(function (r) {
     var i = (r && r.info) || {}, bd = i.backdrop_path; if (Array.isArray(bd)) bd = bd[0];
     var d = { p: i.plot || i.description || "", r: i.rating ? (Math.round(parseFloat(i.rating) * 10) / 10 || "") : "", y: String(i.releasedate || i.releaseDate || i.year || "").slice(0, 4),
-      du: i.duration || "", ge: i.genre || "", bd: bd || "", ca: i.cast || "", se: r && r.episodes ? Object.keys(r.episodes).length : 0,
+      du: i.duration || "", ge: i.genre || "", bd: bd || "", im: i.movie_image || i.cover_big || i.cover || "", ca: i.cast || "", se: r && r.episodes ? Object.keys(r.episodes).length : 0,
       di: i.director || "", yt: i.youtube_trailer || i.trailer || "", tm: String(i.tmdb_id || i.tmdb || (r && r.movie_data && r.movie_data.tmdb_id) || "") };
     vdCache[it.u] = d; cb(d);
   }).catch(function () { vdCache[it.u] = {}; });
@@ -8839,21 +8844,29 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
 var GRP = { v: 0, m: {} };
 (function () {
   if (AX.grp == null) { AX.grp = true; axSave(); }
-  var TOK = /\b(fr|fra|french|truefrench|vf|vff|vfq|vfi|vf2|vostfr|vost|vo|multi|multilang|4k|uhd|fhd|hd|sd|full hd|hdr|hdr10|hdr10plus|dolby vision|1080p|1080i|720p|2160p|480p|576p|hevc|avc|x265|x264|h265|h264|h 265|h 264|10bit|bluray|blu ray|bdrip|brrip|webrip|web dl|webdl|hdlight|hdcam|hdts|cam|telesync|light)\b/g;
+  var TOK = /\b(fr|fra|french|truefrench|vf|vff|vfq|vfi|vf2|vostfr|vost|vo|multi|multilang|4k|uhd|fhd|hd|sd|full hd|dv|dovi|dolby|vision|atmos|dts|ac3|eac3|aac|ddp|remux|hdr|hdr10|hdr10plus|dolby vision|1080p|1080i|720p|2160p|480p|576p|hevc|avc|x265|x264|h265|h264|h 265|h 264|10bit|bluray|blu ray|bdrip|brrip|webrip|web dl|webdl|hdlight|hdcam|hdts|cam|telesync|light)\b/g;
+  /* 14.2 : l'année entre parenthèses du nom fait foi ; toute étiquette devant « | » est ignorée (DV|, 4K|, |FR|…) */
   window.gKey = function (it) {
-    var t = gsNorm(String(it.n || "").replace(/ᵁᴴᴰ|⁴ᴷ|ᶠᴴᴰ|ᴴᴰ|ˢᴰ|ᴴᴱⱽᶜ/g, " ")).replace(TOK, " ").replace(/\s+/g, " ").trim(), y = yearOf(it);
-    if (y && t.length > 5 && t.slice(-5) === " " + y) t = t.slice(0, -5).trim();
-    if (!y) { var my = / ((?:19|20)\d\d)$/.exec(t), yy = my ? yr(my[1]) : 0; if (yy) { y = yy; t = t.slice(0, -5).trim(); } }
+    var n = String(it.n || ""), y = 0, m, k = 0; if (n.indexOf("|") >= 0) { while (k++ < 4 && (m = /^\s*\|?\s*[^|]{0,12}\|\s*(?=\S)/.exec(n)) && n.length - m[0].length > 1) n = n.slice(m[0].length); }
+    n = n.replace(/ᵁᴴᴰ|⁴ᴷ|ᶠᴴᴰ|ᴴᴰ|ˢᴰ|ᴴᴱⱽᶜ/g, " ").replace(/[(\[]\s*((?:19|20)\d\d)\s*[)\]]/g, function (a0, d) { y = yr(d) || y; return yr(d) ? " " : a0; }).replace(/&/g, " et ").replace(/œ/gi, "oe").replace(/['’`]/g, " ");
+    var t = gsNorm(n).replace(TOK, " ").replace(/\s+/g, " ").trim();
+    if (!y) { m = / ((?:19|20)\d\d)$/.exec(t); if (m && yr(m[1])) { y = yr(m[1]); t = t.slice(0, -5).trim(); } } else if (t.length > 5 && t.slice(-5) === " " + y) t = t.slice(0, -5).trim();
+    if (!y) y = yearOf(it);
     if (!t) return null; var l = vLang(it); return [(isSerU(it.u) ? "s|" : "f|") + (l === "X" || l === "V" ? l : "") + "|" + t, y || 0]; };
-  window.fQual = function (it) { var s = String(it.n || "").toUpperCase(); if (/\b(HDCAM|CAM|HDTS|TELESYNC)\b/.test(s)) return "cam"; return qlOf(it.n) || qlOf(it.g); };
+  /* la télé sait-elle décoder le Dolby Vision ? sinon ces versions passent après la 4K et la Full HD */
+  var dvOk = false; try { dvOk = /dolby-vision/i.test(A.decoders ? A.decoders() : ""); } catch (e) {}
+  window.isDV = function (it) { return /(^|[\s|\[(])(DV|DOVI|DOLBY ?VISION)(?=$|[\s|\])])/i.test(it.n || "") || /DOLBY ?VISION/i.test(it.g || ""); };
+  window.fQual = function (it) { var s = String(it.n || "").toUpperCase(); if (/\b(HDCAM|CAM|HDTS|TELESYNC)\b/.test(s)) return "cam"; return qlOf(it.n) || qlOf(it.g) || (isDV(it) ? "4k" : ""); };
   var RK = { "4k": 5, fhd: 4, hevc: 3.5, hd: 3, "": 2.5, sd: 2, cam: 1 };
-  function cmp(a, b) { return RK[fQual(b)] - RK[fQual(a)] || (b.logo ? 1 : 0) - (a.logo ? 1 : 0) || (b.ad || 0) - (a.ad || 0); }
+  function rk(x) { return isDV(x) ? (dvOk ? 5.5 : 2.4) : RK[fQual(x)]; }
+  function cmp(a, b) { return rk(b) - rk(a) || (b.logo ? 1 : 0) - (a.logo ? 1 : 0) || (b.ad || 0) - (a.ad || 0); }
   /* B : { titre : [[titre, année], …] } rempli par petits morceaux (ficheIndex) ; ici on sépare les années (remakes) et on classe */
   window.grpDone = function (B) {
     var id = 0, M = {};
     for (var k in B) { var L = B[k]; if (L.length < 2) { L[0][0]._gid = 0; continue; }
       var ys = {}, n = 0; L.forEach(function (x) { if (x[1] && !ys[x[1]]) { ys[x[1]] = []; n++; } }); var free = [];
       L.forEach(function (x) { if (x[1]) ys[x[1]].push(x[0]); else free.push(x[0]); });
+      if (n > 1) Object.keys(ys).map(Number).sort(function (a, b) { return a - b; }).reduce(function (p, c) { if (p && c - p <= 1) { ys[p] = ys[p].concat(ys[c]); delete ys[c]; n--; return p; } return c; }, 0);
       var S0 = []; if (n === 1) { for (var y in ys) S0.push(ys[y].concat(free)); } else { for (var y2 in ys) S0.push(ys[y2]); if (free.length) S0.push(free); }
       S0.forEach(function (g) { if (g.length < 2) { g[0]._gid = 0; return; } g.sort(cmp); id++; M[id] = g; var lg = ""; g.forEach(function (it) { it._gid = id; if (!lg && it.logo) lg = it.logo; }); g.forEach(function (it) { if (!it.logo) it.logo = lg; }); }); }
     GRP.m = M; GRP.v++; GRP.n = id;
@@ -8875,18 +8888,20 @@ var GRP = { v: 0, m: {} };
   var _vi = vitItems; vitItems = function (g) { return dd(_vi(g)); };
   var _gf = gsFind; gsFind = function (q) { var r = _gf(q); r.vod = dd(r.vod); r.series = dd(r.series); return r; };
   /* pastille « 4K · 3 versions » */
-  window.vBadge = function (it) { var L = vers(it); if (L.length < 2) return ""; var q = fQual(L[0]); return q && QL.txt[q] ? '<span class="vVer">' + (q === "fhd" ? "Full HD" : QL.txt[q]) + "</span>" : ""; };
+  window.vBadge = function (it) { var L = vers(it); if (L.length < 2) return ""; var q = L.map(fQual).sort(function (a, b) { return RK[b] - RK[a]; })[0]; return q && QL.txt[q] ? '<span class="vVer">' + (q === "fhd" ? "Full HD" : QL.txt[q]) + "</span>" : ""; };
   var _vb = vBadges; vBadges = function (it) { return _vb(it) + (it && it._gid ? vBadge(it) : ""); };
   /* fiche : reprend la version commencée, sinon la meilleure ; toutes les versions en boutons */
   var _of = openFiche, exact = false;
   openFiche = function (it, arr, sub) { if (!exact && it) { it = fullItem(it); var L = vers(it); if (L.length > 1) { loadRes(); var ser = isSerU(it.u), p = L.filter(function (x) { return ser ? recent.some(function (r) { return r.sr === x.u; }) : resMap[x.u]; })[0]; it = p || L[0]; } } return _of(it, arr, sub); };
   /* 14.1 : titre sans « 4K », « FHD »… : la qualité est déjà affichée à part (film et série regroupés seulement) */
-  var _nm = nm, NT = /(^|[\s\-–|])[\[(]?(4K|UHD|FHD|FULL ?HD|HD|SD|HEVC|X26[45]|H\.?26[45]|2160P|1080P|720P|HDCAM|HDTS|HDR10?|MULTI)[\])]?(?=$|[\s\-–|])/gi;
-  nm = function (it) { var t = _nm(it); if (!it || !it._gid || !AX.grp || names[it.u]) return t; if (it._nt && it._nt[0] === t) return it._nt[1]; var c = t.replace(NT, " ").replace(NT, " ").replace(/\s+/g, " ").replace(/[\s\-–|]+$/, "").trim() || t; try { Object.defineProperty(it, "_nt", { value: [t, c], writable: true, configurable: true }); } catch (e) {} return c; };
-  function vLab(x, i, L) { var q = fQual(x), s = String(x.n || "").toUpperCase(), t = [], m = /\b(MULTI|TRUEFRENCH|VFF|VFQ|VOSTFR)\b/.exec(s); if (m) t.push(m[1]); if (/\bHDR/.test(s)) t.push("HDR"); if (q !== "hevc" && /\b(HEVC|X265|H\.?265)\b/.test(s)) t.push("HEVC");
+  var _nm = nm, NT = /(^|[\s\-–|])[\[(]?(4K|UHD|FHD|FULL ?HD|HD|SD|HEVC|X26[45]|H\.?26[45]|2160P|1080P|720P|HDCAM|HDTS|HDR(?:10)?|MULTI)[\])]?(?=$|[\s\-–|])/gi;
+  var PT = /^\s*\|?\s*(DV|DOVI|HDR(?:10)?|4K|UHD|FHD|HD|SD|HEVC|MULTI|3D|VF|VFF|VFQ)\s*\|\s*/i;
+  var PS = /^\s*\|?\s*(DV|DOVI|HDR(?:10)?|4K|UHD|FHD|HD|SD|HEVC|MULTI|3D|VF|VFF|VFQ)(\s*\|\s*|\s+)/i;
+  nm = function (it) { var t = _nm(it); if (it && t && !names[it.u] && PT.test(it.n || "")) t = t.replace(PS, "").replace(PS, "") || t; if (!it || !it._gid || !AX.grp || names[it.u]) return t; if (it._nt && it._nt[0] === t) return it._nt[1]; var c = t.replace(NT, " ").replace(NT, " ").replace(/\s+/g, " ").replace(/[\s\-–|]+$/, "").trim() || t; try { Object.defineProperty(it, "_nt", { value: [t, c], writable: true, configurable: true }); } catch (e) {} return c; };
+  function vLab(x, i, L) { var q = fQual(x), s = String(x.n || "").toUpperCase(), t = [], m = /\b(MULTI|TRUEFRENCH|VFF|VFQ|VOSTFR)\b/.exec(s); if (m) t.push(m[1]); if (isDV(x)) t.push("Dolby Vision"); else if (/\bHDR/.test(s)) t.push("HDR"); if (q !== "hevc" && /\b(HEVC|X265|H\.?265)\b/.test(s)) t.push("HEVC");
     var e = /\.(mkv|mp4|avi)$/i.exec(x.u); if (e) t.push(e[1].toUpperCase()); if (isSerU(x.u) || !t.length) t.push(gnm(x.g));
-    return '<div class="fb f fver' + (x === FI.it ? " on" : "") + '" data-fb="ver' + i + '"><span>' + (q === "cam" ? "Salle" : q === "fhd" ? "Full HD" : q ? QL.txt[q] : "Autre") + (same(x, L) ? " <small>" + esc(t.join(" · ")) + "</small>" : "") + "</span></div>"; }
-  function same(x, L) { var q = fQual(x); return L.filter(function (y) { return fQual(y) === q; }).length > 1; }
+    return '<div class="fb f fver' + (x === FI.it ? " on" : "") + '" data-fb="ver' + i + '"><span>' + (q === "cam" ? "Salle" : q === "fhd" ? "Full HD" : q ? QL.txt[q] : "Autre") + (isDV(x) ? " Dolby Vision" : "") + (same(x, L) && !isDV(x) ? " <small>" + esc(t.join(" · ")) + "</small>" : "") + "</span></div>"; }
+  function same(x, L) { var q = fQual(x); return L.filter(function (y) { return fQual(y) === q && !isDV(y); }).length > 1; }
   var _fb = fBtns; fBtns = function () { var h = _fb(), L = FI.it ? vers(FI.it) : []; if (L.length < 2) return h; return h + '<div class="fvers"><em>Qualité</em>' + L.slice(0, 8).map(vLab).join("") + "</div>"; };
   var _fa = ficheAct; ficheAct = function (el) { var m = /^ver(\d+)$/.exec(el.dataset.fb || ""); if (!m) return _fa(el); var x = vers(FI.it)[+m[1]]; if (!x) return true;
     if (!FI.ser) { FI.it = x; play(x, [x]); ficheSoft(); return true; }
@@ -8919,6 +8934,38 @@ var GRP = { v: 0, m: {} };
       return (NV.m[it._hk || HL_KEY(it)] || []).filter(function (x) { return hlState(x.u) !== "dead"; }).sort(function (a, b) { return qlRank(b) - qlRank(a); }); } catch (e) { return []; } };
   /* menu de gauche retiré : inutile de mesurer sa position (forçait un recalcul complet de la page) */
   var _nm = navMark; navMark = function () { if (ncMode()) return; return _nm(); };
+})();
+
+/* ===== 14.2 : pochettes manquantes ou cassées — autre version → fiche du fournisseur → TMDB (si clé) → carte avec le titre ===== */
+(function () {
+  var FX = S("posterFix") || {}, bad = {}, Q = [], busy = false, tried = {}, sv = null;
+  function save() { clearTimeout(sv); sv = setTimeout(function () { var k = Object.keys(FX); if (k.length > 3000) k.slice(0, k.length - 3000).forEach(function (x) { delete FX[x]; }); S("posterFix", FX); }, 4000); }
+  window.posterFixed = function (it) { var f = FX[it.u]; if (f && f.p) it.logo = f.p; };
+  function itOf(u) { var d = activeId && data[activeId]; if (!d) return null; var L = isSerU(u) ? d.series : d.vod; if (!L) return null; if (!L.__pix || L.__pix.n !== L.length) { var m = {}; for (var i = 0; i < L.length; i++) m[L[i].u] = i; try { Object.defineProperty(L, "__pix", { value: { n: L.length, m: m }, writable: true, configurable: true }); } catch (e) { return fullItem({ u: u }); } } var x = L[L.__pix.m[u]]; return x || null; }
+  function boxes(it) { var us = {}; vers(it).forEach(function (x) { us[x.u] = 1; }); us[it.u] = 1; return [].filter.call(document.querySelectorAll(".vc[data-u], .card[data-u]"), function (c) { return us[c.dataset.u]; }); }
+  function tcard(it) { var h = 0, n = nm(it), i; for (i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 360; return '<span class="tCard" style="background:linear-gradient(160deg,hsl(' + h + ',38%,30%),hsl(' + (h + 40) % 360 + ',45%,12%))"><b>' + esc(n.replace(/\s*[(\[](19|20)\d\d[)\]]\s*$/, "")) + "</b>" + (yearOf(it) ? "<i>" + yearOf(it) + "</i>" : "") + "</span>"; }
+  function slot(c) { return c.querySelector(".vp") || c.querySelector(".pic"); }
+  function showCard(it) { boxes(it).forEach(function (c) { var s = slot(c); if (!s) return; var o = s.querySelector("img:not(.rg), .ini"); if (o && !s.querySelector(".tCard")) o.outerHTML = tcard(it); }); }
+  function apply(it, p) { vers(it).concat([it]).forEach(function (x) { if (!x.logo || bad[x.logo]) { x.logo = p; FX[x.u] = { p: p, t: Date.now() }; } }); save();
+    boxes(it).forEach(function (c) { var s = slot(c); if (!s) return; var o = s.querySelector(".tCard, .ini") || s.querySelector("img:not(.rg)"); if (o) o.outerHTML = '<img decoding="async" src="' + esc(p) + '"' + (s.closest(".nxC") ? ' data-src="' + esc(p) + '"' : "") + ">"; var bg = s.querySelector(".vbg"); if (bg) bg.style.backgroundImage = "url('" + cssu(p) + "')"; });
+    if (FI.on && FI.it && vers(FI.it).indexOf(it) >= 0) { var fp = $("fiche").querySelector(".fpost"); if (fp) fp.innerHTML = '<img src="' + esc(p) + '">'; } }
+  function test(u, ok, ko) { if (!u || bad[u] || !/^(https?|data):/.test(u)) return ko(); var im = new Image(), dn = false, t = setTimeout(function () { fin(false); }, 12000); function fin(r) { if (dn) return; dn = true; clearTimeout(t); if (r) ok(u); else { bad[u] = 1; ko(); } } im.onload = function () { fin(im.naturalWidth > 20); }; im.onerror = function () { fin(false); }; im.src = u; }
+  function chain(L, ok, ko) { if (!L.length) return ko(); test(L[0], ok, function () { chain(L.slice(1), ok, ko); }); }
+  function details(it, cb) { var d = vdCache[it.u]; if (d && d.im != null) return cb(d); var dn = false, f = function (x) { if (dn) return; dn = true; cb(x || {}); }; setTimeout(f, 12000); try { vmDetails(it, f); } catch (e) { f(); } }
+  function next() { if (busy) return; if (Date.now() - HL_IDLE < 700 || document.hidden) { if (Q.length) setTimeout(next, 700); return; } var it = Q.shift(); if (!it) return; busy = true;
+    var V = vers(it), done = function (p) { if (p) apply(it, p); else { V.forEach(function (x) { FX[x.u] = { t: Date.now() }; }); save(); showCard(it); } busy = false; setTimeout(next, 250); };
+    chain(V.map(function (x) { return x.logo; }), done, function () {
+      details(it, function (d) { chain([d.im, d.bd], done, function () {
+        if (!A.tmdbFiche) return done(); var dn = false, f = function (r) { if (dn) return; dn = true; if (r && r.po) test(TMDB_IMG + "w500" + r.po, done, function () { done(); }); else done(); }; setTimeout(f, 15000);
+        fiCall("tmdbFiche", JSON.stringify({ t: nm(it), y: yearOf(it) || d.y || "", s: isSerU(it.u), tm: d.tm || "" }), null, f); }); }); }); }
+  function want(u) { if (!u || tried[u]) return; var it = itOf(u); if (!it) return; vers(it).concat([it]).forEach(function (x) { tried[x.u] = 1; }); var f = FX[it.u]; if (f && !f.p && Date.now() - f.t < 3 * 86400000) return showCard(it); showCard(it); Q.push(it); next(); }
+  /* image cassée : interceptée avant l'ancien remplacement par des initiales */
+  window.addEventListener("error", function (e) { var im = e.target; if (!im || im.tagName !== "IMG" || !im.closest) return; var c = im.closest(".vc[data-u], .card[data-u]"); if (!c || im.classList.contains("rg")) return; var u = c.dataset.u; if (isLive({ u: u }) || u.indexOf("/live/") >= 0 || u.indexOf("/series/") >= 0) return; var it = itOf(u); if (!it) return;
+    e.stopPropagation(); bad[im.getAttribute("src")] = 1; if (tried[u]) { var s = slot(c); im.outerHTML = it.logo && !bad[it.logo] ? '<img decoding="async" src="' + esc(it.logo) + '">' : tcard(it); return; } want(u); }, true);
+  /* titres sans aucune image : seulement ceux qui sont à l'écran, quand on s'arrête */
+  var t = null; function scan() { if (cur !== "vod" && cur !== "series" && cur !== "home") return; var H = innerHeight, W = innerWidth, n = 0; [].some.call(document.querySelectorAll("#" + cur + " .vc[data-u] .ini, #" + cur + " .card[data-u] .ini"), function (x) { var r = x.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W) { var c = x.closest("[data-u]"); if (c && c.dataset.u.indexOf("/live/") < 0) { want(c.dataset.u); if (tried[c.dataset.u]) { var it = itOf(c.dataset.u); if (it && x.parentNode) { if (it.logo && !bad[it.logo]) x.outerHTML = '<img decoding="async" src="' + esc(it.logo) + '">'; else x.outerHTML = tcard(it); } } n++; } } return n > 24; }); }
+  function soon() { clearTimeout(t); t = setTimeout(scan, 600); }
+  var _sf = setFocus; setFocus = function (el) { _sf(el); soon(); }; var _vf = vmFill; vmFill = function (v) { var r = _vf(v); soon(); return r; };
 })();
 
 window.__andOk = 1;
