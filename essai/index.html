@@ -2151,6 +2151,7 @@ body #live .tvR.row2.focus .tvCell:not(.now):not(.tvNone) { color: #fff; }
 .vLangT.on { background: rgba(0,85,164,.35); }
 .vb.vm-nfx .vbTop2 .vLangT { opacity: .8; }
 .tvP.tvLang.on { background: rgba(0,85,164,.45); }
+body.ficheon #main, body.ficheon #topbar, body.ficheon #nav { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -8759,6 +8760,40 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     if (el.dataset.axo === "imgc") { var r = _sa(el); try { A.imgOn(!!AX.imgc); } catch (e) {} if (AX.imgc) imgPrefetchNow(); return r; }
     return _sa(el); };
   setInterval(function () { var t = $("imgcTx"); if (t) t.textContent = imgStatsTxt(); }, 3000);
+})();
+
+/* ===== 13.8 : plus rapide — menu de gauche retiré, pages Films/Séries/Directs préparées à l'avance et gardées, fiche plus légère ===== */
+(function () {
+  /* 1. plus de barre de menu à gauche : menu en haut (bouton « Menu » + onglets) */
+  if (!S("nav138")) { S("nav138", 1); if (["auto", "cache", "fixe"].indexOf(navOpt.mode || "auto") >= 0) { navOpt.mode = "centre"; S("navOpt", navOpt); try { applyNav(); } catch (e) {} } }
+  /* 2. pages gardées en mémoire : revenir sur Films / Séries / Directs ne reconstruit plus tout */
+  function vkey(v) { var d = data[activeId]; if (!d) return "";
+    var L = v === "live" ? d.live : d[v]; return [activeId, v, (L || []).length, JSON.stringify(vmOpt), AX.vfr, AX.lfr, AX.fr, nmVer, favs.length, (typeof myList !== "undefined" ? myList.length : 0),
+      (typeof PROF !== "undefined" && PROF ? PROF.id : ""), S("tvLive"), browse[v] && browse[v].g, browse[v] && browse[v].q].join("|"); }
+  function mark(v) { var e = $(v); if (e) e.dataset.pk = vkey(v); }
+  var _sb = showBrowser; showBrowser = function (view, items, title, isEp) { var r = _sb.apply(this, arguments); if (!isEp && (view === "vod" || view === "series")) mark(view); else if (isEp) { var e = $(view); if (e) e.dataset.pk = ""; } return r; };
+  var _sl = showLive; showLive = function (items) { var r = _sl.apply(this, arguments); mark("live"); return r; };
+  var _rv = renderView;
+  renderView = function (v) {
+    var e = $(v);
+    if ((v === "vod" || v === "series" || v === "live") && e && e.dataset.pk && e.dataset.pk === vkey(v) && e.dataset.episodes !== "1" && e.firstChild) {
+      try { if (v !== "live") ambShow(); } catch (x) {}
+      return; }
+    return _rv(v); };
+  /* 3. préparation en avance (pendant que tu es sur l'accueil) */
+  var PR = { t: 0 };
+  function pre() { if (!activeId || anyOverlay() || (FI && FI.on)) return; var d = data[activeId]; if (!d) return;
+    ["vod", "series", "live"].some(function (v) { var e = $(v); if (cur === v || !e || (e.dataset.pk && e.dataset.pk === vkey(v))) return false;
+      if (d.pend && d.pend[v]) return false;
+      try { if (v === "live") showLive(d.live); else showBrowser(v, d[v]); } catch (x) {}
+      PR.t = setTimeout(pre, 1500); return true; }); }
+  var _in = install; install = function (id, dd) { var r = _in.apply(this, arguments); clearTimeout(PR.t); PR.t = setTimeout(pre, 6000); return r; };
+  setTimeout(pre, 8000);
+  var _go = go; go = function (v) { clearTimeout(PR.t); var r = _go.apply(this, arguments); if (v === "home") PR.t = setTimeout(pre, 4000); return r; };
+  /* la préparation en coulisse ne doit pas changer le fond de l'écran affiché */
+  var _amb = vmAmb; vmAmb = function (it, d) { if (cur !== "vod" && cur !== "series") return; return _amb.apply(this, arguments); };
+  /* 4. fiche : titres « recommandés » calculés une seule fois par nom */
+  var _fk = fkey, FK = {}, FKn = 0; fkey = function (t) { var k = String(t || ""), r = FK[k]; if (r === undefined) { if (++FKn > 60000) { FK = {}; FKn = 0; } r = FK[k] = _fk(t); } return r; };
 })();
 
 window.__andOk = 1;
