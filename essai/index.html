@@ -2146,6 +2146,7 @@ body #live .tvR.row2.focus .tvCell:not(.now):not(.tvNone) { color: #fff; }
 
 .vLangT.on { background: rgba(0,85,164,.35); }
 .vb.vm-nfx .vbTop2 .vLangT { opacity: .8; }
+.tvP.tvLang.on { background: rgba(0,85,164,.45); }
 </style>
 </head>
 <body>
@@ -8680,6 +8681,36 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   setBuild = function () { _b(); if (SET.sec !== "ax" || !$("setPane") || $("setPane").querySelector('[data-axo="vfr"]')) return;
     var fr = $("setPane").querySelector('[data-axo="fr"]'), h = '<div class="sRow f" data-axo="vfr"><i>🎬</i><div class="tx"><b>Films et séries en français</b><small>Si le catalogue indique la langue : version française seulement, titres étrangers sans VF masqués</small></div><span class="ssw' + (AX.vfr ? " on" : "") + '"></span></div>';
     if (fr) fr.insertAdjacentHTML("afterend", h); else $("setPane").insertAdjacentHTML("beforeend", h); };
+})();
+
+/* ===== 13.6 : Directs — filtre de langue (chaînes en français ; les chaînes étrangères sont masquées, rien n'est supprimé) ===== */
+(function () {
+  if (AX.lfr == null) { AX.lfr = true; axSave(); }
+  var last = { src: null, out: null, hid: 0 };
+  function filt(src) {
+    if (!AX.lfr || !src || !src.length) { last.hid = 0; return src; }
+    if (last.src === src && last.n === src.length) return last.out;
+    var f = 0, x = 0, out = [];
+    for (var i = 0; i < src.length; i++) { var l = vLang(src[i]); if (l === "F") f++; else if (l) x++; }
+    if (!f || !x) out = src; else for (var j = 0; j < src.length; j++) { var l2 = src[j]._vl; if (!l2 || l2 === "F") out.push(src[j]); }
+    if (!out.length) out = src;
+    last = { src: src, n: src.length, out: out, hid: src.length - out.length, any: x > 0 && f > 0 }; return out; }
+  var _sl = showLive;
+  showLive = function (items) {
+    var r = _sl.call(this, filt(items)), p = $("tvPills");
+    if (p && (last.any || !AX.lfr)) { var h = '<div class="tvP tvLang f' + (AX.lfr ? " on" : "") + '" data-tg="\u0004">' + (AX.lfr ? "🇫🇷 Français" + (last.hid ? " · " + kfmt(last.hid) + " masquées" : "") : "🌐 Toutes les langues") + "</div>";
+      var s = p.querySelector(".tvS"); if (s) s.insertAdjacentHTML("beforebegin", h); else p.insertAdjacentHTML("beforeend", h); }
+    return r; };
+  var _act = activate;
+  activate = function (el) {
+    if (el && el.dataset && el.dataset.tg === "\u0004") { AX.lfr = !AX.lfr; axSave(); browse.live.g = "*"; browse.live.lim = 0; last.src = null;
+      var d = data[activeId]; if (d) showLive(d.live); setFocus($("live").querySelector('[data-tg="\u0004"]'));
+      toast(AX.lfr ? "🇫🇷 Directs : chaînes en français seulement" : "🌐 Directs : toutes les langues"); return; }
+    return _act(el); };
+  var _b = setBuild;
+  setBuild = function () { _b(); if (SET.sec !== "ax" || !$("setPane") || $("setPane").querySelector('[data-axo="lfr"]')) return;
+    var v = $("setPane").querySelector('[data-axo="vfr"]'), h = '<div class="sRow f" data-axo="lfr"><i>📡</i><div class="tx"><b>Directs en français</b><small>Si le catalogue indique la langue des chaînes : chaînes étrangères masquées</small></div><span class="ssw' + (AX.lfr ? " on" : "") + '"></span></div>';
+    if (v) v.insertAdjacentHTML("afterend", h); else $("setPane").insertAdjacentHTML("beforeend", h); };
 })();
 
 window.__andOk = 1;
