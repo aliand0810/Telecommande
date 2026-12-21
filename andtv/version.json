@@ -1,8 +1,8 @@
 {
- "code": 139,
- "name": "13.6.1",
+ "code": 140,
+ "name": "13.7",
  "apk": "ANDTV.apk",
- "size": 13593454,
- "notes": "13.6.1 : correctif écran figé dans Films et Séries (affiches chargées au fur et à mesure, mémoire réduite)",
+ "size": 13597550,
+ "notes": "13.7 : cache disque des affiches (images réduites, chargement instantané), préchargement de toutes les images, défilement plus fluide",
  "date": "2026-12-21"
 }
