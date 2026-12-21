@@ -2152,6 +2152,10 @@ body #live .tvR.row2.focus .tvCell:not(.now):not(.tvNone) { color: #fff; }
 .vb.vm-nfx .vbTop2 .vLangT { opacity: .8; }
 .tvP.tvLang.on { background: rgba(0,85,164,.45); }
 body.ficheon #main, body.ficheon #topbar, body.ficheon #nav { visibility: hidden; }
+/* 13.9 : plus aucune animation permanente en mode léger */
+body.lite #wall i { animation: none; transform: none; transition: none; }
+body.lite #bgfx, body.lite .vitBar, body.lite #wall3d { display: none !important; }
+body.lite .av3c svg, body.lite .av3sh, body.lite .avBlink, body.lite .av3c, body.lite .vsPoster img.pin, body.lite #navEdge, body.lite .fHs.fLv small { animation: none !important; }
 </style>
 </head>
 <body>
@@ -2557,7 +2561,7 @@ function openSeries(item) {
 /* ================= Rendu ================= */
 function card(it, kind) {
   var ini = esc((nm(it) || "?").split(/[\s|:\-]+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase());
-  var pic = it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>";
+  var pic = it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>";
   return '<div class="card f ' + (kind === "live" ? "" : "vod") + '" data-u="' + esc(it.u) + '">' +
     (kind === "live" && numOf(it) ? '<span class="no">' + numOf(it) + "</span>" : "") + (isFav(it.u) || isPinned(it.u) || (kind !== "live" && inList(it.u)) ? '<span class="star">' + (isPinned(it.u) ? "📌" : "") + (kind !== "live" && inList(it.u) ? "🔖" : "") + (isFav(it.u) ? "★" : "") + "</span>" : "") + '<div class="pic">' + pic + '</div><div class="nm">' + esc(nm(it)) + "</div></div>";
 }
@@ -3471,7 +3475,7 @@ function openQuick7(el, m) {
   var meta = [live ? "Chaîne en direct" : ser ? "Série" : browse[cur] && browse[cur].eps ? "Épisode" : "Film", gnm(it.g), d.y || it.y || (typeof yearOf === "function" ? yearOf(it) : ""), d.du || it.du].filter(Boolean);
   var sr = sensC.hasOwnProperty(it.u) ? sensC[it.u] : null, sens = "";
   if (sr) { sens = sensAge(sr).replace("ssAge", "ssAge qAge") + '<div class="ssPs">' + (sr.fam || []).filter(function (x) { return x.lv > 0; }).map(function (x) { return '<span class="ssP l' + x.lv + '"><i>' + (SENS_IC[x.k] || "⚠") + "</i>" + esc(x.n) + "</span>"; }).join("") + "</div>"; }
-  var side = '<div class="qPost' + (live ? " qLive" : "") + '">' + (it.logo ? '<img src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + esc(initials(nm(it))) + '</span>\'">' : '<span class="ini">' + esc(initials(nm(it))) + "</span>") + "</div>" +
+  var side = '<div class="qPost' + (live ? " qLive" : "") + '">' + (it.logo ? '<img src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<span class=ini>' + esc(initials(nm(it))) + '</span>\'">' : '<span class="ini">' + esc(initials(nm(it))) + "</span>") + "</div>" +
     '<div class="qKind">' + esc(meta.join(" · ")) + "</div>" + '<div class="qTit">' + esc((live && numOf(it) ? numOf(it) + " · " : "") + nm(it)) + "</div>" +
     ((d.r || it.r) ? '<div class="qRate">★ ' + esc(d.r || it.r) + (d.ge ? '<span>' + esc(d.ge) + "</span>" : "") + "</div>" : (d.ge ? '<div class="qRate"><span>' + esc(d.ge) + "</span></div>" : "")) +
     '<div class="qSens">' + sens + "</div>";
@@ -3522,11 +3526,22 @@ function ficheWanted(it, el) {
 }
 function fkey(t) { return gsNorm(String(t || "").replace(/\((19|20)\d\d\)|\[[^\]]*\]/g, " ")).replace(/\b(19|20)\d\d\b/g, " ").replace(/\b(fr|vf|vff|vfq|vostfr|vo|multi|4k|uhd|fhd|hd|sd|hdr|1080p|720p|2160p|french|truefrench)\b/g, " ").replace(/\s+/g, " ").trim(); }
 var fIdx = null;
+/* 13.9 : l'index des titres se construit par petits morceaux en coulisse ; la fiche s'ouvre tout de suite et les recommandations arrivent dès qu'il est prêt */
+var fBld = null;
 function ficheIndex() {
-  var d = activeId && data[activeId]; if (!d) return { m: {} };
-  var k = activeId + "|" + d.vod.length + "|" + d.series.length; if (fIdx && fIdx.k === k) return fIdx;
-  var m = {}; [d.vod, d.series].forEach(function (a) { a.forEach(function (it) { var x = fkey(nm(it)); if (x) (m[x] = m[x] || []).push(it); }); });
-  return (fIdx = { k: k, m: m });
+  var d = activeId && data[activeId]; if (!d) return { m: {}, w: {} };
+  var V = d.vod || [], R = d.series || [], k = activeId + "|" + V.length + "|" + R.length; if (fIdx && fIdx.k === k) return fIdx;
+  if (!fBld || fBld.k !== k) {
+    var B = fBld = { k: k, m: {}, w: {} }, i = 0, n = V.length + R.length;
+    (function step() {
+      if (fBld !== B) return; var t = Date.now();
+      while (i < n && Date.now() - t < 12) { var it = i < V.length ? V[i] : R[i - V.length], x = fkey(nm(it)); i++;
+        if (x) { if (!B.m[x]) { B.m[x] = []; var f = x.split(" ")[0]; (B.w[f] = B.w[f] || []).push(x); } B.m[x].push(it); } }
+      if (i < n) return setTimeout(step, 40);
+      fIdx = B; fBld = null; if (FI.on) { try { ficheCastRecs(); } catch (e) {} }
+    })();
+  }
+  return { m: {}, w: {} };
 }
 function fFind(t, o, y, ser) {
   var I = ficheIndex().m, c = (I[fkey(t)] || []).concat(o && o !== t ? I[fkey(o)] || [] : []);
@@ -3616,7 +3631,7 @@ function ficheRender() {
   var crumb = (FI.ser ? "📺 Séries" : "🎬 Films") + (it.g ? " › " + esc(gnm(it.g)) : "") + " › " + (FI.ser ? "Fiche de la série" : "Fiche du film");
   fe.innerHTML = '<div class="fbg" id="fbg"' + (bd ? ' style="background-image:url(&quot;' + esc(cssu(bd)) + '&quot;)"' : "") + '></div><div class="fsh"></div>' +
     '<div class="fsc" id="fsc"><div class="fcrumb">' + crumb + (FI.stack.length ? '<span class="fst">← RETOUR : ' + esc(nm(FI.stack[FI.stack.length - 1])) + "</span>" : "") + "</div>" +
-    '<div class="fhero"><div class="fpost">' + (it.logo ? '<img src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span>' + esc(initials(nm(it))) + '</span>\'">' : "<span>" + esc(initials(nm(it))) + "</span>") + "</div>" +
+    '<div class="fhero"><div class="fpost">' + (it.logo ? '<img src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<span>' + esc(initials(nm(it))) + '</span>\'">' : "<span>" + esc(initials(nm(it))) + "</span>") + "</div>" +
     '<div class="fx"><div class="fkind" id="fkind"></div><h1>' + esc(nm(it)) + '</h1><div class="fmeta" id="fmeta"></div><div class="fpis" id="fpis"></div><p class="fplot" id="fplot"></p><div class="fbtns" id="fbtns"></div></div>' +
     '<div class="ftrw" id="ftrw"></div></div><div id="fbody"></div></div><div id="fpers"></div>' +
     '<div class="fkeys"><span><b>OK</b>valider</span><span><b>▲ ▼</b>' + (FI.ser ? "saisons, casting, similaires" : "casting et recommandations") + "</span><span><b>RETOUR</b>" + (FI.stack.length ? "fiche précédente" : "revenir à la liste") + "</span></div>";
@@ -3671,7 +3686,7 @@ function ficheRecs() {
   (tm.saga || []).forEach(function (s) { add(fFind(s.t, s.o, s.y, false), "Même saga"); });
   // saga sans TMDB : même début de titre
   var base = fkey(nm(it).split(/\s[:\-–]\s|:/)[0]).replace(/\s+(\d{1,2}|i{1,3}|iv|vi{0,3}|ix|x)$/, "");
-  if (base.length >= 4) { var I = ficheIndex().m; Object.keys(I).forEach(function (k) { if (k === base || k.indexOf(base + " ") === 0) I[k].forEach(function (x) { if ((isSerU(x.u)) === FI.ser) add(x, "Même saga"); }); }); }
+  if (base.length >= 4) { var ix = ficheIndex(), I = ix.m; ((ix.w || {})[base.split(" ")[0]] || []).forEach(function (k) { if (k === base || k.indexOf(base + " ") === 0) I[k].forEach(function (x) { if ((isSerU(x.u)) === FI.ser) add(x, "Même saga"); }); }); }
   (tm.rec || []).forEach(function (r) { add(fFind(r.t, r.o, r.y, FI.ser), r.k === "s" ? "Similaire" : "Les fans ont aimé"); });
   Object.keys(FI.pcl || {}).forEach(function (n) { (FI.pcl[n] || []).forEach(function (x) { if (out.length < 24) add(x, "Avec " + n); }); });
   var d = activeId && data[activeId];
@@ -4330,7 +4345,7 @@ function vmFill(view) {
 }
 function vposter(it) {
   var ini = esc(initials(nm(it)));
-  return it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>";
+  return it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>";
 }
 function vcard(it, mode) {
   var fav = (isFav(it.u) ? '<span class="vfav">★</span>' : "") + vBadges(it), ser = isSerU(it.u) ? '<span class="vser">SÉRIE</span>' : "";
@@ -4444,7 +4459,7 @@ function vmPaint(view, it, d) {
   vmCurIt = it;
   var t = $("vsTxt_" + view); if (t) { t.innerHTML = vmInfoHtml(view, it, d); t.classList.remove("fade"); void t.offsetWidth; t.classList.add("fade"); }
   var p = $("vsPoster_" + view);
-  if (p && p.dataset.u !== it.u) { p.dataset.u = it.u; p.innerHTML = it.logo ? '<img class="pin" src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + esc(initials(nm(it))) + '</span>\'">' : '<span class="ini">' + esc(initials(nm(it))) + "</span>"; }
+  if (p && p.dataset.u !== it.u) { p.dataset.u = it.u; p.innerHTML = it.logo ? '<img class="pin" src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<span class=ini>' + esc(initials(nm(it))) + '</span>\'">' : '<span class="ini">' + esc(initials(nm(it))) + "</span>"; }
 }
 function vmInfoSoon(view, it) {
   if (!it) return;
@@ -5082,7 +5097,7 @@ function depthOf(src) { return src.replace(/\.jpg$/, "_p.png"); }
 var wallI = -1, wallT = null;
 function wallShow(src) {
   var w0 = $("wall"); if (w0) w0.classList.toggle("logoW", src.indexOf("fonds/andtv_") === 0);   // 10.2 : logo de l'image discret sous la barre du haut
-  if (wallOpt.fx > 0) {
+  if (wallOpt.fx > 0 && S("lite") === false) {   // 13.9 : relief 3D (calcul permanent) seulement hors mode léger
     if (!wall3d) { var cv = $("wall3d"); cv.width = Math.min(1280, Math.round(innerWidth * (devicePixelRatio || 1)));   /* 10.4 : relief calculé en 1280 (fond flouté, 2× moins de calcul) */ cv.height = Math.round(cv.width * innerHeight / innerWidth); wall3d = Depth3D(cv); }
     if (wall3d) { document.body.classList.add("wall3d"); wall3d.strength([0, .6, 1, 1.6][wallOpt.fx]); wall3d.start(); wall3d.show(src, depthOf(src)).catch(function () {}); return; }
   }
@@ -5716,7 +5731,7 @@ function gsCastLookup(q) {
 function gsTile(it, kind) {
   if (kind !== "live") return card(it, "vod");
   var ini = esc(initials(nm(it))), no = numOf(it);
-  return '<div class="gsCh f" data-u="' + esc(it.u) + '">' + (no ? '<span class="gn">' + no + "</span>" : "") + '<span class="gl">' + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.outerHTML=\'' + ini + '\'">' : ini) + '</span><span class="gt">' + esc(nm(it)) + "</span></div>";
+  return '<div class="gsCh f" data-u="' + esc(it.u) + '">' + (no ? '<span class="gn">' + no + "</span>" : "") + '<span class="gl">' + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'' + ini + '\'">' : ini) + '</span><span class="gt">' + esc(nm(it)) + "</span></div>";
 }
 function openSearch(text) {
   stopPv();
@@ -5820,7 +5835,7 @@ function rpRender(focusCh) {
   var h = '<div class="rpWrap"><div class="rpTop"><div class="rowT"><i>⏪</i>Replay</div><div class="rpSum">' + chs.length + " chaîne" + (chs.length > 1 ? "s" : "") + " avec replay · jusqu'à " + maxD + " jour" + (maxD > 1 ? "s" : "") + " en arrière</div></div>" +
     '<div class="rpBody"><div class="rpCh" id="rpCh">' + chs.map(function (x, i) {
       var ini = esc(initials(nm(x)));
-      return '<div class="rpC f' + (i === RP.ci ? " on" : "") + '" data-rpc="' + i + '"><span class="rn">' + (numOf(x) || "") + '</span><span class="rl">' + (x.logo ? '<img loading="lazy" src="' + esc(x.logo) + '" onerror="this.outerHTML=\'' + ini + '\'">' : ini) + '</span><span class="rt">' + esc(nm(x)) + '<small>' + x.ar + " j de replay</small></span></div>"; }).join("") + "</div>" +
+      return '<div class="rpC f' + (i === RP.ci ? " on" : "") + '" data-rpc="' + i + '"><span class="rn">' + (numOf(x) || "") + '</span><span class="rl">' + (x.logo ? '<img loading="lazy" src="' + esc(x.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'' + ini + '\'">' : ini) + '</span><span class="rt">' + esc(nm(x)) + '<small>' + x.ar + " j de replay</small></span></div>"; }).join("") + "</div>" +
     '<div class="rpMain"><div class="rpChT">' + (ch.logo ? '<img src="' + esc(ch.logo) + '" onerror="this.remove()">' : "") + "<b>" + esc(nm(ch)) + "</b></div>" +
     '<div class="rpDays">' + Array.apply(null, { length: days + 1 }).map(function (_, k) { return '<div class="rpD f' + (k === RP.day ? " on" : "") + '" data-rpd="' + k + '">' + rpDayLbl(k) + "</div>"; }).join("") + "</div>" +
     '<div class="rpList" id="rpList">' + rpListHtml(ch) + "</div></div></div>" +
@@ -6981,7 +6996,7 @@ function vitPaint(anim) {
         '<span class="vitTag">' + (ser ? "Série" : "Film") + "</span>" + (d.y || yearOf(it) ? "<span>" + esc(d.y || yearOf(it)) + "</span>" : "") + (d.ge || it.g ? "<span>" + esc(String(d.ge || it.g).slice(0, 40)) + "</span>" : "") + "</div>" +
       (d.p ? '<div class="vitP">' + esc(d.p) + "</div>" : "") +
       '<div class="vitH"><span><b>OK</b>voir la fiche</span><span><b>◀ ▶</b>titre suivant</span><span><b>▼</b>tous les ' + (VIT.g === "tout" ? "nouveaux arrivages" : esc(g[1].toLowerCase())) + "</span></div>";
-    $("vitPo").innerHTML = (it.logo ? '<img src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + esc(initials(nm(it))) + '</span>\'">' : '<span class="ini">' + esc(initials(nm(it))) + "</span>") + (r ? '<span class="vitR">★ ' + esc(r) + "</span>" : "");
+    $("vitPo").innerHTML = (it.logo ? '<img src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<span class=ini>' + esc(initials(nm(it))) + '</span>\'">' : '<span class="ini">' + esc(initials(nm(it))) + "</span>") + (r ? '<span class="vitR">★ ' + esc(r) + "</span>" : "");
     var dots = $("vitDots"); if (dots) [].forEach.call(dots.children, function (x, k) { x.classList.toggle("on", k === VIT.i % 10); });
     el.classList.remove("sw");
   };
@@ -7858,7 +7873,7 @@ function hlNext() {
   HL.idx = (HL.idx + 1) % L.length; return bs > 0 ? best : null;
 }
 setInterval(function () {
-  if (!HL.run || HL.busy || document.hidden || Date.now() - HL_IDLE < 120000 || Date.now() - HL.last < 8000) return;
+  if (!HL.run || HL.busy || document.hidden || Date.now() - HL_IDLE < 600000 || Date.now() - HL.last < 20000) return;
   if (cur === "live" && pvCur) return;   /* un aperçu tourne : on ne prend pas une 2e connexion */
   var it = hlNext(); if (!it) return; HL.busy = true; HL.last = Date.now();
   hlTest(it, function () { HL.busy = false; HL.pass = HL.pass || { start: Date.now() }; HL.pass.n = (HL.pass.n || 0) + 1; HL.pass.at = Date.now(); S("chPass", HL.pass); hlSave(); });
@@ -8063,7 +8078,7 @@ function hubLoad(force) {
 }
 function hubPoster(m, i) {
   var col = HUB_COL[m.lg] || ["#151a2e", "#5b6cff"], tv = HUB.ch[m.id], when = m.st === "in" ? '<u>● EN DIRECT</u> ' + esc(m.det || "") : spDayLbl(spDayOf(m.t)) + " · " + spHm(m.t);
-  var big = function (t) { return t.logo ? '<img src="' + esc(t.logo) + '" onerror="this.outerHTML=\'<i>' + esc((t.s || t.n || "?").slice(0, 3).toUpperCase()) + '</i>\'">' : "<i>" + esc((t.s || t.n || "?").slice(0, 3).toUpperCase()) + "</i>"; };
+  var big = function (t) { return t.logo ? '<img src="' + esc(t.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<i>' + esc((t.s || t.n || "?").slice(0, 3).toUpperCase()) + '</i>\'">' : "<i>" + esc((t.s || t.n || "?").slice(0, 3).toUpperCase()) + "</i>"; };
   var duel = m.b && m.b.n;
   return '<div class="hbP f" data-hbp="' + i + '" style="--c1:' + col[0] + ";--c2:" + col[1] + '"><div class="hbBg"></div><div class="hbK">' + spDef(m.sp)[1] + " " + esc(m.lgN || "") + '</div>' +
     (duel ? '<div class="hbVs"><div class="hbT">' + big(m.a) + "<b>" + esc(m.a.s || m.a.n) + '</b></div><em>VS</em><div class="hbT">' + big(m.b) + "<b>" + esc(m.b.s || m.b.n) + "</b></div></div>"
@@ -8271,12 +8286,12 @@ function agNext() { var d = activeId && data[activeId]; if (!d) return null;
   var keys = ["vod", "series"]; for (var k = 0; k < 2; k++) { var v = keys[(AG.n + k) % 2], L = secRaw(d, v) || []; for (var j = 0; j < 400 && AG.i[v] < L.length; j++, AG.i[v]++) { var it = L[AG.i[v]]; if (AG.m[it.u] == null) { AG.i[v]++; return it; } } }
   return null; }
 setInterval(function () {
-  if (!AG.on || AG.busy || !A.sens || document.hidden || Date.now() - HL_IDLE < 60000) return; if (cur === "live" && pvCur) return;
+  if (!AG.on || AG.busy || !A.sens || document.hidden || Date.now() - HL_IDLE < 300000) return; if (cur === "live" && pvCur) return;
   if (!PROFS.some(function (p) { return p.type !== "adult"; })) return;
   var it = agNext(); if (!it) return; AG.busy = true; AG.n++;
   var id = String(++sensN), done = false, fin = function (r) { if (done) return; done = true; AG.busy = false;
     AG.m[it.u] = r && r.age >= 0 ? r.age + (r.off ? 100 : 0) : -1; if (r) sensC[it.u] = r;
-    if (AG.n % 15 === 0) { S("ageMap", AG.m); if (profRestricted()) PROF_V++; } };
+    if (AG.n % 60 === 0) { S("ageMap", AG.m); if (profRestricted()) PROF_V++; } };
   sensCb[id] = fin; setTimeout(function () { fin(null); }, 25000);
   try { A.sens(JSON.stringify(sensItem(it)), id); } catch (e) { fin(null); }
 }, 1500);
@@ -8397,7 +8412,7 @@ setAct = function (el) { var k = el.dataset.scl; if (!k) return _sa133(el); try 
 /* ================= 13.5 : mode léger pour télé peu puissante (Sony 2016, 2 Go) — activé d'office =================
    Coupe les flous (filter/backdrop-filter), les ombres larges, le fond teinté animé et ralentit les observateurs : c'est ce qui figeait les Films. */
 if (!S("lite135")) { S("lite135", 1); S("lite", true); }
-function liteApply() { document.body.classList.toggle("lite", S("lite") !== false); if (S("lite") !== false && typeof AX !== "undefined" && AX.amb) { AX.amb = false; axSave(); } }
+function liteApply() { document.body.classList.toggle("lite", S("lite") !== false); try { applyWall(); } catch (e) {} if (S("lite") !== false && typeof AX !== "undefined" && AX.amb) { AX.amb = false; axSave(); } }
 liteApply();
 var _sb135 = setBuild;
 setBuild = function () { _sb135(); if (SET.sec !== "ax" || !$("setPane")) return; var on = S("lite") !== false;
@@ -8416,7 +8431,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function card(it, i, top) {
     var p = resMap[it.u], ini = esc(initials(nm(it)));
     return '<div class="vc nxC f' + (top ? " nxTop" : "") + '" data-u="' + esc(it.u) + '">' + (top ? '<b class="nxN">' + (i + 1) + "</b>" : "") +
-      '<div class="vp">' + (it.logo ? '<img decoding="async" data-src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>") +
+      '<div class="vp">' + (it.logo ? '<img decoding="async" data-src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>") +
       (it.ad && Date.now() / 1000 - it.ad < 21 * 86400 ? '<span class="nxNew">NOUVEAU</span>' : "") +
       (p ? '<span class="nxProg"><i style="width:' + p + '%"></i></span>' : "") + '</div><div class="vt">' + esc(nm(it)) + "</div></div>";
   }
@@ -8552,7 +8567,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function chRow(it) {
     var no = numOf(it), ini = esc(initials(nm(it)));
     return '<div class="row2 f tvR" data-u="' + esc(it.u) + '"><div class="tvCh"><span class="tvNo">' + (no || "") + '</span><span class="tvLg">' +
-      (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.outerHTML=\'<b>' + ini + '</b>\'">' : "<b>" + ini + "</b>") + "</span>" +
+      (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<b>' + ini + '</b>\'">' : "<b>" + ini + "</b>") + "</span>" +
       (isFav(it.u) ? '<span class="tvFav">★</span>' : "") + '</div><div class="tvTrack"><div class="tvCell tvNone" style="left:0;width:100%"><b>' + esc(nm(it)) + "</b><small>Programme à venir…</small></div></div></div>";
   }
   function head() {
@@ -8735,14 +8750,18 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function urls(d) { var seen = {}, out = [];
     function add(u) { if (u && !seen[u] && /^https?:/.test(u)) { seen[u] = 1; out.push(u); } }
     try { var v = d.vod || [], s = d.series || [], l = d.byNo || d.live || [];
-      (typeof byRecent === "function" ? byRecent(v.slice(0, 30000)) : v).forEach(function (it) { add(it.logo); });
-      s.forEach(function (it) { add(it.logo); }); l.forEach(function (it) { add(it.logo); }); } catch (e) {}
-    return out.slice(0, 40000); }
-  function go(id) { var d = data[id]; if (!d || !AX.imgc || !A.imgPrefetch || PF.done[id]) return; PF.done[id] = 1;
-    try { A.imgPrefetch(JSON.stringify(urls(d))); } catch (e) {} }
+      byRecent(v).slice(0, 1000).forEach(function (it) { add(it.logo); });
+      byRecent(s).slice(0, 500).forEach(function (it) { add(it.logo); }); l.filter(function (it) { return vLang(it) === "F"; }).slice(0, 500).forEach(function (it) { add(it.logo); }); } catch (e) {}
+    return out; }
+  /* 13.9 : seulement les 1500 titres les plus récents + logos des chaînes françaises, par lots de 30, quand on ne touche plus à la télécommande */
+  var Q = [], sent = false;
+  function go(id) { var d = data[id]; if (!d || !AX.imgc || !A.imgPrefetch || PF.done[id]) return; PF.done[id] = 1; Q = urls(d); }
+  setInterval(function () { if (!Q.length && !sent) return; var idle = Date.now() - HL_IDLE > 15000 && !document.hidden;
+    if (!idle) return; var s = st(); if (s.q && s.d < s.q) return; if (!Q.length) { sent = false; return; }
+    sent = true; try { A.imgPrefetch(JSON.stringify(Q.splice(0, 30))); } catch (e) {} }, 4000);
+  document.addEventListener("keydown", function () { if (!sent) return; sent = false; try { A.imgPrefetch("[]"); } catch (e) {} }, true);
   window.imgPrefetchNow = function () { PF.done = {}; go(activeId); };
-  var _in = install; install = function (id, d) { var r = _in.apply(this, arguments); clearTimeout(PF.t); PF.t = setTimeout(function () { go(id); }, 25000); return r; };
-  setTimeout(function () { if (activeId && data[activeId]) go(activeId); }, 30000);
+  var _in = install; install = function (id, d) { var r = _in.apply(this, arguments); clearTimeout(PF.t); PF.t = setTimeout(function () { go(id); }, 60000); return r; };
   function st() { try { return JSON.parse(A.imgStats ? A.imgStats() : "{}"); } catch (e) { return {}; } }
   window.imgStatsTxt = function () { var s = st(); if (s.n == null) return "Indisponible dans l'aperçu web";
     return s.n + " images · " + s.mb + " / " + s.cap + " Mo · " + (s.usb ? "sur la clé USB / le disque branché" : "dans la mémoire de la TV") + (s.q ? " · préchargement " + s.d + " / " + s.q : ""); };
@@ -8751,7 +8770,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   setBuild = function () { _b(); if (SET.sec !== "ax" || !$("setPane") || $("setPane").querySelector('[data-axo="imgc"]')) return;
     $("setPane").insertAdjacentHTML("beforeend", '<div class="sgrp">Images des films, séries et chaînes</div>' +
       '<div class="sRow f" data-axo="imgc"><i>🖼️</i><div class="tx"><b>Cache des affiches</b><small id="imgcTx">' + esc(imgStatsTxt()) + '</small></div><span class="ssw' + (AX.imgc ? " on" : "") + '"></span></div>' +
-      '<div class="sRow f" data-imgc="pf"><i>⬇️</i><div class="tx"><b>Précharger toutes les images maintenant</b><small>Télécharge en tâche de fond toutes les affiches du catalogue (pause pendant les vidéos)</small></div></div>' +
+      '<div class="sRow f" data-imgc="pf"><i>⬇️</i><div class="tx"><b>Précharger les affiches récentes</b><small>1500 titres récents et les logos français, seulement quand la télécommande est au repos</small></div></div>' +
       '<div class="sRow f" data-imgc="clr"><i>🧹</i><div class="tx"><b>Vider le cache des images</b><small>Libère la place ; les images se rechargeront au fur et à mesure</small></div></div>'); };
   var _sa = setAct;
   setAct = function (el) { var k = el.dataset.imgc;
@@ -8782,13 +8801,15 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     return _rv(v); };
   /* 3. préparation en avance (pendant que tu es sur l'accueil) */
   var PR = { t: 0 };
-  function pre() { if (!activeId || anyOverlay() || (FI && FI.on)) return; var d = data[activeId]; if (!d) return;
+  function pre() { if (!activeId || anyOverlay() || (FI && FI.on)) return; clearTimeout(PR.t); if (Date.now() - HL_IDLE < 2500 || document.hidden) { PR.t = setTimeout(pre, 2500); return; } var d = data[activeId]; if (!d) return;
     ["vod", "series", "live"].some(function (v) { var e = $(v); if (cur === v || !e || (e.dataset.pk && e.dataset.pk === vkey(v))) return false;
       if (d.pend && d.pend[v]) return false;
       try { if (v === "live") showLive(d.live); else showBrowser(v, d[v]); } catch (x) {}
       PR.t = setTimeout(pre, 1500); return true; }); }
   var _in = install; install = function (id, dd) { var r = _in.apply(this, arguments); clearTimeout(PR.t); PR.t = setTimeout(pre, 6000); return r; };
   setTimeout(pre, 8000);
+  var _in2 = install; install = function () { var r = _in2.apply(this, arguments); setTimeout(function () { try { ficheIndex(); } catch (e) {} }, 15000); return r; };
+  setTimeout(function () { try { ficheIndex(); } catch (e) {} }, 18000);
   var _go = go; go = function (v) { clearTimeout(PR.t); var r = _go.apply(this, arguments); if (v === "home") PR.t = setTimeout(pre, 4000); return r; };
   /* la préparation en coulisse ne doit pas changer le fond de l'écran affiché */
   var _amb = vmAmb; vmAmb = function (it, d) { if (cur !== "vod" && cur !== "series") return; return _amb.apply(this, arguments); };
