@@ -2156,6 +2156,13 @@ body.ficheon #main, body.ficheon #topbar, body.ficheon #nav { visibility: hidden
 body.lite #wall i { animation: none; transform: none; transition: none; }
 body.lite #bgfx, body.lite .vitBar, body.lite #wall3d { display: none !important; }
 body.lite .av3c svg, body.lite .av3sh, body.lite .avBlink, body.lite .av3c, body.lite .vsPoster img.pin, body.lite #navEdge, body.lite .fHs.fLv small { animation: none !important; }
+/* 14.0 versions regroupées */
+.vVer { position: absolute; left: .35vw; top: .35vw; z-index: 2; background: rgba(0,0,0,.82); color: #fff; font: 600 .68vw/1 Inter, sans-serif; padding: .3vw .45vw; border-radius: .3vw; white-space: nowrap; }
+.vVer b { color: #ffd60a; margin-right: .35vw; }
+.vc.wall .vVer { display: none; }
+.fvers { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .7vw; margin-top: .6vh; }
+.fvers em { flex: 1 0 100%; font-style: normal; font-size: .95vw; opacity: .65; }
+.fvers .fver { min-width: 0; } .fvers .fver.on { outline: .15vw solid rgba(255,255,255,.55); }
 </style>
 </head>
 <body>
@@ -2654,7 +2661,7 @@ function showLive(items) {
   $("live").innerHTML = '<div class="lv"><div class="lvL">' +
     '<div class="lvHead f" id="lvHead">◀ <b>' + esc(g === "*" ? "Toutes les chaînes" : gnm(g)) + "</b> ▶ <span>" + (g === "*" ? src.length : G.count[g]) + "</span></div>" +
     '<input class="search f" placeholder="🔍 Filtrer les chaînes" value="' + esc(st.q || "") + '">' +
-    '<div class="lvList" id="grid_live">' + shown.slice(0, lim).map(rowHtml).join("") +
+    '<div class="lvList" id="grid_live">' + (S("tvLive") !== false ? [] : shown.slice(0, lim)).map(rowHtml).join("") +
     (shown.length > lim ? '<div class="row2 f" data-more="1"><span class="rn"></span><span class="rt">+ ' + (shown.length - lim) + " autres chaînes…</span></div>" : "") +
     (!shown.length ? '<div class="empty">Aucune chaîne</div>' : "") + "</div></div>" +
     '<div class="lvR"><div class="pv" id="pv"><div id="pvMsg">Sélectionne une chaîne : l\'aperçu s\'affiche ici</div></div><div class="pvInfo" id="pvInfo"></div></div></div>';
@@ -2702,7 +2709,7 @@ function schedulePreview(el) {
     var r = box.getBoundingClientRect(); pvCur = it.u;
     if (msg) msg.textContent = "Chargement de l'aperçu…";
     A.preview(it.u, r.left, r.top, r.width, r.height);
-  }, 700);
+  }, 1200);
 }
 window.onPreviewState = function (st) {
   var m = $("pvMsg"); if (!m) return;
@@ -3532,13 +3539,14 @@ function ficheIndex() {
   var d = activeId && data[activeId]; if (!d) return { m: {}, w: {} };
   var V = d.vod || [], R = d.series || [], k = activeId + "|" + V.length + "|" + R.length; if (fIdx && fIdx.k === k) return fIdx;
   if (!fBld || fBld.k !== k) {
-    var B = fBld = { k: k, m: {}, w: {} }, i = 0, n = V.length + R.length;
+    var B = fBld = { k: k, m: {}, w: {}, g: {} }, i = 0, n = V.length + R.length;
     (function step() {
       if (fBld !== B) return; var t = Date.now();
       while (i < n && Date.now() - t < 12) { var it = i < V.length ? V[i] : R[i - V.length], x = fkey(nm(it)); i++;
-        if (x) { if (!B.m[x]) { B.m[x] = []; var f = x.split(" ")[0]; (B.w[f] = B.w[f] || []).push(x); } B.m[x].push(it); } }
-      if (i < n) return setTimeout(step, 40);
-      fIdx = B; fBld = null; if (FI.on) { try { ficheCastRecs(); } catch (e) {} }
+        if (x) { if (!B.m[x]) { B.m[x] = []; var f = x.split(" ")[0]; (B.w[f] = B.w[f] || []).push(x); } B.m[x].push(it); }
+        var gk = gKey(it); if (gk) (B.g[gk[0]] = B.g[gk[0]] || []).push([it, gk[1]]); else it._gid = 0; }
+      if (i < n) return setTimeout(step, Date.now() - HL_IDLE > 1500 ? 16 : 60);
+      fIdx = B; fBld = null; try { grpDone(B.g); } catch (e) {} B.g = null; if (FI.on) { try { ficheCastRecs(); } catch (e) {} }
     })();
   }
   return { m: {}, w: {} };
@@ -3681,7 +3689,7 @@ function fichePhotos() {
 }
 function ficheRecs() {
   var it = FI.it, out = [], seen = {}; seen[it.u] = 1;
-  var add = function (x, why) { if (x && !seen[x.u]) { seen[x.u] = 1; out.push([x, why]); } };
+  var add = function (x, why) { if (x && !seen[x.u] && !(x._gid && AX.grp && (seen["g" + x._gid] || x._gid === it._gid))) { seen[x.u] = 1; if (x._gid) { seen["g" + x._gid] = 1; if (AX.grp) x = vers(x)[0]; } out.push([x, why]); } };
   var tm = FI.tm || {};
   (tm.saga || []).forEach(function (s) { add(fFind(s.t, s.o, s.y, false), "Même saga"); });
   // saga sans TMDB : même début de titre
@@ -8433,25 +8441,25 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     return '<div class="vc nxC f' + (top ? " nxTop" : "") + '" data-u="' + esc(it.u) + '">' + (top ? '<b class="nxN">' + (i + 1) + "</b>" : "") +
       '<div class="vp">' + (it.logo ? '<img decoding="async" data-src="' + esc(it.logo) + '" onerror="if(this.parentNode)this.outerHTML=\'<span class=ini>' + ini + '</span>\'">' : '<span class="ini">' + ini + "</span>") +
       (it.ad && Date.now() / 1000 - it.ad < 21 * 86400 ? '<span class="nxNew">NOUVEAU</span>' : "") +
-      (p ? '<span class="nxProg"><i style="width:' + p + '%"></i></span>' : "") + '</div><div class="vt">' + esc(nm(it)) + "</div></div>";
+      vBadge(it) + (p ? '<span class="nxProg"><i style="width:' + p + '%"></i></span>' : "") + '</div><div class="vt">' + esc(nm(it)) + "</div></div>";
   }
   function nxRows(view, shown) {
     var st = browse[view], by = {}, R = [], ser = view === "series", seen = {};
     shown.forEach(function (it) { by[it.u] = it; });
-    function add(t, arr, top, max) { arr = arr.filter(Boolean).slice(0, max || 25); if (arr.length >= (top ? 3 : 1)) R.push([t, arr, top]); }
+    function add(t, arr, top, max, keep) { arr = dd(arr.filter(Boolean), keep).slice(0, max || 25); if (arr.length >= (top ? 3 : 1)) R.push([t, arr, top]); }
     loadRes();
-    add("Reprendre la lecture", Object.keys(resMap).map(function (u) { return by[u]; }).concat(recent.map(function (r) { return by[r.u]; })).filter(function (it) { if (!it || seen[it.u]) return false; seen[it.u] = 1; return true; }), false, 30);
-    add("Ma liste", myListHere().map(function (x) { return by[x.u]; }));
+    add("Reprendre la lecture", Object.keys(resMap).map(function (u) { return by[u]; }).concat(recent.map(function (r) { return by[r.u]; })).filter(function (it) { if (!it || seen[it.u]) return false; seen[it.u] = 1; return true; }), false, 30, true);
+    add("Ma liste", myListHere().map(function (x) { return by[x.u]; }), false, 25, true);
     var dated = shown.filter(function (it) { return yearOf(it) || it.ad; });
     var top = shown.filter(function (it) { return it.r >= 6; }).sort(function (a, b) { return b.r - a.r; });
-    add("Top 10 des " + (ser ? "séries" : "films") + " aujourd'hui", (dated.length ? byRecent(dated).slice(0, 60) : shown).filter(function (it) { return it.r; }).sort(function (a, b) { return b.r - a.r; }).slice(0, 10), true);
+    add("Top 10 des " + (ser ? "séries" : "films") + " aujourd'hui", (dated.length ? byRecent(dated).slice(0, 60) : shown).filter(function (it) { return it.r; }).sort(function (a, b) { return b.r - a.r; }).slice(0, 30), true, 10);
     add("Nouveautés", dated.length ? byRecent(dated) : []);
     add("Les mieux notés", top);
-    add("Mes favoris", shown.filter(function (it) { return isFav(it.u); }));
+    add("Mes favoris", shown.filter(function (it) { return isFav(it.u); }), false, 25, true);
     var groups = {}, order = [];
     shown.forEach(function (it) { if (!groups[it.g]) { groups[it.g] = []; order.push(it.g); } groups[it.g].push(it); });
     var nG = st.rows || 8;
-    order.slice(0, nG).forEach(function (g) { R.push([gnm(g), groups[g].slice(0, 25), false, g, groups[g].length]); });
+    order.slice(0, nG).forEach(function (g) { var L = dd(groups[g]); R.push([gnm(g), L.slice(0, 25), false, g, L.length]); });
     return { rows: R, more: Math.max(0, order.length - nG) };
   }
   function bill(view) {
@@ -8576,22 +8584,23 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     return h;
   }
   function build() {
-    var st = browse.live, shown = lists.grid_live || [], o = liveGroupsOrder || ["*"], g = st.g || "*", lim = st.lim || 150; TV.t0 = start();
+    var st = browse.live, shown = lists.grid_live || [], o = liveGroupsOrder || ["*"], g = st.g || "*", lim = TV.n = 60; TV.t0 = start(); st.lim = 0;
     var pills = '<div class="tvP f' + (g === "*" ? " on" : "") + '" data-tg="*">Toutes les chaînes</div>' +
       o.slice(1, 14).map(function (x) { return '<div class="tvP f' + (x === g ? " on" : "") + '" data-tg="' + esc(x) + '">' + esc(gnm(x)) + "</div>"; }).join("") +
       (o.length > 14 ? '<div class="tvP f" data-tg="\u0002">⋯ ' + (o.length - 1) + " catégories</div>" : "") +
-      '<input class="search tvS f" placeholder="Rechercher une chaîne" value="' + esc(st.q || "") + '"><div class="tvP tvAlt f" data-tg="\u0003">☰ Vue liste</div>';
+      '<input class="search tvS f" placeholder="Rechercher une chaîne" value="' + esc(st.q || "") + '"><div class="tvP f' + (AXDV.fil === "fav" ? " on" : "") + '" data-dv="fav">★ Favoris</div><div class="tvP f' + (QL.f ? " on" : "") + '" data-tg="\u0005">🎚️ ' + ({ "4k": "4K seulement", fhd: "Full HD et +", hd: "HD et +" }[QL.f] || "Toutes qualités") + '</div><div class="tvP tvAlt f" data-tg="\u0003">☰ Vue liste</div>';
     $("live").innerHTML = '<div class="tvG">' +
       '<div class="tvTop"><div class="tvInfo" id="tvInfo"></div><div class="tvPvW"><div class="pv" id="pv"><div id="pvMsg">Sélectionne une chaîne</div></div></div></div>' +
       '<div class="tvBar"><div class="tvPills" id="tvPills">' + pills + "</div></div>" +
       '<div class="tvHead"><div class="tvHc"></div><div class="tvHt" id="tvHt">' + head() + "</div></div>" +
       '<div class="tvRows" id="grid_live">' + shown.slice(0, lim).map(chRow).join("") +
-      (shown.length > lim ? '<div class="row2 f tvR tvMore" data-more="1"><div class="tvCh"></div><div class="tvTrack"><div class="tvCell" style="left:0;width:100%"><b>+ ' + (shown.length - lim) + " autres chaînes</b></div></div></div>" : "") +
+      
       (!shown.length ? '<div class="empty">Aucune chaîne</div>' : "") + '<div class="tvNowL" id="tvNowL"></div></div><div id="pvInfo" style="display:none"></div></div>';
     nowLine();
   }
-  function nowLine() { var l = $("tvNowL"), r = document.querySelector("#grid_live .tvTrack"); if (!l || !r) return;
-    var p = (Date.now() - TV.t0) / TV.win; l.style.left = (r.offsetLeft + p * r.offsetWidth) + "px"; }
+  function nowLine() { var l = $("tvNowL"); if (l) l.style.left = "calc(11.8vw + (100% - 11.8vw) * " + ((Date.now() - TV.t0) / TV.win).toFixed(4) + ")"; }
+  function more(r) { var L = lists.grid_live || [], G = $("grid_live"), nl = $("tvNowL"); if (!G || !nl || TV.n >= L.length) return; var k = 0, e = r; while (e && k < 12) { e = e.nextElementSibling; k++; } if (e && e !== nl) return;
+    nl.insertAdjacentHTML("beforebegin", L.slice(TV.n, TV.n + 60).map(chRow).join("")); TV.n += 60; }
   function prog(a) { var n = Date.now(); for (var i = 0; i < (a || []).length; i++) if (a[i].s <= n && n < a[i].e) return i; return -1; }
   function track(it, a) {
     var el = document.querySelector('#grid_live .tvR[data-u="' + CSS.escape(it.u) + '"] .tvTrack'); if (!el) return;
@@ -8629,12 +8638,13 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   setFocus = function (el) {
     _sf(el); if (!el || !el.closest || !$("tvInfo")) return;
     var r = el.closest(".tvR"), g = el.closest(".tvG"); if (g) g.classList.toggle("tvInGrid", !!r);
-    if (r && r.dataset.u) { around(r); var rows = $("grid_live"); var y = r.offsetTop - rows.clientHeight * .18; try { rows.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e) { rows.scrollTop = Math.max(0, y); } }
+    if (r && r.dataset.u) { more(r); around(r); var rows = $("grid_live"); var y = r.offsetTop - rows.clientHeight * .18; try { rows.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e) { rows.scrollTop = Math.max(0, y); } }
     if (el.classList.contains("tvP")) { var p = el.parentNode; p.scrollLeft = Math.max(0, el.offsetLeft - p.clientWidth / 3); }
   };
   var _act = activate;
   activate = function (el) {
     if (el && el.dataset && el.dataset.tg != null) { var g = el.dataset.tg;
+      if (g === "\u0005") { var qs = ["", "hd", "fhd", "4k"]; QL.f = qs[(qs.indexOf(QL.f) + 1) % 4]; S("qlFil", QL.f); browse.live.g = "*"; var dq = data[activeId]; if (dq) showLive(dq.live); return setFocus($("tvPills").querySelector('[data-tg="\u0005"]')); }
       if (g === "\u0002") return liveGroupPicker();
       if (g === "\u0003") { S("tvLive", false); stopPv(); var d0 = data[activeId]; if (d0) showLive(d0.live); setFocus(document.querySelector("#grid_live .row2") || $("lvHead")); toast("Directs : vue liste · « Vue Apple TV » dans Réglages ▸ Affichage"); return; }
       browse.live.g = g; browse.live.lim = 0; var d = data[activeId]; if (d) showLive(d.live);
@@ -8787,7 +8797,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   if (!S("nav138")) { S("nav138", 1); if (["auto", "cache", "fixe"].indexOf(navOpt.mode || "auto") >= 0) { navOpt.mode = "centre"; S("navOpt", navOpt); try { applyNav(); } catch (e) {} } }
   /* 2. pages gardées en mémoire : revenir sur Films / Séries / Directs ne reconstruit plus tout */
   function vkey(v) { var d = data[activeId]; if (!d) return "";
-    var L = v === "live" ? d.live : d[v]; return [activeId, v, (L || []).length, JSON.stringify(vmOpt), AX.vfr, AX.lfr, AX.fr, nmVer, favs.length, (typeof myList !== "undefined" ? myList.length : 0),
+    var L = v === "live" ? d.live : d[v]; return [activeId, v, (L || []).length, JSON.stringify(vmOpt), AX.vfr, AX.lfr, AX.fr, AX.grp, QL.f, QL.best, nmVer, favs.length, (typeof myList !== "undefined" ? myList.length : 0),
       (typeof PROF !== "undefined" && PROF ? PROF.id : ""), S("tvLive"), browse[v] && browse[v].g, browse[v] && browse[v].q].join("|"); }
   function mark(v) { var e = $(v); if (e) e.dataset.pk = vkey(v); }
   var _sb = showBrowser; showBrowser = function (view, items, title, isEp) { var r = _sb.apply(this, arguments); if (!isEp && (view === "vod" || view === "series")) mark(view); else if (isEp) { var e = $(view); if (e) e.dataset.pk = ""; } return r; };
@@ -8801,20 +8811,102 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     return _rv(v); };
   /* 3. préparation en avance (pendant que tu es sur l'accueil) */
   var PR = { t: 0 };
-  function pre() { if (!activeId || anyOverlay() || (FI && FI.on)) return; clearTimeout(PR.t); if (Date.now() - HL_IDLE < 2500 || document.hidden) { PR.t = setTimeout(pre, 2500); return; } var d = data[activeId]; if (!d) return;
+  function pre() { if (!activeId || anyOverlay() || (FI && FI.on)) return; clearTimeout(PR.t); if (Date.now() - HL_IDLE < 2500 || document.hidden || (fBld && (PR.w = (PR.w || 0) + 1) < 24)) { PR.t = setTimeout(pre, 2500); return; } var d = data[activeId]; if (!d) return;
     ["vod", "series", "live"].some(function (v) { var e = $(v); if (cur === v || !e || (e.dataset.pk && e.dataset.pk === vkey(v))) return false;
       if (d.pend && d.pend[v]) return false;
       try { if (v === "live") showLive(d.live); else showBrowser(v, d[v]); } catch (x) {}
       PR.t = setTimeout(pre, 1500); return true; }); }
   var _in = install; install = function (id, dd) { var r = _in.apply(this, arguments); clearTimeout(PR.t); PR.t = setTimeout(pre, 6000); return r; };
   setTimeout(pre, 8000);
-  var _in2 = install; install = function () { var r = _in2.apply(this, arguments); setTimeout(function () { try { ficheIndex(); } catch (e) {} }, 15000); return r; };
-  setTimeout(function () { try { ficheIndex(); } catch (e) {} }, 18000);
+  var _in2 = install; install = function () { var r = _in2.apply(this, arguments); setTimeout(function () { try { ficheIndex(); } catch (e) {} }, 2000); return r; };
+  setTimeout(function () { try { ficheIndex(); } catch (e) {} }, 4000);
   var _go = go; go = function (v) { clearTimeout(PR.t); var r = _go.apply(this, arguments); if (v === "home") PR.t = setTimeout(pre, 4000); return r; };
   /* la préparation en coulisse ne doit pas changer le fond de l'écran affiché */
   var _amb = vmAmb; vmAmb = function (it, d) { if (cur !== "vod" && cur !== "series") return; return _amb.apply(this, arguments); };
   /* 4. fiche : titres « recommandés » calculés une seule fois par nom */
   var _fk = fkey, FK = {}, FKn = 0; fkey = function (t) { var k = String(t || ""), r = FK[k]; if (r === undefined) { if (++FKn > 60000) { FK = {}; FKn = 0; } r = FK[k] = _fk(t); } return r; };
+})();
+
+/* ===== 14.0 : doublons regroupés — un film ou une série = une seule affiche, versions classées de la meilleure image à la moins bonne ===== */
+var GRP = { v: 0, m: {} };
+(function () {
+  if (AX.grp == null) { AX.grp = true; axSave(); }
+  var TOK = /\b(fr|fra|french|truefrench|vf|vff|vfq|vfi|vf2|vostfr|vost|vo|multi|multilang|4k|uhd|fhd|hd|sd|full hd|hdr|hdr10|hdr10plus|dolby vision|1080p|1080i|720p|2160p|480p|576p|hevc|avc|x265|x264|h265|h264|h 265|h 264|10bit|bluray|blu ray|bdrip|brrip|webrip|web dl|webdl|hdlight|hdcam|hdts|cam|telesync|light)\b/g;
+  window.gKey = function (it) {
+    var t = gsNorm(String(it.n || "").replace(/ᵁᴴᴰ|⁴ᴷ|ᶠᴴᴰ|ᴴᴰ|ˢᴰ|ᴴᴱⱽᶜ/g, " ")).replace(TOK, " ").replace(/\s+/g, " ").trim(), y = yearOf(it);
+    if (y && t.length > 5 && t.slice(-5) === " " + y) t = t.slice(0, -5).trim();
+    if (!y) { var my = / ((?:19|20)\d\d)$/.exec(t), yy = my ? yr(my[1]) : 0; if (yy) { y = yy; t = t.slice(0, -5).trim(); } }
+    if (!t) return null; var l = vLang(it); return [(isSerU(it.u) ? "s|" : "f|") + (l === "X" || l === "V" ? l : "") + "|" + t, y || 0]; };
+  window.fQual = function (it) { var s = String(it.n || "").toUpperCase(); if (/\b(HDCAM|CAM|HDTS|TELESYNC)\b/.test(s)) return "cam"; return qlOf(it.n) || qlOf(it.g); };
+  var RK = { "4k": 5, fhd: 4, hevc: 3.5, hd: 3, "": 2.5, sd: 2, cam: 1 };
+  function cmp(a, b) { return RK[fQual(b)] - RK[fQual(a)] || (b.logo ? 1 : 0) - (a.logo ? 1 : 0) || (b.ad || 0) - (a.ad || 0); }
+  /* B : { titre : [[titre, année], …] } rempli par petits morceaux (ficheIndex) ; ici on sépare les années (remakes) et on classe */
+  window.grpDone = function (B) {
+    var id = 0, M = {};
+    for (var k in B) { var L = B[k]; if (L.length < 2) { L[0][0]._gid = 0; continue; }
+      var ys = {}, n = 0; L.forEach(function (x) { if (x[1] && !ys[x[1]]) { ys[x[1]] = []; n++; } }); var free = [];
+      L.forEach(function (x) { if (x[1]) ys[x[1]].push(x[0]); else free.push(x[0]); });
+      var S0 = []; if (n === 1) { for (var y in ys) S0.push(ys[y].concat(free)); } else { for (var y2 in ys) S0.push(ys[y2]); if (free.length) S0.push(free); }
+      S0.forEach(function (g) { if (g.length < 2) { g[0]._gid = 0; return; } g.sort(cmp); id++; M[id] = g; var lg = ""; g.forEach(function (it) { it._gid = id; if (!lg && it.logo) lg = it.logo; }); g.forEach(function (it) { if (!it.logo) it.logo = lg; }); }); }
+    GRP.m = M; GRP.v++; GRP.n = id;
+    ["vod", "series"].forEach(function (v) { var e = $(v); if (e) e.dataset.pk = ""; }); if (AX.grp) refresh2(0); };
+  /* la page affichée se met à jour toute seule, quand la télécommande est au repos, sans perdre la position */
+  function refresh2(n) { if ((cur !== "vod" && cur !== "series") || !browse[cur].items || browse[cur].eps || n > 20) return;
+    if (FI.on || anyOverlay() || Date.now() - HL_IDLE < 1500) return setTimeout(function () { refresh2(n + 1); }, 1500);
+    var f = focused, inV = f && f.closest && f.closest("#" + cur), u = inV && f.dataset.u, nx = inV && f.dataset.nx, vx = inV && f.dataset.vx; vmRerender(cur); if (!inV) return;
+    var w = $(cur), t = u && w.querySelector('.f[data-u="' + CSS.escape(u) + '"]'); setFocus(t || (nx && w.querySelector('[data-nx="' + nx + '"]')) || (vx && w.querySelector('[data-vx="' + vx + '"]')) || vmFirst(cur)); }
+  window.vers = function (it) { if (!AX.grp || !it || !it._gid) return it ? [it] : []; var h = vHid[isSerU(it.u) ? "series" : "vod"] || {}; var L = (GRP.m[it._gid] || []).filter(function (x) { return !h[x.g] || x === it; }); return L.length ? L : [it]; };
+  /* une seule carte par titre ; keep : garde la version de la liste (reprise, favoris), sinon la meilleure présente dans la liste */
+  window.dd = function (arr, keep) { if (!AX.grp || !GRP.v || !arr || arr.length < 2) return arr;
+    var best = {}, i, it, g; if (!keep) for (i = 0; i < arr.length; i++) { it = arr[i]; g = it && it._gid; if (g && GRP.m[g]) { if (!best[g] || GRP.m[g].indexOf(it) < GRP.m[g].indexOf(best[g])) best[g] = it; } }
+    var seen = {}, out = []; for (i = 0; i < arr.length; i++) { it = arr[i]; g = it && it._gid; if (!g || !GRP.m[g]) { out.push(it); continue; } if (seen[g]) continue; seen[g] = 1; out.push(keep ? it : best[g]); }
+    return out; };
+  var _vs = vmShown;
+  vmShown = function (view) { var r = _vs(view), st = browse[view]; if (st.eps || (vmOpt[view] === "nfx" && (st.g || "*") === "*" && !st.q)) return r;
+    if (st._ddS === r && st._ddV === GRP.v + "|" + AX.grp) return st._ddR; st._ddS = r; st._ddV = GRP.v + "|" + AX.grp; return (st._ddR = dd(r)); };
+  var _vi = vitItems; vitItems = function (g) { return dd(_vi(g)); };
+  var _gf = gsFind; gsFind = function (q) { var r = _gf(q); r.vod = dd(r.vod); r.series = dd(r.series); return r; };
+  /* pastille « 4K · 3 versions » */
+  window.vBadge = function (it) { var L = vers(it); if (L.length < 2) return ""; var q = fQual(L[0]); return '<span class="vVer">' + (q && QL.txt[q] ? "<b>" + QL.txt[q] + "</b>" : "") + L.length + " versions</span>"; };
+  var _vb = vBadges; vBadges = function (it) { return _vb(it) + (it && it._gid ? vBadge(it) : ""); };
+  /* fiche : reprend la version commencée, sinon la meilleure ; toutes les versions en boutons */
+  var _of = openFiche, exact = false;
+  openFiche = function (it, arr, sub) { if (!exact && it) { it = fullItem(it); var L = vers(it); if (L.length > 1) { loadRes(); var ser = isSerU(it.u), p = L.filter(function (x) { return ser ? recent.some(function (r) { return r.sr === x.u; }) : resMap[x.u]; })[0]; it = p || L[0]; } } return _of(it, arr, sub); };
+  function vLab(x, i, L) { var q = fQual(x), s = String(x.n || "").toUpperCase(), t = [], m = /\b(MULTI|TRUEFRENCH|VFF|VFQ|VOSTFR)\b/.exec(s); if (m) t.push(m[1]); if (/\bHDR/.test(s)) t.push("HDR"); if (q !== "hevc" && /\b(HEVC|X265|H\.?265)\b/.test(s)) t.push("HEVC");
+    var e = /\.(mkv|mp4|avi)$/i.exec(x.u); if (e) t.push(e[1].toUpperCase()); if (isSerU(x.u) || !t.length) t.push(gnm(x.g));
+    return '<div class="fb f fver' + (x === FI.it ? " on" : "") + '" data-fb="ver' + i + '"><span>' + (q === "cam" ? "Filmé en salle" : q ? QL.txt[q] : "Qualité non précisée") + (x === FI.it ? " ✓" : "") + "<small>" + esc(t.join(" · ")) + "</small></span></div>"; }
+  var _fb = fBtns; fBtns = function () { var h = _fb(), L = FI.it ? vers(FI.it) : []; if (L.length < 2) return h; return h + '<div class="fvers"><em>' + L.length + " versions · de la meilleure image à la moins bonne</em>" + L.slice(0, 8).map(vLab).join("") + "</div>"; };
+  var _fa = ficheAct; ficheAct = function (el) { var m = /^ver(\d+)$/.exec(el.dataset.fb || ""); if (!m) return _fa(el); var x = vers(FI.it)[+m[1]]; if (!x) return true;
+    if (!FI.ser) { FI.it = x; play(x, [x]); ficheSoft(); return true; }
+    if (x === FI.it) return true; var bk = FI.back, sk = FI.stack; exact = true; try { openFiche(x); } finally { exact = false; } FI.back = bk; FI.stack = sk; setFocus($("fiche").querySelector('[data-fb="ver' + m[1] + '"]') || $("fiche").querySelector(".fb")); return true; };
+  /* lecture : si la version choisie ne démarre pas, la suivante prend le relais */
+  var _li = lite; lite = function (x) { var o = _li(x); if (x && x._gid && x.u && !isSerU(x.u) && x.u.indexOf("/live/") < 0) { var L = vers(x); if (L.length > 1) o.a = [x.u].concat(L.filter(function (y) { return y !== x; }).slice(0, 3).map(function (y) { return y.u; })); } return o; };
+  var _b = setBuild; setBuild = function () { _b(); if (SET.sec !== "ax" || !$("setPane") || $("setPane").querySelector('[data-axo="grp"]')) return;
+    var v = $("setPane").querySelector('[data-axo="vfr"]'), h = '<div class="sRow f" data-axo="grp"><i>🗂️</i><div class="tx"><b>Regrouper les doublons</b><small>Une seule affiche par film ou série ; les versions 4K, Full HD, HD, SD sont dans la fiche, la meilleure d\'abord' + (GRP.n ? " · " + GRP.n + " titres regroupés" : "") + '</small></div><span class="ssw' + (AX.grp ? " on" : "") + '"></span></div>';
+    if (v) v.insertAdjacentHTML("beforebegin", h); else $("setPane").insertAdjacentHTML("beforeend", h); };
+  var _sa = setAct; setAct = function (el) { var r = _sa(el); if (el.dataset.axo === "grp") ["vod", "series"].forEach(function (v) { var e = $(v); if (e) e.dataset.pk = ""; }); return r; };
+})();
+/* ===== 14.0 : calculs refaits pour rien → gardés ===== */
+(function () {
+  /* listes « nouveautés » et « mieux notés » : ne dépendent pas des favoris ni de l'historique */
+  vSpecial = function (view, items) {
+    var key = favs.length + "|" + recent.length + "|" + (recent[0] ? recent[0].u : ""); if (items._sp && items._spk === key) return items._sp;
+    var st = items._sps; if (!st) { var dt = items.filter(function (it) { return yearOf(it) || it.ad; }); st = { n: dt.length ? byRecent(dt).slice(0, 200) : [], t: items.filter(function (it) { return it.r >= 7; }).sort(function (a, b) { return b.r - a.r; }).slice(0, 200) }; try { Object.defineProperty(items, "_sps", { value: st, writable: true, configurable: true }); } catch (e) {} }
+    var out = [], fv = {}, rc = {}; favs.forEach(function (f) { fv[f.u] = 1; }); recent.forEach(function (r, k) { if (rc[r.u] == null) rc[r.u] = k; });
+    if (st.n.length) out.push(["\u0001new", st.n]); var fa = items.filter(function (it) { return fv[it.u]; }); if (fa.length) out.push(["\u0001fav", fa]);
+    var re = items.filter(function (it) { return rc[it.u] != null; }).sort(function (a, b) { return rc[a.u] - rc[b.u]; }); if (re.length) out.push(["\u0001rec", re]); if (st.t.length) out.push(["\u0001top", st.t]);
+    out.forEach(function (x) { x[2] = x[1].length; });
+    try { Object.defineProperty(items, "_sp", { value: out, writable: true, configurable: true }); Object.defineProperty(items, "_spk", { value: key, writable: true, configurable: true }); } catch (e) {} return out; };
+  var _vi = vitItems, VM = {}; vitItems = function (g) { var d = activeId && data[activeId]; if (!d) return []; var k = [activeId, g, d.vod.length, d.series.length, GRP.v, AX.grp, JSON.stringify(vHid), typeof PROF !== "undefined" && PROF ? PROF.id : ""].join("|"), c = VM[k]; if (c && Date.now() - c.t < 600000) return c.r; var r = _vi(g); VM = {}; VM[k] = { t: Date.now(), r: r }; return r; };
+  /* chaînes en panne : recalcul seulement après un nouveau test */
+  var _hh = hlHidden, HM = {}; hlHidden = function (L) { var k = (L ? L.length : 0) + "|" + (HL.pass ? HL.pass.n : 0) + "|" + HL.on; if (HM.L === L && HM.k === k) return HM.r; HM = { L: L, k: k, r: _hh(L) }; return HM.r; };
+  /* versions d'une chaîne : table faite une fois (avant : 5 000 chaînes relues pour chacune des 100 voisines à chaque lancement) */
+  var NV = {};
+  netVariants = function (it) { try { if (!it || !it.u || it.u.indexOf("/live/") < 0) return []; var L = secRaw(data[activeId], "live") || [], k = L.length + "|" + (HL.pass ? HL.pass.n : 0);
+      if (NV.a !== L[0] || NV.id !== activeId || NV.k !== k) { var m = {}; L.forEach(function (x) { var h = x._hk || (x._hk = HL_KEY(x)); (m[h] = m[h] || []).push(x); }); NV = { a: L[0], id: activeId, k: k, m: m }; }
+      return (NV.m[it._hk || HL_KEY(it)] || []).filter(function (x) { return hlState(x.u) !== "dead"; }).sort(function (a, b) { return qlRank(b) - qlRank(a); }); } catch (e) { return []; } };
+  /* menu de gauche retiré : inutile de mesurer sa position (forçait un recalcul complet de la page) */
+  var _nm = navMark; navMark = function () { if (ncMode()) return; return _nm(); };
 })();
 
 window.__andOk = 1;
