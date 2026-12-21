@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-21",
+ "maj": "2026-12-22",
  "ev": [
   {
    "id": "x-paul-doumbe",
@@ -20,37 +20,64 @@
      "a": "Jake Paul",
      "b": "Cédric Doumbé",
      "w": "Poids lourds-légers",
-     "fr": 1
+     "fr": 1,
+     "ra": "12 v. 2 d.",
+     "rb": "1 v. 0 d. en boxe",
+     "ca": "usa",
+     "cb": "fra",
+     "ta": {
+      "nk": "The Problem Child",
+      "age": 29,
+      "h": 185,
+      "ko": 7
+     },
+     "tb": {
+      "nk": "The Best",
+      "age": 34,
+      "h": 177,
+      "ko": 0
+     }
     },
     {
      "a": "Chantelle Cameron",
      "b": "Mikaela Mayer",
-     "w": "Super-welters, titre mondial"
+     "w": "Super-welters, titre mondial",
+     "x": 1,
+     "ca": "eng",
+     "cb": "usa"
     },
     {
      "a": "Yokasta Valle",
      "b": "Brook Sibrian",
-     "w": "Poids pailles, titre WBC"
+     "w": "Poids pailles, titre WBC",
+     "x": 1
     },
     {
      "a": "Mizuki Hiruta",
      "b": "Stephanie Silva",
-     "w": "Super-mouches, titre WBO"
+     "w": "Super-mouches, titre WBO",
+     "x": 1,
+     "ca": "jpn"
     },
     {
      "a": "Tammara Thibeault",
      "b": "Melinda Watpool",
-     "w": "Poids moyens, titre WBO"
+     "w": "Poids moyens, titre WBO",
+     "x": 1,
+     "ca": "can",
+     "cb": "can"
     },
     {
      "a": "Alistair Overeem",
      "b": "Errol Zimmerman",
-     "w": "Poids lourds"
+     "w": "Poids lourds",
+     "ca": "ned"
     },
     {
      "a": "Albina Moldazhanova",
      "b": "Hélène Connart",
-     "w": "Super-légers"
+     "w": "Super-légers",
+     "x": 1
     },
     {
      "a": "Nelvie Tiafack",
@@ -65,17 +92,21 @@
     {
      "a": "Anahit Aroyan",
      "b": "Sharadene Fortuin",
-     "w": "Poids coqs"
+     "w": "Poids coqs",
+     "x": 1
     },
     {
      "a": "Jahmal Harvey",
      "b": "Craig Morgan",
-     "w": "Poids légers"
+     "w": "Poids légers",
+     "ca": "usa"
     },
     {
      "a": "Skye Nicolson",
      "b": "Narymane Benloucif",
-     "w": "Super-coqs"
+     "w": "Super-coqs",
+     "x": 1,
+     "ca": "aus"
     },
     {
      "a": "Keshan Jacoby Koaly",
@@ -106,17 +137,23 @@
     {
      "a": "Krzysztof Jotko",
      "b": "Makhmud Muradov",
-     "w": "Poids moyens, titre"
+     "w": "Poids moyens, titre",
+     "ca": "pol",
+     "cb": "uzb"
     },
     {
      "a": "Tomasz Narkun",
      "b": "Karlos Vémola",
-     "w": "Mi-lourds"
+     "w": "Mi-lourds",
+     "ca": "pol",
+     "cb": "cze"
     },
     {
      "a": "Josef Hála",
      "b": "Vladimír Lengál",
-     "w": ""
+     "w": "",
+     "ca": "cze",
+     "cb": "cze"
     }
    ]
   },
@@ -132,7 +169,15 @@
    "city": "Manchester",
    "info": "Poids lourds",
    "st": "pre",
-   "f": []
+   "f": [
+    {
+     "a": "Daniel Dubois",
+     "b": "Joseph Parker",
+     "w": "Poids lourds",
+     "ca": "eng",
+     "cb": "nzl"
+    }
+   ]
   }
  ]
 }
