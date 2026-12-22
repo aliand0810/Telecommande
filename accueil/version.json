@@ -1,10 +1,10 @@
 {
  "pkg": "fr.aliandpro.tvlauncher",
  "label": "AND Accueil",
- "code": 23,
- "name": "2.3",
+ "code": 24,
+ "name": "2.4",
  "apk": "AndAccueil.apk",
- "size": 2364502,
- "notes": "Clavier automatique sur la télé et sur le téléphone pour régler la météo et l'agenda.",
- "date": "2026-12-22"
+ "size": 2368598,
+ "notes": "Le bouton Home de la télécommande peut ouvrir AND Accueil : Menu, puis Bouton Home.",
+ "date": "2026-12-23"
 }
