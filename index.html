@@ -346,24 +346,23 @@
   .thIt .sw3 i { flex: 1; } .thIt b { display: block; font-size: 15px; } .thIt small { font-size: 12px; opacity: .65; } .thIt .ck { margin-left: auto; font-size: 18px; }
   .thSeg { margin-top: 6px; } .thOk { color: #86efac; font-size: 12.5px; min-height: 16px; margin: 8px 0 0; }
   /* 10.7 : réglages en familles dépliables */
-  .accTop { padding: 4px 0 10px; }
-  .accSearch { display: flex; align-items: center; gap: 8px; background: #1c1c20; border-radius: 14px; padding: 0 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-  .accSearch input { flex: 1; min-width: 0; background: none; border: 0; color: #fff; font: inherit; font-size: 15px; padding: 13px 0; outline: none; -webkit-appearance: none; }
-  .accSearch button { border: 0; background: none; color: rgba(255,255,255,.5); font-size: 15px; display: none; } .accTop.q .accSearch button { display: block; }
-  .accTools { display: flex; justify-content: flex-end; gap: 14px; margin-top: 8px; } .accTools button { border: 0; background: none; color: rgba(255,255,255,.55); font: inherit; font-size: 12.5px; padding: 2px 0; }
-  .accGrp { margin-bottom: 18px; } .accGrp.hid { display: none; }
-  .accGT { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0 4px 8px; } .accGT i { font-style: normal; font-size: 14px; }
-  .acc { background: #17171a; border-radius: 16px; margin-bottom: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); } .acc.hid { display: none; }
-  .accH { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; color: #fff; font: inherit; text-align: left; padding: 13px 14px; }
-  .accI { flex: none; width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 19px; background: #26262b; }
-  .accTx { flex: 1; min-width: 0; } .accTx b { display: block; font-size: 15.5px; } .accTx small { display: block; font-size: 12px; color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .accV { flex: none; max-width: 34%; font-size: 12.5px; color: #86efac; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .accC { flex: none; font-size: 22px; color: rgba(255,255,255,.4); transition: transform .2s; } .acc.on .accC { transform: rotate(90deg); }
-  .acc.on { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); } .acc.on .accI { background: var(--key2, #e50914); }
-  .accB { display: none; padding: 0 12px 12px; } .acc.on .accB { display: block; }
-  .accB > .accCard { margin: 0; background: none; box-shadow: none; padding: 4px 2px 0; border: 0; } .accHide { display: none !important; }
-  .accSub { margin-top: 12px; padding: 12px; border-radius: 12px; background: #202024; } .accSub summary { cursor: pointer; }
-  .accNo { text-align: center; color: rgba(255,255,255,.5); padding: 20px 0; } .accVer { text-align: center; font-size: 11px; opacity: .5; margin: 6px 0 20px; }
+  /* ===== 16.4 : Réglages rangés comme sur la télé : rubriques, puis une page par rubrique ===== */
+  #t-set svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rgTv { display: flex; align-items: center; gap: 14px; background: #17191f; border-radius: 18px; padding: 16px; margin-bottom: 12px; } .rgTv svg { width: 30px; height: 30px; flex: none; } .rgTv div { flex: 1; min-width: 0; }
+  .rgTv b { display: block; font-size: 17px; } .rgTv small { display: block; font-size: 13px; color: #a5a8b0; margin-top: 3px; } .rgTv.off small { color: #ff9f0a; }
+  .rgUp { display: none; width: 100%; border: 0; border-radius: 16px; background: #fff; color: #111; font: inherit; font-size: 15px; font-weight: 700; padding: 15px 16px; margin-bottom: 12px; text-align: left; } .rgUp.on { display: block; } .rgUp small { display: block; font-size: 12.5px; font-weight: 400; margin-top: 2px; color: #444; }
+  .rgQ { display: flex; align-items: center; gap: 10px; background: #17191f; border-radius: 14px; padding: 0 14px; margin-bottom: 16px; } .rgQ svg { width: 20px; height: 20px; color: #a5a8b0; flex: none; }
+  .rgQ input { flex: 1; min-width: 0; background: none; border: 0; color: #fff; font: inherit; font-size: 16px; padding: 13px 0; outline: none; -webkit-appearance: none; } .rgQ button { display: none; border: 0; background: none; color: #a5a8b0; font: inherit; font-size: 14px; padding: 12px 0; } .rgQ.q button { display: block; }
+  .rgL { background: #17191f; border-radius: 18px; overflow: hidden; margin-bottom: 16px; }
+  .rgR { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; border: 0; background: none; color: #fff; font: inherit; text-align: left; padding: 10px 14px 10px 16px; position: relative; } .rgR + .rgR::before { content: ""; position: absolute; top: 0; right: 0; left: 54px; height: 1px; background: rgba(255,255,255,.08); }
+  .rgR:active { background: rgba(255,255,255,.08); } .rgR svg { width: 24px; height: 24px; flex: none; } .rgR > span { flex: 1; min-width: 0; } .rgR b { display: block; font-size: 16px; font-weight: 600; } .rgR small { display: block; font-size: 13px; color: #a5a8b0; margin-top: 2px; line-height: 1.35; }
+  .rgR em { font-style: normal; font-size: 13.5px; color: #a5a8b0; max-width: 36%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rgR em.al { color: #ffb340; } .rgR .rgV { width: 16px; height: 16px; color: #6d717a; }
+  .rgP { display: none; } .rgP.on { display: block; animation: fi .2s ease; } #rgHome.off { display: none; }
+  .rgBack { display: flex; align-items: center; gap: 4px; border: 0; background: none; color: #fff; font: inherit; font-size: 15px; font-weight: 600; padding: 10px 12px 10px 0; } .rgBack svg { width: 20px; height: 20px; }
+  .rgP h2 { font-size: 27px; letter-spacing: -.02em; margin: 4px 0 2px; } .rgP .rgS { color: #a5a8b0; font-size: 14px; margin: 0 0 14px; }
+  .rgT { display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px 14px; padding: 0 18px; scrollbar-width: none; } .rgT::-webkit-scrollbar { display: none; } .rgT button { flex: none; border: 0; border-radius: 20px; background: #22252d; color: #dfe1e6; font: inherit; font-size: 14px; font-weight: 600; padding: 11px 16px; } .rgT button.on { background: #fff; color: #111; }
+  .rgC { display: none; } .rgC.on { display: block; } .rgC > .card { background: #17191f; margin: 0 0 14px; } .rgC > .card > h3.rgH { display: none; } .rgSub { margin-top: 14px; padding: 14px; border-radius: 14px; background: #22252d; }
+  .rgNo { text-align: center; color: #a5a8b0; padding: 24px 0; } .rgVer { text-align: center; font-size: 12px; color: #8a8d95; margin: 4px 0 24px; }
   #cfCard p[style*="font-size:11px"] { display: none; }
 
   /* 10.8 : catalogues */
@@ -667,7 +666,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 13.3</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 16.4</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1821,7 +1820,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1630;
+  var TEL_N = 1640;
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
@@ -1948,80 +1947,77 @@
 })();
 </script>
 <script>
-/* 10.7 : Réglages de la télécommande rangés en familles, sections dépliables + recherche */
+/* 16.4 : Réglages de la télécommande : mêmes rubriques et même ordre que sur la télé, une page par rubrique */
 (function () {
-  var sec = document.getElementById("t-set"); if (!sec || sec.dataset.acc) return; sec.dataset.acc = 1;
+  var sec = document.getElementById("t-set"); if (!sec || sec.dataset.rg) return; sec.dataset.rg = 1;
   var $ = function (id) { return document.getElementById(id); };
   var txt = function (id) { var e = $(id); return e ? (e.textContent || "").replace(/\s+/g, " ").trim() : ""; };
-  var swOn = function (sel) { return [].filter.call(sec.querySelectorAll(sel), function (b) { return b.classList.contains("on"); }).length; };
-  // on découpe la carte Interface : la partie « Vitrine » devient sa propre section
+  var one = function (q) { var e = sec.querySelector(q); return e ? (e.textContent || "").replace(/\s+/g, " ").trim() : ""; };
+  var svg = function (d, c) { return '<svg viewBox="0 0 24 24"' + (c ? ' class="' + c + '"' : "") + ">" + d + "</svg>"; };
+  var CH = svg('<path d="M9 5l7 7-7 7"/>', "rgV");
+  // la partie « Vitrine » de la carte Interface devient sa propre page
   var th = $("thCard"), vit = document.createElement("div"); vit.className = "card"; vit.id = "vitCard";
   if (th) { var h = [].filter.call(th.querySelectorAll("h3"), function (x) { return /Vitrine/.test(x.textContent); })[0];
-    if (h) { var n = h; var mv = []; while (n && n.id !== "thOk") { mv.push(n); n = n.nextElementSibling; } mv.forEach(function (x) { vit.appendChild(x); }); h.style.marginTop = "0"; th.parentNode.insertBefore(vit, th.nextSibling);
-      var vo = document.createElement("p"); vo.className = "thOk"; vo.id = "vitOk"; vit.appendChild(vo); var to = $("thOk");
+    if (h) { var n = h, mv = []; while (n && n.id !== "thOk") { mv.push(n); n = n.nextElementSibling; } mv.forEach(function (x) { vit.appendChild(x); }); h.style.marginTop = "0"; th.parentNode.insertBefore(vit, th.nextSibling);
+      var vo = document.createElement("p"); vo.className = "thOk"; vit.appendChild(vo); var to = $("thOk");
       if (to) new MutationObserver(function () { vo.textContent = to.textContent; }).observe(to, { childList: true, characterData: true, subtree: true }); } }
-  var tvc = sec.querySelector(".card:not([id])"), conf = [].filter.call(sec.querySelectorAll(".card:not([id])"), function (c) { return /Confort/.test(c.textContent); })[0];
+  var free = [].slice.call(sec.querySelectorAll(".card:not([id])")), tvc = free[0], conf = free.filter(function (c) { return /Confort/.test(c.textContent); })[0];
   if (tvc) tvc.id = "tvCard"; if (conf) conf.id = "cfCard";
-  var adb = $("adbCard"), psk = $("pskCard"); if (adb && psk) { psk.classList.remove("card"); psk.classList.add("accSub"); adb.appendChild(psk); }
-  var G = [
-    ["Sport", "⚽", [
-      ["spCard", "⚽", "Sport", "Sports, compétitions, équipes", function () { var n = sec.querySelectorAll("#spoT button").length; return n ? n + " équipe(s)" : ""; }, "sport foot tennis boxe mma équipe match ligue champions rappel score"]]],
-    ["Catalogues", "📚", [
-      ["ctCard", "📚", "Mes catalogues", "Coller un lien, modifier, tester", function () { var n = sec.querySelectorAll("#ctList .ctC").length, a = sec.querySelector("#ctList .ctC.on .h b"); return a ? a.textContent.replace(/^★ /, "") : n ? n + " catalogue(s)" : ""; }, "catalogue playlist m3u xtream lien serveur utilisateur mot de passe abonnement fournisseur iptv"]]],
-    ["Apparence de la télé", "🎨", [
-      ["thCard", "🎨", "Interface", "Couleurs et modèle d'AND TV", function () { var o = sec.querySelector("#thList .thIt.on b"); return o ? o.textContent : ""; }, "interface couleur thème modèle sport action humour horreur enfant orangé"],
-      ["vitCard", "🆕", "Vitrine de l'accueil", "Nouveaux arrivages selon le profil", function () { var o = sec.querySelector("#vitList button.on"); return o ? o.textContent.replace(/^\S+\s/, "") : ""; }, "vitrine nouveautés arrivages genre accueil"],
-      ["uiCard", "🏠", "Accueil", "Continuer à regarder, démarrage, aperçus", function () { var n = sec.querySelectorAll("#uiCard .uiSw").length; return swOn("#uiCard .uiSw") + " / " + n + " activées"; }, "accueil continuer regarder dernière chaîne aperçu ok fiche"]]],
-    ["Lecture", "▶", [
-      ["poCard", "▶", "Lecture des vidéos", "Moteur, qualité, reprise", function () { return ""; }, "lecture vidéo moteur buffer reprise qualité"],
-      ["sigCard", "🏷️", "Signalétique", "Âge et pictogrammes à l'écran", function () { var b = sec.querySelector("#sigCard .sigSw"); return b && b.classList.contains("on") ? "Affichée" : "Masquée"; }, "signalétique âge pictogramme csa avertissement"],
-      ["snCard", "🛡", "Contenu sensible", "Contrôle parental et analyse", function () { return ""; }, "sensible parental contrôle pin enfant"],
-      ["plCard", "🔒", "Profils protégés par code", "Code PIN demandé pour accéder à un profil", function () { var n = sec.querySelectorAll("#plList .sw.on").length; return n ? n + " protégé" + (n > 1 ? "s" : "") : ""; }, "profil code pin protéger verrou accès enfant"]]],
-    ["Télé & connexion", "📺", [
-      ["tvCard", "📺", "TV connectée", "Modèle, adresse, état", function () { var e = $("sInfo"), t = e ? (e.innerText || e.textContent || "") : ""; return t.split(/\n|Adresse/)[0].replace(/^Modèle\s*:\s*/, "").trim().slice(0, 30); }, "tv connectée adresse ip modèle sony"],
-      ["adbCard", "🔓", "Contrôle de toute la TV", "YouTube, Netflix, accueil Sony", function () { return txt("adbTx"); }, "contrôle autoriser adb youtube netflix sony clé ip"]]],
-    ["Entretien", "🛠", [
-      ["rpCard", "🩺", "Dépannage de la télé", "Actualiser, nettoyer, redémarrer", function () { var t = txt("rpSt"); return /OK/.test(t) ? "OK" : /panne|figée/.test(t) ? "À réparer" : ""; }, "dépannage bug figé lent actualiser rafraîchir nettoyer cache redémarrer erreur plantage"],
-      ["apCard", "📦", "Applis de la télé", "Installer ou mettre à jour AND Accueil et SZD TV ami", function () { return apTxt(apR.accueil || {}); }, "accueil launcher autres applis szd ami installer armel"],
-      ["majCard", "🔄", "Mise à jour d'AND TV", "Version et mode de mise à jour", function () { return txt("majTx"); }, "mise à jour version apk automatique manuel"],
-      ["jCard", "🔍", "Diagnostic de lecture", "Comprendre un problème de lecture", function () { return ""; }, "diagnostic erreur bug lecture plantage"]]],
-    ["Ce téléphone", "📳", [
-      ["cfCard", "📳", "Confort", "Vibration et son des touches", function () { return txt("vibT").replace(/^Vibration : /, "Vibration "); }, "vibration son clic confort écran accueil"]]]
-  ];
-  var LS = "accOpen", open = (function () { try { return localStorage.getItem(LS) || ""; } catch (e) { return ""; } })();
-  var top = document.createElement("div"); top.className = "accTop";
-  top.innerHTML = '<div class="accSearch"><span>🔍</span><input id="accQ" type="text" enterkeyhint="search" placeholder="Chercher un réglage (ex. vibration, interface, âge…)" autocomplete="off"><button id="accX" aria-label="Effacer">✕</button></div>' +
-    '<div class="accTools"><button id="accAll">Tout déplier</button><button id="accNone">Tout replier</button></div>';
-  var wrap = document.createElement("div"); wrap.className = "accWrap";
-  G.forEach(function (g) {
-    var gr = document.createElement("div"); gr.className = "accGrp"; gr.innerHTML = '<div class="accGT"><i>' + g[1] + "</i>" + g[0] + "</div>";
-    g[2].forEach(function (s) {
-      var c = $(s[0]); if (!c) return;
-      var it = document.createElement("div"); it.className = "acc"; it.dataset.id = s[0]; it.dataset.k = (s[2] + " " + s[3] + " " + s[5]).toLowerCase();
-      it.innerHTML = '<button class="accH"><span class="accI">' + s[1] + '</span><span class="accTx"><b>' + s[2] + "</b><small>" + s[3] + '</small></span><span class="accV"></span><span class="accC">›</span></button><div class="accB"></div>';
-      c.classList.add("accCard"); var h3 = c.querySelector(":scope > h3"); if (h3) h3.classList.add("accHide");
-      it.querySelector(".accB").appendChild(c); it._sum = s[4];
-      it.querySelector(".accH").onclick = function () { var was = it.classList.contains("on"); [].forEach.call(wrap.querySelectorAll(".acc.on"), function (x) { if (!$("accQ").value) x.classList.remove("on"); });
-        it.classList.toggle("on", !was); try { localStorage.setItem(LS, was ? "" : s[0]); } catch (e) {} try { navigator.vibrate && navigator.vibrate(8); } catch (e) {}
-        if (!was) setTimeout(function () { it.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); };
-      if (open === s[0]) it.classList.add("on");
-      gr.appendChild(it);
-    });
-    wrap.appendChild(gr);
-  });
-  sec.insertBefore(wrap, sec.firstChild); sec.insertBefore(top, wrap);
-  var ver = document.createElement("p"); ver.className = "accVer"; ver.textContent = txt("cfCard").match(/version [\d.]+/) ? "Télécommande AND TV · " + txt("cfCard").match(/version [\d.]+/)[0] : ""; sec.appendChild(ver);
-  function sums() { [].forEach.call(wrap.querySelectorAll(".acc"), function (it) { var v = ""; try { v = it._sum() || ""; } catch (e) {} var e = it.querySelector(".accV"); if (e.textContent !== v) e.textContent = v; }); }
+  if ($("adbCard") && $("pskCard")) { $("pskCard").classList.remove("card"); $("pskCard").classList.add("rgSub"); $("adbCard").appendChild($("pskCard")); }
+
+  var maj = function () { return /disponible/i.test(txt("majTx")); }, apn = function () { return /nouvelle version/.test(txt("apLs")); };
+  // [clé, icône, nom, sous-titre, valeur affichée, [[carte, onglet, mots cherchés]]]
+  var R = [[
+    ["cat", '<path d="M4 6h16M4 12h11M4 18h14"/>', "Catalogues", "Tes abonnements", function () { return one("#ctList .ctC.on .h b").replace(/^★ /, ""); }, [["ctCard", "Mes catalogues", "playlist m3u xtream lien serveur utilisateur mot de passe abonnement fournisseur iptv"]]],
+    ["ch", '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>', "Chaînes et guide", "Choisir ce que la télé affiche", null, "perm"],
+    ["conf", '<path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/>', "Confort", "Accueil, démarrage, aperçus", null, [["uiCard", "Accueil d'AND TV", "accueil continuer regarder dernière chaîne démarrage aperçu ok fiche"]]],
+    ["play", '<path d="M7 4l12 8-12 8z"/>', "Lecture", "Moteur, épisode suivant, signalétique", null, [["poCard", "Vidéos", "lecture vidéo moteur buffer reprise qualité"], ["sigCard", "Signalétique", "signalétique âge pictogramme csa avertissement"]]],
+    ["sport", '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/>', "Sport", "Compétitions et équipes", function () { var n = sec.querySelectorAll("#spoT button").length; return n ? n + " équipe" + (n > 1 ? "s" : "") : ""; }, [["spCard", "Sport", "foot tennis boxe mma équipe match ligue champions rappel score"]]],
+    ["theme", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 8h8M12 13h8.900M12 18h6"/>', "Thèmes", "Couleurs et vitrine", function () { return one("#thList .thIt.on b"); }, [["thCard", "Interface", "interface couleur thème modèle humour horreur enfant"], ["vitCard", "Vitrine de l'accueil", "vitrine nouveautés arrivages genre accueil"]]],
+    ["prof", '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6.500 8-6.500s7 2 8 6.500"/>', "Profils", "Contrôle parental et code PIN", function () { var n = sec.querySelectorAll("#plList .sw.on").length; return n ? n + " protégé" + (n > 1 ? "s" : "") : ""; }, [["plCard", "Profils protégés", "profil code pin protéger verrou accès enfant"], ["snCard", "Contenu sensible", "sensible parental contrôle pin enfant âge"]]]
+  ], [
+    ["rc", '<rect x="8" y="2.500" width="8" height="19" rx="3"/><circle cx="12" cy="8" r="1.600"/><path d="M12 13v.1M12 16.500v.1"/>', "Télécommandes", "Contrôle TV, vibration, son", function () { return $("adbSt") && $("adbSt").classList.contains("ok") ? "Activé" : ""; }, [["adbCard", "Contrôle de la TV", "contrôle autoriser adb youtube netflix sony clé ip"], ["cfCard", "Ce téléphone", "vibration son clic confort écran accueil"]]],
+    ["sys", '<circle cx="12" cy="12" r="3.500"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/>', "Système", "Mises à jour, applis, dépannage", function () { return maj() || apn() ? "!Mise à jour" : ""; }, [["majCard", "Mise à jour", "mise à jour version apk automatique manuel"], ["apCard", "Applis de la télé", "accueil launcher and accueil autres applis szd ami installer"], ["rpCard", "Dépannage", "dépannage bug figé lent actualiser rafraîchir nettoyer cache redémarrer erreur plantage diagnostic"], ["jCard", "Lecture en panne", "diagnostic erreur bug lecture plantage"], ["tvCard", "TV connectée", "tv connectée adresse ip modèle sony"]]]
+  ]], ALL = R[0].concat(R[1]);
+  var row = function (k, ic, n, d, v) { return '<button class="rgR" data-go="' + k + '">' + svg(ic) + "<span><b>" + n + "</b><small>" + d + "</small></span><em></em>" + CH + "</button>"; };
+  var home = document.createElement("div"); home.id = "rgHome";
+  home.innerHTML = '<div class="rgTv" id="rgTv">' + svg('<rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/>') + '<div><b id="rgTn">Télé</b><small id="rgTs">Connexion…</small></div></div><button class="rgUp" id="rgUp">Mise à jour disponible<small></small></button>' +
+    '<div class="rgQ" id="rgQw">' + svg('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>') + '<input id="rgQ" type="text" enterkeyhint="search" placeholder="Chercher un réglage" aria-label="Chercher un réglage" autocomplete="off"><button id="rgX">Effacer</button></div>' +
+    '<div id="rgM">' + R.map(function (g) { return '<div class="rgL">' + g.map(function (r) { return row(r[0], r[1], r[2], r[3]); }).join("") + "</div>"; }).join("") + '</div><div id="rgF"></div>';
+  var pages = document.createElement("div");
+  ALL.forEach(function (r) { if (r[5] === "perm") return; var pg = document.createElement("div"); pg.className = "rgP"; pg.dataset.p = r[0];
+    pg.innerHTML = '<button class="rgBack">' + svg('<path d="M15 5l-7 7 7 7"/>') + "Réglages</button><h2>" + r[2] + '</h2><p class="rgS">' + r[3] + "</p>" + (r[5].length > 1 ? '<div class="rgT">' + r[5].map(function (c) { return '<button data-c="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" : "");
+    r[5].forEach(function (c) { var e = $(c[0]); if (!e) return; var w = document.createElement("div"); w.className = "rgC"; w.dataset.c = c[0]; var h3 = e.querySelector("h3"); if (h3 && h3.parentNode === e) h3.classList.add("rgH"); w.appendChild(e); pg.appendChild(w); });
+    pages.appendChild(pg); });
+  sec.insertBefore(pages, sec.firstChild); sec.insertBefore(home, pages);
+  var ver = document.createElement("p"), vm = txt("cfCard").match(/version [\d.]+/); ver.className = "rgVer"; ver.textContent = vm ? "Télécommande AND TV · " + vm[0] : ""; home.appendChild(ver);
+
+  var main = document.querySelector("main"), pos = 0;
+  function up(y) { if (main) main.scrollTop = y; window.scrollTo(0, y); }
+  function tab(pg, c) { [].forEach.call(pg.querySelectorAll(".rgC"), function (x) { x.classList.toggle("on", x.dataset.c === c); }); [].forEach.call(pg.querySelectorAll(".rgT button"), function (x) { x.classList.toggle("on", x.dataset.c === c); if (x.dataset.c === c) x.parentNode.scrollLeft = Math.max(0, x.offsetLeft - x.parentNode.offsetLeft - 18); }); }
+  function open(k, c) { var r = ALL.filter(function (x) { return x[0] === k; })[0]; if (!r) return;
+    if (r[5] === "perm") { var b = document.querySelector('#seg button[data-s="perm"]'); if (b) b.click(); return; }
+    pos = (main && main.scrollTop) || window.pageYOffset || 0; home.classList.add("off"); [].forEach.call(pages.children, function (x) { x.classList.toggle("on", x.dataset.p === k); });
+    tab(pages.querySelector('[data-p="' + k + '"]'), c || r[5][0][0]); up(0); }
+  function back() { [].forEach.call(pages.children, function (x) { x.classList.remove("on"); }); home.classList.remove("off"); up(pos); }
+  sec.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (!b) return;
+    if (b.dataset.go) open(b.dataset.go, b.dataset.c); else if (b.classList.contains("rgBack")) back(); else if (b.parentNode.classList.contains("rgT")) tab(b.closest(".rgP"), b.dataset.c); });
+  $("rgUp").onclick = function () { open("sys", maj() ? "majCard" : "apCard"); };
+  var sg = document.querySelector('#seg button[data-s="set"]'); if (sg) sg.addEventListener("click", back);
+
+  function flat(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function find() { var q = flat($("rgQ").value.trim()), o = ""; $("rgQw").classList.toggle("q", !!q); $("rgM").style.display = q ? "none" : ""; if (!q) { $("rgF").innerHTML = ""; return; }
+    ALL.forEach(function (r) { if (r[5] === "perm") { if (flat(r[2] + " " + r[3] + " masquer afficher").indexOf(q) >= 0) o += row(r[0], r[1], r[2], r[3]); return; }
+      r[5].forEach(function (c) { var e = $(c[0]); if (flat(r[2] + " " + c[1] + " " + c[2]).indexOf(q) >= 0 || (e && flat(e.textContent).indexOf(q) >= 0)) o += row(r[0], r[1], c[1], r[2]).replace('data-go="', 'data-c="' + c[0] + '" data-go="'); }); });
+    $("rgF").innerHTML = o ? '<div class="rgL">' + o + "</div>" : '<p class="rgNo">Aucun réglage trouvé. Essaie un autre mot.</p>'; }
+  $("rgQ").oninput = find; $("rgX").onclick = function () { $("rgQ").value = ""; find(); };
+
+  function sums() { ALL.forEach(function (r) { var e = home.querySelector('#rgM [data-go="' + r[0] + '"] em'), v = ""; try { v = r[4] ? r[4]() || "" : ""; } catch (x) {} var al = v.charAt(0) === "!"; if (al) v = v.slice(1); if (e && e.textContent !== v) e.textContent = v; if (e && e.classList.contains("al") !== al) e.classList.toggle("al", al); });
+    var i = $("sInfo"), l = i ? i.querySelectorAll("b") : [], ok = l.length > 1, t = ok ? l[0].textContent : "Télé", vs = one("#majInfo b"), d = ok ? "Connectée" + (vs ? ", AND TV " + vs : "") : /hors ligne|non connect/i.test(txt("stTxt")) ? "Injoignable : même Wi-Fi ?" : "Connexion…";
+    if ($("rgTn").textContent !== t) $("rgTn").textContent = t; if ($("rgTs").textContent !== d) $("rgTs").textContent = d; $("rgTv").classList.toggle("off", /Injoignable/.test(d));
+    var m = maj(), a = apn(), u = $("rgUp"); if (u.classList.contains("on") !== (m || a)) u.classList.toggle("on", m || a); var w = m && a ? "AND TV et applis de la télé" : m ? "AND TV" : "Applis de la télé"; if (u.lastChild.textContent !== w) u.lastChild.textContent = w; }
   var mt = 0; new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(sums, 150); }).observe(sec, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"], characterData: true });
   sums();
-  function filt() { var q = $("accQ").value.trim().toLowerCase(), any = false;
-    [].forEach.call(wrap.querySelectorAll(".acc"), function (it) { var hit = !q || it.dataset.k.indexOf(q) >= 0 || it.querySelector(".accB").textContent.toLowerCase().indexOf(q) >= 0; it.classList.toggle("hid", !hit); if (q) it.classList.toggle("on", hit); if (hit) any = true; });
-    [].forEach.call(wrap.querySelectorAll(".accGrp"), function (g) { g.classList.toggle("hid", !g.querySelector(".acc:not(.hid)")); });
-    top.classList.toggle("q", !!q); var no = $("accNo"); if (!any && !no) { wrap.insertAdjacentHTML("beforeend", '<p class="accNo" id="accNo">Aucun réglage ne correspond.</p>'); } else if (any && no) no.remove(); }
-  $("accQ").oninput = filt; $("accX").onclick = function () { $("accQ").value = ""; [].forEach.call(wrap.querySelectorAll(".acc"), function (x) { x.classList.remove("on"); }); filt(); };
-  $("accAll").onclick = function () { [].forEach.call(wrap.querySelectorAll(".acc:not(.hid)"), function (x) { x.classList.add("on"); }); };
-  $("accNone").onclick = function () { [].forEach.call(wrap.querySelectorAll(".acc"), function (x) { x.classList.remove("on"); }); try { localStorage.setItem(LS, ""); } catch (e) {} };
-
 })();
 </script>
 </body>
