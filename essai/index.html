@@ -9527,6 +9527,12 @@ var HB = { sig: "", src: [], back: null };
 try { localStorage.removeItem("onda_athPh"); localStorage.removeItem("onda_athPh2"); localStorage.removeItem("onda_athPh3"); } catch (e) {}
 /* combattants pour lesquels le portrait officiel détouré est prioritaire ; à défaut, le portrait trouvé par les services */
 var AP_OFF = { "cedric-doumbe": 1, "francis-ngannou": 1, "abdoul-abdouraguimov": 1, "paul-hughes": 1, "usman-nurmagomedov": 1 };
+var AP_FIX = {
+  "cedric-doumbe": {
+    c: "https://aliand0810.github.io/Telecommande/sport/cedric-doumbe-combattant.png",
+    u: "https://aliand0810.github.io/Telecommande/sport/cedric-doumbe-profil.png"
+  }
+};
 var AP = { m: S("athPh4") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
 (function () {
   var HIT_TTL = 14 * 86400000, MISS_TTL = 2 * 86400000;
@@ -9536,8 +9542,9 @@ var AP = { m: S("athPh4") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
   function skip(n) { var k = norm(n); return !k || k.length < 3 || !/[a-z]{2}/.test(k) || String(n).indexOf("/") >= 0 || /^(tbd|tba|inconnu|a determiner)$/.test(k); }
   function save() { clearTimeout(AP.sv); AP.sv = setTimeout(function () { var K = Object.keys(AP.m); if (K.length > 480) K.sort(function (a, b) { return (AP.m[a].t || 0) - (AP.m[b].t || 0); }).slice(0, K.length - 420).forEach(function (k) { delete AP.m[k]; }); S("athPh4", AP.m); }, 1800); }
   function validUrl(u) { return u && /^https?:\/\//i.test(u) && !/nophoto|no[_-]?photo|default[_-]?(?:avatar|player|headshot)|placeholder/i.test(u) && !AP.bad[u] ? u : ""; }
-  function entry(n) { var k = slug(n), d = k && AP.m[k]; if (!d) return null; var ttl = (d.u || d.c) ? HIT_TTL : MISS_TTL; if (Date.now() - (d.t || 0) > ttl) return null; return { c: validUrl(d.c), u: validUrl(d.u) || validUrl(d.c), hit: !!(validUrl(d.u) || validUrl(d.c)), done: !(d.u || d.c) }; }
-  window.apPut = function (n, cut, thumb, cb) { var k = slug(n); if (!k || skip(n)) return; var c = validUrl(cut), u = validUrl(thumb) || c; if (!u && !c) return; var cur0 = AP.m[k]; c = c || (cur0 && validUrl(cur0.c)) || ""; if (c && (cb || AP_OFF[k])) u = c; AP.m[k] = { c: c, u: u || (cur0 && validUrl(cur0.u)) || "", t: Date.now() }; save(); hydrate(k); };
+  function fixed(k) { var f = k && AP_FIX[k]; if (!f) return null; var c = validUrl(f.c), u = validUrl(f.u) || c; return (c || u) ? { c: c, u: u, hit: true, done: false } : null; }
+  function entry(n) { var k = slug(n), fx = fixed(k); if (fx) return fx; var d = k && AP.m[k]; if (!d) return null; var ttl = (d.u || d.c) ? HIT_TTL : MISS_TTL; if (Date.now() - (d.t || 0) > ttl) return null; return { c: validUrl(d.c), u: validUrl(d.u) || validUrl(d.c), hit: !!(validUrl(d.u) || validUrl(d.c)), done: !(d.u || d.c) }; }
+  window.apPut = function (n, cut, thumb, cb) { var k = slug(n); if (!k || skip(n) || fixed(k)) return; var c = validUrl(cut), u = validUrl(thumb) || c; if (!u && !c) return; var cur0 = AP.m[k]; c = c || (cur0 && validUrl(cur0.c)) || ""; if (c && (cb || AP_OFF[k])) u = c; AP.m[k] = { c: c, u: u || (cur0 && validUrl(cur0.u)) || "", t: Date.now() }; save(); hydrate(k); };
   function matchName(want, cand) {
     var a = norm(want).split(" ").filter(Boolean), b = norm(cand).split(" ").filter(Boolean);
     if (!a.length || !b.length) return false;
@@ -9652,7 +9659,7 @@ var AP = { m: S("athPh4") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
     setTimeout(pump, 10); return null;
   }
   function hydrate(k) {
-    var d = AP.m[k]; if (!d) return; var c = validUrl(d.c), u = validUrl(d.u) || c; if (!u && !c) return;
+    var d = fixed(k) || AP.m[k]; if (!d) return; var c = validUrl(d.c), u = validUrl(d.u) || c; if (!u && !c) return;
     var nodes = document.querySelectorAll('[data-aph="' + k + '"]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i], md = el.getAttribute("data-apk");
