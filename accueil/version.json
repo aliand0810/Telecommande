@@ -1,10 +1,10 @@
 {
  "pkg": "fr.aliandpro.tvlauncher",
  "label": "AND Accueil",
- "code": 22,
- "name": "2.2",
+ "code": 23,
+ "name": "2.3",
  "apk": "AndAccueil.apk",
- "size": 2360406,
- "notes": "Mises à jour depuis la télé, météo et Google Agenda à régler sans PC.",
+ "size": 2364502,
+ "notes": "Clavier automatique sur la télé et sur le téléphone pour régler la météo et l'agenda.",
  "date": "2026-12-22"
 }
