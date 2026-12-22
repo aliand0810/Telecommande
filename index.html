@@ -549,13 +549,11 @@
       <p class="thOk" id="plOk"></p>
     </div>
     <div class="card" id="apCard">
-      <h3>📦 Autres applis</h3>
-      <p class="thP">Applis publiées sur ton GitHub. Elles s'installent <b>à côté</b> d'AND TV : AND TV, tes profils et tes réglages ne bougent pas.</p>
-      <div class="poRow"><div style="flex:1"><b>SZD TV ami</b><br><small id="apSt" style="color:var(--dim)">…</small></div></div>
-      <div class="rpG" style="margin-top:10px"><button data-ap="install"><i>📥</i><b id="apIb">Installer sur la télé</b><small>La télé peut demander de confirmer</small></button>
-        <button data-ap="open"><i>▶️</i><b>Ouvrir sur la télé</b><small>Retour : touche Accueil puis AND TV</small></button></div>
+      <h3>📦 Applis de la télé</h3>
+      <p class="thP">Installe ou mets à jour depuis ton téléphone, sans PC. AND TV, tes profils et tes réglages ne bougent pas.</p>
+      <div id="apLs"></div>
       <div class="poRow" style="margin-top:10px"><div style="flex:1"><b>Mises à jour automatiques</b><br><small style="color:var(--dim)">Vérifiées toutes les 6 h sur ton GitHub, installées en silence</small></div><button class="sw" id="apAu" aria-label="Mises à jour automatiques"></button></div>
-      <p class="thP" style="margin-top:10px">Sa propre télécommande : <a id="apRc" href="#">adresse de la télé, port 8898</a></p>
+      <p class="thP" style="margin-top:10px">Télécommande de SZD TV ami : <a id="apRc" href="#" style="color:#8ab4ff">adresse de la télé, port 8898</a></p>
       <p class="thOk" id="apOk"></p>
     </div>
     <div class="card" id="spCard">
@@ -1822,22 +1820,31 @@
       if (!on) { var pin = prompt("Code PIN de la télé pour retirer la protection :"); if (pin === null) return; o.pin = pin; }
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
-  /* ---------- 12.2 : autres applis (SZD TV ami) ---------- */
-  var apT = 0;
-  function apPost(a) { return fetch("/api/app?d=szd" + (a ? "&a=" + a : ""), { method: "POST", cache: "no-store" }).then(function (r) { return r.json(); }); }
-  function apPaint(r) { var v = r.latest || {}, st = r.state;
-    $("apSt").textContent = st === "download" ? "Téléchargement " + (r.progress || 0) + " %" : st === "install" || st === "confirm" || st === "error" || st === "done" ? r.msg : r.installed ? "✓ Installée sur la télé (" + (r.name || "") + ")" + (v.code > r.code ? " · nouvelle version " + v.name : "") : v.name ? "Pas encore installée · version " + v.name : "Fiche introuvable sur GitHub";
-    $("apAu").classList.toggle("on", r.auto !== false);
-    $("apIb").textContent = r.installed ? (v.code > r.code ? "Mettre à jour" : "Réinstaller") : "Installer sur la télé";
-    clearTimeout(apT); if (st === "download" || st === "install" || st === "confirm") apT = setTimeout(function () { apPost().then(apPaint).catch(function () {}); }, 1500); }
+  /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
+  var TEL_N = 1630;
+  function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
+    var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
+    b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
+  setTimeout(telNew, 8000); setInterval(function () { if (!document.hidden) telNew(); }, 6e5);
+  /* ---------- 16.3 : applis de la télé (AND Accueil, SZD TV ami) ---------- */
+  var APL = [["accueil", "AND Accueil"], ["szd", "SZD TV ami"]], apR = {}, apT = {};
+  function apPost(d, a) { return fetch("/api/app?d=" + d + (a ? "&a=" + a : ""), { method: "POST", cache: "no-store" }).then(function (r) { return r.json(); }); }
+  function apBusy(r) { return r.state === "download" || r.state === "install" || r.state === "confirm"; }
+  function apTxt(r) { var v = r.latest || {}; return r.state === "download" ? "Téléchargement " + (r.progress || 0) + " %" : apBusy(r) || r.state === "error" || r.state === "done" ? r.msg : r.installed ? (v.code > r.code ? "Version " + r.name + ", nouvelle version " + v.name : "À jour (" + (r.name || "") + ")") : v.name ? "Pas encore installée, version " + v.name : r.off ? "TV injoignable" : "Vérification…"; }
+  function apPaint(d, r) { apR[d] = r;
+    $("apLs").innerHTML = APL.map(function (a) { var x = apR[a[0]] || {}, v = x.latest || {}, nw = x.installed && v.code > x.code;
+      return '<div class="poRow" style="margin-top:12px"><div style="flex:1"><b>' + a[1] + '</b><small style="color:' + (x.state === "error" ? "#ff9f0a" : "var(--dim)") + '">' + esc(apTxt(x)) + '</small></div></div><div class="rpG" style="margin-top:8px"><button data-ap="install" data-d="' + a[0] + '"' + (apBusy(x) ? " disabled" : "") + "><i>📥</i><b>" + (nw ? "Mettre à jour" : x.installed ? "Réinstaller" : "Installer sur la télé") + '</b></button>' + (x.installed ? '<button data-ap="open" data-d="' + a[0] + '"><i>▶️</i><b>Ouvrir sur la télé</b></button>' : "") + "</div>"; }).join("");
+    if (r.auto != null) $("apAu").classList.toggle("on", r.auto !== false);
+    clearTimeout(apT[d]); if (apBusy(r)) apT[d] = setTimeout(function () { apGet(d); }, 1500); }
+  function apGet(d) { apPost(d).then(function (r) { apPaint(d, r); }).catch(function () { apPaint(d, { off: 1 }); }); }
   function apLoad() {
-    apPost().then(apPaint).catch(function () { $("apSt").textContent = "TV injoignable"; });
+    APL.forEach(function (a) { apGet(a[0]); });
     var rc = $("apRc"); if (rc) rc.href = location.protocol === "http:" && location.hostname ? "http://" + location.hostname + ":8898/" : "#";
     var c = $("apCard"); if (!c || c.dataset.b) return; c.dataset.b = 1;
-    $("apAu").onclick = function () { var on = !$("apAu").classList.contains("on"); try { buzz(12); } catch (e) {} apPost("auto&v=" + (on ? 1 : 0)).then(apPaint).catch(function () {}); };
-    c.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-ap]"); if (!b) return; var a = b.dataset.ap; try { buzz(15); } catch (e) {}
-      $("apOk").textContent = a === "install" ? "📥 La télé télécharge SZD TV ami… regarde l'écran de la télé" : "▶️ Ouverture…";
-      apPost(a).then(function (r) { if (a === "open") $("apOk").textContent = r.ok ? "✓ Ouvert sur la télé" : "Pas encore installée"; else apPaint(r); }).catch(function () { $("apOk").textContent = "TV injoignable"; }); });
+    $("apAu").onclick = function () { var on = !$("apAu").classList.contains("on"); try { buzz(12); } catch (e) {} apPost("accueil", "auto&v=" + (on ? 1 : 0)).then(function (r) { apPaint("accueil", r); }).catch(function () {}); };
+    c.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-ap]"); if (!b || b.disabled) return; var a = b.dataset.ap, d = b.dataset.d; try { buzz(15); } catch (e) {}
+      $("apOk").textContent = a === "install" ? "La télé télécharge l'appli. Si elle demande de confirmer, choisis Installer." : "Ouverture…";
+      apPost(d, a).then(function (r) { if (a === "open") $("apOk").textContent = r.ok ? "✓ Ouvert sur la télé" : "Pas encore installée"; else apPaint(d, r); }).catch(function () { $("apOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 11.2 : sport ---------- */
   var SPO = null;
@@ -1975,7 +1982,7 @@
       ["adbCard", "🔓", "Contrôle de toute la TV", "YouTube, Netflix, accueil Sony", function () { return txt("adbTx"); }, "contrôle autoriser adb youtube netflix sony clé ip"]]],
     ["Entretien", "🛠", [
       ["rpCard", "🩺", "Dépannage de la télé", "Actualiser, nettoyer, redémarrer", function () { var t = txt("rpSt"); return /OK/.test(t) ? "OK" : /panne|figée/.test(t) ? "À réparer" : ""; }, "dépannage bug figé lent actualiser rafraîchir nettoyer cache redémarrer erreur plantage"],
-      ["apCard", "📦", "Autres applis", "SZD TV ami à côté d'AND TV", function () { return txt("apSt"); }, "autres applis szd ami installer armel"],
+      ["apCard", "📦", "Applis de la télé", "Installer ou mettre à jour AND Accueil et SZD TV ami", function () { return apTxt(apR.accueil || {}); }, "accueil launcher autres applis szd ami installer armel"],
       ["majCard", "🔄", "Mise à jour d'AND TV", "Version et mode de mise à jour", function () { return txt("majTx"); }, "mise à jour version apk automatique manuel"],
       ["jCard", "🔍", "Diagnostic de lecture", "Comprendre un problème de lecture", function () { return ""; }, "diagnostic erreur bug lecture plantage"]]],
     ["Ce téléphone", "📳", [

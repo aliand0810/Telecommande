@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 1620, UI_NAME = "16.2";
+var UI_N = 1630, UI_NAME = "16.3";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -8298,28 +8298,28 @@ axAppleApply(); mtPaint(); setTimeout(function () { mtLoad(); }, 4000); setInter
 
 
 /* ================= 12.2 : autres applis — SZD TV ami s'installe À CÔTÉ d'AND TV (identifiant fr.szd.tvami, port 8898) ================= */
-var APPS = [["szd", "SZD TV ami", "La version d'Armel, sans son serveur. S'installe à côté d'AND TV : rien n'est remplacé."]], APST = {};
+var APPS = [["accueil", "AND Accueil", "L'écran d'accueil de la télé : tes applis, tes chaînes, la météo et ton agenda."], ["szd", "SZD TV ami", "La version d'Armel, sans son serveur. S'installe à côté d'AND TV : rien n'est remplacé."]], APST = {};
 function apRefresh(d) { if (!A.appStatus) return; setTimeout(function () { var st = {}; try { st = JSON.parse(A.appStatus(d)); } catch (e) {} APST[d] = st;
   if (SET.active && SET.sec === "sys" && $("setPane") && !(focused && focused.tagName === "INPUT")) { var k = focused && focused.dataset && focused.dataset.apx; renderCatalogs(); if (k) setFocus(document.querySelector('[data-apx="' + k + '"]')); }
   if (st.state === "download" || st.state === "install" || st.state === "confirm") setTimeout(function () { apRefresh(d); }, 1500); }, 0); }
 var _sb122 = setBuild;
 setBuild = function () { _sb122(); if (SET.sec !== "sys" || !$("setPane")) return;
-  $("setPane").insertAdjacentHTML("beforeend", '<div class="sgrp">Autres applis · elles s\'installent à côté d\'AND TV</div>' + APPS.map(function (a) { var st = APST[a[0]] || {}, v = st.latest || {};
+  $("setPane").insertAdjacentHTML("beforeend", '<div class="sgrp">Applis de la télé · elles s\'installent à côté d\'AND TV</div>' + APPS.map(function (a) { var st = APST[a[0]] || {}, v = st.latest || {};
     var etat = st.state === "download" ? "Téléchargement " + (st.progress || 0) + " %" : st.state === "install" || st.state === "confirm" ? st.msg : st.state === "error" ? "⚠️ " + st.msg : st.installed ? "✓ Installée (" + esc(st.name || "") + ")" + (v.code > st.code ? " · nouvelle version " + esc(v.name) : "") : v.name ? "Pas installée · version " + esc(v.name) : "";
     return '<div class="sRow f" data-apx="i:' + a[0] + '"><i>📦</i><div class="tx"><b>' + (st.installed ? (v.code > st.code ? "Mettre à jour " : "Réinstaller ") : "Installer ") + esc(a[1]) + "</b><small>" + esc(a[2]) + (etat ? " · " + etat : "") + '</small></div><span class="chev">›</span></div>' +
       (st.installed ? '<div class="sRow f" data-apx="o:' + a[0] + '"><i>▶️</i><div class="tx"><b>Ouvrir ' + esc(a[1]) + '</b><small>Pour revenir à AND TV : touche Accueil puis AND TV</small></div><span class="chev">›</span></div>' : ""); }).join(""));
-  var au = (APST.szd || {}).auto !== false;
+  var au = (APST.accueil || {}).auto !== false;
   $("setPane").insertAdjacentHTML("beforeend", '<div class="sRow f" data-apx="a:auto"><i>🔄</i><div class="tx"><b>Mises à jour automatiques des autres applis</b><small>AND TV vérifie GitHub toutes les 6 h et installe la nouvelle version en silence (sinon un message te prévient)</small></div><span class="ssw' + (au ? " on" : "") + '"></span></div>');
   APPS.forEach(function (a) { if (!APST[a[0]]) { APST[a[0]] = {}; apRefresh(a[0]); } }); };
 /* message quand une appli liée a une nouvelle version et n'a pas pu se mettre à jour toute seule */
 function apNotice() { if (!A.appPending) return; var p = ""; try { p = A.appPending(); } catch (e) {} if (!p) return;
   p.split(";").forEach(function (x) { if (!x) return; var d = x.split(":")[0], n = x.slice(d.length + 1), k = "apSeen_" + d + n, a = APPS.filter(function (y) { return y[0] === d; })[0];
-    if (!a || S(k)) return; S(k, 1); if (typeof toastLong === "function") toastLong("📦 Nouvelle version de " + a[1] + " (" + n + ") : Réglages › Système › Autres applis"); else toast("📦 Nouvelle version de " + a[1] + " (" + n + ") : Réglages › Système › Autres applis"); }); }
+    if (!a || S(k)) return; S(k, 1); if (typeof toastLong === "function") toastLong("📦 Nouvelle version de " + a[1] + " (" + n + ") : Réglages › Système › Applis de la télé"); else toast("📦 Nouvelle version de " + a[1] + " (" + n + ") : Réglages › Système › Applis de la télé"); }); }
 setTimeout(apNotice, 240000); setInterval(apNotice, 3600000);
 var _sa122 = setAct;
 setAct = function (el) { var k = el.dataset.apx; if (!k) return _sa122(el); var d = k.slice(2);
-  if (k === "a:auto") { var on = !((APST.szd || {}).auto !== false); try { A.appAuto(on); } catch (e) {} for (var i in APST) APST[i].auto = on; toast(on ? "✓ Mises à jour automatiques activées" : "Mises à jour automatiques désactivées"); renderCatalogs(); setFocus(document.querySelector('[data-apx="a:auto"]')); return; }
-  if (k[0] === "i") { toast("📦 Téléchargement de " + d.toUpperCase() + "… la télé va demander de confirmer"); try { A.appInstall(d); } catch (e) {} apRefresh(d); }
+  if (k === "a:auto") { var on = !((APST.accueil || {}).auto !== false); try { A.appAuto(on); } catch (e) {} for (var i in APST) APST[i].auto = on; toast(on ? "✓ Mises à jour automatiques activées" : "Mises à jour automatiques désactivées"); renderCatalogs(); setFocus(document.querySelector('[data-apx="a:auto"]')); return; }
+  if (k[0] === "i") { toast("📦 Téléchargement de " + ((APPS.filter(function (y) { return y[0] === d; })[0] || [])[1] || d) + "… Si la télé le demande, choisis Installer"); try { A.appInstall(d); } catch (e) {} apRefresh(d); }
   else { var v = (APST[d] || {}).latest; try { if (v && v.pkg) A.launchApp ? A.launchApp(v.pkg) : A.launch(v.pkg); } catch (e) { toast("Impossible d'ouvrir l'appli"); } } };
 
 var QR_ART = {
