@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
+var UI_N = 1620, UI_NAME = "16.2";
+(function () {
+  var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
+  if (window.__uiRun || !on) return;
+  function drop() { L.removeItem("onda_uiLive"); L.removeItem("onda_uiTry"); }
+  try {
+    var m = JSON.parse(L.getItem("onda_uiLive") || "null"); if (!m) return; if (!(m.n > UI_N)) return drop();
+    var t = +L.getItem("onda_uiTry") || 0; if (t >= 2) { drop(); L.setItem("onda_uiBad", m.n); return; }   // deux démarrages ratés : retour à la page de l'appli
+    L.setItem("onda_uiTry", t + 1); var fin = 0, back = function () { if (fin) return; fin = 1; drop(); location.reload(); };
+    document.write('<body style="margin:0;background:#000"><plaintext style="display:none">'); setTimeout(back, 6000);
+    var r = indexedDB.open("andtv-ui", 1); r.onupgradeneeded = function () { r.result.createObjectStore("p"); }; r.onerror = back;
+    r.onsuccess = function () { try { var q = r.result.transaction("p").objectStore("p").get("ui"); q.onerror = back; q.onsuccess = function () { var v = q.result; r.result.close(); if (fin) return; if (!v || v.n !== m.n || !v.h) return back(); fin = 1; window.__uiRun = v.n; document.open(); document.write(v.h); document.close(); }; } catch (e) { back(); } };
+  } catch (e) { try { drop(); } catch (x) {} }
+})();
+</script>
 <title>AND TV — version web (essai)</title>
 <meta name="claude:search" content="Aperçu interactif de l'interface télé AND TV, une appli IPTV : accueil, directs avec guide, films, séries, sport et réglages, avec un catalogue de démonstration. On s'y déplace aux flèches du clavier comme avec une télécommande. Fond sombre façon Apple TV, affiches et pictogrammes de qualité.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10495,6 +10512,30 @@ var AF = { c: null, p: null, i: 0, own: [], all: [], pos: [0, 0], re: null, po: 
       var keep = { u: FI.it.u, c: AF.c, p: AF.p, i: AF.i, pos: AF.pos.slice(), r: +d.apr }, x = o.x; openFiche(x, null, true); AF.re = (AF.re || []).concat([keep]); return; } if (open() && d && d.apno) return; return _ac.apply(this, arguments); };
   var _of = openFiche; openFiche = function (it, arr, sub) { if (!sub) AF.re = null; return _of.apply(this, arguments); };
   var _fb = ficheBack; ficheBack = function () { var was = FP.on, n = FI.stack.length, r = _fb.apply(this, arguments), k = AF.re && AF.re[AF.re.length - 1]; if (!was && k && FI.on && FI.stack.length === n - 1 && FI.it.u === k.u) { AF.re.pop(); show(); FP.from = null; AF.c = k.c; AF.p = k.p; AF.i = k.i; AF.pos = k.pos; build(); goto(k.r, k.pos[k.r]); } return r; };
+})();
+
+/* ===== 16.2 : recherche, vérification et mise en place d'une nouvelle interface (signée avec la clé d'AND TV) ===== */
+var UIU = { st: "", next: null, at: 0 };
+(function () {
+  if (!window.__uiOk) return; var BASE = "https://aliand0810.github.io/Telecommande/andtv/", PUB = "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAubLxgyBnoSOfiO/T8CquYWw3KR+liQTwEsb4Cq2MJ+IGet22IZDCbBa9qzKqVZV53km6NV/epuGoyljDMq+9oQCPf/BAr8tXZzCSPZpA23U8sDThf8A43+u4e9hbikiliiGha+SZRPkQ2ZOKp5RxwIt975h5dPLOOwp+RtIO2ggehGv8wgwpXULXwkw80wC5mUWxLHm0fUnIecbK33PbJuE/5yGOfQpsrAdfUADUh9nDBkI8/SpQgTdtHszIORTq8pSglJW6ddw3+dUaXon0xqqt18Rokh1letZ/sUlBkPLpS1SpuBBzuqEpzU8g90sbELL6C3bxbPKlqvENiWO7PL9Ngqrv2IzE9X2zn7hUGZ/gb7Z1L9dZVloEtfz/mZwChuA95mtmCjG4qvHXw0OHSNfikPjJyWuoklVkOdxSgLNLcXn8mmpNN/FRlkaf27kRCyBNNgFi7u88Bn3swm6lF6lIgb0qH9iNP+9YgSkZX66oCfKEmyrNAMm0kYWq9BQxAgMBAAE=", H = 36e5;
+  setTimeout(function () { try { localStorage.removeItem("onda_uiTry"); } catch (e) {} }, 12000);
+  function buf(b) { var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function bytes(s) { var a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; }
+  function verify(txt, sig) { var alg = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, C = window.crypto && crypto.subtle; if (!C) return Promise.reject(new Error("vérification impossible sur cette télé")); return C.importKey("spki", buf(PUB), alg, false, ["verify"]).then(function (k) { return C.verify(alg, k, buf(sig), bytes(txt)); }).then(function (ok) { if (!ok) throw new Error("signature refusée"); }); }
+  function put(o) { return new Promise(function (ok, ko) { var r = indexedDB.open("andtv-ui", 1); r.onupgradeneeded = function () { r.result.createObjectStore("p"); }; r.onerror = ko; r.onsuccess = function () { var t = r.result.transaction("p", "readwrite"); t.objectStore("p").put(o, "ui"); t.oncomplete = function () { r.result.close(); ok(); }; t.onerror = t.onabort = ko; }; }); }
+  function live() { try { return JSON.parse(localStorage.getItem("onda_uiLive") || "null"); } catch (e) { return null; } }
+  function repaint() { if (cur === "catalogs" && document.querySelector('[data-act="majauto"]')) showMaj(); }
+  var _us = updSt; updSt = function () { var s = _us(); if (s.cur && UI_NAME) s.cur = UI_NAME; if (/autre cl|INCOMPATIBLE|signature/i.test(s.msg || "")) s.msg = "Installation refusée : la version de la télé a été signée avec l'ancienne clé. Désinstalle AND TV une seule fois, puis réinstalle-la."; return s; };
+  window.uiCheck = function (go) { UIU.at = Date.now(); if (UIU.busy) return Promise.resolve(); UIU.busy = 1; if (go) { UIU.st = "Recherche…"; repaint(); }
+    return get(BASE + "ui.json?t=" + Date.now()).then(function (b) { var j = JSON.parse(b), lv = live(), code = +_us().curCode || 0; if (!(j.n > UI_N) || j.n === +localStorage.getItem("onda_uiBad") || (j.min && code && code < j.min)) { UIU.st = ""; UIU.next = null; return; } UIU.next = j;
+      if (lv && lv.n >= j.n) { UIU.st = "ready"; return; } if (!go && _us().auto === false) { UIU.st = "found"; return; } UIU.st = "Téléchargement de l'interface " + j.name + "…"; repaint();
+      return get(BASE + j.file + "?n=" + j.n).then(function (p) { p = p.trim(); return verify(p, j.sig).then(function () { var o = JSON.parse(p); if (o.n !== j.n || !/window\.__andOk = 1/.test(o.h)) throw new Error("fichier incomplet"); return put({ n: o.n, h: o.h }); }); }).then(function () { localStorage.setItem("onda_uiLive", JSON.stringify({ n: j.n, name: j.name })); localStorage.removeItem("onda_uiTry"); UIU.st = "ready"; toast("Interface " + j.name + " prête : elle s'appliquera à la prochaine ouverture"); }); })
+      .catch(function (e) { UIU.st = go || UIU.next ? "Interface non mise à jour : " + (e && e.message || "erreur") : ""; }).then(function () { UIU.busy = 0; repaint(); }); };
+  var _sm = showMaj; showMaj = function () { var r = _sm.apply(this, arguments), b = document.querySelector("#catalogs .majBox"), f = b && b.parentNode.querySelector(".fld"), j = UIU.next; if (!b) return r;
+    var t = UIU.st === "ready" ? "Interface " + esc(j.name) + " prête, sans réinstallation" : UIU.st === "found" ? "Nouvelle interface " + esc(j.name) + " (1,5 Mo, sans réinstallation)" : esc(UIU.st); if (t) b.insertAdjacentHTML("beforeend", '<div style="margin-top:1.4vh"><b>' + t + "</b>" + (j && j.notes && (UIU.st === "ready" || UIU.st === "found") ? '<br><small style="opacity:.8">' + esc(j.notes) + "</small>" : "") + "</div>");
+    if (f && (UIU.st === "ready" || UIU.st === "found")) { f.insertAdjacentHTML("afterbegin", '<div class="btn prim f" data-uigo="1" style="margin-right:1vw">' + (UIU.st === "ready" ? "Appliquer maintenant" : "Mettre à jour l'interface") + "</div>"); if (!(focused && document.body.contains(focused))) setFocus(f.firstElementChild); } return r; };
+  var _ac = activate; activate = function (el) { var d = el && el.dataset; if (d && d.uigo) { if (UIU.st === "ready") location.reload(); else uiCheck(true); return; } if (d && d.act === "majchk") uiCheck(true); return _ac.apply(this, arguments); };
+  setTimeout(function () { uiCheck(false); }, 25000); setInterval(function () { if (Date.now() - UIU.at > 6 * H && !document.hidden) uiCheck(false); }, 6e5);
 })();
 
 </script>
