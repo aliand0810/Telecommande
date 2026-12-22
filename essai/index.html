@@ -2417,6 +2417,12 @@ body.setVon #bgfx, body.setVon #axAmb { display: none !important; }
 .cbH .cbFg .cbPhW, .cbDl .cbGg .cbPhW { background: none; box-shadow: none; border-radius: 0; } .cbH .cbFg .cbPhW { left: 4vw; top: 1.2vh; width: 14vw; height: 26.5vh; } .cbH .cbFg.r .cbPhW { left: auto; right: 4vw; } .cbDl .cbGg .cbPhW { left: 1.6vw; top: 1.5vh; width: 11.6vw; height: 22vh; } .cbDl .cbGg.r .cbPhW { left: auto; right: 1.6vw; }
 .cbH .cbFg .cbPhW::after, .cbDl .cbGg .cbPhW::after { display: none; }
 .cbH .cbFg .cbPh.box, .cbDl .cbGg .cbPh.box, .spP img.box { -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 46%, #000 52%, rgba(0,0,0,.55) 76%, rgba(0,0,0,0) 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 46%, #000 52%, rgba(0,0,0,.55) 76%, rgba(0,0,0,0) 100%); }
+.evs { display: block; background-repeat: no-repeat !important; background-size: 330% auto !important; background-position: 98% 3% !important; } .evs.g { background-position: 2% 3% !important; }
+.evb { position: absolute; right: 0; top: 0; height: 34.3vh; width: 24vh; background-repeat: no-repeat; background-size: 345% auto; background-position: 100% 0; z-index: 1; animation: apIn .28s ease; -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(180deg, #000 72%, rgba(0,0,0,0) 100%); } .evb.g { right: auto; left: 0; background-position: 0 0; }
+.cbDl .evb { height: 28.2vh; width: 19.6vh; } .hbx .evb { height: 100%; width: 17vh; } .hbx .spP.evP.d, .spPs.big .spP.evP.d { right: 0; height: 100%; }
+.artP { position: absolute; right: 0; top: 0; height: 100%; z-index: 2; animation: apIn .35s ease; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 16%); mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 16%); } .hbx .artP { width: 42.7vh; } .hbn .artP { width: 67.6vh; } .artP img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.hasArt .spPs, .hasArt .hbP > .cbFt { display: none; } .hbx.hasArt .tx { right: 43vh; } .hbn.sp.hasArt .hbT { max-width: none; right: 69vh; } .hbn.sp.hasArt .hbO { display: none; }
+.apKey, body.lite .apKey { filter: url(#apKeyF) !important; }
 .spPs { position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; overflow: hidden; } .spP { position: absolute; bottom: 0; } .spP img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; animation: apIn .28s ease; } .spP img.cut { object-fit: contain; object-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, #000 60%, rgba(0,0,0,0) 97%); mask-image: linear-gradient(180deg, #000 60%, rgba(0,0,0,0) 97%); } .spP img.box { object-fit: cover; object-position: 50% 18%; left: 12%; bottom: 14%; width: 76%; height: 74%; }
 .hbx .spP { height: 88%; width: 12vw; } .hbx .spP.g { right: 11vw; } .hbx .spP.d { right: .6vw; }
 .spPs.big .spP { height: 38vh; width: 19vw; } .spPs.big .spP.g { right: 21vw; } .spPs.big .spP.d { right: 3vw; } .hbn.sp .spPs.big .cbFt { right: auto !important; left: 0; } .hbn.sp .spPs.big .spP.d .cbFt { transform: scaleX(-1); } .spP.hasPh .cbFt { display: none; }
@@ -9517,18 +9523,18 @@ var HB = { sig: "", src: [], back: null };
 })();
 
 /* ===== 15.3 : Sport — vraies photos des sportifs et combattants (ESPN · TheSportsDB · Wikipedia) ===== */
-/* 16.0 : cache "athPh3" (les anciens sont supprimés) ; en boxe/MMA le portrait officiel détouré passe avant toute photo civile */
-try { localStorage.removeItem("onda_athPh"); localStorage.removeItem("onda_athPh2"); } catch (e) {}
+/* 16.0 : cache "athPh4" (les anciens sont supprimés) ; en boxe/MMA le portrait officiel détouré passe avant toute photo civile */
+try { localStorage.removeItem("onda_athPh"); localStorage.removeItem("onda_athPh2"); localStorage.removeItem("onda_athPh3"); } catch (e) {}
 /* combattants pour lesquels le portrait officiel détouré est prioritaire ; à défaut, le portrait trouvé par les services */
 var AP_OFF = { "cedric-doumbe": 1, "francis-ngannou": 1, "abdoul-abdouraguimov": 1, "paul-hughes": 1, "usman-nurmagomedov": 1 };
-var AP = { m: S("athPh3") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
+var AP = { m: S("athPh4") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
 (function () {
   var HIT_TTL = 14 * 86400000, MISS_TTL = 2 * 86400000;
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9' -]/g, " ").replace(/['-]/g, " ").replace(/\s+/g, " ").trim(); }
   function slug(s) { return norm(s).replace(/ /g, "-"); }
   function ini(n) { var p = String(n || "?").trim().split(/\s+/); return ((p[0] || "?").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase(); }
   function skip(n) { var k = norm(n); return !k || k.length < 3 || !/[a-z]{2}/.test(k) || String(n).indexOf("/") >= 0 || /^(tbd|tba|inconnu|a determiner)$/.test(k); }
-  function save() { clearTimeout(AP.sv); AP.sv = setTimeout(function () { var K = Object.keys(AP.m); if (K.length > 480) K.sort(function (a, b) { return (AP.m[a].t || 0) - (AP.m[b].t || 0); }).slice(0, K.length - 420).forEach(function (k) { delete AP.m[k]; }); S("athPh3", AP.m); }, 1800); }
+  function save() { clearTimeout(AP.sv); AP.sv = setTimeout(function () { var K = Object.keys(AP.m); if (K.length > 480) K.sort(function (a, b) { return (AP.m[a].t || 0) - (AP.m[b].t || 0); }).slice(0, K.length - 420).forEach(function (k) { delete AP.m[k]; }); S("athPh4", AP.m); }, 1800); }
   function validUrl(u) { return u && /^https?:\/\//i.test(u) && !/nophoto|no[_-]?photo|default[_-]?(?:avatar|player|headshot)|placeholder/i.test(u) && !AP.bad[u] ? u : ""; }
   function entry(n) { var k = slug(n), d = k && AP.m[k]; if (!d) return null; var ttl = (d.u || d.c) ? HIT_TTL : MISS_TTL; if (Date.now() - (d.t || 0) > ttl) return null; return { c: validUrl(d.c), u: validUrl(d.u) || validUrl(d.c), hit: !!(validUrl(d.u) || validUrl(d.c)), done: !(d.u || d.c) }; }
   window.apPut = function (n, cut, thumb, cb) { var k = slug(n); if (!k || skip(n)) return; var c = validUrl(cut), u = validUrl(thumb) || c; if (!u && !c) return; var cur0 = AP.m[k]; c = c || (cur0 && validUrl(cur0.c)) || ""; if (c && (cb || AP_OFF[k])) u = c; AP.m[k] = { c: c, u: u || (cur0 && validUrl(cur0.u)) || "", t: Date.now() }; save(); hydrate(k); };
@@ -9558,7 +9564,7 @@ var AP = { m: S("athPh3") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
     if (!/box|mma|ufc|pfl|bellator|oktagon|ksw|ares|kickbox|muay|arts martiaux|martial art|combat|fighter|pugilist|lutt|judo|karat|foot|soccer|gardien|attaquant|milieu|d[eé]fenseur|striker|forward|midfielder|defender|goalkeeper|tennis|atp|wta|basket|nba|rugby|athl[eè]t|sport|olympi|champion|joueur|joueuse|player/.test(s)) return false;
     return sportOk(sp, s);
   }
-  function jget(u) { return get(u).then(function (b) { return JSON.parse(b); }); }
+  function jget(u, n) { return get(u).then(function (b) { return JSON.parse(b); }).catch(function (e) { if (n === 0) { AP.er = (AP.er || 0) + 1; throw e; } return new Promise(function (r) { setTimeout(r, 3000); }).then(function () { return jget(u, 0); }); }); }
   function fromEspnId(id, sp) {
     if (!id || (sp !== "mma" && sp !== "combat")) return Promise.resolve(null);
     return jget("https://sports.core.api.espn.com/v2/sports/mma/athletes/" + encodeURIComponent(id)).then(function (p) {
@@ -9607,10 +9613,19 @@ var AP = { m: S("athPh3") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
   /* TMDB : seulement si la clé est enregistrée (téléphone, Contenu sensible) */
   function fromTmdb(n) { return new Promise(function (ok) { if (!A.actorSearch) return ok(null); var t = setTimeout(function () { ok(null); }, 12000);
     fiCall("actorSearch", n, null, function (p) { clearTimeout(t); ok(p && p.p && matchName(n, p.n) ? { c: "", u: TMDB_IMG + "w342" + p.p } : null); }); }); }
+  /* visuel officiel du combat (TheSportsDB) : le combattant nommé en premier est à gauche, le second à droite.
+     Le repère #apg / #apd en fin d'adresse indique le côté à cadrer. */
+  function fromEvent(n) { var k = norm(n), L = ((typeof CB !== "undefined" && CB.ev) || []).concat(FG_LOCAL), e = L.filter(function (x) { return x.a && x.b && (norm(x.a) === k || norm(x.b) === k); })[0]; if (!e) return Promise.resolve(null);
+    return jget("https://www.thesportsdb.com/api/v1/json/123/searchevents.php?e=" + encodeURIComponent((norm(e.a) + " vs " + norm(e.b)).replace(/ /g, "_"))).then(function (j) {
+      var x = ((j && j.event) || []).filter(function (v) { return validUrl(v.strThumb) && / vs\.? /i.test(v.strEvent || ""); })[0]; if (!x) return null; var P = x.strEvent.split(/ vs\.? /i), g = matchName(n, P[0]), d = matchName(n, P[1]); return g === d ? null : { c: "", u: x.strThumb + (g ? "#apg" : "#apd") };
+    }).catch(function () { return null; }); }
+  function big(cls, u) { var m = /#ap([gd])$/.exec(u); return m ? '<span class="' + cls + " evb apKey " + m[1] + '" style="background-image:url(&quot;' + esc(u.replace(/#ap[gd]$/, "").replace(/["\\()\n]/g, "")) + '&quot;)"></span>' : ""; }
+  function small(cls, u) { var m = /#ap([gd])$/.exec(u); return m ? '<span class="' + cls + " evs " + m[1] + '" style="background-image:url(&quot;' + esc(u.replace(/#ap[gd]$/, "").replace(/["\\()\n]/g, "")) + '&quot;)"></span>' : '<img class="' + cls + '" loading="lazy" decoding="async" src="' + esc(u) + '" onerror="apBad(this)">'; }
   function lookup(n, o) {
     o = o || {}; var cb = isCb(o.sp) || AP_OFF[slug(n)], civ = null;
     return fromEspnId(o.id, o.sp).then(function (r) { return r || fromEspnSearch(n, o.sp); })
       .then(function (r) { return r || fromTsdb(n, o.sp).then(function (t) { if (t && t.c && cb) return { c: t.c, u: t.c }; if (t && cb) { civ = t; return null; } return t; }); })
+      .then(function (r) { return r || (AP_OFF[slug(n)] ? fromEvent(n) : null); })
       .then(function (r) { return r || civ || fromTmdb(n); })
       .then(function (r) { return r || fromWikiLang("fr", n, o.sp); })
       .then(function (r) { return r || fromWikiLang("en", n, o.sp); })
@@ -9622,8 +9637,8 @@ var AP = { m: S("athPh3") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
       if (entry(job.n)) { delete AP.pend[k]; continue; }
       AP.run++;
       (function (jb) {
-        lookup(jb.n, jb.o).then(function (r) {
-          AP.m[jb.k] = r && (r.u || r.c) ? { c: r.c || "", u: r.u || r.c || "", t: Date.now() - (r.re ? HIT_TTL - MISS_TTL : 0) } : { c: "", u: "", t: Date.now() };
+        var er0 = AP.er || 0; lookup(jb.n, jb.o).then(function (r) { var ko = (AP.er || 0) !== er0;   // panne ou limite du service : nouvel essai dans 10 min
+          AP.m[jb.k] = r && (r.u || r.c) ? { c: r.c || "", u: r.u || r.c || "", t: Date.now() - (r.re ? HIT_TTL - (ko ? 6e5 : MISS_TTL) : 0) } : { c: "", u: "", t: Date.now() - (ko ? MISS_TTL - 6e5 : 0) };
           save(); if (r && (r.u || r.c)) hydrate(jb.k);
         }).catch(function () {}).then(function () { delete AP.pend[jb.k]; AP.run--; setTimeout(pump, 90); });
       })(job);
@@ -9645,14 +9660,14 @@ var AP = { m: S("athPh3") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
         if (!el.querySelector(".cbPh")) {
           el.classList.add("hasPh");
           if (c) el.insertAdjacentHTML("beforeend", '<img class="cbPh cut" decoding="async" src="' + esc(c) + '" onerror="apBad(this)">');
-          else el.insertAdjacentHTML("beforeend", '<div class="cbPhW"><img class="cbPh box" decoding="async" src="' + esc(u) + '" onerror="apBad(this)"></div>');
+          else el.insertAdjacentHTML("beforeend", big("cbPh", u) || '<div class="cbPhW"><img class="cbPh box" decoding="async" src="' + esc(u) + '" onerror="apBad(this)"></div>');
         }
       } else if (md === "tile") {
-        if (!el.querySelector("img")) { el.classList.add("hasPh"); el.insertAdjacentHTML("beforeend", tileImg(c, u)); }
+        if (!el.querySelector("img,.evb")) { el.classList.add("hasPh"); if (!c && /#ap[gd]$/.test(u)) el.classList.add("evP"); el.insertAdjacentHTML("beforeend", tileImg(c, u)); }
       } else if (md === "av") {
-        if (!el.querySelector(".cbAi")) el.insertAdjacentHTML("beforeend", '<img class="cbAi" loading="lazy" decoding="async" src="' + esc(u) + '" onerror="apBad(this)">');
+        if (!el.querySelector(".cbAi")) el.insertAdjacentHTML("beforeend", small("cbAi", u));
       } else if (md === "fg" || md === "fgbig") {
-        if (!el.querySelector(".fgAi")) el.insertAdjacentHTML("beforeend", '<img class="fgAi" loading="lazy" decoding="async" src="' + esc(u) + '" onerror="apBad(this)">');
+        if (!el.querySelector(".fgAi")) el.insertAdjacentHTML("beforeend", small("fgAi", u));
       } else if (md === "ftpod" || md === "ftrow") {
         if (!el.querySelector("img")) el.insertAdjacentHTML("beforeend", '<img loading="lazy" decoding="async" src="' + esc(u) + '" onerror="apBad(this)">');
       } else if (md === "sp") {
@@ -9665,10 +9680,10 @@ var AP = { m: S("athPh3") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
       }
     }
   }
-  function tileImg(c, u) { return '<img class="' + (c ? "cut" : "box") + '" decoding="async" src="' + esc(c || u) + '" onerror="apBad(this)">'; }
+  function tileImg(c, u) { return (!c && big("ev", u)) || '<img class="' + (c ? "cut" : "box") + '" decoding="async" src="' + esc(c || u) + '" onerror="apBad(this)">'; }
   /* accueil : portraits des deux combattants sur l'affiche */
   window.apTile = function (ev, cls, fa, fb) { if (!ev || !isCb(ev.sp)) return (fa || "") + (fb || ""); var q = (ev.f || [])[0] || {};
-    var one = function (n, id, side, svg) { if (skip(n)) return '<span class="spP ' + side + '">' + (svg || "") + "</span>"; var e = need(n, { sp: ev.sp, id: id || "" }), h = e && e.hit; return '<span class="spP ' + side + (h ? " hasPh" : "") + '" data-aph="' + esc(slug(n)) + '" data-apk="tile">' + (svg || "") + (h ? tileImg(e.c, e.u) : "") + "</span>"; };
+    var one = function (n, id, side, svg) { if (skip(n)) return '<span class="spP ' + side + '">' + (svg || "") + "</span>"; var e = need(n, { sp: ev.sp, id: id || "" }), h = e && e.hit; return '<span class="spP ' + side + (h ? " hasPh" : "") + (h && !e.c && /#ap[gd]$/.test(e.u) ? " evP" : "") + '" data-aph="' + esc(slug(n)) + '" data-apk="tile">' + (svg || "") + (h ? tileImg(e.c, e.u) : "") + "</span>"; };
     return '<span class="spPs ' + (cls || "") + '">' + one(ev.a, q.ia, "g", fa) + one(ev.b, q.ib, "d", fb) + "</span>"; };
   window.apBad = function (im) {
     if (!im) return; var src = im.getAttribute("src") || ""; if (src) AP.bad[src] = 1;
@@ -9692,18 +9707,18 @@ var AP = { m: S("athPh3") || {}, bad: {}, pend: {}, Q: [], run: 0, sv: 0 };
     var e = need(n, { sp: sp || "mma", id: id || "", prio: true });
     if (!e || !e.hit) return "";
     return e.c ? '<img class="cbPh cut" decoding="async" src="' + esc(e.c) + '" onerror="apBad(this)">'
-      : '<div class="cbPhW"><img class="cbPh box" decoding="async" src="' + esc(e.u) + '" onerror="apBad(this)"></div>';
+      : big("cbPh", e.u) || '<div class="cbPhW"><img class="cbPh box" decoding="async" src="' + esc(e.u) + '" onerror="apBad(this)"></div>';
   };
   window.apAv = function (n, c, sp, x, fk, id, baseHtml) {
     if (skip(n)) return baseHtml;
     var k = slug(n), e = need(n, { sp: sp || "mma", id: id || "" });
-    var im = e && e.hit ? '<img class="cbAi" loading="lazy" decoding="async" src="' + esc(e.u) + '" onerror="apBad(this)">' : "";
+    var im = e && e.hit ? small("cbAi", e.u) : "";
     return baseHtml.replace(/^<span class="cbA([^"]*)">/, '<span class="cbA$1" data-aph="' + esc(k) + '" data-apk="av">').replace(/<\/span>$/, im + "</span>");
   };
   window.apFgAv = function (n, big, svgHtml) {
     if (skip(n)) return svgHtml;
     var k = slug(n), e = need(n, { sp: "combat", prio: !!big });
-    var im = e && e.hit ? '<img class="fgAi" loading="lazy" decoding="async" src="' + esc(e.u) + '" onerror="apBad(this)">' : "";
+    var im = e && e.hit ? small("fgAi", e.u) : "";
     return '<span class="fgAvW' + (big ? " big" : "") + '" data-aph="' + esc(k) + '" data-apk="' + (big ? "fgbig" : "fg") + '">' + svgHtml + im + "</span>";
   };
   window.apFtPod = function (p) {
@@ -10209,7 +10224,7 @@ var HBN = { a: { vod: [], series: [], sport: [] }, i: { vod: 0, series: 0, sport
   function dots(B, v, n) { B.querySelector(".hbD").innerHTML = n > 1 ? HBN.a[v].map(function (y, k) { return "<i" + (k === HBN.i[v] ? ' class="on"' : "") + "></i>"; }).join("") : ""; }
   function paint(v, anim) {
     var B = $("hb_" + v), A1 = HBN.a[v], n = A1.length; if (!B || !n) return; if (HBN.i[v] >= n) HBN.i[v] = 0; var x = A1[HBN.i[v]];
-    var put = function () { var P = B.querySelector(".hbP"); if (!P || HBN.a[v][HBN.i[v]] !== x) return; P.innerHTML = v === "sport" ? spHtml(x) : vodHtml(v, x, half(B)); B.classList.remove("sw"); dots(B, v, n); if (focused === B) fond(); };
+    var put = function () { var P = B.querySelector(".hbP"); if (!P || HBN.a[v][HBN.i[v]] !== x) return; P.innerHTML = v === "sport" ? spHtml(x) + spArtImg(spArt(x)) : vodHtml(v, x, half(B)); if (v === "sport") { B.dataset.art = x.id; B.classList.toggle("hasArt", !!P.querySelector(".artP")); } B.classList.remove("sw"); dots(B, v, n); if (focused === B) fond(); };
     if (anim) { B.classList.add("sw"); setTimeout(put, 280); } else put();
     if (v !== "sport" && !vdCache[x.u] && seenOn(B)) vmDetails(x, function () { if ($("hb_" + v) && HBN.a[v][HBN.i[v]] === x) put(); }); }
   function vodHtml(v, it, hf) { var d = vdCache[it.u] || {}, r = d.r || it.r, ser = v === "series", W = HBN.c[v] || {}, fresh = it.ad && Date.now() / 1000 - it.ad < 8 * DAY, y = d.y || yearOf(it), bd = d.bd || "", im = bd || it.logo, po = it.logo ? '<div class="hbA"><img src="' + esc(it.logo) + '" onerror="this.parentNode.remove()"></div>' : "";
@@ -10222,7 +10237,7 @@ var HBN = { a: { vod: [], series: [], sport: [] }, i: { vod: 0, series: 0, sport
   function spHtml(e) { var X = window.cbHome, c = sc(e.sp), ev = e.ev, q = ev && X.f0(ev);
     return '<div class="hbI"' + bgi(ev && ev.sp === "boxe" ? "sp_ring.jpg" : pic(e.sp)) + "></div>" + (ev ? apTile(ev, "big", X.fig(ev.sp, q.x, q.ca, 0), X.fig(ev.sp, q.x, q.cb, 1)) : "") + '<div class="hbT"><div class="hbK">' + tag(e) + "<b>" + esc(c[2]) + "</b><span>" + esc(ev ? [ev.org !== c[2] ? ev.org : "", ev.info || q.w].filter(Boolean).join(" · ") : e.ln) + '</span></div><div class="hbH">' + names(e) + '</div><div class="hbM">' + esc([day(e.t, e.tm), ev && [ev.place, ev.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ")) + "</div>" + (ev && ev.tv ? '<div class="hbR">' + esc(ev.tv) + "</div>" : "") + "</div>"; }
   /* un bandeau par discipline */
-  function spTile(e, n) { var c = sc(e.sp); return '<div class="hbx f" data-hbs="' + reg(e) + '" data-bg="' + pic(e.sp) + '"><div class="hbP"><div class="bg"' + bgi(pic(e.sp)) + '></div>' + apTile(e.ev) + '</div><div class="tx"><div class="hbK">' + tag(e) + "<b>" + esc(c[2]) + "</b><span>" + esc(e.ev ? "" : e.ln) + '</span></div><div class="t">' + esc(e.a) + (e.sc ? " " + esc(e.sc) + " " : " – ") + esc(e.b) + '</div><div class="m">' + esc(day(e.t, e.tm)) + (n > 1 ? " · " + (n - 1) + " autre" + (n > 2 ? "s" : "") : "") + "</div></div></div>"; }
+  function spTile(e, n) { var c = sc(e.sp); var art = spArt(e); return '<div class="hbx f' + (art ? " hasArt" : "") + '" data-art="' + esc(e.id) + '" data-hbs="' + reg(e) + '" data-bg="' + pic(e.sp) + '"><div class="hbP"><div class="bg"' + bgi(pic(e.sp)) + '></div>' + apTile(e.ev) + '</div><div class="tx"><div class="hbK">' + tag(e) + "<b>" + esc(c[2]) + "</b><span>" + esc(e.ev ? "" : e.ln) + '</span></div><div class="t">' + esc(e.a) + (e.sc ? " " + esc(e.sc) + " " : " – ") + esc(e.b) + '</div><div class="m">' + esc(day(e.t, e.tm)) + (n > 1 ? " · " + (n - 1) + " autre" + (n > 2 ? "s" : "") : "") + "</div></div>" + spArtImg(art) + "</div>"; }
   function reg(e) { HBN.row = HBN.row || []; HBN.row.push(e); return HBN.row.length - 1; }
   function spCards(L) { return L.map(function (e) { return '<div class="hbV ph f" data-hbs="' + reg(e) + '" data-bg="' + pic(e.sp) + '"' + bgi(pic(e.sp)) + "><small>" + esc(e.ln) + "</small><b>" + esc(e.a) + (e.sc ? " " + esc(e.sc) + " " : " – ") + esc(e.b) + "</b><span>" + (e.st === "in" ? "En direct" : esc(day(e.t, e.tm))) + "</span></div>"; }).join(""); }
   function rowSp(L, id, t) { return '<div class="rowT"><i></i>' + (t || "Sport, les prochains rendez-vous") + '</div><div class="row yrow" id="' + (id || "rowSpN") + '">' + spCards(L) + "</div>"; }
@@ -10331,6 +10346,26 @@ var HBN = { a: { vod: [], series: [], sport: [] }, i: { vod: 0, series: 0, sport
     if (focused && document.body.contains(focused) && visible(focused)) { if (dir === "D" && side() && focused.closest("#topbar")) return setFocus(side().querySelector('[data-sec="' + SET.sec + '"]')); return _mf.apply(this, arguments); }
     var e = side() ? side().querySelector('[data-sec="' + SET.sec + '"]') : els()[0]; if (e) setFocus(e); };
   var _ac = activate; activate = function (el) { if (cur === "catalogs" && el && el.dataset && el.dataset.sec && el.closest("#setSide") && free()) return enter(); return _ac.apply(this, arguments); };
+})();
+
+
+/* ===== 16.0 : affiches officielles des événements sur l'accueil (TheSportsDB). Elles suivent le calendrier : un événement passé laisse la place au suivant. ===== */
+(function () {
+  var C = S("spArtC") || {}, Q = [], P = {}, run = 0, H = 36e5;
+  document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="apKeyF" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6.92 -11.95 1.32 2.9 0"/><feGaussianBlur stdDeviation="1.8"/><feComponentTransfer result="b"><feFuncA type="linear" slope="5" intercept="-1.9"/></feComponentTransfer><feComposite in="SourceGraphic" in2="b" operator="in"/></filter></svg>');
+  function nz(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 .-]/g, " ").replace(/\s+/g, " ").trim(); }
+  function names(e) { var d = !e.ev && ((typeof CB !== "undefined" && CB.day) || []).filter(function (x) { return String(x.id) === String(e.id); })[0]; return e.ev ? [e.ev.a, e.ev.b] : d ? [d.ha || d.a, d.aa || d.b] : [e.a, e.b]; }
+  function quer(e) { var n = names(e), L = []; if (n[0] && n[1]) L.push(nz(n[0]) + " vs " + nz(n[1])); if (e.ev && /\d/.test(e.ev.org || "")) L.push(nz(e.ev.org)); return L; }
+  function save() { var K = Object.keys(C); if (K.length > 60) K.sort(function (a, b) { return C[a].t - C[b].t; }).slice(0, K.length - 45).forEach(function (k) { delete C[k]; }); S("spArtC", C); }
+  function show(id, u) { [].forEach.call(document.querySelectorAll('#home [data-art="' + CSS.escape(id) + '"]'), function (b) { if (b.querySelector(".artP")) return; var h = b.querySelector(".hbP"); (b.dataset.hbn ? h : b).insertAdjacentHTML("beforeend", spArtImg(u)); b.classList.add("hasArt"); }); }
+  function pump() { if (run || !Q.length) return; run = 1; var e = Q.shift(), L = quer(e), bad = 0;
+    (function next(i) { if (i >= L.length) return end("");
+      get("https://www.thesportsdb.com/api/v1/json/123/searchevents.php?e=" + encodeURIComponent(L[i].replace(/ /g, "_"))).then(function (b) {
+        var x = ((JSON.parse(b) || {}).event || []).filter(function (v) { var t = Date.parse((v.strTimestamp || v.dateEvent + "T12:00:00") + "Z"); return /^https:/.test(v.strThumb || "") && Math.abs(t - e.t) < 36 * H; })[0];
+        if (x) return end(x.strThumb); setTimeout(function () { next(i + 1); }, 2500); }).catch(function () { bad = 1; end(""); }); })(0);
+    function end(u) { C[e.id] = { u: u, t: Date.now(), n: Date.now() + (u ? 72 : bad ? .2 : 12) * H }; delete P[e.id]; save(); if (u) show(e.id, u); setTimeout(function () { run = 0; pump(); }, 2500); } }
+  window.spArt = function (e) { if (!e || !e.id) return ""; var c = C[e.id]; if ((!c || Date.now() > c.n) && !P[e.id] && quer(e).length) { P[e.id] = 1; Q.push(e); setTimeout(pump, 3000); } return c && c.u || ""; };
+  window.spArtImg = function (u) { return u ? '<div class="artP"><img decoding="async" src="' + esc(u) + '" onerror="var b=this.closest(\'.hasArt\');if(b)b.classList.remove(\'hasArt\');this.parentNode.remove()"></div>' : ""; };
 })();
 
 </script>
