@@ -1,8 +1,8 @@
 {
- "code": 149,
- "name": "15.1",
+ "code": 150,
+ "name": "15.2",
  "apk": "ANDTV.apk",
- "size": 13728870,
- "notes": "Réglages, Ajouter du contenu : la liste des chaînes, films et séries non affichés, à ajouter un par un.",
- "date": "2026-12-21"
+ "size": 13737062,
+ "notes": "Chaînes en direct : jusqu'à 1 minute d'avance pour absorber les coupures. La touche i affiche l'avance du direct.",
+ "date": "2026-12-22"
 }
