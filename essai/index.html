@@ -2379,6 +2379,14 @@ body.lite .cbH .cbFg .cbPh.cut, body.lite .cbDl .cbGg .cbPh.cut { filter: none !
 .spCr.ath .spCrI img.apP { object-fit: cover; object-position: 50% 16%; background: #161820; z-index: 1; animation: apIn .22s ease; }
 .spCr.ath img.spFl { position: absolute; inset: auto; right: -.22vw; bottom: -.18vw; width: .85vw; height: .85vw; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .1vw #14161e; z-index: 2; background: #14161e; }
 .spCr.ath.big img.spFl { width: 1.45vw; height: 1.45vw; right: -.2vw; bottom: -.15vw; box-shadow: 0 0 0 .15vw #14161e; }
+/* ===== 15.9 Directs, vue liste : l'aperçu ne recouvre plus les infos, colonne de droite sélectionnable ===== */
+.lsW .lsL.tvRows { flex: 1; width: auto; min-width: 0; } .lsW .lsR { flex: none; width: 61.4vh; }
+#live .lsR .tvPvW .pv { height: 100% !important; aspect-ratio: auto !important; }
+.lsR .tvInfo.gi { height: 22vh; overflow: hidden; } .lsR .tvInfo.gi .giT { min-width: 0; flex: 1; } .lsR .tvInfo.gi .tvT { font-size: 1.55vw; } .lsR .tvInfo.gi .tvD { -webkit-line-clamp: 3; }
+.lsR .f.focus { transform: none !important; } .lsR #pv.focus { box-shadow: 0 0 0 .3vw #fff !important; overflow: visible; }
+.lsR .tvInfo.gi.focus { background: rgba(255,255,255,.13) !important; color: #fff !important; border-radius: 1vw; box-shadow: 0 0 0 .22vw #fff !important; }
+.lsR .lsE.f.focus { background: none !important; color: #fff !important; box-shadow: none !important; } .lsR .lsE.f.focus .tvIm { box-shadow: 0 0 0 .25vw #fff; } .lsR .lsE.f.focus small { color: #fff; }
+.lsE .tvIm img.v { object-position: 50% 34%; }
 </style>
 </head>
 <body>
@@ -8803,7 +8811,10 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function lsPaint(it, a) { var e = document.querySelector('#grid_live .lsRw[data-u="' + CSS.escape(it.u) + '"]'); if (!e) return; var i = prog(a), p = i >= 0 ? a[i] : null, nx = i >= 0 ? a[i + 1] : null, n = Date.now(), m = e.querySelector(".lsM");
     if (!p) { m.innerHTML = '<u style="text-decoration:none">' + (epgSpec(it) && !infoCache[it.u] ? "Programme à venir…" : "Pas de guide pour cette chaîne") + "</u>"; return; }
     e.querySelector(".lsP").textContent = p.t || "Programme"; m.innerHTML = '<u style="text-decoration:none">' + hm(p.s) + " – " + hm(p.e) + '</u><i><i style="width:' + Math.round(100 * (n - p.s) / Math.max(1, p.e - p.s)) + '%"></i></i><u style="text-decoration:none">encore ' + Math.max(1, Math.round((p.e - n) / 60000)) + " min</u>"; e.querySelector(".lsX").textContent = nx ? "À suivre à " + hm(nx.s) + " : " + nx.t : ""; }
-  function lsNext(it, a) { var b = $("lsN"); if (!b) return; var i = prog(a), L = i >= 0 ? a.slice(i + 1, i + 4) : [], h = L.length ? "<b>Ensuite sur " + esc(nm(it)) + "</b><div>" + L.map(function (p) { return '<div class="lsE">' + giThumb(it, p) + "<small>" + hm(p.s) + "</small><span>" + esc(p.t || "") + "</span></div>"; }).join("") + "</div>" : ""; if (TV.nh !== h || !b.firstChild) { TV.nh = h; b.innerHTML = h; } }
+  function lsNext(it, a) { var b = $("lsN"); if (!b) return; var i = prog(a), L = i >= 0 ? a.slice(i + 1, i + 4) : [], h = L.length ? "<b>Ensuite sur " + esc(nm(it)) + "</b><div>" + L.map(function (p) { return '<div class="lsE f" data-s="' + p.s + '">' + giThumb(it, p).replace(' onerror=', ' onload="if(this.naturalHeight>this.naturalWidth)this.className=\'v\'" onerror=') + "<small>" + hm(p.s) + "</small><span>" + esc(p.t || "") + "</span></div>"; }).join("") + "</div>" : ""; if (TV.nh !== h || !b.firstChild) { var k = [].indexOf.call(b.querySelectorAll(".lsE"), focused); TV.nh = h; b.innerHTML = h; if (k >= 0) { var c = b.querySelectorAll(".lsE"); setFocus(c[Math.min(k, c.length - 1)] || $("pv")); } } }
+  window.lsUrl = function () { return TV.lu || ""; };
+  /* chaîne concernée, même quand la sélection est dans la colonne de droite */
+  function fRow() { var f = focused && focused.closest && focused.closest(".tvR"); return f || (focused && focused.closest && focused.closest(".lsR") && TV.lu ? document.querySelector('#grid_live .tvR[data-u="' + CSS.escape(TV.lu) + '"]') : null); }
   function hm(t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
   function start() { var n = Date.now(), h = 30 * 60000; return Math.floor(n / h) * h; }
   function chRow(it) { if (LS()) return lsRow(it);
@@ -8823,7 +8834,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
       (o.length > 14 ? '<div class="tvP f" data-tg="\u0002">⋯ ' + (o.length - 1) + " catégories</div>" : "") +
       '<input class="search tvS f" placeholder="Rechercher une chaîne" value="' + esc(st.q || "") + '"><div class="tvP f' + (AXDV.fil === "fav" ? " on" : "") + '" data-dv="fav">★ Favoris</div><div class="tvP f' + (QL.f ? " on" : "") + '" data-tg="\u0005">🎚️ ' + ({ "4k": "4K seulement", fhd: "Full HD et +", hd: "HD et +" }[QL.f] || "Toutes qualités") + '</div><div class="tvP tvAlt f" data-tg="\u0003">' + (LS() ? "Vue grille" : "Vue liste") + "</div>";
     if (LS()) { $("live").innerHTML = '<div class="tvG lsG"><div class="tvBar"><div class="tvPills" id="tvPills">' + pills + '</div></div><div class="lsW"><div class="tvRows lsL" id="grid_live">' + shown.slice(0, lim).map(chRow).join("") + (!shown.length ? '<div class="empty">Aucune chaîne</div>' : "") +
-      '<div id="tvNowL" style="display:none"></div></div><div class="lsR"><div class="tvPvW"><div class="pv" id="pv"><div id="pvMsg">Sélectionne une chaîne</div></div></div><div class="tvInfo" id="tvInfo"></div><div class="lsN" id="lsN"></div></div></div><div id="pvInfo" style="display:none"></div></div>'; return; }
+      '<div id="tvNowL" style="display:none"></div></div><div class="lsR"><div class="tvPvW"><div class="pv f" id="pv"><div id="pvMsg">Sélectionne une chaîne</div></div></div><div class="tvInfo" id="tvInfo"></div><div class="lsN" id="lsN"></div></div></div><div id="pvInfo" style="display:none"></div></div>'; return; }
     $("live").innerHTML = '<div class="tvG">' +
       '<div class="tvTop"><div class="tvInfo" id="tvInfo"></div><div class="tvPvW"><div class="pv" id="pv"><div id="pvMsg">Sélectionne une chaîne</div></div></div></div>' +
       '<div class="tvBar"><div class="tvPills" id="tvPills">' + pills + "</div></div>" +
@@ -8849,6 +8860,8 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function info(it) {
     var b = $("tvInfo"); if (!b || !it) return; var c = infoCache[it.u], a = c && c.a, i = prog(a), p = i >= 0 ? a[i] : null, nx = i >= 0 ? a[i + 1] : null, n = Date.now(), no = numOf(it);
     if (!a || !a.length) { a = giFill(it, a); i = prog(a); p = i >= 0 ? a[i] : null; nx = i >= 0 ? a[i + 1] : null; }
+    if (LS()) { lsNext(it, a || []); var K = [].indexOf.call(document.querySelectorAll("#lsN .lsE"), focused), z = K >= 0 && i >= 0 && a[i + 1 + K];
+      b.className = "tvInfo gi f" + (focused === b ? " focus" : ""); b.innerHTML = giTop(it, z || p, null, hm); if (z) { b.querySelector(".tvTm").textContent = hm(z.s) + " – " + hm(z.e) + ", à suivre"; b.querySelector(".tvBig").style.display = "none"; } return; }
     b.className = "tvInfo gi"; b.innerHTML = giTop(it, p, nx, hm); lsNext(it, a || []);
   }
   window.giInfo = info;
@@ -8859,7 +8872,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
     rowNowPump();
   }
   var _rnp = rowNowPaint;
-  rowNowPaint = function (it, a) { _rnp(it, a); if (!$("tvInfo")) return; track(it, a); var f = focused && focused.closest && focused.closest(".tvR"); if (f && f.dataset.u === it.u) info(it); };
+  rowNowPaint = function (it, a) { _rnp(it, a); if (!$("tvInfo")) return; track(it, a); var f = fRow(); if (f && f.dataset.u === it.u) info(it); };
   var _sl = showLive;
   showLive = function (items) { _sl(items); build(); var r0 = document.querySelector("#grid_live .tvR[data-u]"); if (r0) { around(r0); var m = itemOf(r0); if (m) info(m.it); } };
   var _lpi = liveInfo; liveInfo = function (it) { _lpi(it); info(it); };
@@ -8888,7 +8901,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   /* le guide avance tout seul : ligne « maintenant », barres de progression, toutes les minutes */
   setInterval(function () { if (cur !== "live" || !$("tvInfo")) return; if (start() !== TV.t0) { TV.t0 = start(); var h = $("tvHt"); if (h) h.innerHTML = head();
       (lists.grid_live || []).forEach(function (it) { var c = infoCache[it.u]; if (c) track(it, c.a); }); } nowLine();
-    var f = focused && focused.closest && focused.closest(".tvR"); if (f) { var m = itemOf(f); if (m) info(m.it); } }, 60000);
+    var f = fRow(); if (f) { var m = itemOf(f); if (m) info(m.it); } }, 60000);
   window.addEventListener("resize", nowLine);
   /* Réglages ▸ Affichage : remettre la vue Apple TV */
   window.tvLiveSet = function (on) { S("tvLive", !!on); if (cur === "live") { var d = data[activeId]; if (d) showLive(d.live); } };
@@ -9182,6 +9195,30 @@ var GRP = { v: 0, m: {} };
   var t = null; function scan() { if (cur !== "vod" && cur !== "series" && cur !== "home") return; var H = innerHeight, W = innerWidth, n = 0; [].some.call(document.querySelectorAll("#" + cur + " .vc[data-u] .ini, #" + cur + " .card[data-u] .ini"), function (x) { var r = x.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W) { var c = x.closest("[data-u]"); if (c && c.dataset.u.indexOf("/live/") < 0) { want(c.dataset.u); if (tried[c.dataset.u]) { var it = itOf(c.dataset.u); if (it && x.parentNode) { if (it.logo && !bad[it.logo]) x.outerHTML = '<img decoding="async" src="' + esc(it.logo) + '">'; else x.outerHTML = tcard(it); } } n++; } } return n > 24; }); }
   function soon() { clearTimeout(t); t = setTimeout(scan, 600); }
   var _sf = setFocus; setFocus = function (el) { _sf(el); soon(); }; var _vf = vmFill; vmFill = function (v) { var r = _vf(v); soon(); return r; };
+})();
+
+/* ===== 15.9 : vue liste des Directs, télécommande dans la colonne de droite (▶ depuis une chaîne, ◀ pour revenir) ===== */
+(function () {
+  function inR() { return cur === "live" && focused && focused.closest && focused.closest(".lsR") && !anyOverlay(); }
+  function row() { return (window.lsUrl && document.querySelector('#grid_live .tvR[data-u="' + CSS.escape(lsUrl()) + '"]')) || document.querySelector("#grid_live .tvR"); }
+  function back() { var r = row(); if (r) setFocus(r); }
+  function cards() { return [].slice.call(document.querySelectorAll("#lsN .lsE")); }
+  function refresh() { var r = row(), m = r && itemOf(r); if (m && window.giInfo) giInfo(m.it); }
+  var _sf = setFocus; setFocus = function (el) { var was = focused && focused.classList && focused.classList.contains("lsE"), r = _sf.apply(this, arguments); if (cur === "live" && $("lsN") && focused && (was || focused.classList.contains("lsE")) && focused.closest(".lsR")) refresh(); return r; };
+  var _mf = moveFocus; moveFocus = function (dir) {
+    if (cur === "live" && $("lsN") && focused && focused.closest && !anyOverlay()) {
+      if (dir === "R" && focused.closest(".lsRw")) return setFocus($("pv"));
+      if (inR()) { var C = cards(), k = C.indexOf(focused), id = focused.id;
+        if (k >= 0) { if (dir === "R") { if (C[k + 1]) setFocus(C[k + 1]); return; } if (dir === "L") return k ? setFocus(C[k - 1]) : back(); if (dir === "U") return setFocus($("tvInfo")); return; }
+        if (dir === "L") return back(); if (dir === "R") return;
+        if (id === "pv" && dir === "D") return setFocus($("tvInfo"));
+        if (id === "tvInfo") { if (dir === "U") return setFocus($("pv")); if (C[0]) setFocus(C[0]); return; } } }
+    return _mf.apply(this, arguments); };
+  var _act = activate; activate = function (el) {
+    if (el && el.closest && cur === "live" && el.closest(".lsR")) {
+      if (el.id === "pv" || el.id === "tvInfo") { var r = row(); return r && _act(r); }
+      if (el.classList.contains("lsE")) { var n = Math.max(1, Math.round((+el.dataset.s - Date.now()) / 60000)); toast("Commence dans " + (n > 59 ? Math.floor(n / 60) + " h " + ("0" + n % 60).slice(-2) : n + " min")); return; } }
+    return _act.apply(this, arguments); };
 })();
 
 window.__andOk = 1;
