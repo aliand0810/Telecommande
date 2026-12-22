@@ -308,6 +308,11 @@
   .snC.r { background: #e2456b; } .snC.o { background: #c2410c; } .snC.v { background: #7a5cff; } .snC.g { background: #475569; }
   .snG { font-size: 13px; color: var(--dim); margin: 10px 0 0; } .snW { text-align: left; font-size: 13px; color: var(--dim); margin: 10px 0 4px; padding-left: 20px; }
   .snN { font-size: 11.5px; color: var(--dim); margin-top: 12px; } .btn.red { background: #d92d4a; }
+  /* ===== 16.7 : une seule autorisation, puis installations automatiques ===== */
+  .aiS { padding: 8px 20px calc(22px + env(safe-area-inset-bottom)); } .aiS h3 { font-size: 25px; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; margin: 8px 0 8px; } .aiS > p { font-size: 15.5px; line-height: 1.5; color: #c3c6ce; margin: 0 0 16px; }
+  .aiTv { background: #0d0e12; border: 7px solid #2b2e37; border-radius: 16px; padding: 16px; } .aiTv b { display: block; font-size: 15.5px; } .aiTv .l { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14.5px; } .aiTv .l i { width: 24px; height: 24px; border-radius: 6px; background: #ffb21a; color: #1a1200; font: 900 17px/24px sans-serif; text-align: center; flex: none; } .aiTv .o { display: flex; justify-content: flex-end; margin-top: 12px; } .aiTv .o span { background: #ffb21a; color: #1a1200; border-radius: 8px; padding: 8px 22px; font-weight: 800; font-size: 14.5px; }
+  .aiW { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 600; margin: 18px 0 4px; line-height: 1.35; } .aiW::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #ffb21a; flex: none; animation: pl 1s infinite; } .aiW.no::before { background: #ff5a6e; animation: none; } .aiS .snGo { margin-top: 14px; } .aiS .lk { width: 100%; border: 0; background: none; color: #c3c6ce; font: inherit; font-size: 15px; font-weight: 600; padding: 16px 0 4px; }
+  .aiR { display: flex; align-items: center; gap: 12px; background: #22252d; border-radius: 14px; padding: 13px 14px; margin: 12px 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; } .aiR span { flex: 1; } .aiR small { display: block; font-size: 13px; font-weight: 400; color: #a5a8b0; margin-top: 2px; } .aiR button { border: 0; border-radius: 11px; background: #fff; color: #111; font: inherit; font-size: 14px; font-weight: 700; padding: 11px 14px; flex: none; } .aiR.ok { color: #7ee2a8; } .aiR.ok button { display: none; }
   /* ===== 16.6 : demande d'autorisation plein écran, mêmes couleurs que sur la télé ===== */
   #sheet:has(.snF) { top: 0 !important; bottom: 0; height: auto !important; max-height: none !important; border-radius: 0 !important; background: #0d0e12; padding: 0 !important; } #sheet:has(.snF) #shBody { min-height: 100%; display: flex; flex-direction: column; } #sheet:has(.snF) .snF { flex: 1; } #sheet:has(.snF) .grab { display: none; }
   .snF { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; } .snTop { background: #ffb21a; color: #1a1200; padding: calc(26px + env(safe-area-inset-top)) 22px 24px; border-radius: 0 0 30px 30px; } .snF.b .snTop { background: #c8102e; color: #fff; }
@@ -557,7 +562,8 @@
     </div>
     <div class="card" id="apCard">
       <h3>📦 Applis de la télé</h3>
-      <p class="thP">Installe ou mets à jour depuis ton téléphone, sans PC. AND TV, tes profils et tes réglages ne bougent pas.</p>
+      <p class="thP">Installe ou mets à jour d'un seul bouton. AND TV, tes profils et tes réglages ne bougent pas.</p>
+      <div class="aiR"></div>
       <div id="apLs"></div>
       <div class="poRow" style="margin-top:10px"><div style="flex:1"><b>Mises à jour automatiques</b><br><small style="color:var(--dim)">Vérifiées toutes les 6 h sur ton GitHub, installées en silence</small></div><button class="sw" id="apAu" aria-label="Mises à jour automatiques"></button></div>
       <p class="thP" style="margin-top:10px">Télécommande de SZD TV ami : <a id="apRc" href="#" style="color:#8ab4ff">adresse de la télé, port 8898</a></p>
@@ -645,6 +651,7 @@
       <div class="adbSt" id="majSt"><span class="d"></span><span id="majTx">Vérification…</span></div>
       <div class="pb" id="majPb" style="display:none;height:6px;margin-top:10px"><s style="width:0"></s></div>
       <p id="majInfo"></p>
+      <div class="aiR"></div>
       <button class="btn" id="majGo">Rechercher une mise à jour</button>
       <div class="seg2" id="majMode"><button data-v="1">Automatique</button><button data-v="0">Manuel</button></div>
       <p id="majHelp" style="font-size:12.5px"></p>
@@ -674,7 +681,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 16.6</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 16.7</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1417,6 +1424,29 @@
   setInterval(function () { if (!nowOpen && NOW && NOW.nextIn >= 0) pollNow(); }, 1000);
   pollNow();
 
+  /* ---------- 16.7 : autorisation unique, puis tout s'installe sans la télécommande de la télé ---------- */
+  var aiT = null, aiNext = null;
+  function aiPaint(st) { var ok = st === "ok"; Array.prototype.forEach.call(document.querySelectorAll(".aiR"), function (e) { if (e.dataset.s === String(ok)) return; e.dataset.s = ok; e.classList.toggle("ok", ok);
+    e.innerHTML = ok ? "<span>Installation automatique activée<small>Rien à valider sur la télé</small></span>" : "<span>Installation automatique<small>À autoriser une seule fois sur la télé</small></span><button>Activer</button>"; var b = e.querySelector("button"); if (b) b.onclick = function () { buzz(12); aiAsk(function () { toast("Installation automatique activée", 3500); }); }; }); }
+  function aiSheet(st) { var no = st !== "pairing", nl = st === "nolisten"; nowOpen = false;
+    openSheet('<div class="aiS"><h3>' + (nl ? "Active le débogage sur la télé" : "Une seule autorisation") + "</h3>" + (nl ? "<p>Sur la télé : Paramètres, Préférences de l'appareil, Options pour les développeurs, puis active « Débogage USB » et « Débogage réseau » s'il existe.</p><p>Options invisibles ? Dans « À propos », appuie 7 fois sur « Build ».</p>" :
+      "<p>Accepte cette fenêtre sur la télé. Ensuite, chaque mise à jour lancée depuis ton téléphone s'installera toute seule.</p>" + '<div class="aiTv"><b>Autoriser le débogage USB ?</b><div class="l"><i>✓</i>Toujours autoriser sur cet ordinateur</div><div class="o"><span>OK</span></div></div>') +
+      '<div class="aiW' + (no ? " no" : "") + '">' + (nl ? "La télé refuse la connexion pour l'instant" : no ? "Refusée ou sans réponse. Coche bien « Toujours autoriser »." : "J'attends ta réponse sur la télé…") + "</div>" +
+      (no ? '<button class="snGo" id="aiRe">Redemander à la télé</button>' : "") + (aiNext && aiNext.manuel ? '<button class="lk" id="aiMa">Installer en validant sur la télé cette fois</button>' : "") + "</div>");
+    if ($("aiRe")) $("aiRe").onclick = function () { buzz(14); aiAsk(aiNext); }; if ($("aiMa")) $("aiMa").onclick = function () { clearInterval(aiT); var n = aiNext; closeSheet(); n(); }; }
+  function aiOk() { clearInterval(aiT); status.adb = "ok"; aiPaint("ok"); if (document.querySelector(".aiS")) closeSheet(); $("shBody").innerHTML = ""; }
+  /* next() est lancé dès que la télé accepte les installations silencieuses */
+  function aiAsk(next) { aiNext = next; clearInterval(aiT);
+    api("/api/adbpair").then(function (r) { if (r.adb === "ok") { aiOk(); return next(); } if (r.adb === "nolisten") return aiSheet("nolisten");
+      aiSheet("pairing"); buzz(30); var n = 0; aiT = setInterval(function () { if (!document.querySelector("body.sh .aiS")) return clearInterval(aiT);
+        getJ("/api/status").then(function (s) { if (aiNext !== next) return; n++; if (s.adb === "ok") { aiOk(); buzz(40); next(); } else if (n > 1 && s.adb !== "pairing" || n > 45) { clearInterval(aiT); aiSheet(s.adb === "nolisten" ? "nolisten" : "refused"); } }).catch(function () {}); }, 1500);
+    }).catch(function () { toast("Télé injoignable"); }); }
+  function aiRun(next) { next.manuel = 1; if (status && status.adb === "ok") return next(); aiAsk(next); }
+  /* bouton « Tout mettre à jour » : les applis d'abord, AND TV en dernier car elle redémarre */
+  window.telAll = function () { aiRun(function () { var L = APL.map(function (a) { return a[0]; }).filter(function (d) { var r = apR[d] || {}; return r.installed && r.latest && r.latest.code > r.code; });
+    (function suite() { var d = L.shift(); if (!d) { getJ("/api/update?a=check").then(function (st) { if (st.available) { majPaint(st); majRefresh("install"); } else toast("Tout est à jour"); }).catch(function () {}); return; }
+      var n = 0; apPost(d, "install").then(function v(r) { apPaint(d, r); if (++n > 90) return suite(); if (r.state === "error") { toast(r.msg || "Échec de l'installation", 4000); return suite(); } if (r.installed && r.latest && r.code >= r.latest.code) return suite(); setTimeout(function () { apPost(d).then(v).catch(suite); }, 1500); }).catch(function () { toast("Télé injoignable"); }); })(); }); };
+
   /* ---------- Mise à jour d'AND TV ---------- */
   var majPoll = null, PAGE_VER = "13.3";
   function majPaint(st) {
@@ -1434,14 +1464,15 @@
     clearTimeout(majPoll); if (busy || st.state === "confirm") majPoll = setTimeout(majRefresh, st.state === "install" ? 2000 : 600);
   }
   function majRefresh(a, v, force) { getJ("/api/update" + (a ? "?a=" + a + (v != null ? "&v=" + v : "") + (force ? "&force=1" : "") : "")).then(majPaint).catch(function () { if ($("majTx")) $("majTx").textContent = "TV en cours de redémarrage…"; majPoll = setTimeout(majRefresh, 3000); }); }
-  $("majGo").onclick = function () {
-    buzz(20); var inst = this.textContent.indexOf("Mettre") >= 0;
+  $("majGo").onclick = function () { var me = this; buzz(20); if (me.textContent.indexOf("Mettre") >= 0) aiRun(function () { majClick.call(me); }); else majClick.call(me); };
+  function majClick() {
+    var inst = this.textContent.indexOf("Mettre") >= 0;
     // réaction immédiate, sans attendre la TV
     this.disabled = true; this.textContent = inst ? "Téléchargement…" : "Recherche…";
     $("majSt").className = "adbSt wait"; $("majTx").textContent = inst ? "Démarrage du téléchargement…" : "Recherche d'une nouvelle version…";
     $("majPb").style.display = ""; $("majPb").firstChild.style.width = "5%";
     majRefresh(inst ? "install" : "check", null, true);
-  };
+  }
   Array.prototype.forEach.call($("majMode").children, function (b) { b.onclick = function () { buzz(8); majRefresh("auto", b.dataset.v); }; });
 
 
@@ -1741,7 +1772,7 @@
 
   /* ---------- État ---------- */
   function poll() {
-    fetch("/api/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) { var old = catVer; status = s; setConn(true); $("hdr").textContent = "Télécommande";
+    fetch("/api/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) { var old = catVer; status = s; aiPaint(s.adb); setConn(true); $("hdr").textContent = "Télécommande";
       if (s.ver && s.ver !== PAGE_VER && !nowOpen && LS.get("rl", "") !== s.ver) { LS.set("rl", s.ver); location.reload(); return; }
       if (CAT && s.catVer && old && s.catVer !== old) { CAT = null; var on = document.querySelector(".tab.on"); if (on && (on.id === "t-vod" || on.id === "t-series")) loadCat(on.id.slice(2), true); } })
       .catch(function () { setConn(false); });
@@ -1829,7 +1860,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1660;
+  var TEL_N = 1670;
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
@@ -1851,7 +1882,8 @@
     var c = $("apCard"); if (!c || c.dataset.b) return; c.dataset.b = 1;
     $("apAu").onclick = function () { var on = !$("apAu").classList.contains("on"); try { buzz(12); } catch (e) {} apPost("accueil", "auto&v=" + (on ? 1 : 0)).then(function (r) { apPaint("accueil", r); }).catch(function () {}); };
     c.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-ap]"); if (!b || b.disabled) return; var a = b.dataset.ap, d = b.dataset.d; try { buzz(15); } catch (e) {}
-      $("apOk").textContent = a === "install" ? "La télé télécharge l'appli. Si elle demande de confirmer, choisis Installer." : "Ouverture…";
+      if (a === "install") return aiRun(function () { $("apOk").textContent = "La télé télécharge et installe l'appli."; apPost(d, a).then(function (r) { apPaint(d, r); }).catch(function () { $("apOk").textContent = "TV injoignable"; }); });
+      $("apOk").textContent = "Ouverture…";
       apPost(d, a).then(function (r) { if (a === "open") $("apOk").textContent = r.ok ? "✓ Ouvert sur la télé" : "Pas encore installée"; else apPaint(d, r); }).catch(function () { $("apOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 11.2 : sport ---------- */
@@ -1990,7 +2022,7 @@
   ]], ALL = R[0].concat(R[1]);
   var row = function (k, ic, n, d, v) { return '<button class="rgR" data-go="' + k + '">' + svg(ic) + "<span><b>" + n + "</b><small>" + d + "</small></span><em></em>" + CH + "</button>"; };
   var home = document.createElement("div"); home.id = "rgHome";
-  home.innerHTML = '<div class="rgTv" id="rgTv">' + svg('<rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/>') + '<div><b id="rgTn">Télé</b><small id="rgTs">Connexion…</small></div></div><button class="rgUp" id="rgUp">Mise à jour disponible<small></small></button>' +
+  home.innerHTML = '<div class="rgTv" id="rgTv">' + svg('<rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/>') + '<div><b id="rgTn">Télé</b><small id="rgTs">Connexion…</small></div></div><button class="rgUp" id="rgUp">Tout mettre à jour<small></small></button>' +
     '<div class="rgQ" id="rgQw">' + svg('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>') + '<input id="rgQ" type="text" enterkeyhint="search" placeholder="Chercher un réglage" aria-label="Chercher un réglage" autocomplete="off"><button id="rgX">Effacer</button></div>' +
     '<div id="rgM">' + R.map(function (g) { return '<div class="rgL">' + g.map(function (r) { return row(r[0], r[1], r[2], r[3]); }).join("") + "</div>"; }).join("") + '</div><div id="rgF"></div>';
   var pages = document.createElement("div");
@@ -2011,7 +2043,7 @@
   function back() { [].forEach.call(pages.children, function (x) { x.classList.remove("on"); }); home.classList.remove("off"); up(pos); }
   sec.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (!b) return;
     if (b.dataset.go) open(b.dataset.go, b.dataset.c); else if (b.classList.contains("rgBack")) back(); else if (b.parentNode.classList.contains("rgT")) tab(b.closest(".rgP"), b.dataset.c); });
-  $("rgUp").onclick = function () { open("sys", maj() ? "majCard" : "apCard"); };
+  $("rgUp").onclick = function () { open("sys", apn() ? "apCard" : "majCard"); if (window.telAll) window.telAll(); };
   var sg = document.querySelector('#seg button[data-s="set"]'); if (sg) sg.addEventListener("click", back);
 
   function flat(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
