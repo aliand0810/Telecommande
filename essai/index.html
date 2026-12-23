@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 1650, UI_NAME = "16.5";
+var UI_N = 1651, UI_NAME = "16.5.1";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -10690,6 +10690,11 @@ function clAmb(cur, at) { return '<div class="kcA">' + [["vive", "Lumineuse", "L
   var _f = setFocus; setFocus = function (el) { var r = _f.apply(this, arguments), P = $("profP"); if (P && el && P.scrollHeight > P.clientHeight + 4 && P.contains(el)) { var b = el.getBoundingClientRect(), H = P.clientHeight; if (b.top < H * .2 || b.bottom > H * .8) P.scrollTop += b.top + b.height / 2 - H / 2; } return r; };
   uiThemeApply();
 })();
+
+/* 16.5.1 : mise à jour de l'interface depuis le téléphone (par /api/theme, déjà relié à la page) */
+(function () { var _r = window.remoteTheme; window.remoteTheme = remoteTheme = function (j) { var o = {}; try { o = j ? JSON.parse(j) : {}; } catch (e) {}
+  if (o.ui === "go") uiCheck(true); else if (o.ui === "apply" && UIU.st === "ready") setTimeout(function () { location.reload(); }, 400);
+  var r = _r.apply(this, arguments); try { var x = JSON.parse(r); x.ui = { n: UI_N, name: UI_NAME, st: UIU.st }; return JSON.stringify(x); } catch (e) { return r; } }; })();
 
 </script>
 <script src="demo-player.js"></script>

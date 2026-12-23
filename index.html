@@ -681,7 +681,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 16.7</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 16.8</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1443,14 +1443,38 @@
     }).catch(function () { toast("Télé injoignable"); }); }
   function aiRun(next) { next.manuel = 1; if (status && status.adb === "ok") return next(); aiAsk(next); }
   /* bouton « Tout mettre à jour » : les applis d'abord, AND TV en dernier car elle redémarre */
-  window.telAll = function () { aiRun(function () { var L = APL.map(function (a) { return a[0]; }).filter(function (d) { var r = apR[d] || {}; return r.installed && r.latest && r.latest.code > r.code; });
-    (function suite() { var d = L.shift(); if (!d) { getJ("/api/update?a=check").then(function (st) { if (st.available) { majPaint(st); majRefresh("install"); } else toast("Tout est à jour"); }).catch(function () {}); return; }
+  window.telAll = function () { if (uiNew() && !MST.available && !APL.some(function (a) { var r = apR[a[0]] || {}; return r.installed && r.latest && r.latest.code > r.code; })) return uiGo(); uiPend = uiNew(); aiRun(function () { var L = APL.map(function (a) { return a[0]; }).filter(function (d) { var r = apR[d] || {}; return r.installed && r.latest && r.latest.code > r.code; });
+    (function suite() { var d = L.shift(); if (!d) { getJ("/api/update?a=check").then(function (st) { if (st.available) { majPaint(st); majRefresh("install"); } else if (uiNew()) uiGo(); else toast("Tout est à jour"); }).catch(function () {}); return; }
       var n = 0; apPost(d, "install").then(function v(r) { apPaint(d, r); if (++n > 90) return suite(); if (r.state === "error") { toast(r.msg || "Échec de l'installation", 4000); return suite(); } if (r.installed && r.latest && r.code >= r.latest.code) return suite(); setTimeout(function () { apPost(d).then(v).catch(suite); }, 1500); }).catch(function () { toast("Télé injoignable"); }); })(); }); };
 
   /* ---------- Mise à jour d'AND TV ---------- */
   var majPoll = null, PAGE_VER = "13.3";
+  /* 16.8 : l'interface d'AND TV (andtv/ui.json) a sa propre version, plus récente que celle de l'APK : le téléphone la voit et l'installe aussi */
+  var UIB = "https://aliand0810.github.io/Telecommande/andtv/ui.json", UIN = null, UIC = null, MST = null, UGO = null, uiPend = false;
+  function uiNum(v) { var m = /^(\d+)\.(\d+)(?:\.(\d+))?/.exec(v || ""); return m ? m[1] * 100 + m[2] * 10 + (+m[3] || 0) : 0; }
+  function uiAsk(o) { return fetch("/api/theme", { method: "POST", cache: "no-store", body: JSON.stringify(o || {}) }).then(function (r) { return r.json(); }).then(function (x) {
+    var c = x.ui && x.ui.n ? x.ui : (x.list || []).some(function (t) { return t.id === "couleur"; }) ? { n: 1650, name: "16.5" } : x.list ? { n: 0, name: "" } : null;   // null : AND TV fermée, on garde la dernière version vue
+    if (c) { UIC = c; LS.set("uiLast", { n: c.n, name: c.name }); } else if (!UIC) UIC = LS.get("uiLast", null); return x; }); }
+  function uiLook() { return Promise.all([fetch(UIB + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.n && j.file) UIN = j; }).catch(function () {}), uiAsk().catch(function () {})]).then(function () { if (MST) majPaint(MST); }); }
+  function uiHave() { return Math.max(UIC ? UIC.n : 0, MST ? uiNum(MST.cur) : 0); }
+  function uiNew() { return !!(UIN && MST && UIN.n > uiHave()); }
+  function uiEnd(msg, ok) { clearTimeout(UGO && UGO.t); var a = UGO && UGO.auto; UGO = null; if (a) getJ("/api/update?a=auto&v=0").then(majPaint).catch(function () {}); else if (MST) majPaint(MST); if (ok) buzz(40); toast(msg, 5000); }
+  function uiGo() { if (UGO || !UIN) return; uiPend = false; UGO = { x: "Connexion à la télé…", p: 6 }; majPaint(MST);
+    getJ("/api/now").catch(function () { return {}; }).then(function (n) { if (n && n.playing) return uiEnd("Arrête d'abord la lecture sur la télé, puis relance la mise à jour");
+      var t0 = Date.now(), fait = {}, une = function (k, f) { if (!fait[k]) { fait[k] = 1; f(); } }, rp = function (m) { fetch("/api/repair", { method: "POST", body: JSON.stringify({ mode: m }) }).catch(function () {}); };
+      (function tour() { if (!UGO) return; var s = (Date.now() - t0) / 1000;
+        uiAsk().then(function (x) { if (!UGO) return; if (UIC && UIC.n >= UIN.n) return uiEnd("AND TV " + UIC.name + " est installée sur la télé", 1);
+          if (x.ui) {   // interface 16.5.1 et suivantes : elle télécharge et s'applique sur demande
+            if (x.ui.st === "ready") une("apply", function () { UGO.x = "Application sur la télé…"; UGO.p = 85; uiAsk({ ui: "apply" }).catch(function () {}); }); else une("go", function () { UGO.x = "La télé télécharge l'interface…"; UGO.p = 40; uiAsk({ ui: "go" }).catch(function () {}); });
+            if (/non mise à jour/.test(x.ui.st || "") && s > 6) return uiEnd(x.ui.st);
+          } else {   // interfaces plus anciennes : AND TV cherche 25 s après son ouverture et applique à la suivante
+            une("open", function () { UGO.x = "AND TV redémarre sur la télé…"; if (MST && MST.auto === false) { UGO.auto = 1; getJ("/api/update?a=auto&v=1").catch(function () {}); } rp("restart"); });
+            if (s > 8) UGO.x = "La télé télécharge l'interface : une minute environ"; UGO.p = Math.min(92, 8 + s); if (s > 60) une("r1", function () { rp("reload"); }); if (s > 135) une("r2", function () { rp("reload"); }); }
+        }).catch(function () {}).then(function () { if (!UGO) return; if (s > 175) return uiEnd("La télé n'a pas pris la mise à jour. Sur la télé : Réglages, Système, Mise à jour."); majPaint(MST); UGO.t = setTimeout(tour, 2500); }); })(); }); }
   function majPaint(st) {
-    if (!$("majSt")) return;
+    if (!$("majSt")) return; MST = st; var vrai = st, k, c = {}; for (k in st) c[k] = st[k]; st = c;
+    if (UIC && UIC.n > uiNum(st.cur)) { if (st.latest && uiNum(st.latest) < UIC.n) { st.latest = UIC.name; if (vrai.available) st.available = false; } st.cur = UIC.name; }
+    if (uiNew()) { st.available = true; st.latest = UIN.name; st.notes = UIN.notes; if (uiPend && !vrai.available && !/download|install|checking|confirm/.test(vrai.state)) return uiGo(); }
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
     $("majSt").className = "adbSt " + (st.available ? "wait" : st.state === "error" ? "no" : st.latest ? "ok" : "");
     $("majTx").textContent = st.state === "checking" ? "Recherche…" : st.state === "download" ? "Téléchargement… " + st.progress + " %" : st.state === "install" ? "Installation : AND TV redémarre…" :
@@ -1461,10 +1485,11 @@
     var go = $("majGo"); go.disabled = busy; go.textContent = st.available ? "⬇ Mettre à jour maintenant" : "🔍 Rechercher une mise à jour";
     Array.prototype.forEach.call($("majMode").children, function (b) { b.classList.toggle("on", (b.dataset.v === "1") === !!st.auto); });
     $("majHelp").textContent = st.auto ? "Automatique : la TV vérifie au démarrage puis toutes les 6 h, et installe toute seule quand rien n'est en lecture." : "Manuel : rien ne s'installe sans ton accord. Touche le bouton quand une version est disponible.";
+    if (UGO) { $("majSt").className = "adbSt wait"; $("majTx").textContent = UGO.x; $("majPb").style.display = ""; $("majPb").firstChild.style.width = UGO.p + "%"; go.disabled = true; go.textContent = "Mise à jour en cours…"; return; }
     clearTimeout(majPoll); if (busy || st.state === "confirm") majPoll = setTimeout(majRefresh, st.state === "install" ? 2000 : 600);
   }
   function majRefresh(a, v, force) { getJ("/api/update" + (a ? "?a=" + a + (v != null ? "&v=" + v : "") + (force ? "&force=1" : "") : "")).then(majPaint).catch(function () { if ($("majTx")) $("majTx").textContent = "TV en cours de redémarrage…"; majPoll = setTimeout(majRefresh, 3000); }); }
-  $("majGo").onclick = function () { var me = this; buzz(20); if (me.textContent.indexOf("Mettre") >= 0) aiRun(function () { majClick.call(me); }); else majClick.call(me); };
+  $("majGo").onclick = function () { var me = this; buzz(20); if (me.textContent.indexOf("Mettre") >= 0) { if (MST && !MST.available && uiNew()) return uiGo(); uiPend = uiNew(); aiRun(function () { majClick.call(me); }); } else { uiLook(); majClick.call(me); } };
   function majClick() {
     var inst = this.textContent.indexOf("Mettre") >= 0;
     // réaction immédiate, sans attendre la TV
@@ -1860,10 +1885,11 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1670;
+  var TEL_N = 1680;
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
+  setTimeout(uiLook, 1200); setInterval(function () { if (!document.hidden && !UGO) uiLook(); }, 6e5);
   setTimeout(telNew, 8000); setInterval(function () { if (!document.hidden) telNew(); }, 6e5);
   /* ---------- 16.3 : applis de la télé (AND Accueil, SZD TV ami) ---------- */
   var APL = [["accueil", "AND Accueil"], ["szd", "SZD TV ami"]], apR = {}, apT = {};
