@@ -1,9 +1,9 @@
 {
- "n": 1670,
- "name": "16.7",
+ "n": 1680,
+ "name": "16.8",
  "min": 161,
- "file": "ui-1670.json",
- "size": 1482313,
- "notes": "Replay en images avec test de fonctionnement, revoir un direct depuis le début, nouveau menu de l'appui long.",
- "sig": "qxmDd4w0hXtAdtQbbxbWPl+dhL3TUh64xSPYVDoxBPQ9UwcGTsRrBPU0Hq3NoWOoQdrCN6AlHwT7IKZE2HItsUYlmNLVmQ7o3hCYHF7ssISMYFs32Lb0829xH+Ht6DvFLmAmEHaJpPOFyKF+qjJhpf6ULEJ3kyFqWIgPi0K+hQy/k+QfFrTLzaD+zhX9lagInsPWIeOQryDJIxfY/eYhECN6IVX0VVuBTH43S4lnZKlomuF8HMGWKWBVR3ODrbHcOtei5w6/aFPWSzjqjCpStXOXkCMuy2l9PBKyyHa4hNSkAPLOcQZTo3i0W1rQbmNzzhbYnHa9bNaCKhd+cJ2GL4poQPDXntFKg73OCyOsfHfIQv8W92oTSfp1f9uKygrugWTCdtdBXI3vBp7eV0BSUc2cG3TzsaXf4HaXL9oyerVKR7nO6DfD9ET+TEiNMzN4YPuQtKe/VMOfiHFhZGi/tcYHEZ6u7PJ8ycLXOaSUzi48XHIZVLJ3Nkcy/bmo8l6D"
+ "file": "ui-1680.json",
+ "size": 1485137,
+ "notes": "Barres de progression graduées et nouveau dessin sur tous les écrans.",
+ "sig": "WVoS7JtlLrUqSMXpwUhmdrb80x3w9FH7EgSylxn3HmKhrdGoCFsOSnKzhkAzJKDnYhl0xGzzEvRTYXa/9kY26GdRdEesJHyQmChBfoIIkU5jy+aSiTKnf5g5uUhKGiX3KtOLlZLLHrwRPnmIT2gcdAmKO8ZkfcMWHt41f08erfXzcNjnOZX0MvA/9qaPZsUbL3OaadJLsNEuzVSdvvJylS6gKjUwNgexZUk1O5hnGYnt4l1o5n1/riHcSmw6PmU1ikRPZWGD6BUANusdbtjLB/R9zd/gFKc4FQ+ndXe+SndEE69yh2zmNz0o3dx5MxtMN/XOHAR8bEnSfZds4lB9Ou8GPZ+aIA6e1TyAitsovQ2+1nh0x/QcByM4vuR0N3B112QS/YNmoknLe8D4BwuaxqWGmOrAwaK8Wc8eT7RgNmop0dg0uLvPylMiwrfjZmE6lf2GoQRZAhRVYzwPdrF3bgPmolgKwkpcYNB0XY1LEzYZjhjZxpZjDif1AYE6CU4u"
 }

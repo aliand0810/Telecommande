@@ -1,8 +1,8 @@
 {
- "code": 163,
- "name": "16.7",
+ "code": 164,
+ "name": "16.8",
  "apk": "ANDTV.apk",
- "size": 14486992,
- "notes": "Revoir un direct depuis le début, Replay en images avec test de fonctionnement, nouveau menu de l'appui long.",
+ "size": 14507472,
+ "notes": "Nouveau lecteur avec règle graduée et anneau de lecture, touche i avec les mesures du flux chaque seconde.",
  "date": "2026-12-23"
 }

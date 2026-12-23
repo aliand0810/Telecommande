@@ -272,6 +272,16 @@
   .ctl .big { width: 76px; height: 76px; background: #fff; color: #0f0f0f; } .ctl .big:active { background: #ddd; }
   .ctl .ic { width: 28px; height: 28px; } .ctl .big .ic { width: 32px; height: 32px; }
   .ctl button:disabled { opacity: .25; }
+  /* 17.0 : règle graduée et anneau de lecture, comme sur la télé */
+  .scrub { position: relative; } #nowCv { display: block; width: 100%; height: 86px; pointer-events: none; }
+  .scrub input[type=range] { position: absolute; left: 20px; right: 20px; width: calc(100% - 40px); top: 38px; height: 86px; opacity: 0; }
+  .scrub .tip { color: #ffc45a; font-variant-numeric: tabular-nums; }
+  .scrub .tm { align-items: baseline; font-size: 13.5px; margin-top: 4px; } .scrub .tm b { font-weight: 600; color: var(--dim); } #nowA { color: #fff; font-size: 24px; font-weight: 700; }
+  .ctl .big { width: 104px; height: 104px; background: none; color: #05070c; } .ctl .big:active { background: none; } .ctl .big .ic { position: relative; width: 30px; height: 30px; } .ctl .big:active canvas { transform: scale(.95); }
+  .ctl button > b { white-space: nowrap; }
+  .ctl .big canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .12s; }
+  #np .npB { height: 6px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.26) 0 2px, transparent 2px 6px); } #np .npB s { background: repeating-linear-gradient(90deg, #8fe3ff 0 2px, transparent 2px 6px); box-shadow: 2px 0 0 #fff; }
+  .pb { height: 5px; border-radius: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.26) 0 2px, transparent 2px 5px); } .pb s { background: repeating-linear-gradient(90deg, #8fe3ff 0 2px, transparent 2px 5px); }
   .nowRow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 18px 0; } .nowRow .k { height: 50px; font-size: 13.5px; }
   .nowVol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 10px 18px 4px; } .nowVol .k { height: 46px; }
 
@@ -681,7 +691,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 16.9</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 17.0</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1353,7 +1363,7 @@
     nowOpen = true; paintMini(); buzz(8);
     var vod = !NOW.live;
     openSheet('<div id="nowArt"></div><div class="nowT"><h2 id="nowTi"></h2><div class="shMeta" id="nowMe"></div></div>' +
-      '<div class="scrub"><div class="tip" id="nowTip"></div><input type="range" id="nowR" min="0" max="1000" value="0"><div class="tm"><span id="nowA">0:00</span><b id="nowC"></b><span id="nowB">0:00</span></div></div>' +
+      '<div class="scrub"><div class="tip" id="nowTip"></div><canvas id="nowCv"></canvas><input type="range" id="nowR" aria-label="Position" min="0" max="1000" value="0"><div class="tm"><span id="nowA">0:00</span><b id="nowC"></b><span id="nowB">0:00</span></div></div>' +
       '<div class="ctl"><button id="nPrev" aria-label="Précédent">' + NI.prev + '</button>' +
       (vod ? '<button data-by="-30000">' + NI.back + "<small>30</small></button>" : "") +
       '<button class="big" id="nPP"></button>' +
@@ -1381,7 +1391,27 @@
     var show = function () { if (!NOW || !NOW.dur) return; var t = r.value / 1000 * NOW.dur; $("nowTip").textContent = "Aller à " + tfmt(t); r.style.setProperty("--p", (r.value / 10) + "%"); };
     r.addEventListener("input", function () { dragging = true; show(); });
     r.addEventListener("change", function () { if (NOW && NOW.dur) { var t = r.value / 1000 * NOW.dur; NOW.pos = t; ctl("seek", t); } setTimeout(function () { dragging = false; $("nowTip").textContent = ""; }, 600); });
-    paintNow();
+    paintNow(); ckTick();
+  }
+  /* ---------- 17.0 : la règle (grands traits = 10 min) et l'anneau ---------- */
+  var ckO = null, ckF = 0;
+  function ckSpan() { if (!NOW) return null; if (NOW.live) { var p = nowLive(); return p ? { d: p.e - p.s, x: Date.now() - p.s, o: p.s } : null; } return NOW.dur ? { d: NOW.dur, x: NOW.pos } : null; }
+  function ckCv(id, w, h) { var c = $(id), k = Math.min(3, window.devicePixelRatio || 1); if (!c) return null; if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); } var g = c.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = "round"; return g; }
+  function ckTick() { if (!nowOpen || !$("nowCv")) { ckF = 0; return; } ckDraw(); ckF = requestAnimationFrame(ckTick); }
+  function ckDraw() {
+    var W = $("nowCv").clientWidth || $("nowCv").parentNode.clientWidth - 40, H = 86, g = ckCv("nowCv", W, H), S = ckSpan(), A = "#8fe3ff", M = "#ffc45a", y = 60, f = S ? Math.max(0, Math.min(1, S.x / S.d)) : 0, t = dragging ? $("nowR").value / 1000 : -1, hx = f * W, cx = t >= 0 ? t * W : hx;
+    $("nowCv").style.display = S || !NOW || !NOW.live ? "" : "none";
+    if (S) {
+      ckO = ckO == null ? cx : ckO + (cx - ckO) * .3; var m = S.d / 60000, q = m <= 12 ? [.25, 1] : m <= 40 ? [1, 5] : m <= 90 ? [2, 10] : m <= 200 ? [2.5, 10] : [5, 60], lab = m <= 12 ? 2 : m <= 40 ? 10 : m <= 90 ? 20 : m <= 200 ? 30 : 60, i, a;
+      for (i = 0; i * q[0] <= m; i++) { a = 1 + i * q[0] / m * (W - 2); var v = i * q[0], h = (v % q[1] === 0 ? 20 : 9) + 28 * Math.exp(-Math.pow((a - ckO) / 24, 2)); g.strokeStyle = t >= 0 && a > Math.min(hx, cx) && a <= Math.max(hx, cx) ? M : a <= hx ? A : "rgba(255,255,255,.36)"; g.lineWidth = 2; g.beginPath(); g.moveTo(a, y - 6); g.lineTo(a, y - 6 - h); g.stroke(); }
+      g.fillStyle = "#9a9aa0"; g.font = "500 11.5px -apple-system, Roboto, sans-serif"; for (i = 0; i <= m; i += lab) { a = i / m * W; if (a > W - 24) break; g.textAlign = i ? "center" : "left"; g.fillText(S.o ? hm(S.o + i * 60000) : i === 0 ? "0" : i < 60 ? i + " min" : Math.floor(i / 60) + " h" + (i % 60 ? " " + i % 60 : ""), a, 84); }
+      var L = function (x0, x1, c) { g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); }; L(2, W - 2, "rgba(255,255,255,.22)"); L(2, Math.max(2, hx), A); if (t >= 0) L(hx, cx, M);
+      var B = function (x, c, al) { x = Math.max(5, Math.min(W - 5, x)); var r = g.createRadialGradient(x, y - 18, 0, x, y - 18, 46); r.addColorStop(0, c + "55"); r.addColorStop(1, c + "00"); g.globalAlpha = al; g.fillStyle = r; g.fillRect(x - 46, 0, 92, 64); var l = g.createLinearGradient(0, 2, 0, y); l.addColorStop(0, c + "00"); l.addColorStop(1, c); g.fillStyle = l; g.fillRect(x - 1.5, 2, 3, y - 2); g.fillStyle = c; g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.fill(); g.fillStyle = "#05070c"; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.globalAlpha = 1; };
+      if (t >= 0) { B(hx, A, .5); B(cx, M, 1); } else B(hx, A, 1);
+    }
+    var b = $("nPP"); if (!b) return; if (!$("nowRg")) { var c = document.createElement("canvas"); c.id = "nowRg"; b.insertBefore(c, b.firstChild); } g = ckCv("nowRg", 104, 104); g.translate(52, 52); g.save(); if (!NOW || !NOW.paused) g.rotate(Date.now() % 24000 / 24000 * 2 * Math.PI);
+    for (i = 0; i < 60; i++) { g.strokeStyle = i / 60 < f ? A : "rgba(255,255,255,.28)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, i % 5 ? -47 : -50); g.lineTo(0, -44); g.stroke(); g.rotate(Math.PI / 30); } g.restore();
+    g.lineWidth = 4; g.strokeStyle = "rgba(255,255,255,.2)"; g.beginPath(); g.arc(0, 0, 38, 0, 7); g.stroke(); g.strokeStyle = A; g.beginPath(); if (NOW && NOW.busy) { a = Date.now() % 1100 / 1100 * 2 * Math.PI; g.arc(0, 0, 38, a, a + 1.6); } else g.arc(0, 0, 38, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.max(.001, f)); g.stroke(); g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 31, 0, 7); g.fill();
   }
   /* ---------- 16.9 : pendant un direct, revoir le programme depuis son début (chaînes avec replay, AND TV 16.7) ---------- */
   var DEB = null;
@@ -1409,7 +1439,7 @@
       $("nowA").textContent = tfmt(NOW.pos); $("nowB").textContent = NOW.dur ? "−" + tfmt(NOW.dur - NOW.pos) : "";
       $("nowC").textContent = NOW.dur ? tfmt(NOW.dur) : (NOW.busy ? "Chargement…" : "");
     }
-    $("nPP").innerHTML = NOW.paused ? NI.play : NI.pause;
+    var rg = $("nowRg"); $("nPP").innerHTML = NOW.paused ? NI.play : NI.pause; if (rg) $("nPP").insertBefore(rg, $("nPP").firstChild); $("nPP").setAttribute("aria-label", NOW.paused ? "Lecture" : "Pause");
     debPaint();
     $("nPrev").disabled = $("nNext").disabled = !(NOW.count > 1);
     nowSeasons();
@@ -1891,7 +1921,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1690;
+  var TEL_N = 1700;
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
