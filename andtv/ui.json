@@ -1,9 +1,9 @@
 {
- "n": 1800,
- "name": "18.0",
+ "n": 1810,
+ "name": "18.1",
  "min": 161,
- "file": "ui-1800.json",
- "size": 1681533,
- "notes": "Correction : les chaînes et les films se relancent normalement.",
- "sig": "DqZn5mKvW+KIthWJ24hTe5OxLLoA2E5X3gQ1AtSoGIRzXcUNcQAAEXzmjzYBK8YlGTTnIpmwNib3BZyz++pnaf39GNABzLoxkddu/jV5iyUP3b3Ob2XWZ3Ek55ZXZzMVwTk4ai/3W+2ezINRJigqAQ0e5dVwUnJzst+9QbwUSMrXPbfRvA955Y/ywlw0+X9hLXw+5E+VlHA+qSDsPr3eLlK0a1OZfQmPzMqp8oME6CRmzPqh9e6RZpOUXDqARc9tCT83EG9CAXJawiEOpkSlL0pGbknvFTG8QbbYunYLOHOQFlE/HMqIJwIkNrzNBAA3sM82M+V7jClBHA9OgDuez684c5iQTUO3IraByQDo5BBGRrRPTbk8S76AI2lTCzHkNQ2m2NGOVFCuaBJyi2hfZ8mtrhXdLszqU9SvHa8wW6aRVGCD3I7Sq0oWElXpMpl3T8ms0KOdGu85z225ltTPi9kdr7Wx6O8i5dgVKkvqMuTZwGBzXOsX0oYw7+g+lbI8"
+ "file": "ui-1810.json",
+ "size": 1733810,
+ "notes": "Sport : compétitions toujours visibles, recherche d’un sportif ou d’une équipe avec ses matchs à venir et son historique.",
+ "sig": "Cn3XRuxIhixPbhcbW0TajyqyI2ZEiefFINHScWkYqn4QNtlpp8M1L7/8T2b1+pvYi73sWexjxnXC96ZPnBxrjsPDAgkRyUoVHnyRuiW4eZKj8Z0vA1v17C9a4iocJ/0NE07IrmbBnthtUGJxYpx/Dq5kmzuOoGhFvzXDTh24DxLb3TIfhEELZS6ffzZUP8054Tz9wPutE8JWeDrvA3KvWqExj2DmX9d6geUjjvFWcGV9ZgizuJxmEKVofjRjx5xfnXefjhJrkFI3fzyPVGwdhOvxTz5SKF9wcImbAEQffEK9QNmdFfYOdn0A5VKIf9hsooWO5Rpo2Ufj4WCZU4zlwmZGBAtq/zbz49dMdRpMw7VA93X0WHVWlCugwhzxFhthFVIroY3iCcchpzUL5ko4lhSAAKLq698vRhltK8ZiCQil2h2xJBB7Wa9ryErsGXc8IoNHNC3bfOFWFQImRjNXoRA3Qj1Zd7RIsbFpg9Eve6P0TnO16x93ptNxnbArcClJ"
 }
