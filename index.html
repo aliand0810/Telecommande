@@ -920,7 +920,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 18.1</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 18.2</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1356,14 +1356,16 @@
       fxTeteP(j, v, t); tab(FXT); return; }
     fxTeteP(j, v, t); fxTab(j, H); }
   function fxTeteP(j, v, t) { $("fxN").textContent = t.title || NOW && NOW.title || "Lecture en cours"; $("fxC").innerHTML = '<span class="m">' + esc(j.type || j.app || "Flux") + "</span>" + fxChips(j).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(""); $("fxV").textContent = v[0]; $("fxV").style.setProperty("--c", v[1]); }
+  function fxPq(j, L) { if (j.dehors || j.tel || L.live || L.on !== false) return ""; var w = String(L.why || ""), a = !w || /moteur Android/.test(w);
+    var ok = uiNum(status.ver) >= 1790; return '<p class="fxQ">' + (a ? "Pas d’avance de 3 minutes : la télé utilise le lecteur classique d’Android, qui n’en garde pas." + (ok ? "" : " Installe AND TV 17.9 sur la télé pour la retrouver.") : "Pas d’avance de 3 minutes : " + esc(w) + ".") + "</p>" + (a && ok ? '<div class="fxK"><button class="p" id="fxRz">Remettre la réserve</button></div>' : ""); }
   function fxTab(j, H) { var P = $("fx-" + FXT); if (!P) return; var L = j.load || {}, e = j.exoj || {}, h = "";
     if (FXT === "vit" && j.direct) return tlVit(P, j, H);
     if (FXT === "vit") { var d = H.length ? H[H.length - 1] : -1, r = L.on ? L.sec : e.buf, but = L.on && L.goal > 0 ? L.goal : 60, c = r < 5 ? "#ff6b72" : r < 12 ? "#ffc45a" : "#8fe3ff", q = L.done ? 1 : Math.min(1, (r || 0) / but), b = "";
       for (var i = 0; i < 40; i++) b += "<i" + ((i + .5) / 40 <= q ? ' class="on"' : "") + "></i>";
       if (!$("fxG")) P.innerHTML = '<div id="fxD"></div><canvas id="fxG"></canvas><div class="fxA"><span>il y a 1 min</span><span>maintenant</span></div><div id="fxS"></div>';
       $("fxD").innerHTML = '<div class="fxD"><div><small>' + (j.dehors ? "Débit reçu par la télé" : "Débit reçu") + '</small><b>' + (d < 0 ? "…" : fx1(d)) + "</b><i>Mb/s</i></div>" + (j.besoin > 0 ? '<div class="r"><small>La vidéo demande</small><b>' + fx1(j.besoin) + " Mb/s</b></div>" : "") + "</div>"; fxDraw(H, j.besoin || 0);
-      $("fxS").innerHTML = (r == null ? "" : '<div class="fxR"><b>Réserve : ' + (L.done ? "tout est chargé" : (r >= 60 ? mins(r * 1000) : r + " s") + " d'avance") + "</b><span>" + (L.mb ? L.mb + " Mo en mémoire" : "") + '</span></div><div class="fxB" style="--c:' + c + '">' + b + "</div>") +
-        (j.dehors ? '<p class="fxQ">Android donne le débit de toute la télé. Celui de cette appli seule, sa réserve et ses coupures restent dans l’appli.</p>' : "") + (j.dehors ? "" : '<div class="fxN"><div><small>Réponse du serveur</small><b' + (j.lat > 1500 ? ' class="al"' : "") + ">" + (j.lat < 0 ? "—" : j.lat < 1000 ? j.lat + " ms" : fx1(j.lat / 1000) + " s") + "</b></div><div><small>Images perdues</small><b" + (e.shown > 300 && e.drop > e.shown * .03 ? ' class="al"' : "") + ">" + (e.drop == null ? "—" : e.drop) + "</b></div><div><small>Coupures</small><b" + (L.stalls > 0 ? ' class="al"' : "") + ">" + (L.on ? L.stalls || 0 : "—") + "</b></div></div>") + fxL("Reçu depuis le début", j.recu > 0 ? fxO(j.recu) : "") + fxL("Débit maximal sur 1 min", H.length ? fx1(Math.max.apply(0, H)) + " Mb/s" : ""); return; }
+      $("fxS").innerHTML = (r == null ? "" : '<div class="fxR"><b>Réserve : ' + (L.done ? "tout est chargé" : (r >= 60 ? mins(r * 1000) : r + " s") + " d'avance") + "</b><span>" + (L.mb ? L.mb + " Mo en mémoire" : "") + '</span></div><div class="fxB" style="--c:' + c + '">' + b + "</div>") + fxPq(j, L) +
+        (j.dehors ? '<p class="fxQ">Android donne le débit de toute la télé. Celui de cette appli seule, sa réserve et ses coupures restent dans l’appli.</p>' : "") + (j.dehors ? "" : '<div class="fxN"><div><small>Réponse du serveur</small><b' + (j.lat > 1500 ? ' class="al"' : "") + ">" + (j.lat < 0 ? "—" : j.lat < 1000 ? j.lat + " ms" : fx1(j.lat / 1000) + " s") + "</b></div><div><small>Images perdues</small><b" + (e.shown > 300 && e.drop > e.shown * .03 ? ' class="al"' : "") + ">" + (e.drop == null ? "—" : e.drop) + "</b></div><div><small>Coupures</small><b" + (L.stalls > 0 ? ' class="al"' : "") + ">" + (L.on ? L.stalls || 0 : "—") + "</b></div></div>") + fxL("Reçu depuis le début", j.recu > 0 ? fxO(j.recu) : "") + fxL("Débit maximal sur 1 min", H.length ? fx1(Math.max.apply(0, H)) + " Mb/s" : ""); if ($("fxRz")) $("fxRz").onclick = function () { buzz(15); toast("La réserve se remet en route sur la télé"); poLoad("?engine=auto").catch(function () { toast("La télé ne répond pas"); }); }; return; }
     if (FXT === "src") { var X = j.liste, V = j.var || [], R = j.req || [], y = P.scrollTop;
       if (!j.source) h = '<div class="fxH">Adresse</div><p class="fxQ" style="font-size:15px;color:#dfe1e6">' + esc(j.app) + (j.drm ? " lit une vidéo protégée. Son adresse n'est pas visible." : " ne montre pas l'adresse de cette vidéo à Android. Voici les serveurs auxquels l'appli est reliée.") + "</p>"; else h = '<div class="fxH">Adresse complète</div><div class="fxU"><code>' + fxUrl(j.source) + '</code></div><div class="fxK"><button class="p" data-x="cp">Copier l\'adresse</button><button data-x="id">' + (FXS ? "Masquer mes identifiants" : "Voir mes identifiants") + '</button></div><p class="fxQ">L\'adresse copiée contient l\'identifiant et le mot de passe de ton abonnement. Ne la partage pas.</p>';
       if (j.m3u8) h += '<div class="fxH">Version M3U8</div><div class="fxU"><code>' + fxUrl(j.m3u8) + '</code></div><div class="fxK"><button class="w" data-x="m3">Copier l\'adresse M3U8</button></div><p class="fxQ">Cette chaîne arrive en MPEG-TS. Voici l\'adresse M3U8 habituelle sur ce type de serveur ; elle n\'a pas été testée.</p>';
@@ -2843,7 +2845,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1810;
+  var TEL_N = 1820;
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
