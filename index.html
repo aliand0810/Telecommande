@@ -681,7 +681,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 16.8</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 16.9</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1383,6 +1383,11 @@
     r.addEventListener("change", function () { if (NOW && NOW.dur) { var t = r.value / 1000 * NOW.dur; NOW.pos = t; ctl("seek", t); } setTimeout(function () { dragging = false; $("nowTip").textContent = ""; }, 600); });
     paintNow();
   }
+  /* ---------- 16.9 : pendant un direct, revoir le programme depuis son début (chaînes avec replay, AND TV 16.7) ---------- */
+  var DEB = null;
+  function debLoad() { if (DEB) return; DEB = {}; fetch("/api/replay", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { (j.ch || []).forEach(function (c) { DEB[c.u] = 1; }); debPaint(); }).catch(function () { DEB = null; }); }
+  function debPaint() { var n = $("nowMe"), b = $("nowDeb"); if (!n) return; if (NOW && NOW.live && uiNum(status && status.ver) >= 1670) debLoad(); var ok = NOW && NOW.live && DEB && DEB[NOW.u] && uiNum(status && status.ver) >= 1670;
+    if (!ok) { if (b) b.remove(); return; } if (b) return; b = document.createElement("button"); b.id = "nowDeb"; b.className = "btn"; b.textContent = "Revoir depuis le début"; b.style.cssText = "width:100%;margin:12px 0 4px"; b.onclick = function () { buzz(16); b.disabled = true; api("/api/key?k=Rewind").then(function () { toast("Retour au début du programme…"); }).catch(function () { toast("TV injoignable"); }); setTimeout(function () { b.disabled = false; }, 4000); }; n.parentNode.insertBefore(b, n.nextSibling); }
   function paintNow() {
     if (!$("nowTi")) { nowOpen = false; return; }
     if (!NOW) { $("nowMe").textContent = "La lecture est terminée"; return; }
@@ -1405,6 +1410,7 @@
       $("nowC").textContent = NOW.dur ? tfmt(NOW.dur) : (NOW.busy ? "Chargement…" : "");
     }
     $("nPP").innerHTML = NOW.paused ? NI.play : NI.pause;
+    debPaint();
     $("nPrev").disabled = $("nNext").disabled = !(NOW.count > 1);
     nowSeasons();
     var nx = $("nowNx");
@@ -1885,7 +1891,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1680;
+  var TEL_N = 1690;
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }

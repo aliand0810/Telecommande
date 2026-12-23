@@ -1,9 +1,9 @@
 {
- "n": 1660,
- "name": "16.6",
+ "n": 1670,
+ "name": "16.7",
  "min": 161,
- "file": "ui-1660.json",
- "size": 1429897,
- "notes": "Page Météo complète (neige, verglas, équipement conseillé), univers 7–10 ans avec des mondes à explorer, nouvel écran du code parental.",
- "sig": "hMP//p3NSPcV69FR5ykcTrD5rO28HuLIHVeArRpF+DH/jkmGx02Wg6VacHlG5rZZ5lzZMW2AS+oLNzsX07x93fR4Gf/ZmNpKMMgo8aDRzPkR9G8ntFrTrFgFgQJbr3If0MBSAWcDHgOYP87TiLJv6VSVbOelC1FJAQCC4g453djl4oqES4pYPOsCHzGr7YtMfemSabs8PPgaggM3HbeIvUPprQqZpShYOmlKSYtJD6uwYTvs0Tc1junjp9ZDW3+PmVaKDDeYF4nBOTKQHWadfXBC+ZTnTxYBSi6nn4cNfzStTdde2zqD82WuWsr1U5Ji09o0TYVia8Mq0El9idfgsaiihyoHHBB/rq6E1PI9fOUSz8onq1X+qmgdCA9ea/SRCzApIfVhiDhjCGSztDB/2FPgpqwktPxBMmcnF2jjbuVAw9NYzyIDnQzLKXUOzqsvj/5IR9QOn/0b126LNp0kybQqMeFMSU81raHqxi/CW6siDnv25VJ848n3JsRlVp5j"
+ "file": "ui-1670.json",
+ "size": 1482313,
+ "notes": "Replay en images avec test de fonctionnement, revoir un direct depuis le début, nouveau menu de l'appui long.",
+ "sig": "qxmDd4w0hXtAdtQbbxbWPl+dhL3TUh64xSPYVDoxBPQ9UwcGTsRrBPU0Hq3NoWOoQdrCN6AlHwT7IKZE2HItsUYlmNLVmQ7o3hCYHF7ssISMYFs32Lb0829xH+Ht6DvFLmAmEHaJpPOFyKF+qjJhpf6ULEJ3kyFqWIgPi0K+hQy/k+QfFrTLzaD+zhX9lagInsPWIeOQryDJIxfY/eYhECN6IVX0VVuBTH43S4lnZKlomuF8HMGWKWBVR3ODrbHcOtei5w6/aFPWSzjqjCpStXOXkCMuy2l9PBKyyHa4hNSkAPLOcQZTo3i0W1rQbmNzzhbYnHa9bNaCKhd+cJ2GL4poQPDXntFKg73OCyOsfHfIQv8W92oTSfp1f9uKygrugWTCdtdBXI3vBp7eV0BSUc2cG3TzsaXf4HaXL9oyerVKR7nO6DfD9ET+TEiNMzN4YPuQtKe/VMOfiHFhZGi/tcYHEZ6u7PJ8ycLXOaSUzi48XHIZVLJ3Nkcy/bmo8l6D"
 }

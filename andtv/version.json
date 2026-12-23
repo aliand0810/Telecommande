@@ -1,8 +1,8 @@
 {
- "code": 162,
- "name": "16.4",
+ "code": 163,
+ "name": "16.7",
  "apk": "ANDTV.apk",
- "size": 14437840,
- "notes": "Nouvel écran pour les contenus sensibles ou bloqués : couleur d'alerte, âge en grand et code parental plus lisible.",
+ "size": 14486992,
+ "notes": "Revoir un direct depuis le début, Replay en images avec test de fonctionnement, nouveau menu de l'appui long.",
  "date": "2026-12-23"
 }
