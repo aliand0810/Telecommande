@@ -1,8 +1,8 @@
 {
- "code": 170,
- "name": "17.9",
+ "code": 171,
+ "name": "18.0",
  "apk": "ANDTV.apk",
- "size": 21216864,
- "notes": "La réserve de 3 minutes des films et séries et celle du direct restent en service. Les séries MKV se lisent sur le téléphone et en AirPlay.",
- "date": "2026-12-23"
+ "size": 21225056,
+ "notes": "Correction du plantage à la lecture. Films et séries plus rapides sur le téléphone.",
+ "date": "2026-12-24"
 }
