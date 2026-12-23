@@ -400,6 +400,68 @@
   .ctC .bt { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .ctC .bt button { flex: 1 1 auto; border: 0; border-radius: 10px; padding: 9px 10px; background: #2c2c31; color: #fff; font: inherit; font-size: 13px; }
   .ctC .bt button.del { color: #fca5a5; } .ctT { font-size: 12.5px; margin-top: 8px; } .ctT.ok { color: #86efac; } .ctT.no { color: #fca5a5; }
   .ctF { margin-top: 10px; display: grid; gap: 8px; } .ctF label { font-size: 12px; color: rgba(255,255,255,.55); margin-bottom: -4px; } .ctPw { display: flex; gap: 6px; } .ctPw input { flex: 1; } .ctPw button { border: 0; border-radius: 10px; background: #2c2c31; color: #fff; padding: 0 12px; }
+
+  /* ===== 17.1 : quatre télécommandes au choix ===== */
+  .rmT { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #17191f; border-radius: 18px; padding: 5px; margin-bottom: 16px; }
+  .rmT button { border: 0; background: none; color: #a5a8b0; border-radius: 14px; padding: 9px 0 8px; font: inherit; font-size: 12.5px; font-weight: 600; display: grid; justify-items: center; gap: 4px; }
+  .rmT .ic { width: 23px; height: 23px; } .rmT button.on { background: #fff; color: #0d0e12; }
+  .rm { display: none; } .rm.on { display: block; animation: fi .2s ease; }
+  #m-touch .tp { height: min(46vh, 420px); background: radial-gradient(rgba(143,227,255,.2) 1.1px, transparent 1.6px) 50% 50% / 26px 26px, linear-gradient(160deg, #1d2129, #111318); }
+  #m-touch .hint b { display: block; color: #fff; font-size: 17px; margin-bottom: 4px; }
+  #m-num .nums { display: grid; gap: 12px; } #m-num .nums .k { height: 66px; font-size: 27px; }
+  #m-text textarea { height: 96px; background: #17191f; border: 0; font-size: 19px; } #m-text .btn { margin-top: 10px; } #m-text .btn.pri { background: #fff; color: #0d0e12; }
+  #m-text .tH { color: var(--dim); font-size: 13.5px; line-height: 1.5; margin: 12px 2px 16px; } #m-text .chips { margin: 0 0 18px; }
+  .r5 { grid-template-columns: repeat(5, 1fr); gap: 8px !important; }
+
+  #m-keys .row .k { white-space: nowrap; font-size: 14px; padding: 0 4px; }
+
+  /* ===== 17.1 : catalogues avec aperçu ===== */
+  main .tab > .bar { margin: 0 -18px; padding: 4px 18px 10px; } .bar input { min-width: 0; } .chips2 { margin: 0 -18px; padding-left: 18px; padding-right: 18px; } #sheet .chips2 { margin: 0; padding-left: 0; }
+  body:not(.isWeb) nav button[data-t=remote] { flex: 1.4; }
+  .po img { position: relative; } .po i { background: rgba(0,0,0,.7); }
+  .bar .vw { flex: none; width: 46px; border: 1px solid #2c2c2e; border-radius: 12px; background: var(--card); color: #fff; display: grid; place-items: center; padding: 0; } .bar .vw .ic { width: 21px; height: 21px; } .bar select { max-width: 104px; }
+  .tl { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 12px; aspect-ratio: 16/9; color: rgba(255,255,255,.5); }
+  .tl > svg { width: 34%; height: auto; max-height: 56%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tl > img.pi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tl .lo { position: relative; display: grid; place-items: center; width: 58%; height: 58%; border-radius: 9px; background: linear-gradient(180deg, #f4f4f4, #cfcfcf); } .tl .lo img { max-width: 84%; max-height: 76%; object-fit: contain; } .tl .lo b { color: #222; font-size: 15px; }
+  .tl.im .lo { position: absolute; left: 6px; bottom: 6px; width: 40px; height: 26px; border-radius: 6px; } .tl.im .lo b { font-size: 10px; }
+  .tl .pl { position: absolute; right: 6px; bottom: 6px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.94); display: grid; place-items: center; } .tl .pl::after { content: ""; border-left: 9px solid #0d0e12; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px; }
+  button.tl { border: 0; padding: 0; font: inherit; }
+
+  /* Direct : ce qui passe maintenant, et si on peut revenir au début */
+  .lv { border-radius: 18px; margin: 0 -8px 2px; padding: 9px 8px; } .lv.op { background: #17191f; margin-bottom: 10px; margin-top: 6px; }
+  .lvM { display: flex; gap: 13px; align-items: center; } .lvM .tl { width: 124px; flex: none; } .lvX { flex: 1; min-width: 0; }
+  .lvC { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #a5a8b0; } .lvC > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lvC .fv { color: #ffd34d; } .lvC em { margin-left: auto; flex: none; font-style: normal; font-weight: 700; font-size: 12px; color: #8fe3ff; display: flex; align-items: center; gap: 4px; } .lvC em .ic { width: 14px; height: 14px; stroke-width: 2.4; }
+  .lvP { font-size: 16px; font-weight: 700; line-height: 1.22; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .lvP.no { color: #8a8d95; font-weight: 500; font-size: 14.5px; }
+  .lvH { font-size: 13px; color: #a5a8b0; margin-top: 3px; font-variant-numeric: tabular-nums; } .lv .pb { margin-top: 7px; }
+  .lvD { display: none; padding: 12px 2px 4px; } .lv.op .lvD { display: block; animation: fi .2s ease; } .lvD p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; color: #dfe1e6; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .lvN { display: flex; gap: 12px; font-size: 14.5px; padding: 6px 0; color: #dfe1e6; } .lvN b { width: 44px; flex: none; color: #a5a8b0; font-weight: 600; font-variant-numeric: tabular-nums; } .lvR { font-size: 13.5px; color: #a5a8b0; margin: 8px 0 0; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .acts button, .cfA button { border: 0; border-radius: 13px; min-height: 48px; padding: 0 10px; background: #2a2e38; color: #fff; font: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 7px; } .acts .ic, .cfA .ic { width: 19px; height: 19px; flex: none; } .acts .pri, .cfA .pri { background: #fff; color: #0d0e12; } .acts .deb { background: #8fe3ff; color: #06202b; } .acts .w { grid-column: 1 / -1; } .acts button.on .ic { fill: #ffd34d; stroke: #ffd34d; }
+  .acts button { white-space: nowrap; padding: 0 6px; } .rcN .tl > svg { display: none; }
+  .acts button:active, .cfA button:active { opacity: .75; }
+
+  /* Films : les affiches défilent, la fiche suit */
+  .cfW { position: relative; margin: 0 -18px 8px; overflow: hidden; } .cfB { position: absolute; inset: -40px; background: center/cover; filter: blur(38px) saturate(1.3); opacity: .5; transition: background-image .4s; } .cfW::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,15,15,.35), rgba(15,15,15,.1) 30%, var(--bg) 82%); pointer-events: none; }
+  .cf { position: relative; z-index: 1; display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px calc(50% - 86px) 10px; scrollbar-width: none; } .cf::-webkit-scrollbar { display: none; }
+  .cfP { flex: none; width: 172px; aspect-ratio: 2/3; scroll-snap-align: center; border-radius: 16px; overflow: hidden; position: relative; background: linear-gradient(160deg, #2a2e38, #171a21); transform: scale(.8); opacity: .55; box-shadow: 0 16px 34px rgba(0,0,0,.55); will-change: transform; } .cfP img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; } .cfP .ini { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 900; color: rgba(255,255,255,.25); }
+  .cfI { position: relative; z-index: 1; padding: 4px 22px 10px; text-align: center; } .cfI h2 { margin: 4px 0 0; font-size: 22px; line-height: 1.18; letter-spacing: -.01em; min-height: 26px; } .cfI .m { font-size: 14px; color: #c9ced9; margin-top: 5px; } .cfI .m b { color: #ffd34d; } .cfI p { font-size: 14.5px; line-height: 1.5; color: #dfe1e6; margin: 9px 0 0; height: 66px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .cfA { display: grid; grid-template-columns: 1fr 1fr 48px; gap: 8px; margin-top: 12px; } .cfA .on .ic { fill: #ffd34d; stroke: #ffd34d; }
+  .slf { margin: 18px 0 0; } .slf h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 9px; font-size: 18px; letter-spacing: -.01em; } .slf h3 button { margin-left: auto; border: 0; background: none; color: #a5a8b0; font: inherit; font-size: 14px; font-weight: 600; padding: 6px 0 6px 12px; }
+  .slR { display: flex; gap: 10px; overflow-x: auto; margin: 0 -18px; padding: 0 18px 4px; scrollbar-width: none; } .slR::-webkit-scrollbar { display: none; } .slR .po { flex: none; width: 112px; }
+
+  /* Séries : grandes cartes avec saisons et résumé */
+  .grid.sL { grid-template-columns: 1fr; gap: 14px; } .sc { position: relative; border-radius: 20px; overflow: hidden; background: #17191f; min-height: 168px; } .scB { position: absolute; inset: 0; background: center 22%/cover; opacity: .55; } .scB.b { filter: blur(24px); inset: -30px; opacity: .45; } .sc::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(13,14,18,.9), rgba(13,14,18,.62)); }
+  .scI { position: relative; z-index: 2; display: flex; gap: 14px; padding: 13px; } .scP { width: 96px; aspect-ratio: 2/3; border-radius: 11px; background: #2a2e38 center/cover; flex: none; display: grid; place-items: center; font-size: 24px; font-weight: 900; color: rgba(255,255,255,.25); overflow: hidden; } .scP img { width: 100%; height: 100%; object-fit: cover; }
+  .scX { flex: 1; min-width: 0; display: flex; flex-direction: column; } .scX h3 { margin: 0; font-size: 18px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .scX .m { font-size: 13.5px; color: #c9ced9; margin-top: 4px; } .scX .m b { color: #ffd34d; } .scX p { margin: 7px 0 0; font-size: 13.5px; line-height: 1.42; color: #dfe1e6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .scX .n { margin-top: auto; padding-top: 7px; font-size: 13.5px; font-weight: 700; color: #8fe3ff; }
+
+  /* Replay : une chaîne, un jour, une frise d'images */
+  .rcS { display: flex; gap: 10px; overflow-x: auto; margin: 0 -18px; padding: 4px 18px 12px; scrollbar-width: none; } .rcS::-webkit-scrollbar { display: none; } .rcS button { flex: none; width: 82px; border: 0; background: none; color: #a5a8b0; font: inherit; font-size: 12.5px; font-weight: 600; padding: 0; } .rcS .lo { display: grid; place-items: center; height: 54px; border-radius: 14px; background: linear-gradient(180deg, #ececec, #c4c4c4); opacity: .62; margin-bottom: 6px; } .rcS .lo img { max-width: 76%; max-height: 68%; object-fit: contain; } .rcS .lo b { color: #222; font-size: 15px; } .rcS span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rcS .on { color: #fff; } .rcS .on .lo { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px #8fe3ff; }
+  .rcH { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 10px; } .rcH h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; } .rcH span { color: #8fe3ff; font-size: 14px; font-weight: 700; }
+  .rcJ { display: flex; gap: 7px; overflow-x: auto; margin: 0 -18px 6px; padding: 0 18px 6px; scrollbar-width: none; } .rcJ::-webkit-scrollbar { display: none; } .rcJ button { flex: 1 0 58px; border: 0; border-radius: 14px; background: #17191f; color: #a5a8b0; font: inherit; font-size: 12.5px; font-weight: 600; padding: 8px 4px; } .rcJ b { display: block; font-size: 20px; color: #fff; } .rcJ .on { background: #fff; color: #444; } .rcJ .on b { color: #0d0e12; }
+  .rcN { position: relative; border-radius: 20px; overflow: hidden; margin: 6px 0 4px; } .rcN .tl { border-radius: 20px; } .rcN::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(8,9,12,.94) 78%); border-radius: 20px; } .rcN .t { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px; } .rcN small { font-size: 13.5px; color: #dfe1e6; } .rcN h3 { margin: 2px 0 10px; font-size: 21px; line-height: 1.18; }
+  .rcN .acts { margin: 0; }
+  .rcM { font-size: 17px; font-weight: 700; margin: 20px 0 4px; } .rcP { display: flex; gap: 13px; align-items: center; padding: 8px 0; } .rcP .tl { width: 132px; flex: none; } .rcP .x { flex: 1; min-width: 0; } .rcP .h { font-size: 13px; color: #a5a8b0; font-variant-numeric: tabular-nums; } .rcP b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15.5px; line-height: 1.25; margin-top: 2px; } .rcP p { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: #a5a8b0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .rcP:active { opacity: .7; }
+  .rcQ { display: flex; gap: 8px; overflow-x: auto; margin: 10px -18px 0; padding: 0 18px 2px; scrollbar-width: none; } .rcQ::-webkit-scrollbar { display: none; } .rcQ button { flex: none; border: 0; border-radius: 12px; background: #17191f; color: #fff; font: inherit; font-size: 14px; font-weight: 600; padding: 11px 14px; }
 </style>
 </head>
 <body>
@@ -435,12 +497,14 @@
 <main>
   <!-- ============ Télécommande ============ -->
   <section class="tab on" id="t-remote">
+    <div class="rmT" id="rmT"><button data-m="keys"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5.500v.01M12 18.500v.01M5.500 12h.01M18.500 12h.01"/></svg>Touches</button><button data-m="touch"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11V5.500a1.500 1.500 0 0 1 3 0V11l5 1.200a2 2 0 0 1 1.500 2.300L17.700 19a3 3 0 0 1-3 2.500h-2.600a3 3 0 0 1-2.400-1.200L6 15.500a1.500 1.500 0 0 1 2.300-1.900L9 14.400"/></svg>Pavé</button><button data-m="num"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M12 19h.01" stroke-width="3.400"/></svg>Chiffres</button><button data-m="text"><svg class="ic" viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="12.500" rx="2.500"/><path d="M6.500 10h.01M10 10h.01M14 10h.01M17.500 10h.01M8 14.500h8"/></svg>Clavier</button></div>
     <div class="row r4">
       <button class="k pw" data-k="PowerOff" title="Éteindre"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/></svg></button>
       <button class="k" data-k="Input"><small>SOURCE</small></button>
       <button class="k big" data-k="Home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
       <button class="k" data-k="Onda" style="color:#ff4d6a;font-weight:900;font-size:13px">AND TV</button>
     </div>
+    <div class="rm" id="m-keys">
     <div class="pad">
       <button class="a u" data-k="Up" data-rep>▲</button>
       <button class="a l" data-k="Left" data-rep>◀</button>
@@ -463,47 +527,79 @@
       <div class="mid"><button class="k" data-k="Mute"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg> <small>Muet</small></button><button class="k" id="numT">123</button></div>
       <div class="rk"><button data-k="ChannelUp" data-rep>︿</button><span>CH</span><button data-k="ChannelDown" data-rep>﹀</button></div>
     </div>
-    <div class="nums" id="nums">
-      <button class="k" data-k="Num1">1</button><button class="k" data-k="Num2">2</button><button class="k" data-k="Num3">3</button>
-      <button class="k" data-k="Num4">4</button><button class="k" data-k="Num5">5</button><button class="k" data-k="Num6">6</button>
-      <button class="k" data-k="Num7">7</button><button class="k" data-k="Num8">8</button><button class="k" data-k="Num9">9</button>
-      <button class="k" data-k="Display"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button><button class="k" data-k="Num0">0</button><button class="k" data-k="Confirm">OK</button>
-    </div>
     <div class="col"><button class="c1" data-k="Red" aria-label="Rouge"></button><button class="c2" data-k="Green" aria-label="Vert"></button><button class="c3" data-k="Yellow" aria-label="Jaune"></button><button class="c4" data-k="Blue" aria-label="Bleu"></button></div>
     <div class="row r3">
       <button class="k big" data-k="Rewind" data-rep><svg class="ic" viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z" fill="currentColor"/></svg></button>
       <button class="k big" data-k="Play"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5l9 7-9 7z" fill="currentColor"/><path d="M16 5v14M20 5v14"/></svg></button>
       <button class="k big" data-k="Forward" data-rep><svg class="ic" viewBox="0 0 24 24"><path d="M13 6l7 6-7 6zM4 6l7 6-7 6z" fill="currentColor"/></svg></button>
     </div>
+    </div>
+    <div class="rm" id="m-touch">
+    <div class="tp" id="tp"><div class="hint"><b>Glisse pour te déplacer</b>Touche pour valider<br>Reste appuyé pour le menu du contenu</div></div>
+    <div class="row r3">
+      <button class="k" data-k="Return"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg> Retour</button>
+      <button class="k big" data-k="Home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+      <button class="k big" data-k="Play"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5l9 7-9 7z" fill="currentColor"/><path d="M16 5v14M20 5v14"/></svg></button>
+    </div>
+    <div class="rock">
+      <div class="rk"><button data-k="VolumeUp" data-rep>＋</button><span>VOL</span><button data-k="VolumeDown" data-rep>－</button></div>
+      <div class="mid"><button class="k" data-k="Mute"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg> <small>Muet</small></button><button class="k" data-k="Options"><small>Menu</small></button></div>
+      <div class="rk"><button data-k="ChannelUp" data-rep>︿</button><span>CH</span><button data-k="ChannelDown" data-rep>﹀</button></div>
+    </div>
+    <div class="col"><button class="c1" data-k="Red"></button><button class="c2" data-k="Green"></button><button class="c3" data-k="Yellow"></button><button class="c4" data-k="Blue"></button></div>
+    </div>
+    <div class="rm" id="m-num">
+    <div class="nums" id="nums">
+      <button class="k" data-k="Num1">1</button><button class="k" data-k="Num2">2</button><button class="k" data-k="Num3">3</button>
+      <button class="k" data-k="Num4">4</button><button class="k" data-k="Num5">5</button><button class="k" data-k="Num6">6</button>
+      <button class="k" data-k="Num7">7</button><button class="k" data-k="Num8">8</button><button class="k" data-k="Num9">9</button>
+      <button class="k" data-k="Display"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button><button class="k" data-k="Num0">0</button><button class="k" data-k="Confirm">OK</button>
+    </div>
+    <div class="rock">
+      <div class="rk"><button data-k="VolumeUp" data-rep>＋</button><span>VOL</span><button data-k="VolumeDown" data-rep>－</button></div>
+      <div class="mid"><button class="k" data-k="Mute"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg> <small>Muet</small></button><button class="k" data-k="Return"><small>Retour</small></button></div>
+      <div class="rk"><button data-k="ChannelUp" data-rep>︿</button><span>CH</span><button data-k="ChannelDown" data-rep>﹀</button></div>
+    </div>
+    </div>
+    <div class="rm" id="m-text">
+      <textarea id="txt" placeholder="Titre, chaîne, acteur…"></textarea>
+      <button class="btn pri" id="sendT">Envoyer et rechercher</button>
+      <button class="btn alt" id="sendT2">Envoyer seulement</button>
+      <p class="tH">Dans AND TV, le texte part dans la recherche. Dans une autre appli, ouvre d'abord le clavier de la télé.</p>
+      <div class="chips" id="hist"></div>
+    <div class="row r5">
+      <button class="k" data-k="Left" data-rep aria-label="Gauche">◀</button><button class="k" data-k="Up" data-rep aria-label="Haut">▲</button><button class="k" data-k="Confirm">OK</button><button class="k" data-k="Down" data-rep aria-label="Bas">▼</button><button class="k" data-k="Right" data-rep aria-label="Droite">▶</button>
+    </div>
+    </div>
   </section>
 
   <!-- ============ Chaînes en direct ============ -->
   <section class="tab" id="t-live">
-    <div class="bar"><input type="search" id="lq" placeholder="🔍 Rechercher une chaîne" autocomplete="off"></div>
+    <div class="bar"><input type="search" id="lq" placeholder="Rechercher une chaîne" autocomplete="off"></div>
     <div class="chips2" id="lg"></div>
     <div id="llist" class="list"><p class="emp">Chargement des chaînes…</p></div>
   </section>
   <!-- ============ Films ============ -->
   <section class="tab" id="t-vod">
-    <div class="bar"><input type="search" id="vq_vod" placeholder="🔍 Rechercher un film" autocomplete="off"><select id="vs_vod"><option value="new">Récents</option><option value="az">A → Z</option><option value="note">Mieux notés</option><option value="def">Fournisseur</option></select></div>
+    <div class="bar"><input type="search" id="vq_vod" placeholder="Rechercher un film" autocomplete="off"><select id="vs_vod"><option value="new">Récents</option><option value="az">A → Z</option><option value="note">Mieux notés</option><option value="def">Fournisseur</option></select><button class="vw" id="vm_vod" aria-label="Changer la présentation"></button></div>
     <div class="chips2" id="vg_vod"></div>
+    <div id="cfV"></div>
     <div class="grid" id="vl_vod"><p class="emp">Chargement des films…</p></div>
   </section>
   <!-- ============ Séries ============ -->
   <section class="tab" id="t-series">
-    <div class="bar"><input type="search" id="vq_series" placeholder="🔍 Rechercher une série" autocomplete="off"><select id="vs_series"><option value="new">Récentes</option><option value="az">A → Z</option><option value="note">Mieux notées</option><option value="def">Fournisseur</option></select></div>
+    <div class="bar"><input type="search" id="vq_series" placeholder="Rechercher une série" autocomplete="off"><select id="vs_series"><option value="new">Récentes</option><option value="az">A → Z</option><option value="note">Mieux notées</option><option value="def">Fournisseur</option></select><button class="vw" id="vm_series" aria-label="Changer la présentation"></button></div>
     <div class="chips2" id="vg_series"></div>
     <div class="grid" id="vl_series"><p class="emp">Chargement des séries…</p></div>
   </section>
   <!-- ============ Replay ============ -->
   <section class="tab" id="t-replay">
-    <div class="rpHead"><b>⏪ Replay</b><small id="rpSum">Revois les programmes déjà diffusés et envoie-les sur la TV.</small></div>
-    <div class="bar"><input type="search" id="rpq" placeholder="🔍 Rechercher une chaîne avec replay" autocomplete="off"></div>
-    <div id="rplist" class="list"><p class="emp">Chargement des chaînes avec replay…</p></div>
+    <div class="bar"><input type="search" id="rpq" placeholder="Rechercher une chaîne avec replay" autocomplete="off"></div>
+    <div id="rplist"><p class="emp">Chargement des chaînes avec replay…</p></div>
   </section>
   <!-- ============ Plus ============ -->
   <section class="tab" id="t-more">
-    <div class="seg" id="seg"><button data-s="touch" class="on">👆 Pavé</button><button data-s="text">⌨️ Texte</button><button data-s="apps">📱 Applis</button><button data-s="perm">👁 Affichage</button><button data-s="set">⚙️ Réglages</button></div>
+    <div class="seg" id="seg"><button data-s="apps" class="on">Applis</button><button data-s="perm">Affichage</button><button data-s="set">Réglages</button></div>
   <!-- ============ Affichage : groupes / chaînes / catégories ============ -->
   <section class="sub" id="t-perm">
     <div class="seg2" id="pmV" style="margin-top:0"><button data-v="live" class="on">📡 Chaînes</button><button data-v="vod">🎬 Films</button><button data-v="series">🎞️ Séries</button></div>
@@ -512,29 +608,6 @@
     <p id="pmInfo" style="font-size:12.5px;color:var(--dim);margin:0 0 8px"></p>
     <div id="pmList"><p class="emp">Chargement…</p></div>
   </section>
-  <!-- ============ Pavé tactile ============ -->
-  <section class="sub" id="t-touch">
-    <div class="tp" id="tp"><div class="hint">Glisse le doigt pour te déplacer<br>Touche pour valider · Appui long = OK long<br>Glisse vite pour aller plus loin</div></div>
-    <div class="row r3">
-      <button class="k" data-k="Return"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg> Retour</button>
-      <button class="k big" data-k="Home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
-      <button class="k big" data-k="Play"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5l9 7-9 7z" fill="currentColor"/><path d="M16 5v14M20 5v14"/></svg></button>
-    </div>
-    <div class="col"><button class="c1" data-k="Red"></button><button class="c2" data-k="Green"></button><button class="c3" data-k="Yellow"></button><button class="c4" data-k="Blue"></button></div>
-  </section>
-
-  <!-- ============ Texte ============ -->
-  <section class="sub" id="t-text">
-    <div class="card">
-      <h3>⌨️ Écrire sur la TV</h3>
-      <textarea id="txt" placeholder="Titre d'un film, d'une série, d'une chaîne…"></textarea>
-      <button class="btn" id="sendT">Envoyer et rechercher</button>
-      <button class="btn alt" id="sendT2">Envoyer seulement</button>
-      <p>Dans AND TV, le texte va directement dans la recherche. Ailleurs (YouTube…), ouvre d'abord le clavier de la TV, puis envoie.</p>
-      <div class="chips" id="hist"></div>
-    </div>
-  </section>
-
   <!-- ============ Applis ============ -->
   <section class="sub" id="t-apps">
     <div class="apps" id="apps"><p style="color:var(--dim)">Chargement des applis…</p></div>
@@ -691,7 +764,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 17.0</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 17.1</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -824,7 +897,11 @@
     b.addEventListener("touchstart", s, { passive: false }); b.addEventListener("touchend", en); b.addEventListener("touchcancel", function () { down = false; clearTimeout(t); b.classList.remove("down", "long"); });
     b.addEventListener("mousedown", s); b.addEventListener("mouseup", en);
   })();
-  $("numT").onclick = function () { $("nums").classList.toggle("on"); buzz(); };
+  /* ---------- 17.1 : choix de la télécommande, gardé d'une fois sur l'autre ---------- */
+  function rmSet(m) { if (!$("m-" + m)) m = "keys"; LS.set("rm", m); Array.prototype.forEach.call($("rmT").children, function (b) { b.classList.toggle("on", b.dataset.m === m); }); Array.prototype.forEach.call(document.querySelectorAll(".rm"), function (x) { x.classList.toggle("on", x.id === "m-" + m); }); }
+  Array.prototype.forEach.call($("rmT").children, function (b) { b.onclick = function () { rmSet(b.dataset.m); buzz(6); }; });
+  $("numT").onclick = function () { rmSet("num"); buzz(6); };
+  rmSet(LS.get("rm", "keys"));
 
   /* ---------- Onglets ---------- */
   Array.prototype.forEach.call(document.querySelectorAll("nav button"), function (b) {
@@ -916,7 +993,7 @@
 
 
   /* ---------- Plus : sous-onglets ---------- */
-  var curSub = "touch";
+  var curSub = "apps";
   function showSub(sname) {
     curSub = sname;
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
@@ -966,9 +1043,30 @@
   function favPaint(btn, on) { btn.classList.toggle("on", !!on); btn.innerHTML = on ? "★ Favori" : "☆ Ajouter aux favoris"; }
   function favBtnHtml(u) { return '<button class="favB' + (FAVS[u] ? " on" : "") + '">' + (FAVS[u] ? "★ Favori" : "☆ Ajouter aux favoris") + "</button>"; }
   function favRefreshViews() {
-    if (LIVE && $("lg") && $("lg").children.length) { liveChips(); if (lG === "\u0001fav") drawLive(); else Array.prototype.forEach.call(document.querySelectorAll(".ch"), function (r) { var c = LIVE[+r.dataset.i]; var st = r.querySelector(".fv"); if (st) st.style.display = FAVS[c.u] ? "" : "none"; }); }
+    if (LIVE && $("lg") && $("lg").children.length) { liveChips(); if (lG === "\u0001fav") drawLive(); else Array.prototype.forEach.call(document.querySelectorAll(".lv"), function (r) { var c = LIVE[+r.dataset.i]; var st = r.querySelector(".fv"); if (st) st.style.display = FAVS[c.u] ? "" : "none"; }); }
     ["vod", "series"].forEach(function (v) { if (CAT && CAT[v] && $("vg_" + v).children.length) { drawChips(v); if (V[v].g === "\u0001fav") drawGrid(v); } });
   }
+
+  /* ---------- 17.1 : images des programmes (AND TV 16.9), sinon le logo de la chaîne sur la couleur du genre ---------- */
+  var IC = { replay: '<path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200"/><path d="M3 4v4.500h4.500"/>', play: '<path d="M7 4.500l12 7.500-12 7.500z" fill="currentColor"/>', debut: '<path d="M5 5v14"/><path d="M19 5l-10 7 10 7z" fill="currentColor"/>', guide: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', star: '<path d="M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1.100 5.900L12 16.800l-5.300 2.900 1.100-5.900L3.500 9.700l5.900-.800z"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', cartes: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/>', grille: '<rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500"/>' };
+  function ic(k) { return '<svg class="ic" viewBox="0 0 24 24">' + IC[k] + "</svg>"; }
+  var GENRE = [[/sport|foot|match|rugby|tennis|boxe|mma|ufc|cyclis|ligue|formule|course/, "#0f7a4a", "#0a3a2b", '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500l4 3-1.500 4.700h-5L8 10.500z"/>'], [/info|journal|jt\b|news|politique|debat|meteo|reportage|edition/, "#1f55b5", "#122a5c", '<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M7 9h5v4H7zM15 9h2.500M15 12h2.500M7 16h10.500"/>'], [/jeunesse|dessin|anime|enfant|cartoon/, "#c4562a", "#6a2360", '<path d="M12 4l2.300 4.900 5.200.700-3.800 3.700 1 5.200L12 16l-4.700 2.500 1-5.200L4.500 9.600l5.200-.700z"/>'], [/film|cinema|comedie|thriller|action|drame/, "#8a2338", "#3a1230", '<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M8 5v14M16 5v14M3.500 12h17"/>'], [/serie|feuilleton|saison|episode/, "#5b3bb0", "#2a1c5c", '<rect x="3.500" y="7.500" width="17" height="11" rx="2"/><path d="M8.500 4l3.500 3.500L15.500 4"/>'], [/docu|decouverte|nature|animaux|histoire|science|voyage/, "#1c7c86", "#123e4c", '<circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>'], [/musique|concert|clip|music/, "#a02a7c", "#3c1450", '<circle cx="8" cy="17.500" r="2.500"/><path d="M10.500 17.500V6l8-1.500v10"/>']];
+  function genre(p, c) { var a = norm((p && p.c || "") + " " + (p && p.t || "")), b = norm((c && c.g || "") + " " + (c && c.n || "")), k; for (k = 0; k < GENRE.length; k++) if (GENRE[k][0].test(a)) return GENRE[k]; for (k = 0; k < GENRE.length; k++) if (GENRE[k][0].test(b)) return GENRE[k]; return [0, "#3a4152", "#1b1f29", '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 21h6"/>']; }
+  function logoH(c) { return '<span class="lo">' + (c.logo ? '<img loading="lazy" src="' + esc(c.logo) + '" onerror="this.outerHTML=\'<b>' + ini(c.n) + '</b>\'">' : "<b>" + ini(c.n) + "</b>") + "</span>"; }
+  /* vignette : image réelle si elle existe, sinon logo (ou pictogramme du genre) */
+  function tile(p, c, img, o) { o = o || {}; var g = genre(p, c); return "<" + (o.tag || "span") + ' class="tl' + (img ? " im" : "") + '"' + (o.at || "") + ' style="background:linear-gradient(145deg,' + g[1] + "," + g[2] + ')">' + (o.pic && !img ? "<svg viewBox=\"0 0 24 24\">" + g[3] + "</svg>" : "") + (img ? '<img class="pi" loading="lazy" src="' + esc(img) + '" onerror="this.parentNode.classList.remove(\'im\');this.remove()">' : "") + (o.logo === false ? "" : logoH(c)) + (o.play ? '<i class="pl"></i>' : "") + "</" + (o.tag || "span") + ">"; }
+  var GP = { map: null, st: 0, ko: 0, k: {}, now: {}, past: {}, at: {}, q: { now: {}, past: {} }, cb: [], tm: 0 };
+  var GPA = { lachaineparlementaire: "lcp", lcppublicsenat: "lcp", lcpan: "lcp", publicsenat: "lcp", lachainelequipe: "lequipe", lequipe21: "lequipe", canalplus: "canal+", "canal+hd": "canal+", tv5monde: "tv5", tv5mondefbs: "tv5", tv5mondeeurope: "tv5", bfm: "bfmtv", franceinfotv: "franceinfo", tf1sf: "tf1seriesfilms", numero23: "rmcstory" };
+  function gpKey(n) { var k = norm(n).replace(/^\s*(\[[a-z]{2,3}\]|\|?[a-z]{2,3}\s*[|:\-]|fra?\s+)\s*/, "").replace(/ᴴᴰ/g, "").replace(/\b(fhd|uhd|hd|sd|4k|8k|hevc|h265|h\.265|1080p?|720p?|2160p?|backup|bkp|multi|vip|\(.*?\)|\[.*?\])\b/g, " ").replace(/[^a-z0-9+]/g, "").replace(/plus$/, "+"); return GPA[k] || k; }
+  function gpRef(n) { if (!GP.map) return ""; return GP.k[n] !== undefined ? GP.k[n] : (GP.k[n] = GP.map[gpKey(n)] || ""); }
+  function gpStart() { if (GP.st || Date.now() < GP.ko || uiNum(status && status.ver) < 1690) return; GP.st = 1; getJ("/api/gi?m=ch").then(function (L) { var m = {}; L.forEach(function (c) { var k = gpKey(c[1]); if (k && !m[k]) m[k] = c[0]; }); GP.map = m; GP.k = {}; gpGo(); }).catch(function () { GP.st = 0; GP.ko = Date.now() + 120000; }); }
+  /* demande groupée : une seule requête pour toutes les chaînes visibles */
+  function gpWant(n, m, cb) { gpStart(); GP.cb.push([n, m, cb]); clearTimeout(GP.tm); GP.tm = setTimeout(gpGo, 250); }
+  function gpGo() { if (!GP.map) return; var L = GP.cb; GP.cb = []; ["now", "past"].forEach(function (m) { var W = L.filter(function (x) { return x[1] === m; }), ids = []; if (!W.length) return;
+      W.forEach(function (x) { var r = gpRef(x[0]); if (r && !(Date.now() - (GP.at[m + r] || 0) < 36e5) && ids.indexOf(r) < 0) ids.push(r); }); var fin = function () { W.forEach(function (x) { var r = gpRef(x[0]); if (r && GP[m][r]) x[2](GP[m][r]); }); }; if (!ids.length) return fin();
+      ids.forEach(function (r) { GP.at[m + r] = Date.now(); }); getJ("/api/gi?m=" + m + "&ids=" + encodeURIComponent(JSON.stringify(ids))).then(function (o) { for (var k in o) GP[m][k] = o[k]; fin(); }).catch(function () { ids.forEach(function (r) { GP.at[m + r] = 0; }); }); }); }
+  function gpImg(n, m, p) { var L = GP[m][gpRef(n)], t, best = "", bd = 12 * 60000 + 1; if (!L || !p) return ""; t = norm(p.t); for (var i = 0; i < L.length; i++) { var q = L[i], z = norm(q.t), d; if (!q.i || q.e <= p.s || q.s >= p.e) continue; if (t && z && (t === z || t.length > 5 && z.indexOf(t) >= 0 || z.length > 5 && t.indexOf(z) >= 0)) return q.i; d = Math.abs(q.s - p.s); if (d < bd) { bd = d; best = q.i; } } return best; }
+  function goTab(t) { document.querySelector('nav button[data-t="' + t + '"]').click(); document.querySelector("main").scrollTop = 0; }
 
   /* ---------- Chaînes en direct ---------- */
   var LIVE = null, lG = "*", lQ = "", lShown = [], lN = 0, epgC = {}, epgQ = [], epgBusy = 0;
@@ -977,25 +1075,26 @@
     getJ("/api/live").then(function (j) {
       LIVE = j.ch.map(function (r, i) { return { i: i, no: r[0], n: r[1], g: r[2], logo: r[3], u: r[4] || "", _q: norm(r[1]) }; }); LGROUPS = j.groups;
       if (!LIVE.length) { $("llist").innerHTML = '<p class="emp">Aucune chaîne : ouvre AND TV sur la télé une première fois pour charger ton catalogue.</p>'; return; }
-      favLoad().then(function () { liveChips(); drawLive(); });
+      favLoad().then(function () { liveChips(); drawLive(); }); rpEnsure().then(function (R) { RPU = {}; R.ch.forEach(function (r) { if (r.u) RPU[r.u] = r; }); liveChips(); LIVE.forEach(function (c) { rpBadge(c); }); }).catch(function () {});
       liveChips();
       drawLive();
     }).catch(function () { $("llist").innerHTML = '<p class="emp">TV injoignable.</p>'; });
   }
   $("lq").addEventListener("input", function () { lQ = norm(this.value.trim()); drawLive(); });
-  var LGROUPS = [];
+  var LGROUPS = [], RPU = {}, lvO = -1;   // RPU : chaînes dont le fournisseur garde les programmes
+  function rpBadge(c) { var e = $("rb" + c.i), r = RPU[c.u]; if (e) { e.innerHTML = r ? ic("replay") + "Replay " + r.ar + " j" : ""; e.title = r ? "Replay disponible" : ""; } }
   function liveChips() {
     var cnt = {}; LIVE.forEach(function (c) { cnt[c.g] = (cnt[c.g] || 0) + 1; });
-    var nf = LIVE.filter(function (c) { return FAVS[c.u]; }).length;
-    $("lg").innerHTML = '<button data-g="*">Toutes<small>' + LIVE.length + "</small></button>" + (nf ? '<button data-g="\u0001fav">⭐ Favoris<small>' + nf + "</small></button>" : "") +
+    var nf = LIVE.filter(function (c) { return FAVS[c.u]; }).length, nr = LIVE.filter(function (c) { return RPU[c.u]; }).length;
+    $("lg").innerHTML = '<button data-g="*">Toutes<small>' + LIVE.length + "</small></button>" + (nr ? '<button data-g="\u0001rp">Avec replay<small>' + nr + "</small></button>" : "") + (nf ? '<button data-g="\u0001fav">Favoris<small>' + nf + "</small></button>" : "") +
       LGROUPS.map(function (g) { return '<button data-g="' + esc(g) + '">' + esc(g) + "<small>" + cnt[g] + "</small></button>"; }).join("");
     if (lG === "\u0001fav" && !nf) lG = "*";
     Array.prototype.forEach.call($("lg").children, function (b) { b.classList.toggle("on", b.dataset.g === lG);
       b.onclick = function () { lG = b.dataset.g; Array.prototype.forEach.call($("lg").children, function (x) { x.classList.toggle("on", x === b); }); drawLive(); buzz(6); }; });
   }
   function drawLive() {
-    lShown = LIVE.filter(function (c) { return (lG === "*" || (lG === "\u0001fav" ? FAVS[c.u] : c.g === lG)) && (!lQ || c._q.indexOf(lQ) >= 0 || String(c.no) === lQ); });
-    lN = 0; $("llist").innerHTML = lShown.length ? "" : '<p class="emp">Aucune chaîne trouvée.</p>'; liveMore();
+    lShown = LIVE.filter(function (c) { return (lG === "*" || (lG === "\u0001fav" ? FAVS[c.u] : lG === "\u0001rp" ? RPU[c.u] : c.g === lG)) && (!lQ || c._q.indexOf(lQ) >= 0 || String(c.no) === lQ); });
+    lN = 0; lvO = -1; $("llist").innerHTML = lShown.length ? "" : '<p class="emp">Aucune chaîne trouvée.</p>'; liveMore();
     moreOnScroll("live", liveMore);
   }
   function liveMore() {
@@ -1003,14 +1102,12 @@
     var part = lShown.slice(lN, lN + 60); lN += part.length;
     var frag = document.createElement("div");
     frag.innerHTML = part.map(function (c) {
-      return '<div class="ch" data-i="' + c.i + '"><span class="no">' + c.no + '</span><span class="lgw">' + (c.logo ? '<img loading="lazy" src="' + esc(c.logo) + '" onerror="this.outerHTML=\'<b>' + ini(c.n) + '</b>\'">' : "<b>" + ini(c.n) + "</b>") +
-        '</span><div class="mt"><div class="nm"><span class="fv"' + (FAVS[c.u] ? "" : ' style="display:none"') + '>★</span>' + esc(c.n) + '</div><div class="pg" id="pg' + c.i + '"><span style="opacity:.45">Guide…</span></div><i class="pb" id="pb' + c.i + '" style="visibility:hidden"><s></s></i></div><button class="go" aria-label="Regarder">▶</button></div>';
+      return '<div class="lv" data-i="' + c.i + '"><div class="lvM"><span id="lt' + c.i + '">' + tile(null, c, "", { play: 1, tag: "button", at: ' data-go aria-label="Regarder ' + esc(c.n) + '"' }) + '</span><div class="lvX"><div class="lvC"><span>' + c.no + "  " + esc(c.n) + '</span><i class="fv"' + (FAVS[c.u] ? "" : ' style="display:none"') + '>★</i><em id="rb' + c.i + '"></em></div><div class="lvP no" id="pg' + c.i + '">Guide…</div><div class="lvH" id="ph' + c.i + '"></div><i class="pb" id="pb' + c.i + '" style="visibility:hidden"><s></s></i></div></div><div class="lvD" id="ld' + c.i + '"></div></div>';
     }).join("");
     Array.prototype.slice.call(frag.children).forEach(function (row) {
       var i = +row.dataset.i, c = LIVE[i];
-      row.querySelector(".go").onclick = function (e) { e.stopPropagation(); playOnTv({ type: "live", i: i }, c.n); };
-      row.onclick = function () { openLive(i); };
-      $("llist").appendChild(row); io.observe(row);
+      row.querySelector(".lvM").onclick = function (e) { if (e.target.closest("[data-go]")) return playOnTv({ type: "live", i: i }, c.n); lvOpen(i); };
+      $("llist").appendChild(row); rpBadge(c); io.observe(row);
     });
   }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); wantEpg(+e.target.dataset.i); } }); }, { rootMargin: "200px" });
@@ -1021,14 +1118,24 @@
   }
   function nowOf(a) { var t = Date.now(); for (var k = 0; k < a.length; k++) if (a[k].s <= t && t < a[k].e) return k; return -1; }
   function paintRow(i) {
-    var c = epgC[i], pg = $("pg" + i), pb = $("pb" + i); if (!c || !pg) return;
-    var k = nowOf(c.a), t = Date.now();
-    if (k < 0) { pg.innerHTML = c.a.length ? "À suivre · " + hm(c.a[0].s) + " " + esc(c.a[0].t) : '<span style="opacity:.5">Pas de guide</span>'; return; }
-    var x = c.a[k], nx = c.a[k + 1], pct = 100 * (t - x.s) / Math.max(1, x.e - x.s);
-    pg.innerHTML = '<b style="color:#fff;font-weight:600">' + esc(x.t) + "</b>" + (nx ? '<br><span style="opacity:.7">' + hm(nx.s) + " " + esc(nx.t) + "</span>" : "");
-    pg.style.whiteSpace = "normal"; pg.style.display = "-webkit-box"; pg.style.webkitLineClamp = "2"; pg.style.webkitBoxOrient = "vertical";
-    pb.style.visibility = "visible"; pb.firstChild.style.width = pct + "%";
+    var c = epgC[i], ch = LIVE && LIVE[i], pg = $("pg" + i), pb = $("pb" + i), ph = $("ph" + i); if (!c || !pg || !ch) return;
+    if (!c.a.length && GP.now[gpRef(ch.n)]) c.a = GP.now[gpRef(ch.n)].filter(function (q) { return q.e > Date.now(); });
+    var k = nowOf(c.a), t = Date.now(), x = c.a[k], nx = c.a.filter(function (q) { return q.s > t; })[0];
+    pg.className = "lvP" + (x ? "" : " no"); pg.textContent = x ? x.t : nx ? "À " + hm(nx.s) + " : " + nx.t : "Pas de guide pour cette chaîne"; ph.textContent = x ? hm(x.s) + " – " + hm(x.e) + ", encore " + mins(x.e - t) : "";
+    pb.style.visibility = x ? "visible" : "hidden"; if (x) pb.firstChild.style.width = 100 * (t - x.s) / Math.max(1, x.e - x.s) + "%";
+    var im = x ? gpImg(ch.n, "now", x) : "", T = $("lt" + i); if (T && T.dataset.h !== im + (x ? x.t : "")) { T.dataset.h = im + (x ? x.t : ""); T.innerHTML = tile(x, ch, im, { play: 1, tag: "button", at: ' data-go aria-label="Regarder ' + esc(ch.n) + '"' }); }
+    if (!c.gp) { c.gp = 1; gpWant(ch.n, "now", function () { paintRow(i); }); }
+    if (lvO === i) lvFill(i);
   }
+  /* aperçu déplié sous la chaîne : résumé, suite, et tout ce que la chaîne permet */
+  function lvOpen(i) { buzz(8); var p = document.querySelector(".lv.op"), r = document.querySelector('.lv[data-i="' + i + '"]'); if (p) p.classList.remove("op"); if (lvO === i) { lvO = -1; return; } lvO = i; lvFill(i); r.classList.add("op"); setTimeout(function () { var m = document.querySelector("main"), a = r.getBoundingClientRect(), b = m.getBoundingClientRect(); if (a.bottom > b.bottom - 8) m.scrollBy({ top: Math.min(a.bottom - b.bottom + 16, a.top - b.top - 70), behavior: "smooth" }); }, 60); }
+  function lvFill(i) { var c = LIVE[i], b = $("ld" + i), e = (epgC[i] || {}).a || [], t = Date.now(), x = e[nowOf(e)], N = e.filter(function (q) { return q.s > t; }).slice(0, 2), r = RPU[c.u], f = !!FAVS[c.u]; if (!b) return;
+    b.innerHTML = (x && x.d ? "<p>" + esc(x.d) + "</p>" : "") + N.map(function (q) { return '<div class="lvN"><b>' + hm(q.s) + "</b><span>" + esc(q.t) + "</span></div>"; }).join("") +
+      '<div class="acts"><button class="pri' + (r && x ? "" : " w") + '" data-a="go">' + ic("play") + "Regarder</button>" + (r && x ? '<button class="deb" data-a="deb">' + ic("debut") + "Depuis le début</button>" : "") + (r ? '<button data-a="rp">' + ic("replay") + "Replay " + r.ar + (r.ar > 1 ? " jours" : " jour") + "</button>" : "") + '<button data-a="gd">' + ic("guide") + "Guide</button>" + '<button data-a="fv" class="' + (f ? "on" : "") + (r ? " w" : "") + '">' + ic("star") + (f ? "Dans tes favoris" : r ? "Ajouter aux favoris" : "Favori") + "</button></div>" + (r ? "" : '<div class="lvR">Pas de replay sur cette chaîne : impossible de revenir au début.</div>');
+    Array.prototype.forEach.call(b.querySelectorAll("[data-a]"), function (z) { z.onclick = function () { var a = z.dataset.a; if (a === "go") return playOnTv({ type: "live", i: i }, c.n); if (a === "rp") return openRp(r.i, 0); if (a === "gd") return openLive(i); if (a === "fv") return favToggle({ u: c.u, n: c.n, logo: c.logo, kind: "live" }).then(function () { lvFill(i); });
+      z.disabled = true; rpDebut(r, x).then(function () { z.disabled = false; }); }; }); }
+  /* l'heure exacte du fournisseur (ss) évite tout décalage de fuseau */
+  function rpDebut(r, x) { var go = function (p) { return rpSend(r, p.s, (Date.now() - p.s) / 60000 + 1, p.t, p.ss); }; return getJ("/api/replay?c=" + r.i).then(function (a) { a = Array.isArray(a) ? a : []; RPP[r.i] = { at: Date.now(), a: a }; return go(a[nowOf(a)] || x); }, function () { return go(x); }); }
 
   function openLive(i) {
     var c = LIVE[i]; buzz(8);
@@ -1038,7 +1145,7 @@
     $("lfav").firstChild.onclick = function () { favToggle({ u: c.u, n: c.n, logo: c.logo, kind: "live" }, this); };
     $("lplay").onclick = function () { playOnTv({ type: "live", i: i }, c.n); };
     rpEnsure().then(function (R) { var r = R.ch.filter(function (x) { return x.u && x.u === c.u; })[0]; var pl = $("lplay"); if (!r || !pl) return;
-      var b = document.createElement("button"); b.className = "lRp"; b.textContent = "⏪ Replays de cette chaîne (" + r.ar + " j)"; b.onclick = function () { openRp(r.i, 0); }; pl.parentNode.insertBefore(b, pl.nextSibling); }).catch(function () {});
+      var b = document.createElement("button"); b.className = "lRp"; b.textContent = "Replay de cette chaîne (" + r.ar + " j)"; b.onclick = function () { closeSheet(); openRp(r.i, 0); }; pl.parentNode.insertBefore(b, pl.nextSibling); }).catch(function () {});
     getJ("/api/epg?full=1&i=" + i).then(function (a) {
       if (!$("lgd")) return; a = Array.isArray(a) ? a : []; epgC[i] = { at: Date.now(), a: a }; paintRow(i);
       if (!a.length) { $("lgd").innerHTML = '<p class="emp">Pas de guide des programmes pour cette chaîne.</p>'; return; }
@@ -1096,69 +1203,53 @@
     if (!RPL || !RPL.ch.length) $("rplist").innerHTML = '<p class="emp">Recherche des chaînes avec replay sur la TV…</p>';
     else drawRp();
     rpEnsure(true, force || !RPL || !RPL.ch.length).then(drawRp).catch(function () {
-      $("rpSum").textContent = "";
-      $("rplist").innerHTML = rpOld() ? '<p class="emp">AND TV sur la télé est en version ' + esc(status.ver) + ' : le Replay sur le téléphone demande la <b>version 7.8</b>.<br>Mets AND TV à jour (☰ Plus → ⚙️ Réglages → Mise à jour), puis reviens ici.</p>'
-        : '<p class="emp">La TV ne répond pas. Vérifie qu\'AND TV est ouvert et que le téléphone est sur le même Wi-Fi.</p><button class="lRp" id="rpRe">🔄 Réessayer</button>';
+      $("rplist").innerHTML = rpOld() ? '<p class="emp">AND TV sur la télé est en version ' + esc(status.ver) + ' : le Replay sur le téléphone demande la <b>version 7.8</b>.<br>Mets AND TV à jour dans Plus, Réglages, puis reviens ici.</p>'
+        : '<p class="emp">La TV ne répond pas. Vérifie qu\'AND TV est ouvert et que le téléphone est sur le même Wi-Fi.</p><button class="lRp" id="rpRe">Réessayer</button>';
       if ($("rpRe")) $("rpRe").onclick = function () { buzz(8); loadRp(true); }; });
   }
   $("rpq").addEventListener("input", function () { rpQ = norm(this.value.trim()); drawRp(); });
+  var rcC = LS.get("rcC", ""), rcD = 0;   // chaîne et jour affichés
   function drawRp() {
     var L = RPL.ch, box = $("rplist");
-    if (!L.length) { $("rpSum").textContent = "Aucune chaîne avec replay trouvée.";
-      box.innerHTML = '<p class="emp">' + (RPL.old || rpOld() ? "AND TV sur la télé n'est pas encore en version 7.8 : mets-le à jour (☰ Plus → ⚙️ Réglages → Mise à jour)." :
-        RPL.app === false ? "AND TV n'est pas ouvert sur la télé : lance-le, attends que tes chaînes s'affichent, puis touche « Actualiser »." :
-        "La TV n'a pas encore préparé la liste. Sur la télé, ouvre une fois ⏪ Replay dans AND TV, puis touche « Actualiser ».<br>Si ton fournisseur ne propose pas le replay, cette liste reste vide.") + '</p><button class="lRp" id="rpRe">🔄 Actualiser</button>';
+    if (!L.length) {
+      box.innerHTML = '<p class="emp">' + (RPL.old || rpOld() ? "AND TV sur la télé n'est pas encore en version 7.8 : mets-le à jour dans Plus, Réglages." :
+        RPL.app === false ? "AND TV n'est pas ouvert sur la télé : lance-le, attends que tes chaînes s'affichent, puis touche Actualiser." :
+        "La TV n'a pas encore préparé la liste. Sur la télé, ouvre une fois Replay dans AND TV, puis touche Actualiser.<br>Si ton fournisseur ne propose pas le replay, cette liste reste vide.") + '</p><button class="lRp" id="rpRe">Actualiser</button>';
       $("rpRe").onclick = function () { buzz(8); box.innerHTML = '<p class="emp">Chargement…</p>'; loadRp(true); }; return; }
-    var maxD = L.reduce(function (m, c) { return Math.max(m, c.ar); }, 0);
-    $("rpSum").textContent = L.length + " chaîne" + (L.length > 1 ? "s" : "") + " avec replay · jusqu'à " + maxD + " jour" + (maxD > 1 ? "s" : "") + " en arrière" + (RPL.name ? " · " + RPL.name : "");
     var sh = L.filter(function (c) { return !rpQ || c._q.indexOf(rpQ) >= 0 || String(c.no) === rpQ; });
-    box.innerHTML = sh.length ? sh.map(function (c) {
-      return '<div class="ch" data-r="' + c.i + '"><span class="no">' + (c.no || "") + '</span><span class="lgw">' + (c.logo ? '<img loading="lazy" src="' + esc(c.logo) + '" onerror="this.outerHTML=\'<b>' + ini(c.n) + '</b>\'">' : "<b>" + ini(c.n) + "</b>") +
-        '</span><div class="mt"><div class="nm">' + esc(c.n) + '</div><span class="rpAr">⏪ ' + c.ar + " jour" + (c.ar > 1 ? "s" : "") + ' de replay</span></div><button class="go" aria-label="Voir les replays">›</button></div>'; }).join("")
-      : '<p class="emp">Aucune chaîne trouvée.</p>';
-    Array.prototype.forEach.call(box.querySelectorAll("[data-r]"), function (r) { r.onclick = function () { openRp(+r.dataset.r, 0); }; });
+    if (!sh.length) { box.innerHTML = '<p class="emp">Aucune chaîne trouvée.</p>'; return; }
+    var c = sh.filter(function (x) { return (x.u || x.n) === rcC; })[0] || sh[0], old = $("rcS"), sl = old ? old.scrollLeft : -1;
+    box.innerHTML = '<div class="rcS" id="rcS">' + sh.map(function (x) { return '<button data-r="' + x.i + '"' + (x === c ? ' class="on"' : "") + ">" + logoH(x) + "<span>" + esc(x.n) + "</span></button>"; }).join("") + '</div><div id="rcB"></div>';
+    var st = $("rcS"), on = st.querySelector(".on"); st.scrollLeft = sl >= 0 && !rpQ ? sl : Math.max(0, on.offsetLeft - st.clientWidth / 2 + 41);
+    Array.prototype.forEach.call(st.children, function (b) { b.onclick = function () { buzz(6); Array.prototype.forEach.call(st.children, function (x) { x.classList.toggle("on", x === b); }); rcD = 0; rcShow(L.filter(function (x) { return x.i === +b.dataset.r; })[0]); }; });
+    rcShow(c);
+  }
+  function openRp(ci, day) { var c = RPL.ch.filter(function (x) { return x.i === ci; })[0]; if (!c) return; rcC = c.u || c.n; rcD = day || 0; if ($("rcS")) $("rcS").remove(); rpQ = ""; $("rpq").value = ""; goTab("replay"); }
+  function rcShow(c) {
+    rcC = c.u || c.n; LS.set("rcC", rcC); var days = Math.min(c.ar || 1, 7), D = []; if (rcD > days) rcD = 0; for (var k = 0; k <= days; k++) { var t = new Date(Date.now() - k * 86400000); D.push('<button data-d="' + k + '"' + (k === rcD ? ' class="on"' : "") + ">" + (k === 0 ? "Auj." : k === 1 ? "Hier" : JOURS[t.getDay()]) + "<b>" + t.getDate() + "</b></button>"); }
+    $("rcB").innerHTML = '<div class="rcH"><h2>' + esc(c.n) + "</h2><span>" + c.ar + (c.ar > 1 ? " jours" : " jour") + ' de replay</span></div><div class="rcJ">' + D.join("") + '</div><div id="rpL"><p class="emp">Chargement des programmes…</p></div>';
+    Array.prototype.forEach.call($("rcB").querySelectorAll("[data-d]"), function (b) { b.onclick = function () { buzz(6); rcD = +b.dataset.d; Array.prototype.forEach.call(b.parentNode.children, function (x) { x.classList.toggle("on", x === b); }); rpPaint(c); }; });
+    if (RPP[c.i] && Date.now() - RPP[c.i].at < 600000) return rpPaint(c);
+    getJ("/api/replay?c=" + c.i).then(function (a) { RPP[c.i] = { at: Date.now(), a: Array.isArray(a) ? a : [] }; if ((c.u || c.n) === rcC) rpPaint(c); }).catch(function () { if ((c.u || c.n) === rcC && $("rpL")) $("rpL").innerHTML = '<p class="emp">Programmes indisponibles (TV injoignable).</p>'; });
   }
   function rpSend(c, s, durMin, title, ss) {
     var t = new Date(s), lbl = c.n + " · " + (title || "Replay") + " · " + rpDayLbl(rpDayOf(s)) + " " + ("0" + t.getHours()).slice(-2) + "h" + ("0" + t.getMinutes()).slice(-2);
     buzz(30);
     return api("/api/replayplay", JSON.stringify({ c: c.i, s: s, d: Math.max(1, Math.round(durMin)), t: title || "", ss: ss || "", lbl: lbl })).then(function (r) {
-      if (r.ok) { toast("⏪ " + lbl + " sur la TV"); closeSheet(); setTimeout(function () { pollNow(); setTimeout(function () { if (NOW) openNow(); }, 700); }, 1800); }
+      if (r.ok) { toast(lbl + " sur la TV"); closeSheet(); setTimeout(function () { pollNow(); setTimeout(function () { if (NOW) openNow(); }, 700); }, 1800); }
       else toast("Impossible de lancer ce replay");
     }).catch(function () { toast("TV injoignable"); });
   }
-  function openRp(ci, day) {
-    var c = RPL.ch.filter(function (x) { return x.i === ci; })[0]; if (!c) return; buzz(8);
-    var days = Math.min(c.ar || 1, 7);
-    var head = '<div class="shIn" style="padding-top:22px"><div style="display:flex;gap:14px;align-items:center"><div class="shTop" style="margin:0;padding:0"><div class="lgB">' + (c.logo ? '<img src="' + esc(c.logo) + '">' : "<b style='color:#333;font-size:22px'>" + ini(c.n) + "</b>") + '</div></div>' +
-      '<div><h2 style="margin:0;font-size:21px">' + esc(c.n) + '</h2><div class="shMeta">⏪ Replay · ' + c.ar + " jour" + (c.ar > 1 ? "s" : "") + " disponibles</div></div></div>" +
-      '<div class="rpDays" id="rpDays">' + Array.apply(null, { length: days + 1 }).map(function (_, k) { return '<button data-d="' + k + '"' + (k === day ? ' class="on"' : "") + ">" + rpDayLbl(k) + "</button>"; }).join("") + "</div>" +
-      '<div id="rpL"><p class="emp">Chargement des programmes…</p></div></div>';
-    openSheet(head);
-    Array.prototype.forEach.call($("rpDays").children, function (b) { b.onclick = function () { buzz(6); Array.prototype.forEach.call($("rpDays").children, function (x) { x.classList.toggle("on", x === b); }); rpPaint(c, +b.dataset.d); }; });
-    var hit = RPP[ci];
-    if (hit && Date.now() - hit.at < 600000) return rpPaint(c, day);
-    getJ("/api/replay?c=" + ci).then(function (a) { RPP[ci] = { at: Date.now(), a: Array.isArray(a) ? a : [] }; var on = document.querySelector("#rpDays .on"); if ($("rpL")) rpPaint(c, on ? +on.dataset.d : day); })
-      .catch(function () { if ($("rpL")) $("rpL").innerHTML = '<p class="emp">Programmes indisponibles (TV injoignable).</p>'; });
-  }
-  function rpPaint(c, day) {
-    var box = $("rpL"); if (!box) return; var P = RPP[c.i]; if (!P) { box.innerHTML = '<p class="emp">Chargement des programmes…</p>'; return; }
-    var now = Date.now(), A = P.a, h = "";
-    var cur = A.filter(function (p) { return p.s <= now && p.e > now; })[0];
-    var L = A.filter(function (p) { return p.e <= now && rpDayOf(p.s) === day; });
-    var row = function (p, k, isNow) {
-      var dm = Math.round((p.e - p.s) / 60000);
-      return '<div class="rpP' + (isNow ? " now" : "") + '" data-p="' + k + '"><span class="tm">' + hm(p.s) + '</span><span class="tx"><b>' + esc(p.t || "Programme") + "</b><small>" +
-        (isNow ? "● En cours · revoir depuis le début" : dm + " min" + (p.d ? " · " + esc(p.d) : "")) + '</small></span><button class="gp" aria-label="Regarder sur la TV">▶</button></div>'; };
-    if (day === 0 && cur) h += row(cur, A.indexOf(cur), true);
-    h += L.map(function (p) { return row(p, A.indexOf(p), false); }).join("");
-    if (!h) h = '<p class="emp" style="padding:20px 6px">' + (A.length ? "Aucun programme enregistré pour ce jour." : "Ta source ne donne pas la liste des programmes passés pour cette chaîne." + (day === 0 ? " Utilise « Revenir en arrière » ci-dessous." : "")) + "</p>";
-    if (day === 0) h += '<div class="rpSub">Revenir en arrière sur le direct</div><div class="rpQ">' + [[30, "− 30 min"], [60, "− 1 h"], [120, "− 2 h"], [180, "− 3 h"], [360, "− 6 h"], [720, "− 12 h"]].map(function (q) {
-      return '<button data-q="' + q[0] + '">' + q[1] + "</button>"; }).join("") + "</div>";
-    box.innerHTML = h;
-    Array.prototype.forEach.call(box.querySelectorAll("[data-p]"), function (r) { r.onclick = function () {
-      var p = A[+r.dataset.p]; if (!p) return;
-      if (p.s <= now && p.e > now) rpSend(c, p.s, (Date.now() - p.s) / 60000 + 1, p.t, p.ss);
-      else rpSend(c, p.s, (p.e - p.s) / 60000 + 2, p.t, p.ss); }; });
+  function rpPaint(c, sansImg) {
+    var box = $("rpL"), P = RPP[c.i]; if (!box || !P) return; var now = Date.now(), A = P.a, h = "", part = "", cur = A.filter(function (p) { return p.s <= now && p.e > now; })[0];
+    var L = A.filter(function (p) { return p.e <= now && rpDayOf(p.s) === rcD; }).sort(function (a, b) { return b.s - a.s; }), im = function (p) { return p.i || gpImg(c.n, "past", p) || gpImg(c.n, "now", p); };
+    if (rcD === 0 && cur) h += '<div class="rcN">' + tile(cur, c, im(cur), { pic: 1, logo: false }) + '<div class="t"><small>En ce moment, commencé à ' + hm(cur.s) + "</small><h3>" + esc(cur.t || "Programme") + '</h3><div class="acts"><button class="deb w" data-p="' + A.indexOf(cur) + '">' + ic("debut") + "Revoir depuis le début</button></div></div></div>";
+    if (rcD === 0) h += '<div class="rcQ">' + [[30, "Il y a 30 min"], [60, "1 h"], [120, "2 h"], [180, "3 h"], [360, "6 h"], [720, "12 h"]].map(function (q) { return '<button data-q="' + q[0] + '">' + q[1] + "</button>"; }).join("") + "</div>";
+    L.forEach(function (p) { var H = new Date(p.s).getHours(), m = H < 6 ? "Nuit" : H < 12 ? "Matin" : H < 18 ? "Après-midi" : "Soirée"; if (m !== part) { part = m; h += '<div class="rcM">' + m + "</div>"; }
+      h += '<div class="rcP" data-p="' + A.indexOf(p) + '">' + tile(p, c, im(p), { pic: 1, logo: false, play: 1 }) + '<div class="x"><span class="h">' + hm(p.s) + ", " + mins(p.e - p.s) + "</span><b>" + esc(p.t || "Programme") + "</b>" + (p.d ? "<p>" + esc(p.d) + "</p>" : "") + "</div></div>"; });
+    if (!L.length) h += '<p class="emp">' + (A.length ? "Aucun programme terminé pour ce jour." : "Ton fournisseur ne donne pas la liste des programmes passés de cette chaîne." + (rcD === 0 ? " Tu peux quand même revenir en arrière avec les boutons ci-dessus." : "")) + "</p>";
+    box.innerHTML = h; if (!sansImg) { gpWant(c.n, "past", function () { if ((c.u || c.n) === rcC) rpPaint(c, 1); }); gpWant(c.n, "now", function () { if ((c.u || c.n) === rcC) rpPaint(c, 1); }); }
+    Array.prototype.forEach.call(box.querySelectorAll("[data-p]"), function (r) { r.onclick = function () { var p = A[+r.dataset.p]; if (!p) return; rpSend(c, p.s, p.e > Date.now() ? (Date.now() - p.s) / 60000 + 1 : (p.e - p.s) / 60000 + 2, p.t, p.ss); }; });
     Array.prototype.forEach.call(box.querySelectorAll("[data-q]"), function (b) { b.onclick = function () { var m = +b.dataset.q; rpSend(c, Date.now() - m * 60000, m, "il y a " + (m >= 60 ? m / 60 + " h" : m + " min")); }; });
   }
 
@@ -1180,9 +1271,9 @@
   function drawChips(view) {
     var d = CAT[view], st = V[view], cnt = {}; d.items.forEach(function (it) { cnt[it.g] = (cnt[it.g] || 0) + 1; });
     var nf = d.items.filter(function (it) { return FAVS[it.u]; }).length;
-    var ch = [["*", "Tout", d.items.length], ["\u0001new", "🆕 Nouveautés", Math.min(200, d.items.length)]];
-    if (nf) ch.push(["\u0001fav", "⭐ Favoris", nf]);
-    ch.push(["\u0001top", "🏆 Mieux notés", d.items.filter(function (it) { return it.r >= 7; }).length]);
+    var ch = [["*", "Tout", d.items.length], ["\u0001new", "Nouveautés", Math.min(200, d.items.length)]];
+    if (nf) ch.push(["\u0001fav", "Favoris", nf]);
+    ch.push(["\u0001top", "Mieux notés", d.items.filter(function (it) { return it.r >= 7; }).length]);
     d.groups.forEach(function (g) { ch.push([g, g, cnt[g] || 0]); });
     $("vg_" + view).innerHTML = ch.map(function (c) { return '<button data-g="' + esc(c[0]) + '"' + (c[0] === st.g ? ' class="on"' : "") + ">" + esc(c[1]) + "<small>" + c[2] + "</small></button>"; }).join("");
     Array.prototype.forEach.call($("vg_" + view).children, function (b) { b.onclick = function () { st.g = b.dataset.g; Array.prototype.forEach.call($("vg_" + view).children, function (x) { x.classList.toggle("on", x === b); }); drawGrid(view); buzz(6); document.querySelector("main").scrollTop = 0; }; });
@@ -1198,17 +1289,45 @@
     if (so === "new") r = r.slice().sort(function (a, b) { return recK(b) - recK(a); });
     else if (so === "az") r = r.slice().sort(function (a, b) { return a._q < b._q ? -1 : a._q > b._q ? 1 : 0; });
     else if (so === "note") r = r.slice().sort(function (a, b) { return b.r - a.r; });
-    st.shown = r; st.n = 0; $("vl_" + view).innerHTML = r.length ? "" : '<p class="emp" style="grid-column:1/-1">Rien à afficher.</p>';
+    st.shown = r; st.n = 0; var ap = VM[view] !== "gr", box = $("vl_" + view), vit = view === "vod" && ap && !st.q && r.length, et = vit && g === "*"; box.classList.toggle("sL", view === "series" && ap); $("vm_" + view).innerHTML = ic(ap ? "grille" : "cartes");
+    if (view === "vod") { if (vit) vitrine(r.slice(0, 24)); else $("cfV").innerHTML = ""; }
+    box.innerHTML = r.length ? "" : '<p class="emp" style="grid-column:1/-1">Rien à afficher.</p>'; box.style.display = et ? "none" : ""; if (view === "vod" && !et) { var ra = $("rayons"); if (ra) ra.remove(); }
+    if (et) return rayons();
     gridMore(view); moreOnScroll(view, function () { gridMore(view); });
   }
+  /* ---------- 17.1 : présentations avec aperçu ---------- */
+  var VM = LS.get("vm", { vod: "ap", series: "ap" }), INF = {}, infQ = [], infB = 0;
+  function note(r) { return r ? "<b>★ " + String(Math.round(r * 10) / 10).replace(".", ",") + "</b>" : ""; }
+  /* une seule fiche demandée à la fois au fournisseur, les plus récemment vues d'abord */
+  function infoDe(u, cb) { if (INF[u]) return cb(INF[u]); infQ = infQ.filter(function (x) { return x[0] !== u; }).slice(-7); infQ.push([u, cb]); infNext(); }
+  function infNext() { if (infB || !infQ.length) return; var x = infQ.pop(); infB = 1; getJ("/api/info?u=" + encodeURIComponent(x[0])).then(function (d) { INF[x[0]] = d || {}; x[1](INF[x[0]]); }).catch(function () {}).then(function () { infB = 0; infNext(); }); }
+  function po(it) { return '<div class="po" data-k="' + it.k + '"><span class="ini">' + ini(it.n) + "</span>" + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.remove()">' : "") + (it.r ? "<em>★ " + (Math.round(it.r * 10) / 10) + "</em>" : "") + (it.y ? "<i>" + it.y + "</i>" : "") + (FAVS[it.u] ? '<b class="fvp">★</b>' : "") + "<span>" + esc(it.n) + "</span></div>"; }
+  /* Films : l'affiche au centre donne sa fiche juste en dessous */
+  function vitrine(L) { var W = $("cfV"), sel = -1, tm = 0, raf = 0;
+    W.innerHTML = '<div class="cfW"><div class="cfB"></div><div class="cf">' + L.map(function (it, i) { return '<div class="cfP" data-i="' + i + '"><span class="ini">' + ini(it.n) + "</span>" + (it.logo ? '<img src="' + esc(it.logo) + '"' + (i > 5 ? ' loading="lazy"' : "") + ' onerror="this.remove()">' : "") + "</div>"; }).join("") + '</div><div class="cfI"><h2></h2><div class="m"></div><p></p><div class="cfA"><button class="pri">' + ic("play") + "Regarder</button><button>" + ic("info") + "Fiche</button><button aria-label=\"Favori\">" + ic("star") + "</button></div></div></div>";
+    var cf = W.querySelector(".cf"), P = [].slice.call(cf.children), I = W.querySelector(".cfI"), B = I.querySelectorAll("button"), item = function () { return L[Math.max(0, sel)]; };
+    var pose = function () { raf = 0; if (!cf.clientWidth) return; var c = cf.scrollLeft + cf.clientWidth / 2, best = 0, bd = 1e9; P.forEach(function (p, i) { var d = (p.offsetLeft + 86 - c) / 172, a = Math.min(1, Math.abs(d)); p.style.transform = "translateX(" + (-d * 14).toFixed(1) + "px) scale(" + (1 - .2 * a).toFixed(3) + ")"; p.style.opacity = 1 - .45 * a; if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; } }); if (best !== sel) montre(best); };
+    var montre = function (i) { sel = i; var it = L[i], ecr = function (d) { I.querySelector(".m").innerHTML = [String(d && d.y || it.y || "").slice(0, 4), esc(String(d && d.ge || it.g).split(/[,/]/).slice(0, 2).join(", ")), d && d.du ? esc(d.du) : "", note(+(d && d.r) || it.r)].filter(Boolean).join("  ·  "); I.querySelector("p").textContent = d ? d.p || "Pas de résumé fourni pour ce film." : ""; };
+      I.querySelector("h2").textContent = it.n; ecr(INF[it.u]); B[2].classList.toggle("on", !!FAVS[it.u]); W.querySelector(".cfB").style.backgroundImage = it.logo ? "url('" + it.logo.replace(/'/g, "%27") + "')" : ""; clearTimeout(tm); if (!INF[it.u]) tm = setTimeout(function () { infoDe(it.u, function (d) { if (item() === it) ecr(d); }); }, 350); };
+    cf.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(pose); }, { passive: true }); P.forEach(function (p, i) { p.onclick = function () { if (i === sel) openTitle("vod", L[i]); else cf.scrollTo({ left: p.offsetLeft + 86 - cf.clientWidth / 2, behavior: "smooth" }); }; });
+    B[0].onclick = function () { var it = item(), d = INF[it.u] || {}; playOnTv({ list: [{ n: it.n, u: it.u, logo: it.logo, g: it.g, r: it.r || "", y: it.y ? String(it.y) : "", p: d.p || "", ge: d.ge || "", ca: d.ca || "", du: d.du || "" }], index: 0 }, it.n); }; B[1].onclick = function () { openTitle("vod", item()); }; B[2].onclick = function () { var it = item(); favToggle({ u: it.u, n: it.n, logo: it.logo, kind: "vod" }).then(function () { B[2].classList.toggle("on", !!FAVS[it.u]); }); };
+    pose(); }
+  /* rayons : une rangée par catégorie, ajoutées en descendant */
+  function rayons() { var d = CAT.vod, old = $("rayons"), R = document.createElement("div"), n = 0; if (old) old.remove(); R.id = "rayons"; $("t-vod").appendChild(R); var by = {}; d.items.forEach(function (it) { (by[it.g] = by[it.g] || []).push(it); });
+    var G = [["\u0001fav", "Tes favoris", d.items.filter(function (it) { return FAVS[it.u]; })], ["\u0001top", "Mieux notés", d.items.filter(function (it) { return it.r >= 7; }).sort(function (a, b) { return b.r - a.r; })]].concat(d.groups.map(function (g) { return [g, g, (by[g] || []).slice().sort(function (a, b) { return recK(b) - recK(a); })]; })).filter(function (x) { return x[2].length; });
+    var more = function () { G.slice(n, n + 5).forEach(function (x) { var e = document.createElement("section"); e.className = "slf"; e.innerHTML = "<h3>" + esc(x[1]) + "<button>Tout voir, " + x[2].length + '</button></h3><div class="slR">' + x[2].slice(0, 15).map(po).join("") + "</div>"; e.querySelector("button").onclick = function () { var c = [].filter.call($("vg_vod").children, function (b) { return b.dataset.g === x[0]; })[0]; if (c) { c.click(); c.scrollIntoView({ inline: "center", block: "nearest" }); } }; Array.prototype.forEach.call(e.querySelectorAll(".po"), function (p) { p.onclick = function () { openTitle("vod", d.items[+p.dataset.k]); }; }); R.appendChild(e); }); n += 5; };
+    more(); moreOnScroll("vod", more); }
+  /* Séries : grandes cartes, fiche demandée quand la carte reste à l'écran */
+  var scT = {}, scO = new IntersectionObserver(function (es) { es.forEach(function (e) { var k = e.target.dataset.k; clearTimeout(scT[k]); if (e.isIntersecting) scT[k] = setTimeout(function () { scO.unobserve(e.target); scInfo(e.target); }, 450); }); }, { rootMargin: "-40px 0px" });
+  function scInfo(el) { var it = CAT && CAT.series.items[+el.dataset.k]; if (!it) return; infoDe(it.u, function (d) { var S = d.seasons || [], n = S.reduce(function (a, x) { return a + x.eps.length; }, 0); if (d.p) el.querySelector("p").textContent = d.p; if (d.ge || d.y) el.querySelector(".m").innerHTML = scMeta(it, d); if (n) el.querySelector(".n").textContent = S.length + (S.length > 1 ? " saisons, " : " saison, ") + n + (n > 1 ? " épisodes" : " épisode"); if (d.bd) { var b = el.querySelector(".scB"); b.className = "scB"; b.style.backgroundImage = "url('" + d.bd.replace(/'/g, "%27") + "')"; } }); }
+  function scMeta(it, d) { return [String(d.y || it.y || "").slice(0, 4), esc(String(d.ge || it.g).split(/[,/]/).slice(0, 2).join(", ")), note(+d.r || it.r)].filter(Boolean).join("  ·  "); }
+  function sc(it) { return '<div class="sc" data-k="' + it.k + '"><div class="scB b"' + (it.logo ? ' style="background-image:url(\'' + esc(it.logo) + '\')"' : "") + '></div><div class="scI"><div class="scP">' + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.remove()">' : ini(it.n)) + '</div><div class="scX"><h3>' + (FAVS[it.u] ? "★ " : "") + esc(it.n) + '</h3><div class="m">' + scMeta(it, {}) + '</div><p></p><div class="n"></div></div></div></div>'; }
+  ["vod", "series"].forEach(function (v) { $("vm_" + v).onclick = function () { buzz(6); VM[v] = VM[v] === "gr" ? "ap" : "gr"; LS.set("vm", VM); if (CAT) drawGrid(v); }; });
   function gridMore(view) {
     var st = V[view]; if (st.n >= st.shown.length) return;
-    var part = st.shown.slice(st.n, st.n + 60); st.n += part.length;
-    var box = document.createElement("div");
-    box.innerHTML = part.map(function (it) {
-      return '<div class="po" data-k="' + it.k + '"><span class="ini">' + ini(it.n) + "</span>" + (it.logo ? '<img loading="lazy" src="' + esc(it.logo) + '" onerror="this.remove()">' : "") +
-        (it.r ? "<em>★ " + (Math.round(it.r * 10) / 10) + "</em>" : "") + (it.y ? "<i>" + it.y + "</i>" : "") + (FAVS[it.u] ? '<b class="fvp">★</b>' : "") + "<span>" + esc(it.n) + "</span></div>"; }).join("");
-    Array.prototype.slice.call(box.children).forEach(function (el) { var it = CAT[view].items[+el.dataset.k]; el.onclick = function () { openTitle(view, it); }; $("vl_" + view).appendChild(el); });
+    var big = view === "series" && VM.series !== "gr", part = st.shown.slice(st.n, st.n + (big ? 16 : 60)); st.n += part.length;
+    var box = document.createElement("div"); box.innerHTML = part.map(big ? sc : po).join("");
+    Array.prototype.slice.call(box.children).forEach(function (el) { var it = CAT[view].items[+el.dataset.k]; el.onclick = function () { openTitle(view, it); }; $("vl_" + view).appendChild(el); if (big) scO.observe(el); });
   }
   ["vod", "series"].forEach(function (v) {
     $("vq_" + v).addEventListener("input", function () { V[v].q = norm(this.value.trim()); if (CAT) drawGrid(v); });
@@ -1921,7 +2040,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1700;
+  var TEL_N = 1710;
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
