@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 1920, UI_NAME = "19.2";
+var UI_N = 1930, UI_NAME = "19.3";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2717,6 +2717,15 @@ body #spAl { z-index: 9100; }
 #slD h2 { margin: 14px 0 0; font: 700 27px/1.14 Sa, Inter, sans-serif; color: #fff; max-height: 62px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } #slD .m { margin-top: 6px; font-size: 15px; color: #8fe3ff; } #slD p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: #c5ced8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 #slD .pr { position: absolute; left: 0; right: 0; bottom: 0; background: #05070b; padding-top: 10px; } .slP { display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 9px; font-size: 16px; color: #dfe7ef; } .slP span { flex: none; width: 118px; color: #8b95a3; font-variant-numeric: tabular-nums; } .slP b { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .slP u { flex: none; margin-left: 10px; text-decoration: none; font-size: 14px; color: #8fe3ff; } .slP.vu { background: #141c25; } .slP.on { background: #fff; color: #05070b; } .slP.on span { color: #46505c; } .slP.on u { color: #05607e; }
 #slB { position: absolute; left: 44px; bottom: 16px; height: 22px; display: flex; font-size: 14px; line-height: 22px; color: #8b95a3; } #slB span { margin-right: 26px; } #slB b { color: #fff; font-weight: 600; }
+
+/* ===== 19.3 : tableau des chaînes ===== */
+#rename { z-index: 9100 !important; } #rename .box { width: 52vw; } #rename .sub { font-size: 1.1vw; line-height: 1.4; } #cgX { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9050; background: #05070b; overflow: hidden; } #cgS { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; color: #f1f5f9; font: 500 17px/1.3 Inter, Roboto, sans-serif; }
+#cgG { position: absolute; left: 44px; top: 30px; width: 404px; } #cgC { position: absolute; left: 476px; top: 30px; width: 760px; } .cgR { display: flex; align-items: center; height: 54px; margin-bottom: 4px; padding: 0 16px 0 14px; box-sizing: border-box; border-radius: 13px; white-space: nowrap; } #cgC .cgR { background: #0d131a; }
+.cgR .ck { flex: none; width: 28px; height: 28px; margin-right: 16px; border-radius: 9px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-style: normal; } .cgR .ck svg { width: 19px; height: 19px; display: block; } .cgR .ck.ou { background: #8fe3ff; color: #05222e; } .cgR .ck.un { border: 2px solid #8fe3ff; color: #8fe3ff; } .cgR .ck.no { border: 2px solid #536070; color: transparent; }
+.cgR b { flex: 1; min-width: 0; font: 600 20px/1.2 Sa, Inter, sans-serif; color: #fff; overflow: hidden; text-overflow: ellipsis; } .cgR u { flex: none; margin-left: 12px; text-decoration: none; font-size: 15px; color: #8b95a3; font-variant-numeric: tabular-nums; } .cgR em { flex: none; width: 46px; font: 600 17px/1 Sa, Inter, sans-serif; font-style: normal; color: #8b95a3; font-variant-numeric: tabular-nums; } .cgR .lo { flex: none; width: 58px; height: 36px; margin-right: 16px; border-radius: 7px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #232e3a; } .cgR .lo.d { background: #eef0f4; } .cgR .lo.f { background: none; } .cgR .lo img { max-width: 90%; max-height: 84%; object-fit: contain; display: block; } .cgR .lo img.z { transform: scale(1.75); } .cgR s { flex: none; max-width: 290px; margin-left: 16px; text-decoration: none; font-size: 15px; color: #aeb8c4; overflow: hidden; text-overflow: ellipsis; }
+.cgR.x b, .cgR.x s { color: #7d8896; } .cgR.x .lo { opacity: .4; } .cgR.vu { background: #1b2632; } #cgS .cgR.on { background: #fff; } .cgR.on b { color: #05070b; } .cgR.on u, .cgR.on em, .cgR.on s { color: #46505c; } .cgR.on .ck.ou { background: #0a86ad; color: #fff; } .cgR.on .ck.un { border-color: #0a86ad; color: #0a86ad; } .cgR.on .ck.no { border-color: #7d8896; } .cgV { margin: 14px 4px; font-size: 18px; color: #aeb8c4; }
+#cgB { position: absolute; left: 44px; bottom: 18px; height: 22px; display: flex; font-size: 15px; line-height: 22px; color: #8b95a3; } #cgB span { margin-right: 28px; } #cgB b { color: #fff; font-weight: 600; } #cgN { position: absolute; right: 44px; bottom: 18px; font-size: 15px; line-height: 22px; color: #8fe3ff; font-variant-numeric: tabular-nums; }
+#catalogs.setV .cgL { min-height: 8.6vh; } #catalogs.setV .cgL .tx small { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -3428,7 +3437,7 @@ function showClean(focusSel) {
       : '<div class="empty">Aucun nom à nettoyer avec ces réglages.</div>') +
     '<div class="note" style="margin-top:2vh">Rien n\'est supprimé dans ta playlist : c\'est seulement l\'affichage. Le guide des programmes et les sources de secours utilisent toujours le nom d\'origine. ' +
     "Les noms nettoyés apparaissent aussi dans l'appli TV Sony après un import de la Source TV.</div>" +
-    '<div class="fld" style="margin-top:2vh"><div class="btn prim f" data-act="tvsrc">📺 Mettre à jour la Source TV</div></div>';
+    '<div class="fld" style="margin-top:2vh"><div class="btn prim f" data-act="tvsrc">Choisir mes chaînes</div></div>';
   $("catalogs").innerHTML = h;
   var el = focusSel && $("catalogs").querySelector(focusSel); setFocus(el || $("catalogs").querySelector(".clLv .on") || $("catalogs").querySelector(".f"));
   var wi = $("clW"); if (wi) wi.addEventListener("change", function () { var v = wi.value.trim(); if (v) { cleanWordAdd(v); showClean("#clW"); } });
@@ -3521,8 +3530,8 @@ function applyPlan() {
 function afterPlan() {
   saveIndex(data[activeId]);
   $("catalogs").innerHTML = '<div class="rowT"><i>✓</i>Numérotation appliquée</div><div class="tvstat"><div>Tes chaînes portent maintenant les numéros de ' + esc(PLANS[planKey].name) + ".</div>" +
-    "<div>Pour les voir ainsi dans l'appli TV Sony : importe-les dans la source TV.</div></div>" +
-    '<div class="fld"><div class="btn prim f" data-act="tvsrc">📺 Aller à la Source TV (importer chaînes et guide)</div><div class="btn f" data-act="golive" style="margin-left:1vw">📡 Voir les Directs</div></div>';
+    "<div>Pour les envoyer dans l'appli TV de Sony : Réglages, Chaînes et guide, Appli TV de Sony.</div></div>" +
+    '<div class="fld"><div class="btn prim f" data-act="tvsrc">Choisir mes chaînes</div><div class="btn f" data-act="golive" style="margin-left:1vw">📡 Voir les Directs</div></div>';
   setFocus($("catalogs").querySelector(".f"));
 }
 /* Associe le guide France (xmltvfr.fr) à toutes les chaînes du catalogue actif, par leur nom */
@@ -12184,10 +12193,10 @@ var RX = { view: "wall", fil: "dispo", H: S("rpHealth") || {}, PH: {}, P: {}, G:
 
 /* ===== 19.1 : la touche OK de la télécommande est envoyée par Android (onTvOk), pas par le navigateur. Les pages plein écran du sport et de la météo la reçoivent maintenant comme les flèches. ===== */
 (function () {
-  function plein() { if (typeof PIN !== "undefined" && PIN.on) return false; return !!(window.__hx && __hx.V.on || window.__sf && __sf.V.on || window.__sx && __sx.V().on || window.__sl && __sl.libre() || typeof MP !== "undefined" && MP.on); }
+  function plein() { if (typeof PIN !== "undefined" && PIN.on) return false; return !!(window.__hx && __hx.V.on || window.__sf && __sf.V.on || window.__sx && __sx.V().on || window.__sl && __sl.libre() || window.__cg && __cg.libre() || typeof MP !== "undefined" && MP.on); }
   function entree() { var e; try { e = new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true }); } catch (x) { return false; } if (!e.keyCode) { try { Object.defineProperty(e, "keyCode", { get: function () { return 13; } }); } catch (x) {} } document.body.dispatchEvent(e); return true; }
   var _ok = window.onTvOk; window.onTvOk = function () { if (plein() && !(typeof learningKey !== "undefined" && learningKey)) { if (typeof numBuf !== "undefined" && numBuf) return _ok.apply(this, arguments); entree(); return; } return _ok.apply(this, arguments); };
-  var _lg = window.onTvLong; window.onTvLong = function () { if (plein()) return; return _lg.apply(this, arguments); };
+  var _lg = window.onTvLong; window.onTvLong = function () { if (plein() && !(window.__cg && __cg.V().on)) return; return _lg.apply(this, arguments); };
 })();
 /* ===== 19.2 : toutes les chaînes sport et leurs programmes ===== */
 /* chaînes sport : reconnaissance, discipline et lecture des titres du guide (même code sur la télé et le téléphone) */
@@ -12267,6 +12276,97 @@ var SLC = (function () {
   window.slOuvre = ouvre; window.__sl = { V: function () { return V; }, libre: function () { return V.on && !dessus(); } };
 })();
 
+/* ===== 19.3 : Réglages, chaînes et guide. Un seul tableau pour cocher, et le guide des programmes se met à jour tout seul. ===== */
+(function () {
+  var V = { on: false }, NL = 11, G = { n: 0, i: 0, t: 0, run: 0 }, LI = {}, IDX = 0, tS = 0, tP = 0, E = function (x) { return esc(String(x == null ? "" : x)); };
+  function D() { return activeId && data[activeId]; }
+  function brut(d) { return (d && secRaw(d, "byNo")) || []; }
+  function pls(n, m) { return n + " " + m + (n > 1 ? "s" : ""); }
+  function quand(t) { if (!t) return ""; var j = spDayOf(t); return (j === 0 ? "aujourd’hui" : j === -1 ? "hier" : "le " + new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })) + " à " + hhmm(t); }
+  /* ---- faux titres : les lignes « ##### SPORT ##### » que les fournisseurs glissent entre les chaînes ---- */
+  var SY = "[#=*_•▬━─═~+■□▪◄►▶◀★☆◆●|<>»«\\-–—]", RS = new RegExp("^\\s*(?:" + SY + "\\s*){2,}.*?(?:" + SY + "\\s*){2,}$"), RL = new RegExp("^\\s*(?:" + SY + "\\s*){4,}");
+  function titre(n) { n = String(n || "").replace(/^\s*\|?[A-Za-z]{2,3}\s*\|\s*/, ""); return RS.test(n) || RL.test(n); }
+  function sepOn() { return S("sansTitres") !== false; }
+  function seps(d) { if (d._sp && d._spN === brut(d).length) return d._sp; d._spN = brut(d).length; d._spU = {}; return d._sp = brut(d).filter(function (x) { var y = titre(x.n) && !ADD[x.u]; if (y) d._spU[x.u] = 1; return y; }); }
+  function sepApplique(d) { var on = sepOn(), n = 0; seps(d).forEach(function (x) { if (on && !tvEx.c[x.u]) { tvEx.c[x.u] = 1; n++; } else if (!on && tvEx.c[x.u]) { delete tvEx.c[x.u]; n++; } }); if (n) garde(d); return n; }
+  function garde(d) { S("tvEx", tvEx); tvVer++; tvDirty = true; ["live", "home"].forEach(function (v) { var e = $(v); if (e) { e.dataset.vkey = ""; e.dataset.pk = ""; } }); clearTimeout(tS); tS = setTimeout(function () { try { saveIndex(d); } catch (e) {} }, 1500); }
+  /* ---- le tableau ---- */
+  function liste(d) { seps(d); var on = sepOn(); return brut(d).filter(function (x) { return !(on && d._spU[x.u]); }); }
+  function prepare() { var d = D(); V.A = d ? liste(d) : []; var m = {}, o = []; V.A.forEach(function (x) { var k = x.g || "", g = m[k]; if (!g) { m[k] = g = { k: k, n: gnm(k) || "Sans groupe", L: [], on: 0 }; o.push(g); } g.L.push(x); if (tvIn(x)) g.on++; }); var T = { all: 1, n: "Toutes les chaînes", L: V.A, on: 0 }; o.forEach(function (g) { T.on += g.on; }); V.G = [T].concat(o); }
+  function recompte() { var t = 0; V.G.forEach(function (g) { if (g.all) return; g.on = 0; g.L.forEach(function (x) { if (tvIn(x)) g.on++; }); t += g.on; }); V.G[0].on = t; }
+  function met(x, on) { if (on) { if (tvEx.g[x.g]) { delete tvEx.g[x.g]; brut(D()).forEach(function (y) { if (y.g === x.g) tvEx.c[y.u] = 1; }); } delete tvEx.c[x.u]; } else { tvEx.c[x.u] = 1; if (ADD[x.u]) { delete ADD[x.u]; S("addIt", ADD); } } }
+  function metG(g, on) { (g.all ? V.G.slice(1) : [g]).forEach(function (h) { if (on) delete tvEx.g[h.k]; else tvEx.g[h.k] = 1; h.L.forEach(function (x) { delete tvEx.c[x.u]; if (!on && ADD[x.u]) { delete ADD[x.u]; V.ad = 1; } }); }); if (V.ad) { S("addIt", ADD); V.ad = 0; } if (sepOn()) { var d = D(); (d._sp || []).forEach(function (x) { tvEx.c[x.u] = 1; }); } }
+  function fen(i, t, tot) { if (i < t + 1) t = i - 1; if (i > t + NL - 2) t = i - NL + 2; return Math.max(0, Math.min(t, tot - NL)); }
+  function coche(k) { return '<i class="ck ' + k + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' + (k === "un" ? '<path d="M6 12h12"/>' : '<path d="M5 12.500l4.500 4.500L19 7.500"/>') + "</svg></i>"; }
+  function gauche() { V.gt = fen(V.gi, V.gt, V.G.length); $("cgG").innerHTML = V.G.slice(V.gt, V.gt + NL).map(function (g, j) { var i = V.gt + j, k = !g.on ? "no" : g.on === g.L.length ? "ou" : "un"; return '<div class="cgR' + (i === V.gi ? V.z === "g" ? " on" : " vu" : "") + (g.on ? "" : " x") + '">' + coche(k) + "<b>" + E(g.n) + "</b><u>" + (k === "un" ? g.on + " sur " + g.L.length : g.L.length) + "</u></div>"; }).join(""); }
+  function maint(x) { var a = giFill(x, (infoCache[x.u] || {}).a), n = Date.now(); for (var i = 0; i < a.length; i++) if (a[i].s <= n && n < a[i].e) return SLC.vide(a[i], nm(x)) ? "" : SLC.titre(a[i]).t; return ""; }
+  function droite() { var L = V.G[V.gi].L; V.ct = fen(V.ci, V.ct, L.length); $("cgC").innerHTML = L.slice(V.ct, V.ct + NL).map(function (x, j) { var i = V.ct + j, k = tvIn(x), u = giLg(x), p = maint(x); return '<div class="cgR' + (V.z === "c" && i === V.ci ? " on" : "") + (k ? "" : " x") + '">' + coche(k ? "ou" : "no") + "<em>" + (numOf(x) || "") + '</em><span class="lo ' + (GI.tone[u] || "") + '">' + (u ? '<img' + (/bein/i.test(x.n) && (giRef(x) || {}).icon === u ? ' class="z"' : "") + ' src="' + E(u) + '" onerror="this.remove()">' : "") + "</span><b>" + E(nm(x)) + "</b><s>" + E(p || (epgSpec(x) || giRef(x) ? "" : "Sans guide")) + "</s></div>"; }).join("") || '<p class="cgV">Aucune chaîne dans ce groupe.</p>'; clearTimeout(tP); tP = setTimeout(programmes, 260); }
+  function programmes() { if (!V.on) return; var L = V.G[V.gi].L.slice(V.ct, V.ct + NL); giWant(L); L.forEach(function (x) { giLogo(x); var c = infoCache[x.u], r = giRef(x); if (!(r && GI.p[r.id]) && epgSpec(x) && !(c && Date.now() - c.t < 5 * 60000) && nowQ.indexOf(x) < 0) nowQ.push(x); }); rowNowPump(); clearTimeout(V.rt); V.rt = setTimeout(function () { if (V.on) droite0(); }, 900); }
+  function droite0() { var t = tP; droite(); clearTimeout(tP); tP = t; }
+  function pied() { var g = V.G[V.gi], x = g.L[V.ci], t = V.z === "g" ? ["<b>OK</b> " + (g.on === g.L.length ? "tout décocher" : "tout cocher"), "<b>▶</b> choisir une par une"] : [x ? "<b>OK</b> " + (tvIn(x) ? "décocher" : "cocher") : "", "<b>OK long</b> changer le numéro", "<b>◀</b> groupes"]; $("cgB").innerHTML = t.concat("<b>Retour</b> terminé").filter(Boolean).map(function (z) { return "<span>" + z + "</span>"; }).join(""); $("cgN").textContent = V.G[0].on + (V.G[0].on > 1 ? " cochées sur " : " cochée sur ") + V.G[0].L.length; }
+  function dessine() { if (!V.on) return; gauche(); droite(); pied(); }
+  function ouvre() { var d = D(); if (!activeId) return toast("Ajoute d'abord un catalogue"); if (!d) { toast("Chargement des chaînes…"); ensure(activeId).then(function (x) { if (x) ouvre(); }); return; }
+    V = { on: true, from: focused, z: "g", gi: 0, gt: 0, ci: 0, ct: 0 }; prepare(); var e = document.createElement("div"); e.id = "cgX"; e.innerHTML = '<div id="cgS"><div id="cgG"></div><div id="cgC"></div><div id="cgB"></div><div id="cgN"></div></div>'; document.body.appendChild(e); taille(); dessine(); }
+  function taille() { var e = $("cgS"); if (e) e.style.transform = "scale(" + innerWidth / 1280 + "," + innerHeight / 720 + ")"; } addEventListener("resize", taille);
+  function ferme() { V.on = false; clearTimeout(tP); clearTimeout(V.rt); var e = $("cgX"); if (e) e.parentNode.removeChild(e); if (cur === "catalogs" && SET.sec === "tv" && !SET.row) { renderCatalogs(); setFocus($("setPane").querySelector('[data-cg="mes"]')); } else if (V.from && document.body.contains(V.from)) setFocus(V.from); }
+  function ok() { var g = V.G[V.gi]; if (V.z === "g") { if (!g.L.length) return; metG(g, g.on !== g.L.length); } else { var x = g.L[V.ci]; if (!x) return; met(x, !tvIn(x)); } recompte(); garde(D()); dessine(); }
+  function touche(k) { var g = V.G[V.gi]; if (V.z === "g") { if (k === "U") V.gi = Math.max(0, V.gi - 1); else if (k === "D") V.gi = Math.min(V.G.length - 1, V.gi + 1); else if (k === "R" && g.L.length) V.z = "c"; if (k === "U" || k === "D") V.ci = V.ct = 0; } else { if (k === "U") V.ci = Math.max(0, V.ci - 1); else if (k === "D") V.ci = Math.min(g.L.length - 1, V.ci + 1); else if (k === "L") V.z = "g"; } dessine(); }
+  function dessus() { var b = $("spAl"); return typeof PIN !== "undefined" && PIN.on || b && b.classList.contains("on") || anyOverlay(); }
+  /* défilement accéléré quand la flèche reste appuyée */
+  var rp = 0, lk = "", lt = 0;
+  document.addEventListener("keydown", function (ev) { if (!V.on || dessus()) return; var k = ev.keyCode || 0, K = ev.key, d = k === 38 || K === "ArrowUp" ? "U" : k === 40 || K === "ArrowDown" ? "D" : k === 37 || K === "ArrowLeft" ? "L" : k === 39 || K === "ArrowRight" ? "R" : "";
+    if (d) { var n = Date.now(); rp = d === lk && n - lt < 170 ? rp + 1 : 0; lk = d; lt = n; var s = d === "U" || d === "D" ? rp > 45 ? 10 : rp > 20 ? 4 : 1 : 1; while (--s > 0) { if (V.z === "g") V.gi = Math.max(0, Math.min(V.G.length - 1, V.gi + (d === "D" ? 1 : -1))); else V.ci = Math.max(0, Math.min(V.G[V.gi].L.length - 1, V.ci + (d === "D" ? 1 : -1))); } touche(d); }
+    else if (k === 13 || K === "Enter") { if (!ev.repeat) ok(); } else if (k === 27 || k === 8 || K === "Escape" || K === "Backspace" || K === "GoBack") retour(); ev.preventDefault(); ev.stopImmediatePropagation(); }, true);
+  function retour() { if (V.z === "c") { V.z = "g"; dessine(); } else ferme(); }
+  var _tb = window.onTvBack; window.onTvBack = function () { if (V.on && !dessus()) { retour(); return true; } return _tb ? _tb.apply(this, arguments) : false; };
+  var _tl = window.onTvLong; window.onTvLong = function () { if (V.on && !dessus()) { var x = V.z === "c" && V.G[V.gi].L[V.ci]; if (x) { V.u = x.u; openRename(x, "num"); } return; } return _tl.apply(this, arguments); };
+  var _cr = closeRename; closeRename = function () { var r = _cr.apply(this, arguments); if (V.on) setTimeout(function () { if (V.on) { var u = V.u, k = V.G[V.gi].k; prepare(); V.G.forEach(function (g, i) { if (g.k === k) V.gi = i; }); if (u) V.G[V.gi].L.forEach(function (x, i) { if (x.u === u) V.ci = i; }); V.u = ""; dessine(); } }, 60); return r; };
+  var _go = go; go = function () { if (V.on) { V.on = false; var e = $("cgX"); if (e) e.parentNode.removeChild(e); } return _go.apply(this, arguments); };
+
+  /* ---- guide automatique ---- */
+  function gOn() { return S("guideAuto") !== false; }
+  function sony() { var s = {}; try { s = JSON.parse(A.tvStatus()); } catch (e) {} return s; }
+  function aGuide(x) { return !!(x.eid || x.tid || epgMap[x.u] || giRef(x)); }
+  /* 1. chaque chaîne cochée est rapprochée du guide France par son nom, par petits paquets */
+  function relie(d, fin) { if (d._gr === GI.map && d._grV === tvVer) return fin(); if (d._gq) { d._gq.push(fin); return; } d._gq = [fin]; fin = function (ko) { var Q = d._gq; d._gq = null; Q.forEach(function (f) { f(ko); }); }; var nb = 0, ver = tvVer; var m = {}, k, L = brut(d).filter(tvIn), i = 0; for (k in GI.map) if (k.charAt(0) !== "#") { var c = SLC.cle(k); if (!m[c]) m[c] = GI.map[k]; }
+    seps(d); (function pas() { if (document.hidden) return fin(1); var t = Date.now(); while (i < L.length && Date.now() - t < 12) { var x = L[i++]; if (!giRef(x) && !SLC.langue(x.n, x.g)) { var r = m[SLC.cle(nm(x))]; if (r) GI.k[x.u] = r; } if (aGuide(x) && !d._spU[x.u]) nb++; } if (i < L.length) return setTimeout(pas, 40); d._gr = GI.map; d._grV = ver; d._gn = nb; fin(); })(); }
+  /* 2. les programmes sont lus à l'avance, quand personne ne touche à la télécommande */
+  function lit(d, fin) { var vu = {}, L = brut(d).filter(function (x) { var r = tvIn(x) && giRef(x); return r && !vu[r.id] && (vu[r.id] = 1); }), i = 0; (function pas() { if (document.hidden || !L.length) return fin(1); if (Date.now() - HL_IDLE < 4000 && !G.f) return setTimeout(pas, 2500); if (i >= L.length) return fin(); giWant(L.slice(i, i + 40)); i += 40; setTimeout(pas, 1200); })(); }
+  /* 3. l'appli TV de Sony : les chaînes sans guide chez le fournisseur reçoivent celui du guide France */
+  function lien(d) { var n = 0, u = GUIDES_FR.fr.url; brut(d).forEach(function (x) { if (!tvIn(x) || x.eid || x.tid || epgMap[x.u] || LI[x.u]) return; var r = giRef(x); if (r) { LI[x.u] = "xml|" + u + "|" + r.id; n++; } }); if (n) try { saveIndex(d); } catch (e) {} return n; }
+  var _li = lite; lite = function (x) { var o = _li.apply(this, arguments); if (IDX && !o.e && LI[x.u]) o.e = LI[x.u]; return o; };
+  var _si = saveIndex; saveIndex = function () { IDX = 1; try { return _si.apply(this, arguments); } finally { IDX = 0; } };
+  function envoi(fin) { var id = "c" + (++cbN); cbs[id] = function (r) { G.so = 0; if (r.ok) S("cgSony", Date.now()); fin && fin(r); majPane(); }; G.so = 2; majPane(); try { A.tvGuide(id); } catch (e) { delete cbs[id]; G.so = 0; } }
+  function auto(f) { var d = D(); if (!d || document.hidden || G.run || !f && !gOn()) return; if (!GI.map) { var x = brut(d)[0]; if (x) giWant([x]); return; } G.run = 1; G.f = f; majPane(); relie(d, function (ko) { if (ko) { G.run = 0; return; } lit(d, function (ko2) { G.run = 0; G.f = 0; if (!ko2) { S("cgLu", Date.now()); G.lu = Date.now(); } var s = sony(); if (s.configured && s.count) { var n = lien(d); if ((f || Date.now() - (s.epg || 0) > 6 * 3600000 || n > 0) && Date.now() - (G.es || 0) > 1800000) { G.es = Date.now(); envoi(); } } majPane(); }); }); }
+  setTimeout(function () { var d = D(); if (d) sepApplique(d); auto(); }, 25000);
+  setInterval(function () { if (document.hidden || V.on) return; var d = D(); if (d && !d._sepF) { d._sepF = 1; sepApplique(d); } if (!GI.map || Date.now() - (G.lu || 0) > 2 * 3600000) { if (Date.now() - HL_IDLE > 15000) auto(); } }, 30000);
+
+  /* ---- la page Réglages ---- */
+  function etat(k) { var d = D(), L, n; if (k === "mes") { if (!d) return "Chargement…"; L = liste(d); n = L.filter(tvIn).length; return n === L.length ? pls(n, "chaîne") + ", toutes cochées" : pls(n, "chaîne") + (n > 1 ? " cochées sur " : " cochée sur ") + L.length; }
+    if (k === "guide") { if (!gOn()) return "Désactivé"; if (G.run) return "Lecture du guide en cours…"; if (!d || !GI.map) return GI.ko && Date.now() - GI.ko < 20 * 60000 ? "Le guide France ne répond pas, nouvel essai plus tard" : "Se met à jour tout seul, plusieurs fois par jour"; if (d._gr !== GI.map || d._grV !== tvVer) { relie(d, function (ko) { if (!ko) majPane(); }); if (d._gn == null) return "Lecture du guide en cours…"; } L = liste(d).filter(tvIn); n = Math.min(d._gn, L.length); return n + " sur " + pls(L.length, "chaîne") + " ont leur programme" + (S("cgLu") ? ", lu " + quand(S("cgLu")) : ""); }
+    if (k === "sony") { if (G.so) return G.so === 1 ? "Envoi des chaînes…" : "Envoi du guide, une à deux minutes…"; var s = sony(); return s.count ? pls(s.count, "chaîne") + ", guide " + (s.epg ? quand(s.epg) : "pas encore envoyé") + ". Les changements partent tout seuls" : "OK pour envoyer tes chaînes cochées et leur guide"; }
+    if (k === "titres") { n = d ? seps(d).length : 0; return n ? pls(n, "ligne") + (sepOn() ? n > 1 ? " retirées" : " retirée" : " du genre « ### SPORT ### »") : "Aucune dans ton catalogue"; } return ""; }
+  function lig(k, t, sub, sw) { return '<div class="sRow f cgL" data-cg="' + k + '"><div class="tx"><b>' + t + '</b><small data-cge="' + k + '">' + sub + "</small></div>" + (sw == null ? '<span class="chev">›</span>' : '<span class="ssw' + (sw ? " on" : "") + '"></span>') + "</div>"; }
+  function boot() { return !!uiP("bootTv", !!S("bootTv")); }
+  function page() { return lig("mes", "Choisir mes chaînes", etat("mes")) + lig("guide", "Guide des programmes automatique", etat("guide"), gOn()) + lig("sony", "Appli TV de Sony", etat("sony")) + lig("titres", "Retirer les faux titres de la liste", etat("titres"), sepOn()) + lig("cache", "Masquer dans AND TV les chaînes décochées", "Sinon, elles sont seulement retirées de l’appli TV de Sony", hideEx) + lig("box", "Numéros de ma box", "Free, Orange ou TNT") + lig("boot", "Ouvrir la télé au démarrage", "AND TV démarre sur la dernière chaîne regardée", boot()) + lig("apercu", "Aperçu automatique", "Dans les Directs, la chaîne choisie se lance en petit", uiP("pvAuto", true)); }
+  function majPane() { if (V.on || cur !== "catalogs" || SET.sec !== "tv") return; ["mes", "guide", "sony", "titres"].forEach(function (k) { var e = document.querySelector('#setPane [data-cge="' + k + '"]'); if (e) { var t = etat(k); if (e.textContent !== t) e.textContent = t; } }); }
+  var _b = setBuild; setBuild = function () { _b.apply(this, arguments); var P = $("setPane"); if (SET.sec !== "tv" || !P || SET.row || !P.querySelector(".sph")) return; P.innerHTML = page(); if (!D() && activeId) ensure(activeId).then(majPane); if (gOn() && !GI.map) auto(); };
+  function sw(el, v) { var s = el.querySelector(".ssw"); if (s) s.classList.toggle("on", !!v); }
+  var _sa = setAct; setAct = function (el) { var k = el.dataset.cg, v, d = D(); if (!k) return _sa.apply(this, arguments);
+    if (k === "mes") ouvre(); else if (k === "guide") { v = !gOn(); S("guideAuto", v); sw(el, v); if (v) { G.lu = 0; auto(1); } majPane(); }
+    else if (k === "sony") { if (G.so) return true; if (!d) { toast("Les chaînes se chargent encore"); return true; } try { lien(d); saveIndex(d); } catch (e) {} G.so = 1; majPane(); var id = "c" + (++cbN); cbs[id] = function (r) { G.so = 0; if (!r.ok) { toast("La TV a refusé les chaînes : " + (r.error || "erreur inconnue")); return majPane(); } tvDirty = false; G.es = Date.now(); envoi(function (g) { toast(g.ok ? "Chaînes et guide envoyés dans l’appli TV de Sony" : "Chaînes envoyées. Guide : " + (g.error || "aucun programme trouvé")); }); }; A.tvSync(id); }
+    else if (k === "titres") { S("sansTitres", !sepOn()); sw(el, sepOn()); if (d) sepApplique(d); majPane(); }
+    else if (k === "cache") { hideEx = !hideEx; S("hideEx", hideEx); sw(el, hideEx); if (d) garde(d); }
+    else if (k === "box") { SET.row = "plan"; SET.rowT = "Numéros de ma box"; planKey = null; showPlan(); }
+    else if (k === "boot") { v = !boot(); S("bootTv", v); try { A.uiSet("bootTv", v); } catch (e) {} sw(el, v); }
+    else if (k === "apercu") { v = !uiP("pvAuto", true); try { A.uiSet("pvAuto", v); } catch (e) {} try { window.onUiPrefs && onUiPrefs(); } catch (e) {} sw(el, v); }
+    return true; };
+  /* retour depuis « Numéros de ma box » : sur sa ligne */
+  var _br = setBackToRow; setBackToRow = function () { var p = SET.row === "plan"; var r = _br.apply(this, arguments); if (p) { var e = $("setPane") && $("setPane").querySelector('[data-cg="box"]'); if (e) setFocus(e); } return r; };
+  var _ca = catAction; catAction = function (act) { if (act === "tvsrc") { SET.row = null; SET.sec = "tv"; if (cur === "catalogs") renderCatalogs(); return ouvre(); } return _ca.apply(this, arguments); };
+  setInterval(function () { if (!document.hidden && cur === "catalogs") majPane(); }, 1500);
+  window.__cg = { V: function () { return V; }, libre: function () { return V.on && !dessus(); }, titre: titre, auto: auto, G: G, LI: LI };
+})();
 </script>
 <script src="demo-player.js"></script>
 <script src="web.js"></script>
