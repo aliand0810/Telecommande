@@ -1,8 +1,8 @@
 {
- "code": 180,
- "name": "19.6",
+ "code": 181,
+ "name": "19.8",
  "apk": "ANDTV.apk",
- "size": 24973314,
- "notes": "Nouvelle fiche des films et des séries en plein écran : saisons sur une ligne, épisode choisi en grand, reprise. Robot : le micro insiste au lieu de s'arrêter tout de suite.",
- "date": "2026-12-24"
+ "size": 24985602,
+ "notes": "Réglages, Système : test du micro qui montre où ça coince. Robot : essaie toutes les fenêtres vocales de la télé et affiche un code en cas de panne.",
+ "date": "2026-12-25"
 }

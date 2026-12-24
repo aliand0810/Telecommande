@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 1970, UI_NAME = "19.7";
+var UI_N = 1980, UI_NAME = "19.8";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2782,6 +2782,10 @@ body #spAl { z-index: 9100; }
 #rbO .perso-halo { opacity: .7; } .e-ecoute #rbO .perso, .e-prepare #rbO .perso { --pc: #ffd84a !important; } .e-ecoute #rbO .perso img { animation: persoOreille 1.5s ease-in-out infinite; } @keyframes persoOreille { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(4deg) translateY(-1%); } } .e-parle #rbO .perso img { animation: persoParle .36s ease-in-out infinite alternate; } @keyframes persoParle { from { transform: scale(1,.985); } to { transform: scale(1.012,1.02) translateY(-.8%); } } .e-cherche #rbO .perso img { animation: persoCherche .7s ease-in-out infinite alternate; } @keyframes persoCherche { from { transform: translateX(-3%) rotate(-2deg); } to { transform: translateX(3%) rotate(2deg); } }
 #rbO.jo .perso { animation: persoSaut .7s cubic-bezier(.3,1.5,.5,1); } .kwH > div .perso, .pnK .perso { left: 0; right: 0; } .kwH > div[data-perso], .pnK { position: relative; } .kwH > div[data-perso]:not(:empty) { min-width: 9vw; align-self: stretch; }
 @media (prefers-reduced-motion: reduce) { .perso, .perso img, .perso-halo { animation: none !important; transition: none !important; } }
+/* ===== 19.8 : test du micro ===== */
+#mtX { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9040; box-sizing: border-box; padding: 6vh 4.4vw; background: #0b0d14; color: #fff; font: 500 1.4vw/1.4 Inter, Roboto, sans-serif; } #mtX h1 { margin: 0 0 4vh; font-size: 3vw; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; } .mtG { display: flex; } .mtA { width: 42vw; margin-right: 4vw; flex: none; } .mtB { padding: 3.4vh 2.2vw; border-radius: 1.4vw; background: rgba(255,255,255,.08); } .mtB b { display: block; font-size: 2.3vw; line-height: 1.2; } .mtB p { margin: 1.4vh 0 0; font-size: 1.5vw; line-height: 1.45; color: rgba(255,255,255,.8); } .mtB.p { background: #ffd84a; color: #10204d; } .mtB.p p { color: #10204d; }
+.mtN { height: 1.6vh; margin-top: 3vh; border-radius: 1vh; background: rgba(255,255,255,.12); overflow: hidden; } .mtN i { display: block; height: 100%; background: #ffd84a; transform: scaleX(0); transform-origin: 0 50%; transition: transform .1s linear; } .mtK { display: flex; margin-top: 3vh; } .mtU { padding: 2vh 1.8vw; margin-right: 1vw; border-radius: 1vw; background: rgba(255,255,255,.14); font-weight: 600; font-size: 1.5vw; } .mtU.on { background: #fff; color: #0b0d14; }
+.mtC { flex: 1; min-width: 0; } .mtL { display: flex; margin-bottom: 2.2vh; } .mtL i { flex: none; width: 1.1vw; height: 1.1vw; margin: .9vh 1.1vw 0 0; border-radius: 50%; background: rgba(255,255,255,.3); } .mtL.o i { background: #3ddc84; } .mtL.n i { background: #ff5a5f; } .mtL b { display: block; font-weight: 600; font-size: 1.45vw; } .mtL small { display: block; font-size: 1.3vw; color: rgba(255,255,255,.72); word-break: break-word; } .mtF { position: absolute; left: 4.4vw; bottom: 4vh; font-size: 1.2vw; color: rgba(255,255,255,.7); } .mtF b { margin-right: .6vw; padding: .3vh .6vw; border-radius: .4vw; background: rgba(255,255,255,.16); color: #fff; }
 </style>
 </head>
 <body>
@@ -12249,7 +12253,7 @@ var RX = { view: "wall", fil: "dispo", H: S("rpHealth") || {}, PH: {}, P: {}, G:
 
 /* ===== 19.1 : la touche OK de la télécommande est envoyée par Android (onTvOk), pas par le navigateur. Les pages plein écran du sport et de la météo la reçoivent maintenant comme les flèches. ===== */
 (function () {
-  function plein() { if (typeof PIN !== "undefined" && PIN.on) return false; return !!(window.__hx && __hx.V.on || window.__sf && __sf.V.on || window.__sx && __sx.V().on || window.__sl && __sl.libre() || window.__cg && __cg.libre() || window.__rb && __rb.libre() || typeof MP !== "undefined" && MP.on); }
+  function plein() { if (typeof PIN !== "undefined" && PIN.on) return false; return !!(window.__hx && __hx.V.on || window.__sf && __sf.V.on || window.__sx && __sx.V().on || window.__sl && __sl.libre() || window.__cg && __cg.libre() || window.__rb && __rb.libre() || window.__mt && __mt.libre() || typeof MP !== "undefined" && MP.on); }
   function entree() { var e; try { e = new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true }); } catch (x) { return false; } if (!e.keyCode) { try { Object.defineProperty(e, "keyCode", { get: function () { return 13; } }); } catch (x) {} } document.body.dispatchEvent(e); return true; }
   var _ok = window.onTvOk; window.onTvOk = function () { if (plein() && !(typeof learningKey !== "undefined" && learningKey)) { if (typeof numBuf !== "undefined" && numBuf) return _ok.apply(this, arguments); entree(); return; } return _ok.apply(this, arguments); };
   var _lg = window.onTvLong; window.onTvLong = function () { if (plein() && !(window.__cg && __cg.V().on)) return; return _lg.apply(this, arguments); };
@@ -12526,7 +12530,7 @@ var SLC = (function () {
   var SUG = [["Un film drôle", "#d9339a"], ["Une série de super-héros", "#e8364f"], ["Un film avec des dragons", "#d65a00"], ["Des histoires d'animaux", "#0b8552"], ["Un film de magie", "#7a3df0"], ["Quelque chose de court", "#0a72ad"]], TK = ["azertyuiop", "qsdfghjklm", "wxcvbn'-éè", "1234567890"], TA = [["esp", "Espace"], ["eff", "Effacer"], ["vid", "Tout effacer"], ["ok", "Demander"]];
   function bou() { return [["mic", V.ec ? "J'ai fini" : "Parler", "mic"], ["cla", "Écrire", "cla"], ["sur", "Surprise", "sur"], ["son", voix() ? "Voix activée" : "Voix coupée", voix() ? "son" : "muet"]]; }
   function voix() { return S("robotVoix") !== false; }
-  function bulle(t, eco, det) { V.t = t; var b = $("rbB"); if (!b) return; b.className = eco ? "ec" : ""; b.innerHTML = "<p>" + E(t).replace(/ ([?!:»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") + "</p>" + (det ? "<small>Pour les parents, code du micro : " + E(det) + "</small>" : ""); }
+  function bulle(t, eco, det) { V.t = t; var b = $("rbB"); if (!b) return; b.className = eco ? "ec" : ""; b.innerHTML = "<p>" + E(t).replace(/ ([?!:»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") + "</p>" + (det ? "<small>Pour les parents : Réglages, Système, Tester le micro. Code : " + E(det) + "</small>" : ""); }
   function etat(k) { V.e = k; var R = $("rbS"); if (R) R.className = "e-" + (k || "repos"); if (k !== "ecoute") { V.v = []; son(0); } }
   /* les anneaux et les barres suivent la voix */
   function son(v) { V.v = V.v || []; V.v.push(v); if (V.v.length > 21) V.v.shift(); var A0 = $("rbA"), W = $("rbW"); if (!A0 || !W) return; A0.style.transform = "scale(" + (1 + v / 550).toFixed(3) + ")"; for (var i = 0; i < 21; i++) { var d = Math.abs(i - 10), x = V.v[V.v.length - 1 - d] || 0; W.children[i].style.transform = "scaleY(" + (.08 + x / 100 * (1 - d * .055)).toFixed(2) + ")"; } }
@@ -12553,7 +12557,7 @@ var SLC = (function () {
     if (t === "pret") { if (V.e !== "ecoute") { etat("ecoute"); if (!V.pa) bulle("Je t'écoute, parle !", 1); } if (!V.t1) V.t1 = Date.now(); } else if (t === "son") son(+d || 0); else if (t === "partiel") { V.pa = 1; bulle("« " + d + " »", 1); } else if (t === "fin") etat("cherche"); else if (t === "fenetre") etat("ecoute");
     /* ancienne application : elle abandonnait à la première coupure, la page relance l'écoute */
     else if ((t === "rien" || t === "panne") && typeof d !== "string" && P0() && Date.now() - V.te < 4000 && (V.es = (V.es || 0) + 1) < 5) { setTimeout(function () { if (V.on && V.ec) ecoute(1); }, 400); }
-    else if (t === "texte") { V.wr = null; fini(); var L = [].concat(d || []); entend(L); } else { fini(); peint(); dit({ rien: "Je n'ai rien entendu. Appuie sur Parler, attends mon signal jaune, puis parle dans la télécommande.", reseau: "Je n'ai plus Internet pour t'écouter. Tu peux écrire.", refus: "Le micro n'est pas autorisé. Demande à un parent, ou écris ta demande.", absent: "Cette télé n'a pas de service vocal. Tu peux écrire.", panne: "Le micro ne répond pas. Tu peux écrire." }[t] || "Le micro ne répond pas. Tu peux écrire.", null, typeof d === "string" ? d : ""); } };
+    else if (t === "texte") { V.wr = null; fini(); var L = [].concat(d || []); entend(L); } else { fini(); peint(); dit({ rien: "Je n'ai rien entendu. Appuie sur Parler, attends mon signal jaune, puis parle dans la télécommande.", reseau: "Je n'ai plus Internet pour t'écouter. Tu peux écrire.", refus: "Le micro n'est pas autorisé. Demande à un parent, ou écris ta demande.", absent: "Cette télé n'a pas de service vocal. Tu peux écrire.", panne: "Le micro ne répond pas. Tu peux écrire." }[t] || "Le micro ne répond pas. Tu peux écrire.", null, t === "reseau" ? "" : (typeof d === "string" && d ? d + " " : "") + "AND TV " + ((updSt() || {}).cur || "?")); } };
   /* plusieurs façons de comprendre la même phrase : la première qui mène à un titre l'emporte */
   function entend(H) { var i, r = null, t = H[0] || ""; for (i = 0; i < H.length && i < 4; i++) { var x = repond(H[i]); if (!r) r = x; if (!x.L || x.L.length) { r = x; t = H[i]; break; } } demande(t, r); }
   function demande(t, r) { coupe(); quitteSaisie(); V.m = ""; bulle("« " + t + " »", 1); etat("cherche"); boutons(); clearTimeout(V.tq); V.tq = setTimeout(function () { if (!V.on) return; r = r || repond(t); suite(r); }, 420); }
@@ -12707,14 +12711,14 @@ var SLC = (function () {
   var CLE_DERNIER = "personnage:dernier", CLE_ACTIF = "personnage:actif", PAUSE = 30 * 6e4;
   /* action : "parler" (ouvre le micro), "surprise" (tire un titre), "demande" (cherche le champ texte), "aucune" (message seul) */
   var CONFIG = {
-    "01": { "couleur": "#3d8bff", "accueil": "On part dans quel monde ?", "clic": { "message": "Je t'écoute ! Qu'est-ce que tu veux regarder ?", "action": "parler" } },
-    "02": { "couleur": "#ff5a4f", "accueil": "Prêt pour l'aventure ?", "clic": { "message": "En route ! Voilà des aventures.", "action": "demande", "texte": "un film d'aventure" } },
-    "03": { "couleur": "#ffb020", "accueil": "Tu veux une surprise ?", "clic": { "message": "Je choisis pour toi !", "action": "surprise" } },
-    "04": { "couleur": "#ff7ac0", "accueil": "Choisis ton monde !", "clic": { "message": "Dis-moi ce que tu aimes, je le cherche.", "action": "parler" } },
-    "05": { "couleur": "#35c46a", "accueil": "On rigole un peu ?", "clic": { "message": "Prépare-toi à rire !", "action": "demande", "texte": "un film drôle" } },
-    "06": { "couleur": "#ff8a2b", "accueil": "Je t'attendais !", "clic": { "message": "Quel héros veux-tu voir ?", "action": "parler" } },
-    "07": { "couleur": "#22b8cf", "accueil": "On regarde quoi ?", "clic": { "message": "Regarde ces amis à poils et à plumes !", "action": "demande", "texte": "des histoires d'animaux" } },
-    "08": { "couleur": "#9a6bff", "accueil": "Un peu de magie ?", "clic": { "message": "Demande-moi ce que tu veux.", "action": "parler" } }
+    "01": { "couleur": "#ff9a3c", "accueil": "On part dans quel monde ?", "clic": { "message": "Je t'écoute ! Qu'est-ce que tu veux regarder ?", "action": "parler" } },
+    "02": { "couleur": "#8fa8ff", "accueil": "Prêt pour l'aventure ?", "clic": { "message": "En route ! Voilà des aventures.", "action": "demande", "texte": "un film d'aventure" } },
+    "03": { "couleur": "#b98cff", "accueil": "Tu veux une surprise ?", "clic": { "message": "Je choisis pour toi !", "action": "surprise" } },
+    "04": { "couleur": "#4fd0f0", "accueil": "Choisis ton monde !", "clic": { "message": "Dis-moi ce que tu aimes, je le cherche.", "action": "parler" } },
+    "05": { "couleur": "#7ddc5f", "accueil": "On rigole un peu ?", "clic": { "message": "Prépare-toi à rire !", "action": "demande", "texte": "un film drôle" } },
+    "06": { "couleur": "#f0a868", "accueil": "Je t'attendais !", "clic": { "message": "Quel héros veux-tu voir ?", "action": "parler" } },
+    "07": { "couleur": "#ff9cc4", "accueil": "On regarde quoi ?", "clic": { "message": "Regarde ces amis à poils et à plumes !", "action": "demande", "texte": "des histoires d'animaux" } },
+    "08": { "couleur": "#ff7a5a", "accueil": "Un peu de magie ?", "clic": { "message": "Demande-moi ce que tu veux.", "action": "parler" } }
   };
   var total = TOTAL_PERSONNAGES, mem = {}, absents = {}, etat = "", actif = "", parti = 0, minuteur = 0;
 
@@ -12752,6 +12756,38 @@ var SLC = (function () {
   try { var x = new XMLHttpRequest(); x.open("GET", BASE + "config.json?j=" + Math.floor(Date.now() / 6e5)); x.timeout = 8000; x.onload = function () { try { if (x.status !== 200) return; var j = JSON.parse(x.responseText), P = j.personnages || {}, k; if (+j.total >= 1 && +j.total <= 99) total = Math.floor(+j.total); for (k in P) if (/^\d\d$/.test(k) && P[k] && typeof P[k] === "object") CONFIG[k] = P[k]; if (pret()) peint(); else if (etat === "robot") { etat = ""; prepare(); } } catch (e) {} }; x.send(); } catch (e) {}
   window.__pn = { art: art, pret: pret, accueil: accueil, absent: absent, clic: clic, nouvelle: function () { oublie(); prepare(); }, actif: function () { return actif; }, etat: function () { return etat; }, config: CONFIG };
   prepare();
+})();
+/* ===== 19.8 : essai du micro, pour les parents (Réglages, Système). Dit où ça coince : autorisation, télécommande ou service vocal. ===== */
+(function () {
+  var V = { on: false }, ERR = { 1: "réseau trop lent", 2: "pas de réseau", 3: "le micro ne s'ouvre pas", 4: "panne du serveur vocal", 5: "le service refuse", 6: "aucun son entendu", 7: "rien de reconnu", 8: "service déjà occupé", 9: "micro non autorisé pour ce service" };
+  function P() { return window.PAROLE || null; }
+  function e(x) { return esc(String(x == null ? "" : x)); }
+  function nomS(p) { return !p ? "Service vocal de la télé" : /katniss/.test(p) ? "Google pour Android TV" : /quicksearch/.test(p) ? "Google" : /\.tts/.test(p) ? "Services vocaux de Google" : p; }
+  function peut() { try { return !!(P() && P().essai && JSON.parse(P().etat()).diag); } catch (x) { return false; } }
+  function lig(ok, t, s) { return '<div class="mtL ' + (ok === 1 ? "o" : ok === 0 ? "n" : "") + '"><i></i><div><b>' + e(t) + "</b>" + (s ? "<small>" + e(s) + "</small>" : "") + "</div></div>"; }
+  function resu(r, d) { var m = /^erreur (\d+)/.exec(r); if (/^texte /.test(r)) return "a compris «\u00a0" + r.slice(6) + "\u00a0»"; return (m ? (ERR[+m[1]] || "erreur") + " (code " + m[1] + ")" : /^refus/.test(r) ? "refusé par la télé (" + r.slice(6) + ")" : "aucune réponse") + (d != null ? ", après " + String(d).replace(".", ",") + " s" : ""); }
+  function lignes() { var h = "", R = V.R, n = R.niveau; if (R.app) h += lig(2, "AND TV " + R.app[1], R.app[3] + ", Android " + R.app[2]); if (R.permis) h += lig(R.permis[1] === "oui" ? 1 : 0, "Autorisation du micro pour AND TV", R.permis[1] === "oui" ? "accordée" : "refusée");
+    if (n) h += lig(n[3] || n[1] < 150 ? 0 : 1, "Son reçu de la télécommande", n[3] ? "le micro ne s'ouvre pas (" + n[3] + ")" : n[1] < 150 ? "aucun (" + n[1] + ")" : (n[1] < 1500 ? "faible" : "bon") + " (" + n[1] + ")"); if (R.entrees) h += lig(2, "Micros vus par la télé", R.entrees[1] || "aucun");
+    V.S.forEach(function (s) { var x = s[1]; h += x ? lig(/^texte/.test(s[2]) ? 1 : 0, nomS(x.nom), resu(s[2], s[3]) + (x.micro ? "" : ", sans autorisation du micro")) : lig(0, "Service vocal", "aucun sur cette télé"); }); return h; }
+  function bilan() { var R = V.R, n = R.niveau, bon = V.S.filter(function (s) { return s[1] && /^texte/.test(s[2]); })[0], sans = V.S.filter(function (s) { return s[1] && s[1].nom && (!s[1].micro || /^erreur 9/.test(s[2])); })[0], pk = "fr.aliandpro.ondatv";
+    if (R.permis && R.permis[1] !== "oui") return ["AND TV n'a pas le droit d'écouter.", "Autorise le micro : Autorisations, puis Micro.", pk]; if (bon) return ["Le micro marche.", "Le robot utilisera « " + nomS(bon[1].nom) + " »."];
+    if (sans) return ["«\u00a0" + nomS(sans[1].nom) + "\u00a0» n'a pas le droit d'écouter.", "Ouvre ses autorisations et active le micro, puis refais le test.", sans[1].nom]; if (n && (n[3] || n[1] < 150)) return ["La télé ne reçoit aucun son.", "Essaie la touche micro de la télécommande avec la recherche de la télé. Si elle ne marche pas non plus, réassocie la télécommande dans les Paramètres de la télé."];
+    if (V.S.length && !V.S[0][1]) return ["Cette télé n'a pas de service vocal.", "Installe ou réactive l'application Google de la télé."]; return ["La télé entend, mais le service vocal ne répond pas.", "Prends cette page en photo pour le dépannage."]; }
+  function peint() { var h = "", b = null; if (!V.on) return; if (!peut()) { b = ["Il faut l'application AND TV 19.8 pour ce test.", "Version installée : " + ((updSt() || {}).cur || "inconnue") + ". Mets-la à jour dans Réglages, Système."]; } else if (V.fin) b = bilan(); V.pk = b && b[2] || "";
+    h = '<h1>Test du micro</h1><div class="mtG"><div class="mtA">' + (b ? '<div class="mtB"><b>' + e(b[0]) + "</b><p>" + e(b[1]) + "</p></div>" : '<div class="mtB' + (V.parle ? " p" : "") + '"><b>' + (V.parle ? "Parle maintenant !" : "Préparation…") + "</b><p>" + (V.parle ? "Dis une phrase dans la télécommande, par exemple «\u00a0un film avec des dragons\u00a0»." : e(V.dit || "Un instant.")) + '</p></div><div class="mtN"><i id="mtN"></i></div>') + '<div class="mtK">' + (b ? (V.pk ? '<div class="mtU' + (V.k === 0 ? " on" : "") + '">Ouvrir les autorisations</div>' : "") + (peut() ? '<div class="mtU' + (V.k === (V.pk ? 1 : 0) ? " on" : "") + '">Refaire le test</div>' : "") : "") + '</div></div><div class="mtC">' + lignes() + '</div></div><div class="mtF"><b>RETOUR</b>quitter</div>'; $("mtX").innerHTML = h; }
+  function lance() { V.R = {}; V.S = []; V.fin = false; V.parle = false; V.k = 0; V.dit = ""; peint(); if (peut()) { clearTimeout(V.t); V.t = setTimeout(function () { if (V.on && !V.fin) { V.fin = true; peint(); } }, 60000); try { P().essai(); } catch (x) { V.fin = true; peint(); } } }
+  function ouvre() { if (V.on) return; V = { on: true, R: {}, S: [], from: focused, k: 0 }; var x = document.createElement("div"); x.id = "mtX"; document.body.appendChild(x); stopPv(); lance(); }
+  function ferme() { if (!V.on) return; V.on = false; clearTimeout(V.t); try { P().essaiStop(); } catch (x) {} var x = $("mtX"); if (x) x.parentNode.removeChild(x); if (V.from && document.body.contains(V.from)) setFocus(V.from); }
+  function ok() { if (!peut() || !V.fin) return; if (V.pk && V.k === 0) { try { P().reglages(V.pk); } catch (x) {} return; } lance(); }
+  var _op = window.onParole; window.onParole = function (t, d) { if (!V.on) return _op ? _op.apply(this, arguments) : undefined; if (t === "son") { var N = $("mtN"); if (N) N.style.transform = "scaleX(" + Math.min(1, (+d || 0) / 100) + ")"; return; } if (t !== "essai" || !d) return; var k = d[0];
+    if (k === "parle") V.parle = true; else if (k === "tente") { V.parle = false; V.dit = "Essai de « " + nomS(d[1]) + " »."; } else if (k === "service") { V.S.push(d); V.parle = false; } else if (k === "fin") { V.fin = true; V.parle = false; clearTimeout(V.t); } else { V.R[k] = d; if (k === "niveau") V.parle = false; } peint(); };
+  function dessus() { return anyOverlay() || typeof PIN !== "undefined" && PIN.on; }
+  document.addEventListener("keydown", function (ev) { if (!V.on || dessus()) return; var k = ev.keyCode || 0, K = ev.key; if (k === 37 || k === 38 || K === "ArrowLeft" || K === "ArrowUp") V.k = 0; else if (k === 39 || k === 40 || K === "ArrowRight" || K === "ArrowDown") V.k = V.fin && V.pk ? 1 : 0; else if (k === 13 || K === "Enter") { if (!ev.repeat) ok(); } else if (k === 27 || k === 8 || K === "Escape" || K === "Backspace" || K === "GoBack") ferme(); if (V.on && V.fin && !(k === 13 || K === "Enter")) peint(); ev.preventDefault(); ev.stopImmediatePropagation(); }, true);
+  var _tb = window.onTvBack; window.onTvBack = function () { if (V.on && !dessus()) { ferme(); return true; } return _tb ? _tb.apply(this, arguments) : false; };
+  var _go = go; go = function () { if (V.on) ferme(); return _go.apply(this, arguments); };
+  var _sb = setBuild; setBuild = function () { _sb.apply(this, arguments); if (SET.sec !== "sys" || !$("setPane") || $("setPane").querySelector("[data-mt]")) return; $("setPane").insertAdjacentHTML("afterbegin", '<div class="sRow f" data-mt="1"><i>🎤</i><div class="tx"><b>Tester le micro</b><small>Si le robot des 7-10 ans n\'entend pas : montre où ça coince</small></div></div>'); };
+  var _ac = activate; activate = function (el) { if (el && el.dataset && el.dataset.mt) return ouvre(); return _ac.apply(this, arguments); };
+  window.__mt = { V: function () { return V; }, libre: function () { return V.on && !dessus(); }, ouvre: ouvre };
 })();
 </script>
 <script src="demo-player.js"></script>

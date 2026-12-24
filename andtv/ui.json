@@ -1,9 +1,9 @@
 {
- "n": 1970,
- "name": "19.7",
+ "n": 1980,
+ "name": "19.8",
  "min": 161,
- "file": "ui-1970.json",
- "size": 1997370,
- "notes": "Profil 7-10 ans : un personnage tiré au hasard à chaque connexion prend la place du robot.",
- "sig": "U7ZhWSkqkO1+zAsJNDsKyaOGgLtVlYuDP4c36aMPALAHidrj17EOPe6CmuxtZDvaa+6U5fr7zof48XOkFdLw7hYMMiNm/G/2wJn+5kc3PVQDXlB2UJjFrsfdAUhAlFLw4nve6gvuwktX0Bb+QQBJ6bqdlCIoK+DdOBsuhxoMoHQATWXCOZXlzIeKo6/0gSuQ/pEqI+nGv/KW3BvjTBYSsc5R+SJG/eXsUZY5wHhl1K1h/hOOxg8ah8KcNpQeIVa5FRw6JAMjtZ56vdvg/Y9lraZMQZkh1aj/QrPs6s4LCwExcvJjY4sZnKGTj/YNddv3elDI2c4flG9FKJJrH24BG0k/SmNecgivAGCxvy6gilr868B4X7vRzKJPta/U9r22bDiauY3/10FZHdkrTKYyy5rmSWbUV1FgP0tVqRg79UGGb7T3s2U1CfDhNuhw1tisHb5/6SbORWsmmfHiHn/BL9mOMIJ+RVgQonlJXcsMa2Jz59eBbLEOWDILX5W0BMl3"
+ "file": "ui-1980.json",
+ "size": 2007669,
+ "notes": "Réglages, Système : test du micro qui montre où ça coince. Robot : code et version affichés quand le micro ne répond pas.",
+ "sig": "d4mkt1Cworm0h9Gfa1DrK/UPD4M0lWFsqDGLriMR/74BtY0nFwiliRfn4AxkNynC7tJAqgyIjOoaUiW7dPhRF8/uVvvxqKSaDtAOpHPHWhUebSGcBLousHYc/zDBsxzXZmjDZ7e/XGMbpWhfrlaxZETDEgsg2w+vbjMoNpcdFu6jC6+FxRjkmeNFMtAi2eIU80DQcD9gAsmwcYmQq71Q5+N+MWgeeBhktbU/W26JfH7AZw2Db3RQk84/Vj7lapUUUnqPovLBb3m+miDCeGrB+QmLhpUASxQ2QKA7iPWAgMuEx6IE+7/V7A863/XjSylwDYaLTnnIjHen90yGRtRxfZl3LO3VKMNNm8fonhLA4PN3R+0YkpsjNtqPyKONKy0V7O663BTjYzbP/jkoLxxl76Ox6qDnKZ2aV+OoWSJ03siIe64cwn24ihgUAqQ38Oo/bXzzIR25muUlazJ4Nr4NcZpcUQ2j0jZBtGZOfd3BCCXP4M8cgW+YAeA22aEoGkWE"
 }
