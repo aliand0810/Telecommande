@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 1880, UI_NAME = "18.8";
+var UI_N = 1890, UI_NAME = "18.9";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2678,6 +2678,11 @@ body .sfR.f.focus { background: #fff !important; color: #05070b !important; bord
 #sfS .rw { display: flex; align-items: center; gap: 10px; height: 38px; border-top: 1px solid rgba(160,190,215,.14); font-size: 15.5px; font-weight: 600; color: #c3ccd6; } #sfS .rw img { width: 24px; height: 24px; object-fit: contain; } #sfS .rw .g { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #sfS .rw .n { font-size: 18px; } #sfS .rw.sel { background: #fff; color: #05070b; border-radius: 9px; padding: 0 10px; margin: 0 -10px; } #sfS .rw.sel * { color: #05070b !important; } #sfS .bd { display: inline-block; width: 26px; text-align: center; border-radius: 6px; font: 700 15px/24px Sa, Inter, sans-serif; background: #39424d; color: #fff; } #sfS .bd.W { background: #1f9a57; } #sfS .bd.L { background: #c23844; }
 #sfS .ch { position: absolute; border-radius: 20px; overflow: hidden; } #sfS .ch .cbDl { position: absolute; left: 0; right: 0; top: 0; bottom: 0; height: auto; margin: 0; border-radius: 0; } #sfS .ch .cbGg { position: absolute; left: 0 !important; right: auto !important; top: auto; bottom: 0; width: 250px; max-width: none; height: 286px; } #sfS .ch.r .cbGg { left: auto !important; right: 0 !important; } #sfS .ch .cbFt { height: 100%; width: auto; } #sfS .ch .cbPh.cut { left: -50px !important; right: auto; top: auto; bottom: 0; width: 346px; height: 286px; } #sfS .ch.r .cbPh.cut { left: auto !important; right: -50px !important; } #sfS .fl { width: 26px; display: flex; justify-content: center; } #sfS .ls { padding: 0 10px; box-sizing: border-box; } #sfS .ls .rw.sel { margin: 0 -10px; } #sfS .ch .cbPhW { left: 24px !important; right: auto !important; top: 24px; width: 196px; height: 250px; } #sfS .ch.r .cbPhW { left: auto !important; right: 24px !important; }
 #sfS .vide { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 19px; color: #c3ccd6; }
+
+/* ===== 18.9 : navigation de haut en bas ===== */
+#home .kwS ~ .hbn.une { height: 50vh; }
+.nxT { margin-bottom: 2vh; }
+.vb.nxUp .nxBill, body.hb.hb2on .vb.nxUp .nxBill { height: 33vh; } .vb.nxRowsOn .nxTitle { font-size: 2.5vw; line-height: 1.12; -webkit-line-clamp: 1; margin: 1.1vh 0 1.2vh; } .vb.nxRowsOn .nxPlot { margin-top: 1.3vh; } body.hb.hb2on .vb.nxRowsOn .nxInfo { top: 2.4vh; }
 </style>
 </head>
 <body>
@@ -3860,7 +3865,7 @@ function closeMenu() { TR.paint = null; if (TR.on || TR.id) trStop(); $("menu").
 function refresh() {
   var keep = focused && (focused.dataset.u || focused.dataset.cat || focused.dataset.id);
   if (cur === "home") renderHome(); else if (cur === "catalogs") renderCatalogs(); else if (browse[cur].eps && browse[cur].items) vmRerender(cur); else { var d = data[activeId]; if (d) showBrowser(cur, d[cur]); }
-  if (keep) { var el = document.querySelector('.view.on [data-u="' + CSS.escape(keep) + '"], .view.on [data-cat="' + CSS.escape(keep) + '"]'); if (el) setFocus(el); }
+  if (keep && !(focused && document.body.contains(focused))) { var el = document.querySelector('.view.on [data-u="' + CSS.escape(keep) + '"], .view.on [data-cat="' + CSS.escape(keep) + '"]'); if (el) setFocus(el); }
 }
 
 /* --- clavier --- */
@@ -9868,7 +9873,7 @@ var HB = { sig: "", src: [], back: null };
     if (focused.closest("#topbar")) { if (dir === "U") return; if (dir === "D") { var c = cur2(); return c ? setFocus(c) : down(); }
       var T = [].filter.call(document.querySelectorAll("#topbar .f"), function (e) { return e.offsetWidth > 0; }).sort(function (x, y) { return x.getBoundingClientRect().left - y.getBoundingClientRect().left; }), t = T[T.indexOf(focused) + (dir === "R" ? 1 : -1)];
       if (t) setFocus(t); return; }
-    var f0 = focused, r = _mv.apply(this, arguments);
+    HBN.fait = 0; var f0 = focused, r = _mv.apply(this, arguments); if (HBN.fait) return r;
     if (dir === "U" && inB() && cur2()) setFocus(cur2());
     else if (dir === "U" && focused && f0.closest("#main") && (focused === f0 && !(f0.closest(".nxRows")) || focused.closest("#topbar"))) { var c2 = cur2(); if (c2) setFocus(c2); else if (focused === f0) setFocus(document.querySelector(".axTab.on") || $("ncBtn")); }
     return r; };
@@ -11227,7 +11232,7 @@ var HBN = { a: { une: [], vod: [], series: [], sport: [] }, i: { une: 0, vod: 0,
   function railOn(go) { var B = $("hb_une"), L = B && B.querySelector(".unL"); if (L) [].forEach.call(L.children, function (e, k) { var on = k === HBN.i.une; e.classList.toggle("on", on); e.classList.remove("go"); if (on && go) { void e.offsetWidth; e.classList.add("go"); } }); }
   function unePaint(B, o, anim) { var P = B.querySelector(".hbP"), put = function () { if (HBN.a.une[HBN.i.une] !== o || !document.body.contains(P)) return; P.innerHTML = uneHtml(o); if (focused === B) fond(); }; put(); railOn(true);
     var nx = HBN.a.une[(HBN.i.une + 1) % HBN.a.une.length]; [o, nx].forEach(function (z) { if (z && z.v !== "sport" && !vdCache[z.x.u] && seenOn(B)) vmDetails(z.x, function () { if (z === o) put(); else { var u = (vdCache[z.x.u] || {}).bd; if (u) new Image().src = u; } }); }); }
-  function uneBand() { return '<div class="hbn f une" id="hb_une" data-hbn="une"><div class="hbP"></div><div class="unL"></div><div class="hbD"></div><div class="hbO">◀ ▶ changer, OK ouvrir</div></div>'; }
+  function uneBand() { return '<div class="hbn f une" id="hb_une" data-hbn="une"><div class="hbP"></div><div class="unL"></div><div class="hbD"></div><div class="hbO">▲ ▼ parcourir, OK ouvrir</div></div>'; }
 
   function names(e, sep) { var ev = e.ev; return esc(ev ? ev.a : e.a) + (e.sc ? " " + esc(e.sc) + " " : sep || (ev ? " contre " : " – ")) + esc(ev ? ev.b : e.b); }
   function tag(e) { var s = soon(e.t, e.tm); return e.st === "in" ? '<em class="lv">En direct</em>' : s ? "<em>" + s.replace(/^d/, "D") + "</em>" : ""; }
@@ -11279,10 +11284,11 @@ var HBN = { a: { une: [], vod: [], series: [], sport: [] }, i: { une: 0, vod: 0,
     if (d.u && e.classList.contains("vod")) { x = itemOf(e); x = x && x.it; if (!x || isLive(x)) return ""; if (!vdCache[x.u] && !/^local/.test(x.u)) { clearTimeout(HBN.fd); HBN.fd = setTimeout(function () { if (focused === e) vmDetails(x, function () { if (focused === e) fond(); }); }, 500); } return (vdCache[x.u] || {}).bd || x.logo || ""; } return ""; }
   function fond() { clearTimeout(HBN.f); HBN.f = setTimeout(function () { var B = document.body, on = cur === "home" && ytOn; if (!on) { B.classList.remove("hbf"); return; } var u = fondOf(focused); if (!u) { if (!focused || !focused.closest || !focused.closest("#home")) return; B.classList.remove("hbf"); HBN.fu = ""; return; }
       var F = $("hbF"); if (!F) { F = document.createElement("div"); F.id = "hbF"; F.innerHTML = "<i></i><i></i>"; B.insertBefore(F, $("main")); } if (u === HBN.fu && B.classList.contains("hbf")) return; HBN.fu = u; var im = new Image(); im.onload = function () { if (HBN.fu !== u || cur !== "home") return; var a = F.children[0], b = F.children[1], n = a.classList.contains("on") ? b : a, o = n === a ? b : a; n.style.backgroundImage = 'url("' + String(u).replace(/["\\\n]/g, "") + '")'; n.classList.add("on"); o.classList.remove("on"); B.classList.add("hbf"); }; im.src = u; }, 260); }
+  HBN.pas = function (v, n) { step(v, n); arm(); };
   /* un seul minuteur : seul le bandeau visible change, et jamais pendant qu'on se déplace */
   function seenOn(B) { var r = B.getBoundingClientRect(); return r.height > 0 && r.bottom > r.height * .5 && r.top < innerHeight - r.height * .5; }
   function step(v, n) { var L = HBN.a[v].length; if (L < 2) return; HBN.i[v] = (HBN.i[v] + n + L) % L; paint(v, true); }
-  function arm() { clearTimeout(HBN.t); HBN.t = setTimeout(function () { if (cur === "home" && !document.hidden && !FI.on && !anyOverlay() && Date.now() - NV.last > 4000) V3.forEach(function (v) { var B = $("hb_" + v); if (B && seenOn(B)) step(v, 1); }); arm(); }, 9000); railOn(true); }
+  function arm() { clearTimeout(HBN.t); HBN.t = setTimeout(function () { if (cur === "home" && !document.hidden && !FI.on && !anyOverlay() && Date.now() - NV.last > (focused && focused.dataset && focused.dataset.hbn ? 25000 : 4000)) V3.forEach(function (v) { var B = $("hb_" + v); if (B && seenOn(B)) step(v, 1); }); arm(); }, 9000); railOn(true); }
 
   vitHtml = function () { return ""; };
   var _yh = ytHome; ytHome = function () { var r = _yh.apply(this, arguments); try { build(); } catch (e) { if (window.console) console.error(e); } return r; };
@@ -11546,6 +11552,45 @@ function clAmb(cur, at) { return '<div class="kcA">' + [["vive", "Lumineuse", "L
 (function () { var _r = window.remoteTheme; window.remoteTheme = remoteTheme = function (j) { var o = {}; try { o = j ? JSON.parse(j) : {}; } catch (e) {}
   if (o.ui === "go") uiCheck(true); else if (o.ui === "apply" && o.lit && UIU.st === "ready") UIU.att = 1; else if (o.ui === "apply" && UIU.st === "ready") setTimeout(function () { location.reload(); }, 400);
   var r = _r.apply(this, arguments); try { var x = JSON.parse(r); x.ui = { n: UI_N, name: UI_NAME, st: UIU.st }; return JSON.stringify(x); } catch (e) { return r; } }; })();
+
+/* 18.9 : l'accueil, les films et les séries se parcourent ligne par ligne, dans les deux sens et pour tous les profils. Un affichage refait en arrière-plan garde la place du curseur. */
+(function () {
+  var LINES = ".ytChips, .kwL, .hbn, .hbG, .yrow", KEYS = ["u", "kw", "kws", "hbn", "art", "act", "nx", "vg", "vc", "vx"], AN = 0, PK = null, VU = "", VP = "";
+  function ok(e) { return e.offsetWidth > 0 && e.offsetHeight > 0; }
+  function free() { return !anyOverlay() && !FI.on && !(typeof ncOn !== "undefined" && ncOn) && !(typeof PIN !== "undefined" && PIN.on) && !(typeof QR !== "undefined" && QR.on) && !($("profP") && $("profP").classList.contains("on")); }
+  /* une ligne = une rangée, le bandeau, les mondes des enfants… ou un bouton seul */
+  function lines() { var L = [], F = $("home").querySelectorAll(".f"), i, b; for (i = 0; i < F.length; i++) { if (!ok(F[i])) continue; b = F[i].closest(LINES) || F[i]; if (L.indexOf(b) < 0) L.push(b); } return L; }
+  function at(L, e) { for (var i = 0; i < L.length; i++) if (L[i] === e || L[i].contains(e)) return i; return -1; }
+  function glisse(y) { var H = $("home"), y0 = H.scrollTop, n = ++AN, t0 = 0; y = Math.max(0, Math.min(y, H.scrollHeight - H.clientHeight)); if (Math.abs(y - y0) < 2) return; if (NV.fast || document.body.classList.contains("lite") || document.hidden) { H.scrollTop = y; return; }
+    (function pas(t) { if (n !== AN) return; if (!t0) t0 = t || 1; var k = t ? Math.min(1, (t - t0) / 190) : 0; H.scrollTop = y0 + (y - y0) * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(pas); })(0); }
+  /* la ligne choisie se place toujours au même endroit : son titre sous la barre, la ligne suivante visible dessous */
+  function place(b, y0) { var H = $("home"), T = b.previousElementSibling, h = H.getBoundingClientRect(), t = T && T.classList.contains("rowT") ? T : b, haut = t.getBoundingClientRect().top - h.top + H.scrollTop, bas = b.getBoundingClientRect().bottom - h.top + H.scrollTop, y = bas <= h.height - innerHeight * .01 ? 0 : haut - innerHeight * .022; if (y0 != null) H.scrollTop = y0; glisse(y); }
+  function vers(b, x) { var E = b.classList.contains("f") ? [b] : [].filter.call(b.querySelectorAll(".f"), ok), best = null, d = 1e9; E.forEach(function (e) { var r = e.getBoundingClientRect(), v = r.left >= -5 && r.right <= innerWidth + 5, k = (x == null ? r.left : Math.abs(r.left + r.width / 2 - x)) + (v ? 0 : 5000); if (k < d) { d = k; best = e; } });
+    if (!best) return false; var y0 = $("home").scrollTop; AN++; setFocus(best); place(b, y0); return true; }
+  homeMove = function (dir) {
+    if (cur !== "home" || !free() || !focused || !focused.closest("#home")) return false; var L = lines(), i = at(L, focused), b = L[i], n, r; if (i < 0) return false;
+    if (b.id === "hb_une" && HBN.a.une.length > 1 && b.querySelector(".unL") && ok(b.querySelector(".unL"))) { n = HBN.i.une + (dir === "D" ? 1 : -1); if (n >= 0 && n < HBN.a.une.length) { HBN.fait = 1; HBN.pas("une", dir === "D" ? 1 : -1); place(b); return true; } }
+    n = L[i + (dir === "D" ? 1 : -1)]; if (!n) { if (dir === "U") glisse(0); return true; }
+    r = focused.getBoundingClientRect(); return vers(n, b.classList.contains("hbn") ? null : r.left + r.width / 2); };
+
+  /* ---------- la place du curseur survit à un affichage refait ---------- */
+  function cle() { var f = focused, V = f && document.body.contains(f) && f.closest("#home, #vod, #series"); if (!V || V.id !== cur) return null; var b = f.closest(LINES + ", .nxStrip, .nxBill") || f.parentNode, S = {}, q = "", d = f.dataset;
+    KEYS.some(function (k) { if (d[k] == null) return false; q = "[data-" + k + '="' + CSS.escape(d[k]) + '"]'; return true; }); [].forEach.call(V.querySelectorAll(".yrow[id]"), function (r) { if (r.scrollLeft) S[r.id] = r.scrollLeft; });
+    return { v: cur, w: HBN.view, p: VP, b: b.id, n: b === f ? 0 : [].indexOf.call(b.children, f), q: q, y: b.getBoundingClientRect().top, S: S, l: cur === "home" ? at(lines(), f) : -1 }; }
+  function remet(k) { if (!k || k.v !== cur || k.w !== HBN.view || k.p !== (PROF && PROF.id) || focused && document.body.contains(focused)) return; var V = $(cur), b = k.b && $(k.b), e = null, L; if (b && !V.contains(b)) b = null; Object.keys(k.S).forEach(function (i) { if ($(i)) $(i).scrollLeft = k.S[i]; });
+    if (k.q) e = b && (b.matches(k.q) ? b : b.querySelector(k.q)) || V.querySelector(k.q); if (e && !ok(e)) e = null; if (!e && b) { e = b.classList.contains("f") ? b : b.children[Math.min(k.n, b.children.length - 1)]; if (e && !e.classList.contains("f")) e = b.querySelector(".f"); }
+    if (!e && k.l >= 0) { L = lines(); b = L[Math.min(k.l, L.length - 1)]; e = b && (b.classList.contains("f") ? b : b.querySelector(".f")); } if (!e) return; setFocus(e);
+    if (cur === "home") { b = e.closest(LINES) || e; AN++; $("home").scrollTop += b.getBoundingClientRect().top - k.y; } }
+  var _rh = renderHome; renderHome = function () { var k = VU === HBN.view ? cle() : null, r = _rh.apply(this, arguments); VU = HBN.view; VP = PROF && PROF.id; try { remet(k); } catch (e) {} return r; };
+  var _go = go; go = function (v) { var r = _go.apply(this, arguments); if (v === "home" && !(focused && focused.closest && focused.closest("#home"))) { AN++; $("home").scrollTop = 0; } return r; };
+  var _rv = renderView; renderView = function (v) { PK = v === cur && v !== "home" ? cle() : null; return _rv.apply(this, arguments); };
+  var _sb = showBrowser; showBrowser = function (v) { var k = v === cur && cle() || PK, r = _sb.apply(this, arguments); PK = null; VP = PROF && PROF.id; try { if (v === cur && !browse[v].eps) remet(k); } catch (e) {} return r; };
+
+  /* films et séries : arrivé en bas, les catégories suivantes s'ouvrent toutes seules */
+  var _mf = moveFocus; moveFocus = function (dir) { var f0 = focused, r = _mf.apply(this, arguments); /* on entre dans la liste du bandeau par le haut ou par le bas */ if (focused && focused.id === "hb_une" && f0 !== focused && (dir === "D" || dir === "U") && HBN.a.une.length > 1) { var c = (dir === "D" ? 0 : HBN.a.une.length - 1) - HBN.i.une; if (c) HBN.pas("une", c); } if (dir === "D" && f0 && f0.closest && f0.closest(".nxStrip") && focused && focused.classList.contains("vmoreRows")) suite(); return r; };
+  function suite() { var R = $("nxRows_" + cur), n = R.querySelectorAll(".nxRow").length - 1, st = browse[cur], S = [], x, e; [].forEach.call(R.querySelectorAll(".nxStrip"), function (s) { S.push(+s.dataset.ix || 0); }); st.rows = (st.rows || 8) + 8; vmFill(cur); R = $("nxRows_" + cur).querySelectorAll(".nxRow"); S.forEach(function (i, k) { var s = R[k] && R[k].querySelector(".nxStrip"); if (s && i && s.children[i]) { s.dataset.ix = i; s.scrollLeft = s.children[i].offsetLeft - s.firstElementChild.offsetLeft; } }); x = R[n]; e = x && x.querySelector(".f"); if (e) { var B = $("nxRows_" + cur); B.style.scrollBehavior = "auto"; B.scrollTop = R[n - 1].offsetTop - 4; B.style.scrollBehavior = ""; setFocus(e); } }
+  var _ac = activate; activate = function (el) { if (el && el.classList && el.classList.contains("vmoreRows") && el.closest(".nxRows")) return suite(); return _ac.apply(this, arguments); };
+})();
 
 /* 18.8 : interface demandée pendant une vidéo, appliquée au retour sur AND TV */
 (function () { var _t = window.onTvResume; window.onTvResume = function () { if (UIU.att && UIU.st === "ready") { UIU.att = 0; setTimeout(function () { location.reload(); }, 300); return; } if (_t) return _t.apply(this, arguments); }; })();
