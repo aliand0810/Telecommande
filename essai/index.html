@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 1830, UI_NAME = "18.3";
+var UI_N = 1840, UI_NAME = "18.4";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2213,6 +2213,7 @@ body.hb #axMeteo { flex-direction: row; align-items: center; gap: .55vw; margin:
 body.hb #axMeteo svg { width: 1.9vw !important; height: 1.9vw !important; margin: 0 !important; display: block; } body.hb #axMeteo b { font: 600 1.25vw/1 Inter, Roboto, sans-serif; }
 body.hb.axTabsOn #axMeteo span { font: 500 1vw/1 Inter, Roboto, sans-serif; opacity: .65; max-width: none; }
 body.hb #clock { margin: 0 !important; padding: 0 0 0 1.2vw !important; border-left: 1px solid rgba(255,255,255,.18); height: auto !important; } body.hb #clock b { font: 600 1.6vw/1.2 Inter, Roboto, sans-serif !important; }
+#usChip { display: none; } body.hb.usOn #usChip { display: flex; align-items: center; gap: .6vw; order: 0; margin: 0 1.4vw 0 auto; max-width: 30vw; font-size: 1.15vw; line-height: 1.2; color: #d9f4ff; } #usChip svg { flex: none; width: 1.5vw; height: 1.5vw; } #usChip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } body.hb.usOn.axApple.axTabsOn #ytSearch { margin-left: 0 !important; }
 body.hb #ytSearch { order: 1; } body.hb #axMeteo { order: 2; } body.hb #clock { order: 3; }
 body.hb #ytAv { order: 4; margin: 0 0 0 1.2vw !important; flex: none; }
 body.hb.axApple #main { top: 11.4vh !important; }
@@ -10765,6 +10766,13 @@ function SFG(u) { return get(u).then(function (b) { return JSON.parse(b); }); }
   var _tb = window.onTvBack; window.onTvBack = function () { if (V.on && !dessus()) { retour(); return true; } return _tb ? _tb.apply(this, arguments) : false; };
   var _rt = window.onRemoteText; window.onRemoteText = function (t, enter) { if (!V.on || dessus()) return _rt ? _rt.apply(this, arguments) : undefined; var I = $("sxI"); I.value = V.q = t; clearTimeout(dt); if (V.z !== "q") champ(); if (enter) cherche(); else dt = setTimeout(cherche, 450); };
   window.sfCherche = ouvre; window.__sx = { V: function () { return V; }, SFQ: SFQ };
+})();
+
+/* ===== 18.4 : un téléphone se sert d'AND TV ===== */
+(function () {
+  function txt() { var j; try { j = JSON.parse(A.uiStr ? A.uiStr("presTel") || "null" : "null"); } catch (e) { return ""; } if (!j || Math.abs(Date.now() - j.t) > 45000) return ""; var L = (j.L || []).filter(function (x) { return x.la && (x.loin || x.v); }); if (!L.length) return ""; var v = L.filter(function (x) { return x.v; })[0]; if (v) return v.n + (v.loin ? " à l'extérieur regarde " : " regarde ") + v.v; return L.length > 1 ? L.length + " téléphones à l'extérieur" : L[0].n + " à l'extérieur"; }
+  function maj() { var t = document.hidden ? "" : txt(), q = $("ytTop"), c = $("usChip"); if (!q) return; if (!c) { if (!t) return; c = document.createElement("div"); c.id = "usChip"; c.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.500h2"/></svg><span></span>'; q.insertBefore(c, $("ytSearch")); } if (t && c.lastChild.textContent !== t) c.lastChild.textContent = t; document.body.classList.toggle("usOn", !!t); }
+  setInterval(maj, 6000); setTimeout(maj, 3000); window.__usMaj = maj;
 })();
 
 /* ===== 15.0 : panneau « Affichage » — tout ce que le catalogue contient, y compris ce qui est masqué. Rien n'est jamais supprimé. ===== */
