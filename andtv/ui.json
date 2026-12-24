@@ -1,9 +1,9 @@
 {
- "n": 1980,
- "name": "19.8",
+ "n": 1990,
+ "name": "19.9",
  "min": 161,
- "file": "ui-1980.json",
- "size": 2007669,
- "notes": "Réglages, Système : test du micro qui montre où ça coince. Robot : code et version affichés quand le micro ne répond pas.",
- "sig": "d4mkt1Cworm0h9Gfa1DrK/UPD4M0lWFsqDGLriMR/74BtY0nFwiliRfn4AxkNynC7tJAqgyIjOoaUiW7dPhRF8/uVvvxqKSaDtAOpHPHWhUebSGcBLousHYc/zDBsxzXZmjDZ7e/XGMbpWhfrlaxZETDEgsg2w+vbjMoNpcdFu6jC6+FxRjkmeNFMtAi2eIU80DQcD9gAsmwcYmQq71Q5+N+MWgeeBhktbU/W26JfH7AZw2Db3RQk84/Vj7lapUUUnqPovLBb3m+miDCeGrB+QmLhpUASxQ2QKA7iPWAgMuEx6IE+7/V7A863/XjSylwDYaLTnnIjHen90yGRtRxfZl3LO3VKMNNm8fonhLA4PN3R+0YkpsjNtqPyKONKy0V7O663BTjYzbP/jkoLxxl76Ox6qDnKZ2aV+OoWSJ03siIe64cwn24ihgUAqQ38Oo/bXzzIR25muUlazJ4Nr4NcZpcUQ2j0jZBtGZOfd3BCCXP4M8cgW+YAeA22aEoGkWE"
+ "file": "ui-1990.json",
+ "size": 2047416,
+ "notes": "Nouvel écran de démarrage, sans l’ancien menu. Nouvelle recherche plein écran : clavier, résultats en direct, onglets, tris et voix.",
+ "sig": "fPCAgQjrjONP83yoxtL7TlHXB6ptzhL655mMSb8XTQqAksqoFIkxB0+N2oTkBmYTXnWccHCbj0+DXVnsW8k3r4cS/7aUYraRZTKBs5BXEHCCUS62VaHLTU4VvLi6dP62S5Q4vnOceDZUPP5S5eDwHAmPyzCc+/yq+TbwTzutj5ZE90J0A9xqDtV031deW9WL0ov5uPeAR+E3quOjdlx1kI/dmVp4dXLHNy1pKgg2zFswtZTdPW8EZ9Xw0IW3Ls7f0hG9ARQ3Lamf0Ktp6BwcFwQOjDONk/TsK2AEwXlCluvmYmOZLsdgW2SH1ucO6fgWjEKtTyYowBqvQVtRUeuSIuKbJ3+i9Dt0z5SGy3u4TM7/0ralDQTDAXP415Eo+Pgl2LvuK33tstMeuKK5WvYwIhXfG5bymrDXWBNtpeBYuSJP1eJQC3GfDwlq/CJCSNyyvwAOh3MpsUT1lPCIw+lX3BJIOwo+oF5b8ffFsbZa8VCiJf2+4bYC+C9HfoDqkqP4"
 }
