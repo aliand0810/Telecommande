@@ -1,9 +1,9 @@
 {
- "n": 1910,
- "name": "19.1",
+ "n": 1920,
+ "name": "19.2",
  "min": 161,
- "file": "ui-1910.json",
- "size": 1845194,
- "notes": "Plus aucune affiche coupée : accueil, films, séries, recherche et fiches avancent rangée entière par rangée entière, dans tous les profils. La recherche remonte toujours tout en haut. Sport : la recherche d’un sportif ou d’une équipe marche avec la touche OK, avec un clavier à l’écran.",
- "sig": "pdCqhDaYLNRicAtAspmmgLSCm3oysok11YgkeL275qyDMVbDVDTB+hFta+wzmlp+AoathMNc1I7DuFWApCRY35Ft2nlMFU/Qnuj720z1BsLA4W51H1oIFVb2AluE08qXQoHy0rxxk2hPfPdFGQFNU3rsB5hBBcAAxNuvBTcOa76vCamM6Ly7v9QEbdrnjUjFK9pQ9RqsWEQAYr9ooluIueLA/BwfIFPUW3kuA9GYINN2QTRjWEttV+hWsrqqMtXLv1XREpLFih9YvrPKQfbTIiaWysTKyAaoDUQZ/Pfd17kku43mx/3EC6zih5TPy72SQs4zf60lgcT9zXtZqD5SANOOCxyxlLCQtaYqRc4TSyHu4AV466gPdrIXojXM6yUr1P7QAgGyu2KAjFjALgEGn0ANfoipQ9QypQ9vS7zAWpVIcJl0USPi1d382tR9ognigK/zO9fXBPxPKEww+yupGtXOPeEilBkaln3kNPVR9YQd5Tibou1ukLV3yB+gLK/a"
+ "file": "ui-1920.json",
+ "size": 1870601,
+ "notes": "Sport : nouvelle page « Chaînes et programmes ». Toutes tes chaînes sport, ce qui passe en ce moment et dans les prochaines heures, avec un tri par matchs ou par sport.",
+ "sig": "duEmkWtdP0Wl4MEPl0N6A3TUHJluXJEMmyN3z/V0Eo+jLQcQdZPW02rNv5QRuTs7yG8h12vu/7M7dSt7Zw+T0QBIm3rbeRGpoWTwFAfc00P3X1xG5g3f3cbl5nvPnAxM2Rbzo7vwisdRCltdJg2Xub6Y2GyL7yO1vtIbtiBZ6OrXYKQNAYZlfTLRbxPCFRek51dCEwLUJOO3izs5LOEU8Z0bmPRN1EwqPuBxkAOoClSv94PDW/2QDkt0GJUO5eat4TL0q+elXwaA1YwIlZ40kPhAyiQk5f7xQ/m257WI5oPvZCpYyufoJTYrbLyHumAaRUw2LExlvhVpTznFCwP5iTMxFNQ8eXAy3Wk7M4MGF5jBOzgLYK6prqqq2pf13LmGTPapI8B0csFOnjsKesfB6N9rXLFbBufAtVaOhDVOw3P42WnQhiC/Ff8lEjE3BiG58hsIuSSgPm11Kttt9yDbWjyPMRXwXcQmtcn1q3YvH1t7LOoaBamWWZs5WwiAiuMU"
 }
