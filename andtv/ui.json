@@ -1,9 +1,9 @@
 {
- "n": 1870,
- "name": "18.7",
+ "n": 1880,
+ "name": "18.8",
  "min": 161,
- "file": "ui-1870.json",
- "size": 1782778,
- "notes": "AirPlay avec l'image et le son, directement depuis la télé. La liaison suit le téléphone d'un répéteur Wi-Fi à l'autre. Nouvelle page Mon Wi-Fi.",
- "sig": "IEBPGqt1uernRlXQeUvpP7FnB9VQ5mll0iwQXW6j+A6hz4ogfQNtuzjj/5evs0BwN4N23k6UbXJeUub9NC+74nmvMje3MHbF7tW1ZZjXhVG1WrVH6KZA/hMqAs9XdaJQiNEF+7gqsxjzPrOXa2tETmiwofJlZccqGOjN6QCrH1RK9DPhEbRJ8jiLy3Y1EKmB1bCl76ujT4d+p39u1LzXbvLE6Y4UyYigpmAoKMhUGUiIVcTE9FWGK+f6n2DzDUjTxo1uoZ41ZL2kXQKksUn9p3t+cZqv3HZaiGB88I2iXhAI9GJ7BRoZ7OYawWIi+S93OVUWM/oKn4lpkoAgFn6ww4Gaixr598zrdjv3WnHlhwlxvoxCdvrCCoXn5r445HcAWRBLAPlLCBhasA7PUR2rroSPRkHJqGJYxxyO8X7f0ZCSF18Rf8c3Rfy8BfY+GllGqwAyMtcoPUajSGZTRMgb/aVDeGfkOcY0deEipRU/RhGw5JjNYpZr/L9Ka1UAMMR0"
+ "file": "ui-1880.json",
+ "size": 1783367,
+ "notes": "Mise à jour sans couper la vidéo : elle se télécharge pendant la lecture et s'installe à la fin, ou quand la télé passe en veille.",
+ "sig": "aW1zNbVKLT3xdea+0wunP3IvGpDWP1v0WjMB/nLoyhFE8AB5VFinbFUKl9kK+Q7Rko7iMuwP+E764oVl++sRQSOV/y/dXHPD41nbWhUtFLk3HEIlZJ8EGv0mFBhmCTspoRcLnf5T5tSAkUR7P4YL5aZHUpoaXHDV21ppqhehy/5z15GIvR8zcXEy351EO1SyDXMcbNWecdYAZ+H3QlZwVaiA/G3SMY/6SEGDqRFoG3rIT455B803ePRVCqSL0d6RzvuIvXyz737rDqLDEouLVs08OV3UVsJU15hSp0ZvEWAuABTOz4ph9Z9K0DCN98aMRP+JLuq54q210At1T6fhnZpk6rIanOcsnAnwWZseIe+USX4ESnjnjJj23A9QP1SQT0ZK6O9oZ0bigizr+262xhvwIo2gAaSMD/4AsokoXkRrT+mTNLOxvCeOx8IV0WvGre8p4NyVNr9Vf5N9LeACHYyutfavdeGSlcakpdpFeZ6z3iia+CL6knEqUyTaF1RY"
 }

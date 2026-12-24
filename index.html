@@ -1020,7 +1020,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 19.4</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 19.5</p>
       <p id="pwR"></p>
     </div>
   </section>
@@ -1161,13 +1161,13 @@
   function lnDate(t) { var d = new Date(t), j = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return (j === 0 ? "aujourd’hui" : j === 1 ? "hier" : "le " + d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })) + " à " + hm(t); }
   function lnPeint() { if (!LN.on) return; if (PR && PR.id) setTimeout(prPeint, 0); var x = LNX[LN.st], S = $("lnS"); $("dot").className = "dot " + (LN.st === "ok" ? "on" : LN.st === "cherche" ? "" : "off"); $("stTxt").textContent = LN.st === "ok" ? LN.chez ? "à la maison" : "à distance" : LN.st === "cherche" ? "recherche…" : LN.st === "vide" ? "non reliée" : "hors ligne"; connected = LN.st === "ok"; if (!S) return; S.className = "lnS " + LN.st; $("lnT").textContent = x[0]; $("lnD").textContent = LN.st === "ok" ? [status.model || "", "AND TV " + (status.ver || "")].filter(Boolean).join(", ") : x[1] + (LN.vu && LN.st !== "vide" ? (x[1] ? ". " : "") + "Dernier contact " + lnDate(LN.vu) : ""); $("lnC").hidden = !!LN.k; $("lnO").hidden = !LN.k; $("lnR").hidden = !/absente|reseau/.test(LN.st); $("lnGo").className = LN.st === "vide" ? "" : "p"; $("lnGo").textContent = LN.st === "ok" ? LN.chez ? "Ouvrir la télécommande" : "Voir ce que fait la télé" : "Continuer sans la télé"; lnMaj(); }
   function lnOuvre(o) { document.body.classList.toggle("gate", o); if (!o) { vpFit(); if (LN.st !== "ok" && $("t-remote").classList.contains("on")) { goTab("live"); if (!status.ver) { var b = document.querySelector('#pzSeg [data-s="2"]'); if (b) b.click(); } } } }
-  function lnMaj() { var B = $("lnM"), V = LN.ver; if (!B) return; var tv = LN.st === "ok" || status.ver ? status.ver : "", ui = Math.max(uiNum(tv), UIC ? UIC.n : 0), neuf = V && tv && V.code && uiNum(V.name) > uiNum(MST && MST.cur || tv), tel = V && V.tel > TEL_N; $("lnV1").textContent = V ? V.name : "…"; $("lnV2").textContent = tv ? (MST && MST.cur || tv) + (LN.st === "ok" ? "" : ", " + lnDate(LN.vu || Date.now())) : "inconnue, télé non reliée"; $("lnV3").textContent = V ? tel ? "nouvelle version prête" : TEL_NOM + ", à jour" : TEL_NOM; $("lnN").textContent = V && V.notes ? V.notes : ""; var u = $("lnU"), s = MST && MST.state; u.hidden = !(LN.st === "ok" && neuf); u.disabled = /download|install|checking/.test(s || ""); u.textContent = s === "download" ? "Téléchargement sur la télé… " + MST.progress + " %" : s === "install" ? "Installation, la télé redémarre AND TV…" : s === "confirm" ? "Choisis « Installer » sur la télé" : "Mettre la télé à jour en " + (V ? V.name : ""); $("lnU3").hidden = !tel; $("lnE").textContent = MST && MST.msg && !/download|install/.test(s) ? MST.msg : ""; }
+  function lnMaj() { var B = $("lnM"), V = LN.ver; if (!B) return; var tv = LN.st === "ok" || status.ver ? status.ver : "", ui = Math.max(uiNum(tv), UIC ? UIC.n : 0), neuf = V && tv && V.code && uiNum(V.name) > uiNum(MST && MST.cur || tv), tel = V && V.tel > TEL_N; $("lnV1").textContent = V ? V.name : "…"; $("lnV2").textContent = tv ? (MST && MST.cur || tv) + (LN.st === "ok" ? "" : ", " + lnDate(LN.vu || Date.now())) : "inconnue, télé non reliée"; $("lnV3").textContent = V ? tel ? "nouvelle version prête" : TEL_NOM + ", à jour" : TEL_NOM; $("lnN").textContent = V && V.notes ? V.notes : ""; var u = $("lnU"), s = MST && MST.state; u.hidden = !(LN.st === "ok" && neuf); u.disabled = /download|install|checking/.test(s || ""); if (!majAtt()) delete u.dataset.s; u.textContent = majAtt() ? u.dataset.s ? "Couper la vidéo et installer" : "Installer sans attendre" : s === "download" ? "Téléchargement sur la télé… " + MST.progress + " %" : s === "install" ? "Installation, la télé redémarre AND TV…" : s === "confirm" ? "Choisis « Installer » sur la télé" : "Mettre la télé à jour en " + (V ? V.name : ""); $("lnU3").hidden = !tel; $("lnE").textContent = majAtt() ? MAW ? "La vidéo continue. La mise à jour partira à la fin, garde cette page ouverte." : "La vidéo continue. La mise à jour est prête et s'installera à la fin." : MST && MST.msg && !/download|install/.test(s) ? MST.msg : ""; }
   function lnVer() { var J = function (f) { return window.fetch("andtv/" + f + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }); }; return Promise.all([J("version.json"), J("tel.json")]).then(function (a) { LN.ver = a[0]; LN.ver.tel = a[1].n; lnMaj(); pwNeuf(a[1].n); if (LN.st === "ok") majRefresh("check"); }).catch(function () {}); }
   function lnCode(x) { x = lnNet(x); if (x.length !== 16) { $("lnE2").textContent = "Le code contient 16 lettres et chiffres."; return; } if (!window.crypto || !crypto.subtle || !window.DecompressionStream) { $("lnE2").textContent = "Ce navigateur est trop ancien : il faut iOS 16.4 ou plus récent."; return; } $("lnE2").textContent = ""; if (LS.get("lnCode", "") !== x) { LN.vu = 0; LS.set("lnVu", 0); } LS.set("lnCode", x); return lnCle(x).then(lnDemarre); }
   function lnOublie() { LS.set("lnCode", ""); LS.set("lnVu", 0); LN.vu = 0; LN.k = null; LN.R.forEach(function (r) { r.coupe(); }); LN.R = []; lnVide(); status = {}; LIVE = CAT = RPL = null; lnEtat("vide"); }
   function lnInit() { document.body.classList.add("loin"); $("hdr").textContent = "Télécommande"; lnOuvre(true); lnPeint(); lnVer(); setInterval(function () { if (!document.hidden) lnVer(); }, 6e5);
     document.querySelector("header .st").onclick = function () { buzz(6); var o = !document.body.classList.contains("gate"); LN.gate = o ? 1 : 0; lnOuvre(o); lnPeint(); };
-    var I = $("lnI"); I.oninput = function () { var x = lnNet(I.value).slice(0, 16); I.value = lnJoli(x); if (x.length === 16) { I.blur(); lnCode(x); } }; $("lnB").onclick = function () { buzz(12); lnCode(I.value); }; $("lnGo").onclick = function () { buzz(8); LN.gate = 0; lnOuvre(false); }; $("lnR").onclick = function () { buzz(8); LN.k ? lnDemarre() : I.focus(); }; $("lnX").onclick = function () { if (this.dataset.s) { delete this.dataset.s; this.textContent = "Oublier cette télé"; return lnOublie(); } this.dataset.s = 1; this.textContent = "Toucher encore pour oublier"; }; $("lnU").onclick = function () { buzz(20); majRefresh("install"); }; $("lnU3").onclick = function () { location.replace(location.pathname + "?v=" + LN.ver.tel); };
+    var I = $("lnI"); I.oninput = function () { var x = lnNet(I.value).slice(0, 16); I.value = lnJoli(x); if (x.length === 16) { I.blur(); lnCode(x); } }; $("lnB").onclick = function () { buzz(12); lnCode(I.value); }; $("lnGo").onclick = function () { buzz(8); LN.gate = 0; lnOuvre(false); }; $("lnR").onclick = function () { buzz(8); LN.k ? lnDemarre() : I.focus(); }; $("lnX").onclick = function () { if (this.dataset.s) { delete this.dataset.s; this.textContent = "Oublier cette télé"; return lnOublie(); } this.dataset.s = 1; this.textContent = "Toucher encore pour oublier"; }; $("lnU").onclick = function () { if (majAtt()) return majIci(this); buzz(20); majPose(); }; $("lnU3").onclick = function () { location.replace(location.pathname + "?v=" + LN.ver.tel); };
     $("lnH").onclick = function () { location.href = "http://" + LS.get("ip", "192.168.1.4") + ":8899/"; };
     var h = /[#&]lien=([0-9A-Za-z-]+)/.exec(location.hash), c = h ? lnNet(h[1]) : LS.get("lnCode", ""); if (h) { if (LS.get("lnIco", "") === c) c = LS.get("lnCode", ""); else LS.set("lnIco", c); history.replaceState(null, "", location.pathname); } lnLit("G /api/status").then(function (x) { if (x && !status.ver) { try { status = JSON.parse(new TextDecoder().decode(x.b)); if (LN.st !== "ok") { status.playing = false; } } catch (e) {} } lnPeint(); if (c && c.length === 16) return lnCode(c); }); }
 
@@ -2976,7 +2976,7 @@
   function aiRun(next) { next.manuel = 1; if (status && status.adb === "ok") return next(); aiAsk(next); }
   /* bouton « Tout mettre à jour » : les applis d'abord, AND TV en dernier car elle redémarre */
   window.telAll = function () { if (uiNew() && !MST.available && !APL.some(function (a) { var r = apR[a[0]] || {}; return r.installed && r.latest && r.latest.code > r.code; })) return uiGo(); uiPend = uiNew(); aiRun(function () { var L = APL.map(function (a) { return a[0]; }).filter(function (d) { var r = apR[d] || {}; return r.installed && r.latest && r.latest.code > r.code; });
-    (function suite() { var d = L.shift(); if (!d) { getJ("/api/update?a=check").then(function (st) { if (st.available) { majPaint(st); majRefresh("install"); } else if (uiNew()) uiGo(); else toast("Tout est à jour"); }).catch(function () {}); return; }
+    (function suite() { var d = L.shift(); if (!d) { getJ("/api/update?a=check").then(function (st) { if (st.available) { majPaint(st); majPose(); } else if (uiNew()) uiGo(); else toast("Tout est à jour"); }).catch(function () {}); return; }
       var n = 0; apPost(d, "install").then(function v(r) { apPaint(d, r); if (++n > 90) return suite(); if (r.state === "error") { toast(r.msg || "Échec de l'installation", 4000); return suite(); } if (r.installed && r.latest && r.code >= r.latest.code) return suite(); setTimeout(function () { apPost(d).then(v).catch(suite); }, 1500); }).catch(function () { toast("Télé injoignable"); }); })(); }); };
 
   /* ---------- Mise à jour d'AND TV ---------- */
@@ -2992,10 +2992,12 @@
   function uiNew() { return !!(UIN && MST && UIN.n > uiHave()); }
   function uiEnd(msg, ok) { clearTimeout(UGO && UGO.t); var a = UGO && UGO.auto; UGO = null; if (a) getJ("/api/update?a=auto&v=0").then(majPaint).catch(function () {}); else if (MST) majPaint(MST); if (ok) buzz(40); toast(msg, 5000); }
   function uiGo() { if (UGO || !UIN) return; uiPend = false; UGO = { x: "Connexion à la télé…", p: 6 }; majPaint(MST);
-    getJ("/api/now").catch(function () { return {}; }).then(function (n) { if (n && n.playing) return uiEnd("Arrête d'abord la lecture sur la télé, puis relance la mise à jour");
+    getJ("/api/now").catch(function () { return {}; }).then(function (n) { var lit = !!(n && n.playing);
       var t0 = Date.now(), fait = {}, une = function (k, f) { if (!fait[k]) { fait[k] = 1; f(); } }, rp = function (m) { fetch("/api/repair", { method: "POST", body: JSON.stringify({ mode: m }) }).catch(function () {}); };
       (function tour() { if (!UGO) return; var s = (Date.now() - t0) / 1000;
         uiAsk().then(function (x) { if (!UGO) return; if (UIC && UIC.n >= UIN.n) return uiEnd("AND TV " + UIC.name + " est installée sur la télé", 1);
+          if (lit && !x.ui) return uiEnd("Cette ancienne version d'AND TV se met à jour une fois la vidéo terminée");
+          if (lit && x.ui.st === "ready") { if (UIC && UIC.n >= 1880) uiAsk({ ui: "apply", lit: 1 }).catch(function () {}); return uiEnd("Nouvelle interface prête. Elle s'applique " + (UIC && UIC.n >= 1880 ? "à la fin de la vidéo" : "à la prochaine ouverture d'AND TV"), 1); }
           if (x.ui) {   // interface 16.5.1 et suivantes : elle télécharge et s'applique sur demande
             if (x.ui.st === "ready") une("apply", function () { UGO.x = "Application sur la télé…"; UGO.p = 85; uiAsk({ ui: "apply" }).catch(function () {}); }); else une("go", function () { UGO.x = "La télé télécharge l'interface…"; UGO.p = 40; uiAsk({ ui: "go" }).catch(function () {}); });
             if (/non mise à jour/.test(x.ui.st || "") && s > 6) return uiEnd(x.ui.st);
@@ -3006,29 +3008,35 @@
   function majPaint(st) {
     if (!$("majSt")) return; MST = st; if (LN.on) setTimeout(lnMaj, 0); var vrai = st, k, c = {}; for (k in st) c[k] = st[k]; st = c;
     if (UIC && UIC.n > uiNum(st.cur)) { if (st.latest && uiNum(st.latest) < UIC.n) { st.latest = UIC.name; if (vrai.available) st.available = false; } st.cur = UIC.name; }
-    if (uiNew()) { st.available = true; st.latest = UIN.name; st.notes = UIN.notes; if (uiPend && !vrai.available && !/download|install|checking|confirm/.test(vrai.state)) return uiGo(); }
-    var busy = st.state === "download" || st.state === "install" || st.state === "checking";
+    if (uiNew()) { st.available = true; st.latest = UIN.name; st.notes = UIN.notes; if (uiPend && !vrai.available && !MAW && !/download|install|checking|confirm|attente/.test(vrai.state)) return uiGo(); }
+    if (MAW && /download|install|confirm/.test(st.state)) { clearTimeout(MAW); MAW = 0; } var att = majAtt(), busy = st.state === "download" || st.state === "install" || st.state === "checking";
     $("majSt").className = "adbSt " + (st.available ? "wait" : st.state === "error" ? "no" : st.latest ? "ok" : "");
-    $("majTx").textContent = st.state === "checking" ? "Recherche…" : st.state === "download" ? "Téléchargement… " + st.progress + " %" : st.state === "install" ? "Installation : AND TV redémarre…" :
+    $("majTx").textContent = att ? MAW ? "AND TV " + st.latest + " s'installera à la fin de la vidéo" : "AND TV " + st.latest + " est prête : installation à la fin de la vidéo" : st.state === "checking" ? "Recherche…" : st.state === "download" ? "Téléchargement… " + st.progress + " %" + (NOW ? ". La vidéo continue" : "") : st.state === "install" ? "Installation : AND TV redémarre…" :
       st.state === "confirm" ? "Confirme l'installation sur la TV (fenêtre Android)" : st.available ? "Nouvelle version disponible : " + st.latest : st.latest ? "AND TV est à jour (" + st.cur + ")" : "Version installée : " + st.cur;
     $("majPb").style.display = busy ? "" : "none"; $("majPb").firstChild.style.width = (st.state === "download" ? st.progress : st.state === "install" ? 100 : 25) + "%";
     $("majInfo").innerHTML = "Installée : <b style='color:#fff'>" + esc(st.cur) + "</b>" + (st.latest ? " · disponible : <b style='color:#fff'>" + esc(st.latest) + "</b>" : "") +
-      (st.notes && st.available ? "<br>Nouveautés : " + esc(st.notes) : "") + (st.msg && !busy ? "<br><span style='color:#ff9f0a'>" + esc(st.msg) + "</span>" : "");
-    var go = $("majGo"); go.disabled = busy; go.textContent = st.available ? "⬇ Mettre à jour maintenant" : "🔍 Rechercher une mise à jour";
+      (st.notes && st.available ? "<br>Nouveautés : " + esc(st.notes) : "") + (st.msg && !busy && !att ? "<br><span style='color:#ff9f0a'>" + esc(st.msg) + "</span>" : "");
+    var go = $("majGo"); go.disabled = busy; if (!att) delete go.dataset.s; go.textContent = att ? go.dataset.s ? "Couper la vidéo et installer" : "Installer sans attendre" : st.available ? "⬇ Mettre à jour maintenant" : "🔍 Rechercher une mise à jour";
     Array.prototype.forEach.call($("majMode").children, function (b) { b.classList.toggle("on", (b.dataset.v === "1") === !!st.auto); });
-    $("majHelp").textContent = st.auto ? "Automatique : la TV vérifie au démarrage puis toutes les 6 h, et installe toute seule quand rien n'est en lecture." : "Manuel : rien ne s'installe sans ton accord. Touche le bouton quand une version est disponible.";
+    $("majHelp").textContent = att ? MAW ? "La vidéo continue. Garde la télécommande ouverte : elle lance l'installation dès que la lecture s'arrête." : "La vidéo continue. AND TV se ferme puis se rouvre toute seule, quelques secondes après la fin de la lecture. Tu peux fermer cette page." : st.auto ? "Automatique : la TV vérifie au démarrage puis toutes les 6 h, et installe toute seule quand rien n'est en lecture." : "Manuel : rien ne s'installe sans ton accord. Touche le bouton quand une version est disponible.";
     if (UGO) { $("majSt").className = "adbSt wait"; $("majTx").textContent = UGO.x; $("majPb").style.display = ""; $("majPb").firstChild.style.width = UGO.p + "%"; go.disabled = true; go.textContent = "Mise à jour en cours…"; return; }
-    clearTimeout(majPoll); if (busy || st.state === "confirm") majPoll = setTimeout(majRefresh, st.state === "install" ? 2000 : 600);
+    clearTimeout(majPoll); if (busy || st.state === "confirm" || st.state === "attente") majPoll = setTimeout(majRefresh, st.state === "install" ? 2000 : st.state === "attente" ? 4000 : 600);
   }
+  /* 19.5 : la vidéo passe avant la mise à jour. AND TV 18.8 télécharge pendant la lecture et installe à la fin ; pour les versions d'avant, qui coupaient l'image, c'est le téléphone qui attend. */
+  var MAW = 0;
+  function majPose(force) { clearTimeout(MAW); MAW = 0; getJ("/api/now").catch(function () { return {}; }).then(function (n) { if (!(n && n.playing) || (MST && MST.curCode >= 178)) return majRefresh("install", null, force);
+      var libre = 0; (function tour() { MAW = setTimeout(function () { getJ("/api/now").then(function (n) { libre = n.playing ? 0 : libre + 1; }).catch(function () {}).then(function () { if (!MAW) return; if (libre > 1) { MAW = 0; return majRefresh("install", null, force); } tour(); }); }, 5000); })(); if (MST) majPaint(MST); }); }
+  function majIci(b) { buzz(20); if (!b.dataset.s) { b.dataset.s = 1; b.textContent = "Couper la vidéo et installer"; return; } delete b.dataset.s; b.disabled = true; if (MAW) { clearTimeout(MAW); MAW = 0; return majRefresh("install", null, true); } getJ("/api/majici").catch(function () {}).then(function () { majRefresh(); }); }
+  function majAtt() { return !!(MAW || MST && MST.state === "attente"); }
   function majRefresh(a, v, force) { getJ("/api/update" + (a ? "?a=" + a + (v != null ? "&v=" + v : "") + (force ? "&force=1" : "") : "")).then(majPaint).catch(function () { if ($("majTx")) $("majTx").textContent = "TV en cours de redémarrage…"; majPoll = setTimeout(majRefresh, 3000); }); }
-  $("majGo").onclick = function () { var me = this; buzz(20); if (me.textContent.indexOf("Mettre") >= 0) { if (MST && !MST.available && uiNew()) return uiGo(); uiPend = uiNew(); aiRun(function () { majClick.call(me); }); } else { uiLook(); majClick.call(me); } };
+  $("majGo").onclick = function () { var me = this; if (majAtt()) return majIci(me); buzz(20); if (me.textContent.indexOf("Mettre") >= 0) { if (MST && !MST.available && uiNew()) return uiGo(); uiPend = uiNew(); aiRun(function () { majClick.call(me); }); } else { uiLook(); majClick.call(me); } };
   function majClick() {
     var inst = this.textContent.indexOf("Mettre") >= 0;
     // réaction immédiate, sans attendre la TV
     this.disabled = true; this.textContent = inst ? "Téléchargement…" : "Recherche…";
     $("majSt").className = "adbSt wait"; $("majTx").textContent = inst ? "Démarrage du téléchargement…" : "Recherche d'une nouvelle version…";
     $("majPb").style.display = ""; $("majPb").firstChild.style.width = "5%";
-    majRefresh(inst ? "install" : "check", null, true);
+    if (inst) majPose(true); else majRefresh("check", null, true);
   }
   Array.prototype.forEach.call($("majMode").children, function (b) { b.onclick = function () { buzz(8); majRefresh("auto", b.dataset.v); }; });
 
@@ -3451,7 +3459,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1940, TEL_NOM = "19.4";
+  var TEL_N = 1950, TEL_NOM = "19.5";
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }

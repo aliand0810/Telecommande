@@ -1,8 +1,8 @@
 {
- "code": 177,
- "name": "18.7",
+ "code": 178,
+ "name": "18.8",
  "apk": "ANDTV.apk",
- "size": 24895490,
- "notes": "AirPlay avec l'image et le son, directement depuis la télé. La liaison suit le téléphone d'un répéteur Wi-Fi à l'autre. Nouvelle page Mon Wi-Fi.",
+ "size": 24899586,
+ "notes": "Mise à jour sans couper la vidéo : elle se télécharge pendant la lecture et s'installe à la fin, ou quand la télé passe en veille.",
  "date": "2026-12-24"
 }
