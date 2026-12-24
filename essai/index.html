@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 1960, UI_NAME = "19.6";
+var UI_N = 1970, UI_NAME = "19.7";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2774,6 +2774,14 @@ body #spAl { z-index: 9100; }
 .zB { position: relative; flex: none; display: flex; overflow: hidden; margin: 1vh -.5vw 0; padding: .7vh .5vw 0; } .zB::after { content: ""; flex: none; width: 2vw; } #fiche.zz .fep { flex: none; width: 14.55vw; margin-right: 1.2vw; border-radius: 1vw; background: none !important; transform: none !important; box-shadow: none !important; color: #fff !important; } #fiche.zz .fep .fth { height: 8.2vw; border-radius: 1vw; background: rgba(var(--za),.13); display: flex; align-items: center; justify-content: center; } .fep .fth img { position: absolute; left: 0; top: 0; } .fep .fth s { text-decoration: none; font-size: 3.6vw; font-weight: 700; color: rgba(var(--za),.6); } #fiche.zz .fep.focus .fth { box-shadow: 0 0 0 .32vw #fff; } #fiche.zz .fep > b { margin-top: 1vh; font-size: 1.15vw !important; line-height: 1.3; font-weight: 500 !important; color: rgba(255,255,255,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #fiche.zz .fep > b em { font-style: normal; font-weight: 700; color: rgb(var(--za)); margin-right: .6vw; } #fiche.zz .fep.focus > b { color: #fff; }
 #fiche.zz .fep .fpb { left: .6vw; right: .6vw; bottom: 1vh; width: auto; height: .8vh !important; background: repeating-linear-gradient(90deg, rgba(255,255,255,.75) 0, rgba(255,255,255,.75) .16vw, transparent .16vw, transparent .42vw) !important; box-shadow: none; } #fiche.zz .fep .fpb u { box-shadow: .2vw 0 0 #fff; } .fep .fpb u { display: block; height: 100%; background: rgb(var(--za)); } #fiche.zz .fep.vu .fth img { opacity: .5; } .fep .zV { position: absolute; right: .5vw; top: .9vh; width: 1.9vw; height: 1.9vw; border-radius: 50%; background: rgb(var(--za)); color: rgb(var(--zb)); display: flex; align-items: center; justify-content: center; } .fep .zV svg { width: 1.2vw; height: 1.2vw; stroke-width: 3; }
 @media (prefers-reduced-motion: reduce) { #fiche.zz .fx { animation: none; } #fiche.zz .fbg, #zP img { transition: none; } }
+/* ===== 19.7 : personnages du profil 7-10 ans ===== */
+.perso { position: absolute; left: 0; right: 0; top: 0; bottom: 0; transform-origin: 50% 100%; } .perso img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; } .perso-halo { position: absolute; left: 50%; top: 50%; width: 118%; padding-top: 118%; border-radius: 50%; background: radial-gradient(circle, var(--pc) 0, rgba(255,255,255,0) 66%); opacity: .5; transform: translate(-50%,-50%) scale(.92); transition: opacity .25s, transform .35s cubic-bezier(.2,1.4,.4,1); }
+.kwR .perso { left: -.6vw; right: -.6vw; bottom: -1vh; animation: persoVit 3.8s ease-in-out infinite; } @keyframes persoVit { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-1vh) rotate(1deg); } } body.lite .kwR .perso { animation: none; }
+.perso:hover .perso-halo, .kwB.focus .perso-halo { opacity: .95; transform: translate(-50%,-50%) scale(1.06); } .perso:hover img, .kwB.focus .perso img { animation: persoReb .55s cubic-bezier(.3,1.5,.5,1); } @keyframes persoReb { 0% { transform: none; } 35% { transform: translateY(-7%) scale(1.04); } 70% { transform: translateY(0) scale(1.02,.97); } 100% { transform: none; } }
+.kwR .perso.saute, #rbO .perso.saute { animation: persoSaut .7s cubic-bezier(.3,1.5,.5,1); } @keyframes persoSaut { 0% { transform: none; } 18% { transform: scale(1.08,.88); } 45% { transform: translateY(-13%) scale(.96,1.07) rotate(-4deg); } 72% { transform: translateY(0) scale(1.05,.94) rotate(3deg); } 100% { transform: none; } } .perso.saute .perso-halo { animation: persoOnde .7s ease-out; } @keyframes persoOnde { from { opacity: 1; transform: translate(-50%,-50%) scale(.7); } to { opacity: .5; transform: translate(-50%,-50%) scale(1.3); } }
+#rbO .perso-halo { opacity: .7; } .e-ecoute #rbO .perso, .e-prepare #rbO .perso { --pc: #ffd84a !important; } .e-ecoute #rbO .perso img { animation: persoOreille 1.5s ease-in-out infinite; } @keyframes persoOreille { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(4deg) translateY(-1%); } } .e-parle #rbO .perso img { animation: persoParle .36s ease-in-out infinite alternate; } @keyframes persoParle { from { transform: scale(1,.985); } to { transform: scale(1.012,1.02) translateY(-.8%); } } .e-cherche #rbO .perso img { animation: persoCherche .7s ease-in-out infinite alternate; } @keyframes persoCherche { from { transform: translateX(-3%) rotate(-2deg); } to { transform: translateX(3%) rotate(2deg); } }
+#rbO.jo .perso { animation: persoSaut .7s cubic-bezier(.3,1.5,.5,1); } .kwH > div .perso, .pnK .perso { left: 0; right: 0; } .kwH > div[data-perso], .pnK { position: relative; } .kwH > div[data-perso]:not(:empty) { min-width: 9vw; align-self: stretch; }
+@media (prefers-reduced-motion: reduce) { .perso, .perso img, .perso-halo { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -11851,9 +11859,9 @@ function kwList(k) {   // films et séries du monde, déjà limités à l'âge d
 function kwHello() { var h = new Date().getHours(), j = Math.floor(Date.now() / 36e5) % 3; return h >= 20 || h < 6 ? "Un petit dernier avant de dormir ?" : h < 11 ? "Bien dormi ? Choisis un monde !" : ["On part dans quel monde ?", "Choisis ton monde !", "Prêt pour l'aventure ?"][j]; }
 function kwSvg(p) { return '<svg viewBox="0 0 100 100">' + p + "</svg>"; }
 function kwStrip() { if (!kwOn()) return ""; var L = KW.filter(function (w) { var x = kwList(w[0]); return x.vod.length + x.series.length >= 3; }).slice(0, 6);
-  return '<div class="kwS"><div class="kwL"><div class="kwB f" data-kwb="1"><div class="kwR">' + QR_ART.moyen + '</div><div class="kwT"><b>Salut ' + esc(String(PROF.name || "").split(" ")[0]) + " !</b>" + kwHello() + '<em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Parle-moi</em></div></div>' + L.map(function (w) { return '<div class="kwC f" style="--a:' + w[2] + '" data-kw="' + w[0] + '">' + kwSvg(w[5]) + "<b>" + w[1] + "</b></div>"; }).join("") + '<div class="kwC f" style="--a:#b9790a" data-kws="1">' + kwSvg(KW_Q) + "<b>Surprise</b></div></div></div>"; }
+  return '<div class="kwS"><div class="kwL"><div class="kwB f" data-kwb="1"><div class="kwR" data-perso="1">' + (window.__pn ? __pn.art(QR_ART.moyen) : QR_ART.moyen) + '</div><div class="kwT"><b>Salut ' + esc(String(PROF.name || "").split(" ")[0]) + " !</b><span id=\"persoAc\">" + esc(window.__pn ? __pn.accueil(kwHello()) : kwHello()) + '</span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Parle-moi</em></div></div>' + L.map(function (w) { return '<div class="kwC f" style="--a:' + w[2] + '" data-kw="' + w[0] + '">' + kwSvg(w[5]) + "<b>" + w[1] + "</b></div>"; }).join("") + '<div class="kwC f" style="--a:#b9790a" data-kws="1">' + kwSvg(KW_Q) + "<b>Surprise</b></div></div></div>"; }
 function kwPage(k) { var w = KW.filter(function (x) { return x[0] === k; })[0]; if (!w) return ""; var L = kwList(k);
-  return '<div class="kwH" style="--a:' + w[2] + '">' + kwSvg(w[5]) + "<div><b>" + w[1] + "</b><span>" + w[3] + "</span></div><div>" + QR_ART.moyen + "</div></div>" + ytRow("rowKwV", "", "Films", L.vod.slice(0, 30), "vod") + ytRow("rowKwS", "", "Séries", L.series.slice(0, 30), "vod") + (L.vod.length > 30 ? ytRow("rowKwP", "", "Encore plus de films", L.vod.slice(30), "vod") : ""); }
+  return '<div class="kwH" style="--a:' + w[2] + '">' + kwSvg(w[5]) + "<div><b>" + w[1] + "</b><span>" + w[3] + "</span></div><div data-perso=\"1\">" + (window.__pn ? __pn.art(QR_ART.moyen) : QR_ART.moyen) + "</div></div>" + ytRow("rowKwV", "", "Films", L.vod.slice(0, 30), "vod") + ytRow("rowKwS", "", "Séries", L.series.slice(0, 30), "vod") + (L.vod.length > 30 ? ytRow("rowKwP", "", "Encore plus de films", L.vod.slice(30), "vod") : ""); }
 (function () { var _a = activate; activate = function (el) { var d = el && el.dataset;
     if (d && d.kw) { HBN.view = "w:" + d.kw; renderHome(); $("home").scrollTop = 0; if (window.hbSync) hbSync(); var f = $("home").querySelector(".yrow .f"); if (f) setFocus(f); $("home").scrollTop = 0; setTimeout(function () { if (focused === f) $("home").scrollTop = 0; }, 260); return; }
     if (d && d.kws) { var o = []; KW.forEach(function (w) { o = o.concat(kwList(w[0]).vod.slice(0, 40)); }); if (!o.length) { toast("Rien trouvé pour l'instant"); return; } var it = o[Math.floor(Math.random() * o.length)]; toast("Surprise : " + nm(it)); openFiche(it, o); return; }
@@ -11865,7 +11873,7 @@ var PNX = { alt: null };
 pinPaint = function (msg) {
   var n = 4; try { n = A.pinLen ? A.pinLen() : 4; } catch (e) {} var P = $("pinP"), kid = !!(PROF && PROF.type === "kid"), bad = !!msg, first = PNX.first; PNX.first = false; P.classList.toggle("kd", kid); P.classList.toggle("in", !!first);
   if (first) { JG_ALT = []; if (kid && /profil/i.test(PIN.t || "")) { var d = data[activeId], L = []; try { L = (secRaw(d, "live") || []).filter(function (it) { return JG_PETIT.test(it.n || ""); }); } catch (e) {} for (var i = L.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; } JG_ALT = L.slice(0, 4); } }
-  var art = kid && QR_ART[jgBand() || "petit"], len = PIN.v.length, nom = { "⌫": "Effacer", "✕": "Annuler" };
+  var art = kid && (kwOn() && window.__pn ? __pn.art(QR_ART.moyen) : QR_ART[jgBand() || "petit"]), len = PIN.v.length, nom = { "⌫": "Effacer", "✕": "Annuler" };
   P.innerHTML = '<div class="pinBox"><div class="pnA">' + (art ? '<div class="pnK">' + art + "</div><h2>Appelle un parent</h2><p>Il faut son code pour : <b>" + esc(PIN.t) + "</b></p>" : '<div class="pnI"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.500v2.5"/></svg></div><h2>' + esc(PIN.t) + "</h2><p>Tape le code parental avec les chiffres de ta télécommande, ou avec le pavé.</p>") +
     (JG_ALT.length ? '<div class="altBox"><div class="altT">En attendant, tu peux regarder</div><div class="altR">' + JG_ALT.map(function (it, i) { return '<div class="altC f" data-alt="' + i + '"><i>' + (it.logo ? '<img src="' + esc(it.logo) + '" onerror="this.remove()">' : "") + "</i><b>" + esc(nm(it)) + "</b></div>"; }).join("") + "</div></div>" : "") +
     '</div><div class="pnB' + (bad ? " no" : "") + '"><div class="pinD">' + Array.apply(null, { length: n }).map(function (_, i) { return '<i class="' + (i < len ? "on" : "") + (i === len - 1 ? " la" : "") + (i === len ? " nx" : "") + '"></i>'; }).join("") + '</div><p class="pinM">' + (bad ? (kid && /incorrect/i.test(msg) ? "Code faux. Il est réservé aux parents." : /incorrect/i.test(msg) ? "Code faux, réessaie" : msg) : kid ? "Code des parents" : "Code à " + n + " chiffres") + '</p><div class="pinPad">' +
@@ -12494,7 +12502,7 @@ var SLC = (function () {
     if (/^(?:au revoir|bye|ferme|stop|c est fini|bonne nuit|a bientot|arrete)\b/.test(s)) return { dit: /nuit/.test(s) ? "Bonne nuit !" : "À bientôt !", ferme: 1 };
     if (/je suis (?:tres |trop )?triste|je me sens (?:mal|seule?|triste)|personne (?:ne )?m aime|j ai (?:tres |trop )?peur/.test(s)) return { dit: "Oh, je suis désolé. Parles-en à un adulte que tu aimes bien, ça aide beaucoup.", triste: 1 };
     if (/^(?:merci|super|genial|trop bien|bravo)\b/.test(s) && s.split(" ").length < 4) return { dit: "Avec plaisir ! Tu veux autre chose ?" };
-    if (/(?:qui es tu|t es qui|tu es qui|comment tu t appelles|ton nom)/.test(s)) return { dit: "Je suis le robot d'AND TV. Dis-moi ce que tu aimes, je cherche un film ou une série pour toi." };
+    if (/(?:qui es tu|t es qui|tu es qui|comment tu t appelles|ton nom)/.test(s)) return { dit: "Je suis " + (window.__pn && __pn.pret() ? "ton copain" : "le robot") + " d'AND TV. Dis-moi ce que tu aimes, je cherche un film ou une série pour toi." };
     if (/\bblague\b/.test(s) && !/film|serie/.test(s)) return { dit: BL[V.bl = ((V.bl == null ? Math.floor(Math.random() * 3) : V.bl) + 1) % BL.length] };
     if (/^(?:(?:bonjour|salut|coucou|hello|hey|robot|bonsoir) ?)+$/.test(s)) return { dit: "Salut ! Qu'est-ce que tu veux regarder ?" };
     if (/^(?:ca va|comment (?:ca va|vas tu|tu vas))/.test(s)) return { dit: "Mes circuits vont très bien ! Et toi, tu veux regarder quoi ?" };
@@ -12559,8 +12567,9 @@ var SLC = (function () {
   /* ---- ouvrir un titre, puis revenir au robot ---- */
   function ouvreFiche(i) { var x = V.L[i]; if (!x) return; V.i = i; coupe(); tais(); var e = $("rbX"); e.style.display = "none"; V.cache = 1; focused = V.from && document.body.contains(V.from) ? V.from : focused; openFiche(x, V.L); clearInterval(V.tr); setTimeout(function () { V.tr = setInterval(function () { if (!V.on) return clearInterval(V.tr); if (document.hidden || FI.on || anyOverlay() || typeof PIN !== "undefined" && PIN.on || cur !== "home") return; clearInterval(V.tr); V.cache = 0; e.style.display = ""; V.z = "r"; bulle("Alors, on regarde autre chose ?"); etat(""); peint(); }, 250); }, 500); }
   function tais() { clearTimeout(V.td); V.puis = null; var P = P0(); if (P) try { P.tais(); } catch (e) {} }
-  function ouvre() { if (V.on) return; V = { on: true, from: focused, z: "b", b: 0, i: 0, p: 0, m: "", q: "", kl: 0, kc: 0, L: null, v: [] }; var e = document.createElement("div"); e.id = "rbX"; e.innerHTML = '<div id="rbS" class="e-repos"><div id="rbA"><i></i><i></i><i></i></div><div id="rbO">' + robot() + '</div><div id="rbW">' + new Array(22).join("<i></i>") + '</div><div id="rbB"></div><div id="rbR"></div><input id="rbI" autocomplete="off" spellcheck="false" placeholder="Demande au robot" style="display:none"><div id="rbK"></div></div>'; document.body.appendChild(e); taille(); $("rbI").oninput = function () { V.q = this.value; corps(); }; stopPv(); var s = micro(); peint(); son(0);
-    dit("Salut " + String(PROF.name || "").split(" ")[0] + " ! Qu'est-ce que tu veux regarder ?", s && s.permis ? function () { if (V.on && !V.ec && V.z === "b" && V.b === 0 && !V.m && !V.L) { V.t1 = Date.now(); V.pa = 0; ecoute(); } } : null); }
+  function ouvre(mot, action, texte) { if (V.on) return; V = { on: true, from: focused, z: "b", b: 0, i: 0, p: 0, m: "", q: "", kl: 0, kc: 0, L: null, v: [] }; var e = document.createElement("div"); e.id = "rbX"; e.innerHTML = '<div id="rbS" class="e-repos"><div id="rbA"><i></i><i></i><i></i></div><div id="rbO" data-perso="1">' + (window.__pn ? __pn.art(robot()) : robot()) + '</div><div id="rbW">' + new Array(22).join("<i></i>") + '</div><div id="rbB"></div><div id="rbR"></div><input id="rbI" autocomplete="off" spellcheck="false" placeholder="Demande au robot" style="display:none"><div id="rbK"></div></div>'; document.body.appendChild(e); taille(); $("rbI").oninput = function () { V.q = this.value; corps(); }; stopPv(); var s = micro(); peint(); son(0);
+    if (action === "surprise" || action === "demande" && texte) return dit(mot || "C'est parti !", function () { if (V.on && !V.ec && !V.m && !V.L) { if (action === "surprise") surprise(); else demande(texte); } });
+    dit(mot || "Salut " + String(PROF.name || "").split(" ")[0] + " ! Qu'est-ce que tu veux regarder ?", s && s.permis ? function () { if (V.on && !V.ec && V.z === "b" && V.b === 0 && !V.m && !V.L) { V.t1 = Date.now(); V.pa = 0; ecoute(); } } : null); }
   function taille() { var e = $("rbS"); if (e) e.style.transform = "scale(" + innerWidth / 1280 + "," + innerHeight / 720 + ")"; } addEventListener("resize", taille);
   function ferme() { if (!V.on) return; coupe(); tais(); quitteSaisie(); clearInterval(V.tr); clearTimeout(V.tq); V.on = false; var e = $("rbX"); if (e) e.parentNode.removeChild(e); if (cur === "home" && !FI.on) setFocus(document.querySelector("[data-kwb]") || (V.from && document.body.contains(V.from) ? V.from : document.querySelector("#home .f"))); }
   /* ---- touches ---- */
@@ -12581,7 +12590,7 @@ var SLC = (function () {
   var _go = go; go = function () { if (V.on) ferme(); return _go.apply(this, arguments); };
   document.addEventListener("visibilitychange", function () { if (V.on && document.hidden && !V.ec) tais(); });
   var _ac = activate; activate = function (el) { if (el && el.dataset && el.dataset.kwb) return ouvre(); return _ac.apply(this, arguments); };
-  window.__rb = { V: function () { return V; }, libre: function () { return V.on && !dessus(); }, repond: repond, analyse: analyse, cherche: cherche, ouvre: ouvre };
+  window.__rb = { V: function () { return V; }, libre: function () { return V.on && !dessus(); }, repond: repond, analyse: analyse, cherche: cherche, ouvre: ouvre, robot: robot, parole: function (t) { if (V.on && !V.ec && t) dit(t); } };
 })();
 /* ===== 19.6 : fiche d'un film ou d'une série en plein écran. L'image occupe tout l'écran, et les épisodes ont leur propre scène : la frise des saisons, l'épisode choisi en grand, puis la bande. ===== */
 (function () {
@@ -12688,6 +12697,61 @@ var SLC = (function () {
   document.addEventListener("visibilitychange", rafraichit); window.addEventListener("focus", rafraichit);
   function rafraichit() { if (document.hidden || !FI.on || !$("zQ")) return; var a = JSON.stringify(resMap); try { loadRes(); } catch (e) {} if (JSON.stringify(resMap) === a) return; var f = focused, d = f && f.closest && f.closest("#feps"); ficheSoft(); if (FI.ser && FI.eps && FI.eps.length && $("feps")) { if (E.i != null) E.po[E.s] = E.i; $("zR").dataset.k = ""; bande(); if (d) setFocus($("feps").children[E.i]); } }
   window.__fz = { E: E, saison: saison, maj: rafraichit };
+})();
+/* ===== 19.7 : personnages du profil 7-10 ans. Un personnage tiré au hasard à chaque connexion prend la place du robot. =====
+   Images : assets/personnages/01/personnage-01.png à assets/personnages/08/personnage-08.png, dans le dépôt Telecommande.
+   Pour changer couleurs, messages et actions sans refaire l'application : assets/personnages/config.json (même forme que CONFIG). */
+(function () {
+  var TOTAL_PERSONNAGES = 8;
+  var BASE = "https://aliand0810.github.io/Telecommande/assets/personnages/";
+  var CLE_DERNIER = "personnage:dernier", CLE_ACTIF = "personnage:actif", PAUSE = 30 * 6e4;
+  /* action : "parler" (ouvre le micro), "surprise" (tire un titre), "demande" (cherche le champ texte), "aucune" (message seul) */
+  var CONFIG = {
+    "01": { "couleur": "#3d8bff", "accueil": "On part dans quel monde ?", "clic": { "message": "Je t'écoute ! Qu'est-ce que tu veux regarder ?", "action": "parler" } },
+    "02": { "couleur": "#ff5a4f", "accueil": "Prêt pour l'aventure ?", "clic": { "message": "En route ! Voilà des aventures.", "action": "demande", "texte": "un film d'aventure" } },
+    "03": { "couleur": "#ffb020", "accueil": "Tu veux une surprise ?", "clic": { "message": "Je choisis pour toi !", "action": "surprise" } },
+    "04": { "couleur": "#ff7ac0", "accueil": "Choisis ton monde !", "clic": { "message": "Dis-moi ce que tu aimes, je le cherche.", "action": "parler" } },
+    "05": { "couleur": "#35c46a", "accueil": "On rigole un peu ?", "clic": { "message": "Prépare-toi à rire !", "action": "demande", "texte": "un film drôle" } },
+    "06": { "couleur": "#ff8a2b", "accueil": "Je t'attendais !", "clic": { "message": "Quel héros veux-tu voir ?", "action": "parler" } },
+    "07": { "couleur": "#22b8cf", "accueil": "On regarde quoi ?", "clic": { "message": "Regarde ces amis à poils et à plumes !", "action": "demande", "texte": "des histoires d'animaux" } },
+    "08": { "couleur": "#9a6bff", "accueil": "Un peu de magie ?", "clic": { "message": "Demande-moi ce que tu veux.", "action": "parler" } }
+  };
+  var total = TOTAL_PERSONNAGES, mem = {}, absents = {}, etat = "", actif = "", parti = 0, minuteur = 0;
+
+  function num(n) { return ("0" + n).slice(-2); }
+  function lis(z, k) { try { var v = window[z].getItem(k); return v == null ? mem[k] || "" : v; } catch (e) { return mem[k] || ""; } }
+  function garde(z, k, v) { mem[k] = v; try { window[z].setItem(k, v); } catch (e) {} }
+  function oublie() { delete mem[CLE_ACTIF]; try { sessionStorage.removeItem(CLE_ACTIF); } catch (e) {} etat = ""; actif = ""; clearTimeout(minuteur); }
+  function connu(n) { return /^\d\d$/.test(n) && +n >= 1 && +n <= total && !absents[n]; }
+  function conf(n) { var c = CONFIG[n] || {}, k = c.clic || {}; return { couleur: /^#[0-9a-f]{6}$/i.test(c.couleur || "") ? c.couleur : "#3d8bff", accueil: String(c.accueil || "").slice(0, 60), message: String(k.message || "").slice(0, 120), action: String(k.action || "parler"), texte: String(k.texte || "").slice(0, 60) }; }
+  function url(n) { return BASE + n + "/personnage-" + n + ".png"; }
+
+  /* tirage : jamais le même que la connexion précédente */
+  function tire() { var d = lis("localStorage", CLE_DERNIER), L = [], i; for (i = 1; i <= total; i++) if (!absents[num(i)]) L.push(num(i)); if (L.length > 1) L = L.filter(function (n) { return n !== d; }); return L.length ? L[Math.floor(Math.random() * L.length)] : ""; }
+  function prepare() { if (etat || !kwOn()) return; var n = lis("sessionStorage", CLE_ACTIF); if (!connu(n)) n = tire(); if (!n) { etat = "robot"; return peint(); } etat = "attend"; actif = n; var im = new Image();
+    function fini(ok) { if (actif !== n || etat !== "attend") return; clearTimeout(minuteur); if (!ok) { absents[n] = 1; etat = ""; actif = ""; return prepare(); } etat = "ok"; garde("sessionStorage", CLE_ACTIF, n); garde("localStorage", CLE_DERNIER, n); peint(); }
+    im.onload = function () { fini(im.naturalWidth > 0); }; im.onerror = function () { fini(false); }; minuteur = setTimeout(function () { if (actif === n && etat === "attend") { im.onload = im.onerror = null; etat = "robot"; actif = ""; peint(); } }, 8000); im.src = url(n); }
+  function pret() { return etat === "ok" && kwOn(); }
+  function html() { var c = conf(actif); return '<div class="perso perso-' + actif + '" style="--pc:' + c.couleur + '"><i class="perso-halo"></i><img src="' + url(actif) + '" alt="Personnage ' + actif + '" onerror="__pn.absent(\'' + actif + "')\"></div>"; }
+  /* image du personnage, sinon le robot ; rien pendant les premiers instants du chargement */
+  function art(secours) { prepare(); return pret() ? html() : etat === "attend" ? "" : secours; }
+  function peint() { [].forEach.call(document.querySelectorAll("[data-perso]"), function (e) { e.innerHTML = pret() ? html() : etat === "attend" ? "" : e.id === "rbO" ? __rb.robot() : QR_ART.moyen; }); var a = $("persoAc"); if (a) a.textContent = accueil(kwHello()); }
+  function accueil(t) { return pret() && conf(actif).accueil || t; }
+  function absent(n) { if (actif !== n) return; absents[n] = 1; oublie(); prepare(); peint(); }
+
+  /* animation réactive */
+  function saute(e) { var p = e && e.querySelector(".perso"); if (!p) return; p.classList.remove("saute"); void p.offsetWidth; p.classList.add("saute"); }
+  function clic(e) { if (!pret() || !e) return false; var c = conf(actif); saute(e); if (c.action === "aucune") { var a = $("persoAc"); if (a && c.message) { a.textContent = c.message; clearTimeout(clic.t); clic.t = setTimeout(function () { var b = $("persoAc"); if (b) b.textContent = accueil(kwHello()); }, 4500); } return true; } __rb.ouvre(c.message, c.action, c.texte); return true; }
+  var _ac = activate; activate = function (el) { if (el && el.dataset && el.dataset.kwb && clic(el)) return; return _ac.apply(this, arguments); };
+  document.addEventListener("click", function (ev) { var o = ev.target && ev.target.closest && ev.target.closest("#rbO"); if (!o || !pret()) return; saute(o); __rb.parole(conf(actif).message); });
+
+  /* nouvelle connexion : ouverture de l'application, changement de profil, ou retour après 30 minutes d'absence */
+  var _pu = profUse; profUse = function (p) { if (p && PROF && p.id !== PROF.id) oublie(); var r = _pu.apply(this, arguments); prepare(); return r; };
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { parti = Date.now(); return; } if (parti && Date.now() - parti > PAUSE) { absents = {}; oublie(); if (kwOn()) { prepare(); peint(); } } parti = 0; });
+  /* réglages en ligne, facultatifs */
+  try { var x = new XMLHttpRequest(); x.open("GET", BASE + "config.json?j=" + Math.floor(Date.now() / 6e5)); x.timeout = 8000; x.onload = function () { try { if (x.status !== 200) return; var j = JSON.parse(x.responseText), P = j.personnages || {}, k; if (+j.total >= 1 && +j.total <= 99) total = Math.floor(+j.total); for (k in P) if (/^\d\d$/.test(k) && P[k] && typeof P[k] === "object") CONFIG[k] = P[k]; if (pret()) peint(); else if (etat === "robot") { etat = ""; prepare(); } } catch (e) {} }; x.send(); } catch (e) {}
+  window.__pn = { art: art, pret: pret, accueil: accueil, absent: absent, clic: clic, nouvelle: function () { oublie(); prepare(); }, actif: function () { return actif; }, etat: function () { return etat; }, config: CONFIG };
+  prepare();
 })();
 </script>
 <script src="demo-player.js"></script>

@@ -1,0 +1,72 @@
+{
+  "total": 8,
+  "personnages": {
+    "01": {
+      "couleur": "#3d8bff",
+      "accueil": "On part dans quel monde ?",
+      "clic": {
+        "message": "Je t'écoute ! Qu'est-ce que tu veux regarder ?",
+        "action": "parler"
+      }
+    },
+    "02": {
+      "couleur": "#ff5a4f",
+      "accueil": "Prêt pour l'aventure ?",
+      "clic": {
+        "message": "En route ! Voilà des aventures.",
+        "action": "demande",
+        "texte": "un film d'aventure"
+      }
+    },
+    "03": {
+      "couleur": "#ffb020",
+      "accueil": "Tu veux une surprise ?",
+      "clic": {
+        "message": "Je choisis pour toi !",
+        "action": "surprise"
+      }
+    },
+    "04": {
+      "couleur": "#ff7ac0",
+      "accueil": "Choisis ton monde !",
+      "clic": {
+        "message": "Dis-moi ce que tu aimes, je le cherche.",
+        "action": "parler"
+      }
+    },
+    "05": {
+      "couleur": "#35c46a",
+      "accueil": "On rigole un peu ?",
+      "clic": {
+        "message": "Prépare-toi à rire !",
+        "action": "demande",
+        "texte": "un film drôle"
+      }
+    },
+    "06": {
+      "couleur": "#ff8a2b",
+      "accueil": "Je t'attendais !",
+      "clic": {
+        "message": "Quel héros veux-tu voir ?",
+        "action": "parler"
+      }
+    },
+    "07": {
+      "couleur": "#22b8cf",
+      "accueil": "On regarde quoi ?",
+      "clic": {
+        "message": "Regarde ces amis à poils et à plumes !",
+        "action": "demande",
+        "texte": "des histoires d'animaux"
+      }
+    },
+    "08": {
+      "couleur": "#9a6bff",
+      "accueil": "Un peu de magie ?",
+      "clic": {
+        "message": "Demande-moi ce que tu veux.",
+        "action": "parler"
+      }
+    }
+  }
+}
