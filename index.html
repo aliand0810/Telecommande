@@ -600,6 +600,14 @@
   /* ===== 18.5 : avance du direct ===== */
   #tlAv { margin: 14px 0 0; } #tlAv[hidden], #tlAv [hidden] { display: none !important; } .avH { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .avH b { font: 700 27px/1 Sa, Inter, sans-serif; letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .avH span { font-size: 14.5px; color: #a5a8b0; } .avL { height: 8px; margin: 11px 0 0; border-radius: 4px; background: #2a2e38; overflow: hidden; } .avL i { display: block; height: 100%; width: 100%; border-radius: 4px; background: #8fe3ff; transform-origin: 0 50%; transform: scaleX(0); transition: transform .9s linear; } #tlAv p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.4; color: #c3c6cd; }
   #tlAv .pzSeg { grid-template-columns: repeat(4, 1fr); margin: 12px 0 0; } #tlAp { display: block; width: 100%; min-height: 48px; margin: 9px 0 0; border: 0; border-radius: 14px; background: #2a2e38; color: #fff; font: inherit; font-size: 15.5px; font-weight: 650; } @media (prefers-reduced-motion: reduce) { .avL i { transition: none; } }
+
+  /* ===== 18.6 : à distance ===== */
+  body.loin #dxB, body.loin #hoCard, body.loin #apRc, body.loin [data-go="hors"] { display: none !important; } body.loin header .st { cursor: pointer; min-height: 32px; font-size: 14px; } #gate [hidden] { display: none !important; } #gate { padding: 8px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .lnS { padding: 18px 0 20px; } .lnS h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 26px; line-height: 1.12; letter-spacing: -.02em; } .lnS h2::before { content: ""; flex: none; width: 13px; height: 13px; border-radius: 50%; background: #7d828c; } .lnS.ok h2::before { background: #35d07f; } .lnS.cherche h2::before { background: #8fe3ff; animation: pl 1s infinite; } .lnS.absente h2::before, .lnS.reseau h2::before { background: #ffc45a; } .lnS p { margin: 9px 0 0 25px; font-size: 15.5px; line-height: 1.45; color: #a5a8b0; }
+  .lnA { display: grid; gap: 9px; } .lnA button, .lnK button, .lnMj button { min-height: 50px; border: 0; border-radius: 14px; background: #2a2e38; color: #fff; font: inherit; font-size: 16px; font-weight: 650; padding: 0 16px; } .lnA .p, .lnK .p, .lnMj .p { background: #fff; color: #0d0e12; } .lnMj button:disabled { opacity: .6; } .lnK { padding: 0 0 22px; } .lnK label { display: block; font-size: 15px; color: #a5a8b0; margin: 0 0 8px; } .lnK input { width: 100%; box-sizing: border-box; height: 58px; border: 1.5px solid #353943; border-radius: 15px; background: #17191f; color: #fff; text-align: center; font: 600 21px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; } .lnK input:focus { outline: none; border-color: #8fe3ff; } .lnK button { width: 100%; margin-top: 9px; } .lnK .e, .lnMj .e { margin: 9px 0 0; font-size: 15px; color: #ffc45a; } .lnK .e:empty, .lnMj .e:empty, .lnMj .n:empty { display: none; } .lnK ol { margin: 14px 0 0; padding-left: 21px; font-size: 15px; line-height: 1.5; color: #c3c6cd; } .lnK b { color: #fff; }
+  .lnMj { margin: 24px 0 0; } .lnMj h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.01em; } .lnMj .l { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(160,190,215,.14); font-size: 16px; } .lnMj .l:first-of-type { border-top: 0; } .lnMj .l span { color: #a5a8b0; } .lnMj .l b { font-weight: 650; text-align: right; } .lnMj .n { margin: 2px 0 12px; font-size: 15px; line-height: 1.45; color: #c3c6cd; } .lnMj button { width: 100%; margin-top: 8px; }
+  .lnF { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid rgba(160,190,215,.14); display: grid; gap: 4px; } .lnF button { min-height: 44px; border: 0; padding: 0; background: none; color: #8fe3ff; font: inherit; font-size: 15.5px; font-weight: 600; text-align: left; } .lnF p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #9197a2; }
+  .hoC { margin: 12px 0 0; padding: 15px 8px; border-radius: 14px; background: #101216; text-align: center; font: 600 20px/1.2 ui-monospace, "SF Mono", Menlo, monospace; color: #fff; -webkit-user-select: all; user-select: all; } .hoB { display: grid; gap: 8px; margin: 10px 0 4px; } .hoB button, .hoB a { display: grid; place-items: center; min-height: 48px; border: 0; border-radius: 14px; background: #2a2e38; color: #fff; font: inherit; font-size: 15.5px; font-weight: 650; text-decoration: none; } .hoB .p { background: #fff; color: #0d0e12; }
 </style>
 </head>
 <body>
@@ -616,21 +624,12 @@
 
 <!-- ============ Écran de connexion (quand la page est ouverte depuis GitHub) ============ -->
 <section id="gate">
-  <div class="hero"><div class="logo" style="background:linear-gradient(145deg,#ff3355,#c4001f);display:grid;place-items:center;font-weight:900;color:#fff">A</div>
-    <h2>Télécommande TV</h2><p>Pilote ta TV Sony depuis ton téléphone, en Wi-Fi.</p></div>
-  <div class="card">
-    <h3>Adresse de ta TV</h3>
-    <input type="tel" id="gIp" inputmode="decimal" placeholder="192.168.1.4" autocomplete="off">
-    <button class="btn" id="gGo">Ouvrir la télécommande</button>
-    <p>L'adresse exacte est affichée sur la TV : AND TV → Réglages → <b style="color:#fff">📱 Télécommande du téléphone</b> (avec un QR code à scanner).</p>
-  </div>
-  <div class="card">
-    <h3>Pourquoi passer par la TV ?</h3>
-    <p><b style="color:#fff">Hors de chez toi ?</b> Active d’abord le tunnel WireGuard de ta Freebox sur l’iPhone.</p>
-    <p>Pour des raisons de sécurité, un site en https (GitHub) n'a pas le droit d'envoyer des commandes à un appareil de ta maison. Cette page ouvre donc la télécommande hébergée par AND TV sur ta télé (même Wi-Fi obligatoire).</p>
-    <ol><li>Téléphone et TV sur le <b>même Wi-Fi</b></li><li>Pour l'avoir en icône : ajoute à l'écran d'accueil <b>la page de la TV</b> (http://192.168.1.4:8899) depuis Safari, pas cette page GitHub</li><li><b>AND TV installé</b> sur la TV (version 5.1 ou plus)</li>
-      <li>Une fois ouverte : Safari → Partager → <b>« Sur l'écran d'accueil »</b></li></ol>
-  </div>
+  <div class="lnS" id="lnS"><h2 id="lnT">Télécommande à distance</h2><p id="lnD"></p></div>
+  <div class="lnK" id="lnC"><label for="lnI">Code de ta télé</label><input id="lnI" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><button class="p" id="lnB">Relier</button><p class="e" id="lnE2"></p>
+    <ol><li>Sur la télé, avec <b>AND TV 18.3</b> : Réglages, puis <b>Télécommande du téléphone</b>.</li><li>Choisis <b>Activer hors de chez moi</b>. Un code s’affiche.</li><li>Entre-le ici, une seule fois. Quelqu’un à la maison peut te le lire.</li></ol></div>
+  <div class="lnA"><button class="p" id="lnGo">Continuer sans la télé</button><button id="lnR">Réessayer</button></div>
+  <div class="lnMj" id="lnM"><h3>Versions</h3><div class="l"><span>AND TV sur ta télé</span><b id="lnV2">…</b></div><div class="l"><span>Dernière AND TV</span><b id="lnV1">…</b></div><p class="n" id="lnN"></p><div class="l"><span>Cette télécommande</span><b id="lnV3">…</b></div><button class="p" id="lnU" hidden></button><button class="p" id="lnU3" hidden>Afficher la nouvelle télécommande</button><p class="e" id="lnE"></p></div>
+  <div class="lnF"><button id="lnH">Je suis chez moi : ouvrir la version de la télé</button><div id="lnO"><button id="lnX">Oublier cette télé</button></div><p>Les échanges avec la télé sont chiffrés avec ton code et passent par un relais public gratuit, qui ne peut pas les lire. Il peut être indisponible par moments.</p></div>
 </section>
 
 <main>
@@ -773,7 +772,7 @@
     </div>
     <div class="card" id="hoCard">
       <h3>Hors de chez moi</h3>
-      <p class="thP">Télécommande, chaîne en cours et lecture sur le téléphone, en 4G, 5G ou sur un autre Wi-Fi.</p>
+      <p class="thP">Toute la télécommande en 4G, 5G ou sur un autre Wi-Fi, sans VPN.</p><div id="hoL"></div><h4>Regarder la télé sur ce téléphone, dehors</h4><p class="thP">La vidéo par la télé demande le tunnel de ta Freebox.</p>
       <div id="hoE" class="hoE"></div>
       <h4>Préparer l’iPhone, une seule fois</h4>
       <ol class="hoL"><li>Ouvre l’application <b>Freebox Connect</b> ou <b>Freebox OS</b>, puis « Serveur VPN ».</li><li>Active <b>WireGuard</b> et ajoute un appareil, par exemple « iPhone ». Un QR code s’affiche.</li><li>Installe <b>WireGuard</b> depuis l’App Store, touche «&nbsp;+&nbsp;», puis «&nbsp;Créer depuis un QR code&nbsp;».</li></ol>
@@ -931,7 +930,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 18.5</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 18.6</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -1007,18 +1006,81 @@
 
   /* ---------- Page ouverte depuis GitHub (https) : écran de connexion ---------- */
   var onTv = location.protocol === "http:" && location.port === "8899";
-  if (!onTv) {
-    document.body.classList.add("gate");
-    $("dot").className = "dot"; $("stTxt").textContent = "non connectée";
-    var ip0 = LS.get("ip", "192.168.1.4"); $("gIp").value = ip0;
-    $("gGo").onclick = function () {
-      var ip = $("gIp").value.trim().replace(/^https?:\/\//, "").replace(/[:\/].*$/, "");
-      if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) return toast("Adresse invalide : ex. 192.168.1.4");
-      LS.set("ip", ip); location.href = "http://" + ip + ":8899/";
-    };
-    if (/[?&]go=1/.test(location.search) && ip0) $("gGo").onclick();
-    return;
-  }
+  /* ---------- 18.6 : la même télécommande hors de chez soi ----------
+     Ouverte depuis GitHub, la page ne peut pas parler directement à la télé. Chaque demande /api/… est chiffrée ici (AES-256-GCM, clé tirée du code affiché par la télé),
+     déposée sur un relais public, et la télé répond de la même façon. Le relais ne voit que des octets illisibles. Les réponses sont gardées sur le téléphone. */
+  var LN = { on: !onTv, st: "vide", k: null, canal: "", R: [], P: {}, moi: "", rate: 0, vu: LS.get("lnVu", 0), ver: null, mem: {}, enc: {}, ec: 0 };
+  function fetch(u, o) { return LN.on && typeof u === "string" && u.charAt(0) === "/" ? lnFetch(u, o || {}) : window.fetch(u, o); }
+  function lnId(n) { var a = crypto.getRandomValues(new Uint8Array(n)), s = ""; for (var i = 0; i < n; i++) s += "abcdefghijklmnopqrstuvwxyz234567".charAt(a[i] & 31); return s; }
+  function lnNet(x) { return String(x || "").toUpperCase().replace(/[^2-9A-HJ-NP-Z]/g, ""); }
+  function lnJoli(x) { return x.replace(/(.{4})(?!$)/g, "$1-"); }
+  function lnCle(code) { var E = new TextEncoder(); return crypto.subtle.importKey("raw", E.encode(code), "PBKDF2", false, ["deriveBits"]).then(function (k) { return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: E.encode("andtv-loin-1"), iterations: 100000 }, k, 384); }).then(function (b) { b = new Uint8Array(b); LN.canal = "andtv/" + Array.prototype.map.call(b.slice(32), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); return crypto.subtle.importKey("raw", b.slice(0, 32), "AES-GCM", false, ["encrypt", "decrypt"]); }).then(function (k) { LN.k = k; }); }
+
+  /* cache : dernière réponse connue de la télé */
+  var LNB = null; function lnBase() { return LNB || (LNB = new Promise(function (ok) { try { var q = indexedDB.open("andtv-loin", 1); q.onupgradeneeded = function () { q.result.createObjectStore("r", { keyPath: "k" }).createIndex("t", "t"); }; q.onsuccess = function () { ok(q.result); }; q.onerror = function () { ok(null); }; } catch (e) { ok(null); } })); }
+  function lnLit(k) { return lnBase().then(function (B) { return B ? new Promise(function (ok) { var q = B.transaction("r").objectStore("r").get(k); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }) : null; }).catch(function () { return null; }); }
+  function lnEcrit(x) { lnBase().then(function (B) { if (!B) return; var S = B.transaction("r", "readwrite").objectStore("r"); S.put(x); var c = S.count(); c.onsuccess = function () { if (c.result < 500) return; var n = c.result - 400, z = S.index("t").openCursor(); z.onsuccess = function () { var q = z.result; if (q && n-- > 0) { q.delete(); q.continue(); } }; }; }).catch(function () {}); }
+  function lnVide() { return lnBase().then(function (B) { if (B) B.transaction("r", "readwrite").objectStore("r").clear(); }); }
+  function lnRep(x) { return new Response(x.s === 204 ? null : x.b, { status: x.s, headers: { "Content-Type": x.y || "application/json" } }); }
+  var LNG = /^\/api\/(live|cat|apps|appicon|gi\?m=ch|replay(\?c=|$))/, LNT = { "/api/kbd": 4000, "/api/now": 2500, "/api/status": 6000 };
+  function lnFetch(u, o) {
+    if (u === "/") return window.fetch("./?t=" + Date.now(), { cache: "no-store" }); if (/^\/api\/tel\b/.test(u)) return Promise.reject(new Error("video"));
+    var post = o.method === "POST", b = o.body || "", act = /[?&](a=(install|auto|on|off|set)|op=|v=)/.test(u) || /^\/api\/(key|text|ctl|launch|play|replayplay|fav|psk|track|perm)\b/.test(u) && (post || !/perm/.test(u)), lu = !act && (!post || b === "" || b === "{}") || /^\/api\/fav/.test(u) && b === '{"a":"list"}', ch = u.split("?")[0], k = (post ? "P " : "G ") + u + (b ? " " + b : ""), gros = lu && LNG.test(u), m = LN.mem[ch];
+    if (LNT[ch] && !/\?/.test(u)) { if (m && Date.now() - m.t < LNT[ch]) return m.p.then(lnRep); m = LN.mem[ch] = { t: Date.now(), p: lnVa(u, post, b, "") }; m.p.catch(function () {}); return m.p.then(function (x) { if (ch === "/api/status" && x.s === 200) lnEcrit({ k: k, t: Date.now(), s: 200, y: x.y, h: x.h, b: x.b }); return lnRep(x); }); }
+    return (lu ? lnLit(k) : Promise.resolve(null)).then(function (c) {
+      if (c && gros && Date.now() - c.t < 9e5) return lnRep(c); if (c && LN.st !== "ok") { LN.vieux = c.t; if (gros) lnQuand(); return lnRep(c); }
+      return lnVa(u, post, b, c && gros ? c.h : "").then(function (x) { if (x.s === 304 && c) { c.t = Date.now(); lnEcrit(c); return lnRep(c); } if (lu && x.s === 200 && x.b.byteLength < 3e7) lnEcrit({ k: k, t: Date.now(), s: 200, y: x.y, h: x.h, b: x.b }); return lnRep(x); }, function (e) { if (c) { LN.vieux = c.t; return lnRep(c); } throw e; }); }); }
+  /* la liste gardée a été montrée en attendant : dès que la télé répond, on la recharge */
+  function lnQuand() { LN.relit = 1; }
+
+  /* une demande, de l'envoi à la réponse complète */
+  function lnVa(u, post, b, h) { if (!LN.k) return Promise.reject(new Error("non reliée")); if (LN.st !== "ok" && !/^\/api\/status/.test(u)) return Promise.reject(new Error("absente"));
+    return new Promise(function (ok, ko) { var q = { i: lnId(14), ok: ok, ko: ko, F: [], n: 0, t0: Date.now(), der: Date.now(), e: 0, m: { m: post ? "POST" : "GET", u: u, b: String(b || ""), h: h || "" } }; LN.P[q.i] = q; lnPousse(q); }); }
+  function lnPousse(q, manque) { q.e++; q.der = Date.now(); var x = { i: q.i, c: LN.moi, t: Date.now() + LN.ec, m: q.m.m, u: q.m.u, b: q.m.b, h: q.m.h }; if (manque) x.n = manque; var L = LN.R.filter(function (r) { return r.ok; }), r = L[(q.e - 1 + LN.rate) % Math.max(1, L.length)]; if (!r) return; lnFerme(JSON.stringify(x)).then(function (y) { r.pub(LN.canal + "/q", y); }); }
+  function lnFerme(t) { var iv = crypto.getRandomValues(new Uint8Array(12)), E = new TextEncoder(); return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: E.encode("q") }, LN.k, E.encode(t)).then(function (c) { var o = new Uint8Array(12 + c.byteLength); o.set(iv); o.set(new Uint8Array(c), 12); return o; }); }
+  function lnRecu(y) { if (y.length < 29) return; crypto.subtle.decrypt({ name: "AES-GCM", iv: y.slice(0, 12), additionalData: new TextEncoder().encode("r") }, LN.k, y.slice(12)).then(function (c) { c = new Uint8Array(c); var z = c.indexOf(10), e = JSON.parse(new TextDecoder().decode(c.slice(0, z))), q = LN.P[e.i]; LN.vu = Date.now(); LN.rates = 0; if (LN.st !== "ok") lnEtat("ok"); if (!q) return; q.der = Date.now(); if (e.s === 498) { LN.ec = e.t - Date.now(); if (q.e > 3) return lnFin(q, new Error("heure")); q.i = lnId(14); LN.P[q.i] = q; delete LN.P[e.i]; return lnPousse(q); } if (!q.F[e.n]) { q.F[e.n] = c.slice(z + 1); q.n++; } q.k = e.k; if (q.n < e.k) return; var B = new Blob(q.F.slice(0, e.k)); (e.z ? new Response(B.stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : B.arrayBuffer()).then(function (b) { lnFin(q, null, { s: e.s, y: e.y, h: e.h, b: b }); }, function (x) { lnFin(q, x); }); }).catch(function () {}); }
+  function lnFin(q, err, x) { delete LN.P[q.i]; err ? q.ko(err) : q.ok(x); }
+  setInterval(function () { if (!LN.on) return; var m = Date.now(); Object.keys(LN.P).forEach(function (i) { var q = LN.P[i], et = /^\/api\/status/.test(q.m.u), sil = m - q.der; if (m - q.t0 > (et ? 14000 : /^\/api\/(key|ctl|track)\b/.test(q.m.u) ? 9000 : 70000) && sil > 6000) { if (et && LN.k && LN.R.some(function (r) { return r.ok; }) && !document.hidden) { LN.rates = (LN.rates || 0) + 1; if (LN.rates > 1 || LN.st !== "ok") lnEtat("absente"); } return lnFin(q, new Error("délai")); }
+      if (q.n && sil > 3500 && q.e < 9) { var L = []; for (var j = 0; j < q.k && L.length < 40; j++) if (!q.F[j]) L.push(j); lnPousse(q, L); } else if (!q.n && sil > (/^\/api\/(key|ctl)/.test(q.m.u) ? 3000 : q.e < 2 ? 6000 : 12000) && q.e < 6) { LN.rate++; lnPousse(q); } }); }, 700);
+
+  /* relais : MQTT 3.1.1 dans une connexion Web sécurisée, juste ce qu'il faut */
+  var LNR = window.__relais || ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
+  function lnLien(url) { var r = { url: url, ok: false }, w, tp, buf = new Uint8Array(0), E = new TextEncoder(), fin = false; function txt(x) { x = E.encode(x); var o = new Uint8Array(x.length + 2); o[0] = x.length >> 8; o[1] = x.length & 255; o.set(x, 2); return o; } function col(L) { var n = 0, o; L.forEach(function (x) { n += x.length; }); o = new Uint8Array(n); n = 0; L.forEach(function (x) { o.set(x, n); n += x.length; }); return o; }
+    function env(t, L) { var c = col(L), l = c.length, h = [t]; do { var x = l & 127; l >>= 7; h.push(l ? x | 128 : x); } while (l); if (w && w.readyState === 1) w.send(col([new Uint8Array(h), c])); }
+    r.pub = function (c, y) { env(0x30, [txt(c), y]); }; r.coupe = function () { fin = true; r.ok = false; clearInterval(tp); try { w.close(); } catch (e) {} };
+    try { w = new WebSocket(url, "mqtt"); } catch (e) { setTimeout(function () { lnTombe(r); }, 0); return r; } w.binaryType = "arraybuffer";
+    w.onopen = function () { env(0x10, [txt("MQTT"), new Uint8Array([4, 2, 0, 60]), txt("tel" + lnId(18))]); tp = setInterval(function () { env(0xc0, []); }, 25000); }; w.onclose = w.onerror = function () { clearInterval(tp); if (!fin) { fin = true; r.ok = false; lnTombe(r); } };
+    w.onmessage = function (e) { buf = buf.length ? col([buf, new Uint8Array(e.data)]) : new Uint8Array(e.data); for (;;) { if (buf.length < 2) return; var l = 0, d = 0, p = 1, x; do { if (p >= buf.length) return; x = buf[p++]; l |= (x & 127) << d; d += 7; } while (x & 128); if (buf.length < p + l) return; var t = buf[0], c = buf.slice(p, p + l); buf = buf.slice(p + l); if (t >> 4 === 2) { if (c[1]) return w.close(); env(0x82, [new Uint8Array([0, 1]), txt(LN.canal + "/r/" + LN.moi), new Uint8Array([0])]); } else if (t >> 4 === 9) { r.ok = true; lnPret(); } else if (t >> 4 === 3) { var a = (c[0] << 8 | c[1]) + 2; if (t & 6) a += 2; lnRecu(c.slice(a)); } } };
+    return r; }
+  function lnTombe(r) { var i = LN.R.indexOf(r); if (i < 0) return; if (!LN.R.some(function (x) { return x.ok; }) && LN.st === "ok") lnEtat("cherche"); r.n = (r.n || 0) + 1; var n = LN.essai = Math.min(6, (LN.essai || 0) + 1); setTimeout(function () { if (LN.R[i] !== r || document.hidden) { if (LN.R[i] === r) r.mort = 1; return; } LN.R[i] = lnLien(r.url); }, 1500 * n); }
+  var lnPT = 0; function lnPret() { LN.essai = 0; clearTimeout(lnPT); lnPT = setTimeout(function () { LN.mem = {}; Object.keys(LN.P).forEach(function (i) { var q = LN.P[i]; if (!q.n) lnPousse(q); }); poll(); }, 60); }
+  function lnDemarre() { LN.R.forEach(function (r) { r.coupe(); }); LN.R = []; LN.moi = lnId(16); if (!LN.k) return lnEtat("vide"); lnEtat("cherche"); LN.R = LNR.map(lnLien); clearTimeout(LN.att); LN.att = setTimeout(function () { if (LN.st === "cherche") lnEtat(LN.R.some(function (r) { return r.ok; }) ? "absente" : "reseau"); }, 16000); }
+  document.addEventListener("visibilitychange", function () { if (!LN.on || !LN.k) return; if (document.hidden) LN.cache = Date.now(); else if (!LN.R.some(function (r) { return r.ok; }) || Date.now() - LN.cache > 20000) lnDemarre(); });
+  addEventListener("online", function () { if (LN.on && LN.k) lnDemarre(); });
+  /* au retour de la télé, ce qui était affiché de mémoire est relu */
+  function lnEtat(s) { var av = LN.st; LN.st = s; if (s === "ok") { LS.set("lnVu", LN.vu); clearTimeout(LN.att); if (av !== "ok") { LN.mem = {}; setTimeout(function () { if (LN.st !== "ok") return; if (LN.gate !== 1) lnOuvre(false); if (LN.relit) { LN.relit = 0; LIVE = null; CAT = null; RPL = null; var t = document.querySelector(".tab.on"); if (t) goTab(t.id.slice(2)); } pollNow(); uiLook(); lnVer(); }, 50); } } lnPeint(); }
+
+  /* écran « À distance » */
+  var LNX = { vide: ["Pas encore reliée à ta télé", "Entre le code affiché par la télé"], cherche: ["Recherche de ta télé…", ""], ok: ["Reliée à ta télé", ""], absente: ["Ta télé ne répond pas", "Elle est éteinte, en veille sans réseau, ou son code a changé"], reseau: ["Relais injoignable", "Vérifie la connexion de ce téléphone. Un VPN peut aussi bloquer le relais"] };
+  function lnDate(t) { var d = new Date(t), j = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return (j === 0 ? "aujourd’hui" : j === 1 ? "hier" : "le " + d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })) + " à " + hm(t); }
+  function lnPeint() { if (!LN.on) return; var x = LNX[LN.st], S = $("lnS"); $("dot").className = "dot " + (LN.st === "ok" ? "on" : LN.st === "cherche" ? "" : "off"); $("stTxt").textContent = LN.st === "ok" ? "à distance" : LN.st === "cherche" ? "recherche…" : LN.st === "vide" ? "non reliée" : "hors ligne"; connected = LN.st === "ok"; if (!S) return; S.className = "lnS " + LN.st; $("lnT").textContent = x[0]; $("lnD").textContent = LN.st === "ok" ? [status.model || "", "AND TV " + (status.ver || "")].filter(Boolean).join(", ") : x[1] + (LN.vu && LN.st !== "vide" ? (x[1] ? ". " : "") + "Dernier contact " + lnDate(LN.vu) : ""); $("lnC").hidden = !!LN.k; $("lnO").hidden = !LN.k; $("lnR").hidden = !/absente|reseau/.test(LN.st); $("lnGo").className = LN.st === "vide" ? "" : "p"; $("lnGo").textContent = LN.st === "ok" ? "Ouvrir la télécommande" : "Continuer sans la télé"; lnMaj(); }
+  function lnOuvre(o) { document.body.classList.toggle("gate", o); if (!o) { vpFit(); if (LN.st !== "ok" && $("t-remote").classList.contains("on")) { goTab("live"); if (!status.ver) { var b = document.querySelector('#pzSeg [data-s="2"]'); if (b) b.click(); } } } }
+  function lnMaj() { var B = $("lnM"), V = LN.ver; if (!B) return; var tv = LN.st === "ok" || status.ver ? status.ver : "", ui = Math.max(uiNum(tv), UIC ? UIC.n : 0), neuf = V && tv && V.code && uiNum(V.name) > uiNum(MST && MST.cur || tv), tel = V && V.tel > TEL_N; $("lnV1").textContent = V ? V.name : "…"; $("lnV2").textContent = tv ? (MST && MST.cur || tv) + (LN.st === "ok" ? "" : ", " + lnDate(LN.vu || Date.now())) : "inconnue, télé non reliée"; $("lnV3").textContent = V ? tel ? "nouvelle version prête" : TEL_NOM + ", à jour" : TEL_NOM; $("lnN").textContent = V && V.notes ? V.notes : ""; var u = $("lnU"), s = MST && MST.state; u.hidden = !(LN.st === "ok" && neuf); u.disabled = /download|install|checking/.test(s || ""); u.textContent = s === "download" ? "Téléchargement sur la télé… " + MST.progress + " %" : s === "install" ? "Installation, la télé redémarre AND TV…" : s === "confirm" ? "Choisis « Installer » sur la télé" : "Mettre la télé à jour en " + (V ? V.name : ""); $("lnU3").hidden = !tel; $("lnE").textContent = MST && MST.msg && !/download|install/.test(s) ? MST.msg : ""; }
+  function lnVer() { var J = function (f) { return window.fetch("andtv/" + f + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }); }; return Promise.all([J("version.json"), J("tel.json")]).then(function (a) { LN.ver = a[0]; LN.ver.tel = a[1].n; lnMaj(); if (LN.st === "ok") majRefresh("check"); }).catch(function () {}); }
+  function lnCode(x) { x = lnNet(x); if (x.length !== 16) { $("lnE2").textContent = "Le code contient 16 lettres et chiffres."; return; } if (!window.crypto || !crypto.subtle || !window.DecompressionStream) { $("lnE2").textContent = "Ce navigateur est trop ancien : il faut iOS 16.4 ou plus récent."; return; } $("lnE2").textContent = ""; if (LS.get("lnCode", "") !== x) { LN.vu = 0; LS.set("lnVu", 0); } LS.set("lnCode", x); return lnCle(x).then(lnDemarre); }
+  function lnOublie() { LS.set("lnCode", ""); LS.set("lnVu", 0); LN.vu = 0; LN.k = null; LN.R.forEach(function (r) { r.coupe(); }); LN.R = []; lnVide(); status = {}; LIVE = CAT = RPL = null; lnEtat("vide"); }
+  function lnInit() { document.body.classList.add("loin"); $("hdr").textContent = "Télécommande"; lnOuvre(true); lnPeint(); lnVer(); setInterval(function () { if (!document.hidden) lnVer(); }, 6e5);
+    document.querySelector("header .st").onclick = function () { buzz(6); var o = !document.body.classList.contains("gate"); LN.gate = o ? 1 : 0; lnOuvre(o); lnPeint(); };
+    var I = $("lnI"); I.oninput = function () { var x = lnNet(I.value).slice(0, 16); I.value = lnJoli(x); if (x.length === 16) { I.blur(); lnCode(x); } }; $("lnB").onclick = function () { buzz(12); lnCode(I.value); }; $("lnGo").onclick = function () { buzz(8); LN.gate = 0; lnOuvre(false); }; $("lnR").onclick = function () { buzz(8); LN.k ? lnDemarre() : I.focus(); }; $("lnX").onclick = function () { if (this.dataset.s) { delete this.dataset.s; this.textContent = "Oublier cette télé"; return lnOublie(); } this.dataset.s = 1; this.textContent = "Toucher encore pour oublier"; }; $("lnU").onclick = function () { buzz(20); majRefresh("install"); }; $("lnU3").onclick = function () { location.replace(location.pathname + "?v=" + LN.ver.tel); };
+    $("lnH").onclick = function () { location.href = "http://" + LS.get("ip", "192.168.1.4") + ":8899/"; };
+    var h = /[#&]lien=([0-9A-Za-z-]+)/.exec(location.hash), c = h ? lnNet(h[1]) : LS.get("lnCode", ""); if (h) history.replaceState(null, "", location.pathname); lnLit("G /api/status").then(function (x) { if (x && !status.ver) { try { status = JSON.parse(new TextDecoder().decode(x.b)); if (LN.st !== "ok") { status.playing = false; } } catch (e) {} } lnPeint(); if (c && c.length === 16) return lnCode(c); }); }
+
+  /* une page sécurisée ne charge pas les images http : affiches et logos passent par un service public d'images, sauf si l'adresse contient un identifiant */
+  if (LN.on) document.addEventListener("error", function (e) { var i = e.target, u = i && i.tagName === "IMG" ? i.getAttribute("src") || "" : ""; if (!/^http:\/\//i.test(u) || i.dataset.ln || /(user|pass|token|key)[^=&?]*=|:\/\/[^\/]*@/i.test(u)) return; i.dataset.ln = 1; e.stopImmediatePropagation(); i.src = "https://images.weserv.nl/?w=400&url=" + encodeURIComponent(u.slice(7)); }, true);
+  /* hors de chez soi, la vidéo sort directement du fournisseur vers une appli du téléphone : une page sécurisée n'a pas le droit de lire une adresse http */
+  function lnVideo(o) { var u = o.u, li = function (k, i, a, b) { return '<button class="alR" data-a="' + k + '">' + ic(i) + "<span>" + a + "<small>" + b + "</small></span></button>"; }; openSheet('<div class="tlQ"><h2>' + esc(o.n || "Lire ici") + "</h2><p>Hors de chez toi, la vidéo s’ouvre dans une application de lecture, avec la connexion du téléphone." + (NOW ? " La télé lit déjà une vidéo : ton abonnement peut refuser une deuxième lecture." : "") + "</p>" + (alPom() ? li("infuse", "air", "Ouvrir dans Infuse", "Films, séries et MKV") : "") + li("vlc", "alO", "Ouvrir dans VLC", "Chaînes, films, presque tous les formats") + li("copie", "alO", "Copier l’adresse", "Elle contient ton identifiant : ne la partage pas") + '<div class="alI" id="alI" hidden></div></div>');
+    $("shBody").onclick = function (e) { var b = e.target.closest(".alR"); if (!b || !$("alI")) return; buzz(10); var I = $("alI"), k = b.dataset.a, dit = function (h) { I.hidden = false; I.innerHTML = h; }; if (k === "copie") { return navigator.clipboard.writeText(u).then(function () { dit("Adresse copiée."); }, function () { dit("La copie a été refusée."); }); } var a = document.createElement("a"); a.href = k === "infuse" ? "infuse://x-callback-url/play?url=" + encodeURIComponent(u) : /iP/.test(tlTouch()) ? "vlc-x-callback://x-callback-url/stream?url=" + encodeURIComponent(u) : "vlc://" + u; document.body.appendChild(a); a.click(); a.remove(); dit("Rien ne s’ouvre ? " + ALA[k][0] + ' n’est pas installé : <a href="https://apps.apple.com/app/' + ALA[k][1] + '" target="_blank" rel="noopener">voir dans l’App Store</a>.' + (o.vpn ? " Cette playlist passe par un VPN : active VYPN avant de lire." : "")); }; }
+  if (LN.on) setTimeout(lnInit, 0);
 
   /* ---------- Envoi des commandes (dans l'ordre, sans en perdre) ---------- */
   var q = Promise.resolve();
@@ -1035,9 +1097,9 @@
       setConn(true);
       if (r.via === "cle" && !warned) { warned = true; toast("Hors d'AND TV : touche ☰ Plus → ⚙️ Réglages → « Autoriser sur la TV »", 5000); }
       else if (r.via === "echec") toast("La TV n'a pas accepté la commande (vérifie la clé dans ⚙️)");
-    }).catch(function () { setConn(false); toast("TV injoignable : même Wi-Fi ? AND TV installé ?"); });
+    }).catch(function () { setConn(false); toast(LN.on ? "La télé n’est pas reliée : touche l’état en haut à droite" : "TV injoignable : même Wi-Fi ? AND TV installé ?"); });
   }
-  function setConn(on) {
+  function setConn(on) { if (LN.on) return lnPeint();
     connected = on; $("dot").className = "dot " + (on ? "on" : "off");
     $("stTxt").textContent = on ? (status.model || "TV") : "hors ligne";
   }
@@ -1130,18 +1192,23 @@
       $("apps").innerHTML = "";
       a.forEach(function (x) {
         var b = document.createElement("button"); b.className = "app";
-        b.innerHTML = '<img loading="lazy" alt=""><span></span>'; b.querySelector("img").src = "/api/appicon?p=" + encodeURIComponent(x.p); b.querySelector("span").textContent = x.n;
+        b.innerHTML = '<img loading="lazy" alt=""><span></span>'; (function (im, u) { if (!LN.on) { im.src = u; return; } fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function (z) { if (z) im.src = URL.createObjectURL(z); }).catch(function () {}); })(b.querySelector("img"), "/api/appicon?p=" + encodeURIComponent(x.p)); b.querySelector("span").textContent = x.n;
         b.onclick = function () { buzz(20); api("/api/launch?p=" + encodeURIComponent(x.p)).then(function (r) { toast(r.ok ? "Ouverture de " + x.n + "…" : "Impossible d'ouvrir " + x.n); }); };
         $("apps").appendChild(b);
       });
     }).catch(function () { $("apps").innerHTML = '<p style="color:var(--dim)">TV injoignable.</p>'; });
   }
 
+  /* ---------- 18.6 : activer la télécommande hors de chez soi, depuis la maison ---------- */
+  function hoLoin(op) { var B = $("hoL"); if (!B) return; fetch("/api/loin", op ? { method: "POST", body: JSON.stringify({ op: op }) } : { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw 0; var pret = (j.relais || []).some(function (x) { return x.ok; });
+    B.innerHTML = j.on ? '<div class="hoC">' + esc(j.code) + '</div><div class="hoB"><a class="p" href="https://aliand0810.github.io/Telecommande/#lien=' + esc(j.code) + '" target="_blank" rel="noopener">Ouvrir la version à distance</a><button data-o="copie">Copier le code</button><button data-o="nouveau">Changer de code</button><button data-o="coupe">Désactiver</button></div><p class="thP">' + (pret ? "La télé est joignable de l’extérieur." : "La télé se relie au relais…") + ' Dans Safari, ajoute la version à distance à l’écran d’accueil, puis entre le code une fois. Ce code donne le contrôle de ta télé : garde-le pour toi.</p>' : '<div class="hoB"><button class="p" data-o="active">Activer hors de chez moi</button></div>';
+    Array.prototype.forEach.call(B.querySelectorAll("[data-o]"), function (b) { b.onclick = function () { var o = b.dataset.o; buzz(10); if (o === "copie") { var x = document.createElement("textarea"); x.value = j.code; x.style.cssText = "position:fixed;left:-999px"; document.body.appendChild(x); x.select(); x.setSelectionRange(0, 99); try { toast(document.execCommand("copy") ? "Code copié" : "La copie a été refusée"); } catch (e) {} x.remove(); return; } if (o === "nouveau" && !b.dataset.s) { b.dataset.s = 1; b.textContent = "Toucher encore : l’ancien code ne marchera plus"; return; } hoLoin(o); }; });
+    if (j.on && !pret && (hoLoin.n = (hoLoin.n || 0) + 1) < 20) setTimeout(function () { if (B.offsetParent) hoLoin(); }, 2500); }).catch(function () { B.innerHTML = '<p class="thP">Demande AND TV 18.3 sur la télé.</p>'; }); }
   /* ---------- Réglages ---------- */
   function refreshSet() {
     fetch("/api/status?test=1", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) {
       status = s; setConn(true);
-      $("sInfo").innerHTML = "Modèle : <b style='color:#fff'>" + (s.model || "?") + "</b><br>Adresse : <b style='color:#fff'>" + location.host + "</b><br>" +
+      $("sInfo").innerHTML = "Modèle : <b style='color:#fff'>" + (s.model || "?") + "</b><br>" + (LN.on ? "Liaison" : "Adresse") + " : <b style='color:#fff'>" + (LN.on ? "à distance, chiffrée" : location.host) + "</b><br>" +
         "Contrôle de toute la TV : " + (s.adb === "ok" || s.ircc ? "<b style='color:#34c759'>activé ✓</b>" : "<b style='color:#ff9f0a'>non activé</b> (seulement dans AND TV)");
     }).catch(function () { setConn(false); });
   }
@@ -1172,7 +1239,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.classList.toggle("on", x.dataset.s === sname); });
     Array.prototype.forEach.call(document.querySelectorAll(".sub"), function (x) { x.classList.toggle("on", x.id === "t-" + sname); });
     if (sname === "set") { plLoad(); apLoad(); rpLoad(); spoLoad(); ctLoad(); thLoad(); uiBind(); sigBind(); uiLoad(); $("poBox").innerHTML = poHtml(); poBind($("poBox")); poLoad(); snLoad(); var jg = $("jGo"); if (jg && !jg.onclick) jg.onclick = function () { buzz(12); jLoad(); }; }
-    if (sname === "flux") fhLoad(); if (sname === "perm") pmLoad(); if (sname === "apps") loadApps(); if (sname === "set") { refreshSet(); adbCheck(); majRefresh("check"); }
+    if (sname === "flux") fhLoad(); if (sname === "perm") pmLoad(); if (sname === "apps") loadApps(); if (sname === "set") { if (!LN.on) hoLoin(); refreshSet(); adbCheck(); majRefresh("check"); }
   }
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.onclick = function () { showSub(b.dataset.s); buzz(6); }; });
 
@@ -1553,7 +1620,7 @@
   function tlTouch() { return navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent) ? "iPad" : /iPhone/.test(navigator.userAgent) ? "iPhone" : /iPad/.test(navigator.userAgent) ? "iPad" : /Android/.test(navigator.userAgent) ? "Android" : "Navigateur"; }
   function tlStop() { if (!TL) return; var t = TL, v = $("tlV"); TL = null; clearInterval(t.tm); tlOte(t); if (v) { v.onerror = null; try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} } if (t.i && t.i !== DX.P) tlAsk({ op: "fermer", i: t.i, d: Math.round(t.d) }).catch(function () {}); }
   /* un abonnement n'accepte souvent qu'une connexion : on prévient avant de couper la télé */
-  function openTel(o, sur) { buzz(8); if (!/^https?:\/\//i.test(o.u || "")) return toast("Cette adresse ne peut pas être lue sur le téléphone"); clearInterval(tcT);
+  function openTel(o, sur) { buzz(8); if (!/^https?:\/\//i.test(o.u || "")) return toast("Cette adresse ne peut pas être lue sur le téléphone"); if (LN.on) return lnVideo(o); clearInterval(tcT);
     if (NOW && !sur) { openSheet('<div class="tlQ"><h2>La télé lit déjà une vidéo</h2><p>Beaucoup d’abonnements n’acceptent qu’une connexion à la fois. Lire « ' + esc(o.n) + ' » ici peut couper l’image de la télé.</p><button class="pzN" id="tqA">Arrêter la télé et lire ici</button><div class="pzY"><button class="w" id="tqB">Lire ici sans arrêter la télé</button></div></div>'); $("tqA").onclick = function () { tlAsk({ op: "arrettv" }).catch(function () {}); openTel(o, true); }; $("tqB").onclick = function () { openTel(o, true); }; return; }
     openSheet('<div class="tlx"><div class="tlW"><video id="tlV" playsinline webkit-playsinline controls preload="auto" x-webkit-airplay="allow"></video><div class="tlO" id="tlO"></div></div><div class="tlN" id="tlN"></div><div class="fxC" id="tlC"></div><div class="fxV" id="tlE"></div><div id="tlAv" hidden><div class="avH"><b id="avT"></b><span id="avO"></span></div><div class="avL"><i id="avI"></i></div><p id="avP"></p><div class="pzSeg" id="avS"></div><button id="tlAp" hidden></button></div><div id="tlL"></div><button id="alB" hidden>' + ic("air") + 'Regarder sur un autre appareil</button><div id="alP" hidden></div><div class="cnB"><button id="cnS">Épisode suivant</button><button id="cnD">Détails techniques</button></div><div class="tlS" id="tlS"></div><div class="pzSeg" id="tlW2">' + tlSeg() + '</div><div class="tlM" id="tlM"></div><div class="fxK"><button class="p" id="tlR">Garder cette source</button><button id="tlT">Lire sur la télé</button></div><div class="fxT">' + [["vit", "Vitesse"], ["src", "Source"], ["img", "Image et son"], ["lec", "Lecteur"]].map(function (x) { return '<button data-f="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div><div class="fxP" id="fx-vit"></div><div class="fxP" id="fx-src"></div><div class="fxP" id="fx-img"></div><div class="fxP" id="fx-lec"></div></div>');
     if (o.vod || o.part) document.querySelector(".tlx").classList.add("cine"); if (o.part) document.querySelector(".tlx").classList.add("part"); $("cnD").onclick = function () { document.querySelector(".tlx").classList.remove("cine"); }; document.querySelector(".cnB").classList.toggle("un", !o.L); $("cnS").disabled = !(o.L && o.L[o.k + 1]); $("cnS").onclick = function () { cnVoir(o.L, o.k + 1, true); }; TL = { o: o, S: o.S && o.S.length ? o.S.slice() : [{ u: o.u, de: o.de || "" }], R: {}, d: 0, coup: 0 }; FXS = false; var B = $("shBody"), T = B.querySelectorAll("[data-f]"), tab = function (k) { FXT = k; Array.prototype.forEach.call(T, function (b) { b.classList.toggle("on", b.dataset.f === k); }); Array.prototype.forEach.call(B.querySelectorAll(".fxP"), function (x) { x.classList.toggle("on", x.id === "fx-" + k); }); if (TL && TL.j) fxTab(TL.j, TL.j.hist || []); };
@@ -2572,7 +2639,7 @@
             if (s > 8) UGO.x = "La télé télécharge l'interface : une minute environ"; UGO.p = Math.min(92, 8 + s); if (s > 60) une("r1", function () { rp("reload"); }); if (s > 135) une("r2", function () { rp("reload"); }); }
         }).catch(function () {}).then(function () { if (!UGO) return; if (s > 175) return uiEnd("La télé n'a pas pris la mise à jour. Sur la télé : Réglages, Système, Mise à jour."); majPaint(MST); UGO.t = setTimeout(tour, 2500); }); })(); }); }
   function majPaint(st) {
-    if (!$("majSt")) return; MST = st; var vrai = st, k, c = {}; for (k in st) c[k] = st[k]; st = c;
+    if (!$("majSt")) return; MST = st; if (LN.on) setTimeout(lnMaj, 0); var vrai = st, k, c = {}; for (k in st) c[k] = st[k]; st = c;
     if (UIC && UIC.n > uiNum(st.cur)) { if (st.latest && uiNum(st.latest) < UIC.n) { st.latest = UIC.name; if (vrai.available) st.available = false; } st.cur = UIC.name; }
     if (uiNew()) { st.available = true; st.latest = UIN.name; st.notes = UIN.notes; if (uiPend && !vrai.available && !/download|install|checking|confirm/.test(vrai.state)) return uiGo(); }
     var busy = st.state === "download" || st.state === "install" || st.state === "checking";
@@ -2898,12 +2965,13 @@
   /* ---------- État ---------- */
   function poll() {
     fetch("/api/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (s) { var old = catVer; status = s; aiPaint(s.adb); setConn(true); $("hdr").textContent = "Télécommande";
-      if (s.ver && s.ver !== PAGE_VER && !nowOpen && LS.get("rl", "") !== s.ver) { LS.set("rl", s.ver); location.reload(); return; }
+      if (!LN.on && s.ver && s.ver !== PAGE_VER && !nowOpen && LS.get("rl", "") !== s.ver) { LS.set("rl", s.ver); location.reload(); return; }
       if (CAT && s.catVer && old && s.catVer !== old) { CAT = null; var on = document.querySelector(".tab.on"); if (on && (on.id === "t-vod" || on.id === "t-series")) loadCat(on.id.slice(2), true); } })
       .catch(function () { setConn(false); });
   }
   poll(); setInterval(function () { if (!document.hidden) poll(); }, 8000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
+  if (!LN.on) hoLoin();
   /* ---------- 9.6 : clavier automatique quand la télé attend un texte ---------- */
   (function () {
     var src = "", seq = -1, on = false, shut = 0, liveT = null, sent = "", iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -2929,7 +2997,7 @@
     function kpoll() {
       if (document.hidden) return;
       /* 16.5 : AND TV, sinon AND Accueil quand son formulaire est ouvert */
-      getJ("/api/kbd").then(function (k) { if (k.on) { src = ""; return k; }
+      getJ("/api/kbd").then(function (k) { if (k.on || LN.on) { src = ""; return k; }
         return getJ("http://" + location.hostname + ":8897/kbd").then(function (a) { if (a.on) src = "http://" + location.hostname + ":8897"; return a.on ? a : k; }).catch(function () { return k; }); }).then(function (k) {
         if (k.on && k.seq !== shut && (k.seq !== seq || !on)) { seq = k.seq; on = true; openKb(k); }
         else if (!k.on && on) { on = false; setTimeout(function () { if (!on) closeKb(); }, 600); }
@@ -2985,7 +3053,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1850;
+  var TEL_N = 1860, TEL_NOM = "18.6";
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }

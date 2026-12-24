@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 1820, UI_NAME = "18.2";
+var UI_N = 1830, UI_NAME = "18.3";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -727,6 +727,8 @@ var UI_N = 1820, UI_NAME = "18.2";
   .phAddr { font-size: 2.4vw; font-weight: 900; letter-spacing: .02em; margin: 1vh 0 2vh; color: #fff; }
   .phSteps { font-size: 1vw; line-height: 1.75; opacity: .9; }
   .phSteps b { color: #ffd34d; }
+  .phCode { margin: 1.6vh 0 .4vh; font: 700 3vw/1.1 ui-monospace, "Roboto Mono", monospace; letter-spacing: .06em; color: #fff; }
+  .phLoin { margin-top: 2.4vh; padding-top: 2vh; border-top: 1px solid rgba(255,255,255,.16); } .phLoin h3 { margin: 0 0 1vh; font-size: 1.5vw; }
   .phBox { background: rgba(255,255,255,.06); border-radius: 1vw; padding: 1.6vh 1.4vw; margin-top: 2vh; font-size: .95vw; line-height: 1.6; }
 
   /* ===== 5.9 : mise à jour ===== */
@@ -3558,7 +3560,7 @@ function renderView(v) {
 }
 function renderCatalogs() {
   var tiles = [["➕", "Ajouter un catalogue", "M3U ou Xtream", "focusadd"], ["📺", "Source TV", "Chaînes, numéros et guide dans l'appli TV Sony", "tvsrc"],
-               ["🔀", "Sources de secours", "Associer automatiquement (favoris et épinglées)", "autosrc"], ["🎮", "Touches", "Programmer Guide, Menu, Audio…", "keys"], ["📱", "Télécommande du téléphone", "Piloter la TV depuis ton iPhone en Wi-Fi", "phone"], ["🔄", "Mise à jour", "Version, mise à jour automatique ou manuelle", "maj"],
+               ["🔀", "Sources de secours", "Associer automatiquement (favoris et épinglées)", "autosrc"], ["🎮", "Touches", "Programmer Guide, Menu, Audio…", "keys"], ["📱", "Télécommande du téléphone", "Depuis ton iPhone, chez toi ou à l'extérieur", "phone"], ["🔄", "Mise à jour", "Version, mise à jour automatique ou manuelle", "maj"],
                ["🔍", "Diagnostic", "Lectures, erreurs et décodeurs", "diag"],
                ["🔢", "Numérotation opérateur", "Free, Orange, TNT + guide France", "plan"],
                ["🧹", "Nettoyer les noms", "Retirer |FR|, FR:, [FR], HD…", "clean"],
@@ -3630,6 +3632,8 @@ function catAction(act, id) {
   if (act === "focusadd") { var fn = $("fName"); if (fn) { setFocus(fn); fn.scrollIntoView({ block: "center" }); } return; }
   if (act === "keys") return showKeys();
   if (act === "phone") return showPhone();
+  if (act === "loinon" || act === "loinnew") return loinSet(true);
+  if (act === "loinoff") return loinSet(false);
   if (act === "maj") return showMaj();
   if (act && act.indexOf("rep:") === 0) { var md = act.slice(4);
     if (md === "log") { REP.log = !REP.log; return showMaj(); }
@@ -5760,6 +5764,9 @@ function wallTint(view, it, d) {
 
 
 /* ================= 5.1 : télécommande du téléphone ================= */
+var loinFoc = "";
+function loinCode() { var c = ""; try { c = String(A.uiStr ? A.uiStr("loinCode") || "" : ""); } catch (e) {} return /^[2-9A-HJ-NP-Z]{16}$/.test(c) ? c : ""; }
+function loinSet(on) { var c = "", a = new Uint8Array(16), i; if (on) { crypto.getRandomValues(a); for (i = 0; i < 16; i++) c += "23456789ABCDEFGHJKLMNPQRSTUVWXYZ".charAt(a[i] & 31); } A.uiSetS("loinCode", c); loinFoc = on ? "back" : "loinon"; showPhone(); }
 function showPhone() {
   var addr = A.remoteAddr ? A.remoteAddr() : "http://192.168.1.4:8899", psk = A.remotePsk ? A.remotePsk() : "";
   var qr = ""; try { var q = qrcode(0, "M"); q.addData(addr); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) {}
@@ -5768,16 +5775,16 @@ function showPhone() {
     '<div class="phSteps">Sur ton iPhone, connecté au <b>même Wi-Fi</b> que la TV :<br>' +
     '1. Scanne ce code avec l\'appareil photo, ou tape l\'adresse dans Safari :</div>' +
     '<div class="phAddr">' + esc(addr) + '</div>' +
-    '<div class="phSteps">2. Dans Safari : bouton Partager → <b>« Sur l\'écran d\'accueil »</b> : la télécommande devient une appli.<br>' +
-    '3. Ta page GitHub ouvre directement cette adresse (elle mémorise l\'adresse de la TV).</div>' +
+    '<div class="phSteps">2. Dans Safari : bouton Partager → <b>« Sur l\'écran d\'accueil »</b> : la télécommande devient une appli.</div>' +
     '<div class="phBox">✅ <b>Dans AND TV</b> : tout fonctionne tout de suite (flèches, OK, retour, touches de couleur, texte de recherche).<br>' +
     '✅ <b>Partout</b> : volume, accueil et ouverture des applis.<br>' +
     '🔑 <b>Pour naviguer dans toute la TV</b> (YouTube, réglages Sony…), active une fois le contrôle IP Sony :<br>' +
     'Paramètres → Réseau → <b>Configuration du réseau domestique</b> → <b>Contrôle IP</b> → Authentification : <b>Normal et clé pré-partagée</b>, puis Clé pré-partagée : par exemple <b>0000</b>.<br>' +
     'Puis saisis la même clé sur le téléphone : onglet <b>⚙️ Réglages</b> de la télécommande. Clé actuelle : <b>' + (psk ? esc(psk) : "aucune") + '</b></div>' +
-    '<div class="fld" style="margin-top:2.4vh"><div class="btn prim f" data-act="back">← Retour</div></div>' +
+    '<div class="phLoin"><h3>Hors de chez toi, en 4G ou 5G</h3>' + (loinCode() ? '<div class="phSteps">Sur le téléphone, ouvre <b>aliand0810.github.io/Telecommande</b> et entre ce code :</div><div class="phCode">' + esc(loinCode().replace(/(.{4})(?!$)/g, "$1-")) + '</div><div class="phSteps">Il donne le contrôle de ta télé : ne le partage qu\'avec tes proches.</div>' : '<div class="phSteps">La télé se reliera à un relais Internet, avec des échanges chiffrés. Rien n\'est ouvert sur ta box.</div>') + '</div>' +
+    '<div class="fld" style="margin-top:2vh">' + (A.uiSetS ? loinCode() ? '<div class="btn f" data-act="loinnew">Changer de code</div><div class="btn f" data-act="loinoff">Désactiver</div>' : '<div class="btn prim f" data-act="loinon">Activer hors de chez moi</div>' : '') + '<div class="btn f" data-act="back">← Retour</div></div>' +
     '</div></div>';
-  setFocus($("catalogs").querySelector('[data-act="back"]'));
+  setFocus($("catalogs").querySelector('[data-act="' + (loinFoc || "back") + '"]') || $("catalogs").querySelector('[data-act="back"]')); loinFoc = "";
 }
 window.onRemoteText = function (t, enter) {
   var el = document.activeElement;

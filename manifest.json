@@ -1,0 +1,17 @@
+{
+ "name": "Télécommande AND TV",
+ "short_name": "Télécommande",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0f0f0f",
+ "theme_color": "#0f0f0f",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
