@@ -1,9 +1,9 @@
 {
- "n": 1940,
- "name": "19.4",
+ "n": 1960,
+ "name": "19.6",
  "min": 161,
- "file": "ui-1940.json",
- "size": 1945039,
- "notes": "Chaînes sport : recherche, et choix des chaînes par groupe dans les Réglages. Le robot des 7-10 ans écoute : OK sur le robot, puis demande un film ou une série à la voix, au clavier ou depuis le téléphone. Le micro de la télécommande demande AND TV 19.4 (application).",
- "sig": "FrhMLPUGTHUWD5X6WekVtFczXAv2Ow0VSeXbu+u3/5IoWjBUNpIP2cX1fqAFa1hrrjTriV5MO249Tq8h3l9vc4rMFb6Na04xrbiSRRqQShkr82psn5OxEgJ36Jf396G9OLdnBBj1IXfcZonSJTaJUQMnmfsyhgDEuQiTQt/95rFGcEPoXxRKOYX4e2lXloC+SCPM0JV8hu6tA29N65mNfBzUMfqAwCHejB6PmsuLbo+ShIO517gQeM5NPMi4/HiAEN5vOu2SlErqnx4zFvt/12VqnT/N5hf9vTeuA4L7mhMghL3dFRe/DvJ5uQRbKOACfuFty8iBoj9Ty9oXdKKS14Q/EFr60IfP214/ajyzYAE4yost1W4cNuJNLwKDG+s5rrmOouX9weGAsQltU0yDgb9EcJP7eHr1rYcX7u8mwxoPUg4mENSAt+IheP4WLQVKUo8pnxW3qi9XauFU7wAqjfjsdDTwDSE5ISOSy1XSGK4VqWGBM7tA90+/BPlHtmFl"
+ "file": "ui-1960.json",
+ "size": 1985968,
+ "notes": "Nouvelle fiche des films et des séries en plein écran : frise des saisons, épisode choisi en grand, reprise. Robot : le micro insiste au lieu de s’arrêter (application 19.6).",
+ "sig": "d75grhp+u4HIG6E0Yg4v75A/dlRrAMTtfdlz4sd0hPRuqRl2Z67YfevYwh7k9htymlvvUTjiLI7n4sBBo1X2+edHmZF3254mxQA0yATcIfU0x/bh8FYmkbILAvKlsYYQmBb+m0pKinrT3Hbc4UEVSJAYoZu0NSJrqOQAaIWNcNfFghHJzXFDAhRMcdYhnkLKhQjMx9OGfhQ4wtfF+TfBSSwmBZXxflmuz3UbYObZhYHWEkCAJiKwk01WJ8xmQUcP+g61WeLTXn/Q4vaoyal/ShtcwNQl/CM/GWodyi2uvKR83/ZNCmPWs7ioHHgnsEixOOxzfm3NOcrGMBcw1tBOQAfcHfr4KxmkwEoVcSKFzWffZdZ3rI3sOWivbCuBuSb0ZZlV6R85Afz8H9R8Z8f3p/fh1lblPSiohaNgvDnJ+YyoQGGCrdyKitRHB7wJpxFIpWPS+oDgMi2styKyrAd0ryLtgjUfhHa2Pitoxf1j2vnnU0X1IBhrC2y2N0Zssg1q"
 }
