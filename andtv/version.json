@@ -1,8 +1,8 @@
 {
- "code": 171,
- "name": "18.0",
+ "code": 172,
+ "name": "18.2",
  "apk": "ANDTV.apk",
- "size": 21225056,
- "notes": "Correction du plantage à la lecture. Films et séries plus rapides sur le téléphone.",
+ "size": 23064430,
+ "notes": "Films, séries et chaînes sur le téléphone : son converti, avance de 1 à 3 minutes, reprise automatique.",
  "date": "2026-12-24"
 }

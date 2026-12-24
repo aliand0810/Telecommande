@@ -1,0 +1,12 @@
+AND TV contient deux bibliothèques libres pour la lecture sur le téléphone.
+
+FFmpeg 7.1 (libavcodec, libavutil, libswresample), licence LGPL 2.1 ou plus récente.
+  Rôle : remettre en AAC le son que le téléphone ne lit pas. Fichier libandson.so.
+  Source : https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz, non modifiée.
+  Le code qui l'appelle (son.c) et les options de compilation (compiler.sh) sont dans ce dossier.
+  Licence : https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+hls.js 1.7.5, licence Apache 2.0, copyright Dailymotion et les contributeurs de hls.js.
+  Rôle : lire les listes M3U8 dans les navigateurs autres que Safari. Fichier hls.js, non modifié.
+  Source : https://github.com/video-dev/hls.js
+  Licence : https://www.apache.org/licenses/LICENSE-2.0
