@@ -1,9 +1,9 @@
 {
- "n": 1900,
- "name": "19.0",
+ "n": 1910,
+ "name": "19.1",
  "min": 161,
- "file": "ui-1900.json",
- "size": 1829948,
- "notes": "Réglages, Profils : un bouton actualise les films et séries des enfants selon la classification française, avec une recherche par titre. Recherche sans code dans les profils enfant et ado. Favoris, Ma liste et Continuer n'affichent que leurs contenus.",
- "sig": "cqSrsTyFyaTis9yRsUMDOUqrk8/b3fd2oWsD94LUCCuXCXpaAuxXbChRN3j5tNc06H3IEMoD96PEla6QLa5jHC5IhUeL4NrR7i0OQvZx3v0qJMzOTIGv+9veScvOcQub1cVILI94665XFwA29hURF8JhqoK1HNDz1m0cSGflg+VhnuZm9/tHjZyDh9wn5wZsHZSNQCIWeh24SYJjYXGpWNXDxwuorGocTnyIN6dggwkq4uUnNeTz97tIXGQYprttt0rfQv223jBiVO3ywZfGcm6xTZAe+UfA0O/nTyftQDOwITTud/Tuuz3Rt0vx/vNqQjVWRgQt3ra1vypxDz2VsBuBa6ay8DF9s7ElshydiQHiuTloYLwCfO+mEnAEb7r3fo/UNb63XQLeAHycpyQIjZ1Es94wbcOB7sKdBJKgdTNytctQqHO5zhxLeNtuaHN64QBvJ64lexdOjRv1dzqxF2Y1bVXWOJTMofeDCV6WLq66z0v7iCg6XQ6kzhWGpzaI"
+ "file": "ui-1910.json",
+ "size": 1845194,
+ "notes": "Plus aucune affiche coupée : accueil, films, séries, recherche et fiches avancent rangée entière par rangée entière, dans tous les profils. La recherche remonte toujours tout en haut. Sport : la recherche d’un sportif ou d’une équipe marche avec la touche OK, avec un clavier à l’écran.",
+ "sig": "pdCqhDaYLNRicAtAspmmgLSCm3oysok11YgkeL275qyDMVbDVDTB+hFta+wzmlp+AoathMNc1I7DuFWApCRY35Ft2nlMFU/Qnuj720z1BsLA4W51H1oIFVb2AluE08qXQoHy0rxxk2hPfPdFGQFNU3rsB5hBBcAAxNuvBTcOa76vCamM6Ly7v9QEbdrnjUjFK9pQ9RqsWEQAYr9ooluIueLA/BwfIFPUW3kuA9GYINN2QTRjWEttV+hWsrqqMtXLv1XREpLFih9YvrPKQfbTIiaWysTKyAaoDUQZ/Pfd17kku43mx/3EC6zih5TPy72SQs4zf60lgcT9zXtZqD5SANOOCxyxlLCQtaYqRc4TSyHu4AV466gPdrIXojXM6yUr1P7QAgGyu2KAjFjALgEGn0ANfoipQ9QypQ9vS7zAWpVIcJl0USPi1d382tR9ognigK/zO9fXBPxPKEww+yupGtXOPeEilBkaln3kNPVR9YQd5Tibou1ukLV3yB+gLK/a"
 }
