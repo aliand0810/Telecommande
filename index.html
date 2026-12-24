@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Télécommande">
 <meta name="theme-color" content="#0f0f0f">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://aliand0810.github.io/Telecommande/icone-mobile-180.png">
+<link rel="icon" type="image/png" sizes="180x180" href="https://aliand0810.github.io/Telecommande/icone-mobile-180.png">
 <link rel="manifest" href="manifest.json">
 <title>Télécommande TV · AND TV</title>
 <style>
@@ -939,7 +940,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 18.7</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 18.8</p>
       <p>Astuce : Safari → Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli, en plein écran.</p>
     </div>
   </section>
@@ -3087,7 +3088,7 @@
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 1870, TEL_NOM = "18.7";
+  var TEL_N = 1880, TEL_NOM = "18.8";
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }

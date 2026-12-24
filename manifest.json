@@ -9,7 +9,12 @@
  "lang": "fr",
  "icons": [
   {
-   "src": "icon.png",
+   "src": "icone-mobile-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-mobile-512.png",
    "sizes": "512x512",
    "type": "image/png"
   }
