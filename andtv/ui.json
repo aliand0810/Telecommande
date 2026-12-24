@@ -1,9 +1,9 @@
 {
- "n": 1930,
- "name": "19.3",
+ "n": 1940,
+ "name": "19.4",
  "min": 161,
- "file": "ui-1930.json",
- "size": 1893562,
- "notes": "Réglages, Chaînes et guide : un seul tableau pour cocher tes groupes et tes chaînes, le guide des programmes se met à jour tout seul, et les faux titres du genre « ### SPORT ### » sont retirés.",
- "sig": "jjPYEU95O+yzs3/P7i/DaY8CA6z00q8ZtO/miCwBBh68u8vhWk0U01hISmFlOjEbhopkHlI66h1avBlY/7xH6N6tG+i8hJ+PFVxruvGCURgZHSaalrXpI0QyufmhVUmaqfrqDlZo4bkf7YJCzZ2Ojn9WtdGRzG/BMaZdDYr1BMEPhjF/fuBfAy/i3IspjQuWd5EW4JDtim/Ph8xdIKGf2R+UC9VY8AFGfmNNgpNQKipwCW9L7cI88qDBMzYO5Uuh+wtbowsGE4VvLTvVR95Oli5dc7WkIwE7mBqISL3c4FZOc8+68Zc/mWbtvxYVmHjf4IS7L9+y/88ndNdK+2rqiAXYGcYJfsvQlALEQ13zcDgm5R1OLusBX36N/RQAozY2CHVIdGXKPyQUII/mBr6+x+41RJV8xIo3dGjWdqIVEn6XprI8yiX8ZOGfTfoePtjuoh6bye89HTgUz3YVd2+DtZT4cRcrvd14VycveECS5lJuQa/l5RqRjv1RqUDZjrKp"
+ "file": "ui-1940.json",
+ "size": 1945039,
+ "notes": "Chaînes sport : recherche, et choix des chaînes par groupe dans les Réglages. Le robot des 7-10 ans écoute : OK sur le robot, puis demande un film ou une série à la voix, au clavier ou depuis le téléphone. Le micro de la télécommande demande AND TV 19.4 (application).",
+ "sig": "FrhMLPUGTHUWD5X6WekVtFczXAv2Ow0VSeXbu+u3/5IoWjBUNpIP2cX1fqAFa1hrrjTriV5MO249Tq8h3l9vc4rMFb6Na04xrbiSRRqQShkr82psn5OxEgJ36Jf396G9OLdnBBj1IXfcZonSJTaJUQMnmfsyhgDEuQiTQt/95rFGcEPoXxRKOYX4e2lXloC+SCPM0JV8hu6tA29N65mNfBzUMfqAwCHejB6PmsuLbo+ShIO517gQeM5NPMi4/HiAEN5vOu2SlErqnx4zFvt/12VqnT/N5hf9vTeuA4L7mhMghL3dFRe/DvJ5uQRbKOACfuFty8iBoj9Ty9oXdKKS14Q/EFr60IfP214/ajyzYAE4yost1W4cNuJNLwKDG+s5rrmOouX9weGAsQltU0yDgb9EcJP7eHr1rYcX7u8mwxoPUg4mENSAt+IheP4WLQVKUo8pnxW3qi9XauFU7wAqjfjsdDTwDSE5ISOSy1XSGK4VqWGBM7tA90+/BPlHtmFl"
 }
