@@ -1,9 +1,9 @@
 {
- "n": 1890,
- "name": "18.9",
+ "n": 1900,
+ "name": "19.0",
  "min": 161,
- "file": "ui-1890.json",
- "size": 1791375,
- "notes": "Accueil, films et séries se parcourent de haut en bas, ligne par ligne, dans tous les profils. Le curseur garde sa place quand la page se met à jour.",
- "sig": "qcyrcdnbL86y7ES9nP+gjpzjQa5ig2s3wmR+IgaxoIiFAqPCXkPsW5u76uI18rHSlx4SbLs0MA3T98+gyg8hYcYD7pOEdI7xAs8oIvq3YnZ90qRZpmNvDLDioHzIFmHeUbirAgqWA//oOuaCX0Mt0Lgo13+2wLuUF3+ABodDemu/RkCU2EBx2hF0MV7lBzGw9qbpZ2nWI56V1KDb8E7OtpRQ6cCq88/gH/cwG8nucV8yVtne5M+eeaIlPc4v2Vk06EeN23F4Yc+qRMcToswPkfEAXz5FYdf6ZtMPOu217Q81yG/7RI9bZjCNLDD8xpXPw+6/571avsMJprNWa1a2lGbsADs/peP2N5vzLVgU+cYKdNpv6k/M2hz19tfmlvtaoy4jkljzcXwLUCJLL+AA+B2tyYIfhRIdtMzQsKE0ddaLyWt042AF2N7lBxzSo7DTEzzCz60GsDWofS/4424aW45JPcT/H4vEIARptDM1G98BxtI+RzrDv/yTadM3JQ7F"
+ "file": "ui-1900.json",
+ "size": 1829948,
+ "notes": "Réglages, Profils : un bouton actualise les films et séries des enfants selon la classification française, avec une recherche par titre. Recherche sans code dans les profils enfant et ado. Favoris, Ma liste et Continuer n'affichent que leurs contenus.",
+ "sig": "cqSrsTyFyaTis9yRsUMDOUqrk8/b3fd2oWsD94LUCCuXCXpaAuxXbChRN3j5tNc06H3IEMoD96PEla6QLa5jHC5IhUeL4NrR7i0OQvZx3v0qJMzOTIGv+9veScvOcQub1cVILI94665XFwA29hURF8JhqoK1HNDz1m0cSGflg+VhnuZm9/tHjZyDh9wn5wZsHZSNQCIWeh24SYJjYXGpWNXDxwuorGocTnyIN6dggwkq4uUnNeTz97tIXGQYprttt0rfQv223jBiVO3ywZfGcm6xTZAe+UfA0O/nTyftQDOwITTud/Tuuz3Rt0vx/vNqQjVWRgQt3ra1vypxDz2VsBuBa6ay8DF9s7ElshydiQHiuTloYLwCfO+mEnAEb7r3fo/UNb63XQLeAHycpyQIjZ1Es94wbcOB7sKdBJKgdTNytctQqHO5zhxLeNtuaHN64QBvJ64lexdOjRv1dzqxF2Y1bVXWOJTMofeDCV6WLq66z0v7iCg6XQ6kzhWGpzaI"
 }

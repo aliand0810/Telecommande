@@ -81,3 +81,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+------------------------------------------------------------
+Classification des films en France
+Source : CNC, « Liste des visas d'exploitations cinématographiques délivrés de 1945 à 2025 », data.gouv.fr,
+mise à jour du 13 novembre 2025. Licence Ouverte / Open Licence 2.0 (Etalab).
+Fichier andtv/cnc.txt : titres simplifiés, année et classification. Complété par Wikidata (CC0) et TVmaze (CC BY-SA).
