@@ -1,0 +1,7 @@
+# libdatachannel + mbedTLS, canaux de données seulement ; une bibliothèque par architecture
+set -e; cd /tmp/w/rtc; N=/tmp/w/nat/android-ndk-r27c; L=$PWD/s/libdatachannel-0.22.6
+for d in juice:libjuice sctp:usrsctp plog:plog; do [ -f $L/deps/${d#*:}/CMakeLists.txt ] || { rmdir $L/deps/${d#*:} 2>/dev/null || true; cp -r x_${d%:*} $L/deps/${d#*:}; }; done
+for a in ${1:-hote arm64-v8a armeabi-v7a x86_64}; do T=""; [ $a = hote ] || T="-DCMAKE_TOOLCHAIN_FILE=$N/build/cmake/android.toolchain.cmake -DANDROID_ABI=$a -DANDROID_PLATFORM=android-21 -DANDROID_STL=c++_static"
+C="-G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_C_FLAGS=-ffunction-sections -DCMAKE_CXX_FLAGS=-ffunction-sections $T"
+if [ ! -f b/$a/m.ok ]; then mkdir -p b/$a; cmake -S x_mbed -B b/$a/m $C -DENABLE_PROGRAMS=OFF -DENABLE_TESTING=OFF -DCMAKE_INSTALL_PREFIX=$PWD/b/$a/i -DMBEDTLS_FATAL_WARNINGS=OFF > b/$a/m.txt 2>&1; ninja -C b/$a/m install >> b/$a/m.txt 2>&1; touch b/$a/m.ok; fi
+if [ ! -f b/$a/d.ok ]; then I=$PWD/b/$a/i; cmake -S $L -B b/$a/d $C -DUSE_MBEDTLS=ON -DNO_WEBSOCKET=ON -DNO_MEDIA=ON -DNO_EXAMPLES=ON -DNO_TESTS=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_PREFIX_PATH=$I -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=BOTH > b/$a/d.txt 2>&1 || { tail -20 b/$a/d.txt; exit 1; }; ninja -C b/$a/d datachannel-static >> b/$a/d.txt 2>&1 || ninja -C b/$a/d >> b/$a/d.txt 2>&1 || { grep -i "error" b/$a/d.txt | head; exit 1; }; touch b/$a/d.ok; fi; echo "$a ok"; done
