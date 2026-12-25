@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2010, UI_NAME = "20.1";
+var UI_N = 2020, UI_NAME = "20.2";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2817,6 +2817,8 @@ html body #catalogs.setV.setV #setPane .f.focus:not(.sRow):not(.sCat):not(.catLi
 .pkT { transition: transform .22s cubic-bezier(.2,.9,.3,1); } body.thx.cx.axB-moyen .vb.nxRowsOn .nxPlot { -webkit-line-clamp: 1; }
 body.thx.cx.axB-moyen #home .row .card.focus { transform: scale(1.035) !important; transform-origin: 50% 0 !important; } body.thx.cx.axB-moyen #home .row .card.focus .pic { transform: none !important; }
 @media (prefers-reduced-motion: reduce) { #rbO .bo, #rbB u i { animation: none !important; } #pkX.on .pkI { transition: none; } }
+/* ===== 20.2 : accord depuis le téléphone ===== */
+#pinP .pnA p.pnT { display: flex; align-items: center; margin-top: 1.6vh; color: #fff; font-weight: 600; } .pnT svg { flex: none; width: 1.9vw; height: 1.9vw; margin-right: .7vw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 </style>
 </head>
 <body>
@@ -12996,6 +12998,23 @@ window.__vx = (function () {
   var _sf = setFocus; setFocus = function () { var r = _sf.apply(this, arguments); va(); return r; };
   document.addEventListener("scroll", function () { if (Z) requestAnimationFrame(suit); }, true);
   window.__pk = { va: va, cache: cache, cible: cible };
+})();
+/* ===== 20.2 : donner l'accès depuis le téléphone. Quand la télé demande le code des parents, la demande s'affiche sur les téléphones reliés, qui répondent oui ou non. ===== */
+(function () {
+  var MARQUE = "Code des parents · ";
+  function permis() { return S("accTel") !== false; }
+  function dit(on) { clearTimeout(KB.t); KB.last = ""; try { A.kbdWant(on, on ? MARQUE + String(PROF && PROF.name || "") + " · " + PIN.t : "", "", on); } catch (e) {} }
+  var _pa = pinAsk; pinAsk = function () { var r = _pa.apply(this, arguments); if (PIN.on && permis()) dit(true); return r; };
+  var _pc = pinClose; pinClose = function () { var o = PIN.on, r = _pc.apply(this, arguments); if (o) { dit(false); kbSync(); } return r; };
+  var _pp = pinPaint; pinPaint = function () { var r = _pp.apply(this, arguments), p = document.querySelector("#pinP .pnA > p"), kid = PROF && PROF.type === "kid"; if (p && permis()) p.insertAdjacentHTML("afterend", '<p class="pnT"><svg viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg><span>' + (kid ? "Il peut aussi dire oui sur son téléphone" : "Ou accepte sur ton téléphone") + "</span></p>"); return r; };
+  /* la réponse du téléphone doit citer la demande affichée ; un code tapé sur le téléphone marche aussi */
+  var _rt = window.onRemoteText; window.onRemoteText = function (t, enter) { t = String(t == null ? "" : t); var m = /^acces:(oui|non):([\s\S]*)$/.exec(t), cb, n = 4;
+    if (m) { if (!PIN.on || !permis() || m[2] !== PIN.t) return; cb = PIN.cb; pinClose(); toast(m[1] === "oui" ? "Un parent a dit oui" : "Un parent a dit non"); if (m[1] === "oui" && cb) cb(true); return; }
+    if (!PIN.on) return _rt ? _rt.apply(this, arguments) : undefined;
+    try { n = A.pinLen ? A.pinLen() : 4; } catch (e) {} t = t.replace(/\D/g, "").slice(0, n); if (t.length === n) { PIN.v = t.slice(0, n - 1); pinDigit(t.charAt(n - 1)); } else { PIN.v = t; pinPaint(""); } };
+  /* Réglages, Profils */
+  var _sb = setBuild; setBuild = function () { _sb.apply(this, arguments); var P = $("setPane"), g; if (SET.sec !== "prof" || !P || P.querySelector("[data-act20]")) return; g = P.querySelector("[data-pnj]"); g = g && g.previousElementSibling; var h = '<div class="sgrp">Accord des parents</div><div class="sRow f" data-act20="1"><i>📱</i><div class="tx"><b>Donner l\'accès depuis le téléphone</b><small>' + (permis() ? "Chaque téléphone relié à la télé peut répondre à la place du code" : "Le code se tape seulement sur la télé") + '</small></div><span class="ssw' + (permis() ? " on" : "") + '"></span></div>'; if (g) g.insertAdjacentHTML("beforebegin", h); else P.insertAdjacentHTML("beforeend", h); };
+  var _ac = activate; activate = function (el) { if (!el || !el.dataset || !el.dataset.act20) return _ac.apply(this, arguments); S("accTel", !permis()); renderCatalogs(); setFocus(document.querySelector("[data-act20]")); };
 })();
 </script>
 <script src="demo-player.js"></script>
