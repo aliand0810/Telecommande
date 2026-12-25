@@ -1,8 +1,8 @@
 {
- "code": 181,
- "name": "19.8",
+ "code": 182,
+ "name": "20.0",
  "apk": "ANDTV.apk",
- "size": 24985602,
- "notes": "Réglages, Système : test du micro qui montre où ça coince. Robot : essaie toutes les fenêtres vocales de la télé et affiche un code en cas de panne.",
+ "size": 24997890,
+ "notes": "Voix : le micro est préparé avant l'écoute, et le clavier de la télé s'ouvre en secours. Réglages : la case choisie se voit dans tous les thèmes.",
  "date": "2026-12-25"
 }

@@ -1,9 +1,9 @@
 {
- "n": 1990,
- "name": "19.9",
+ "n": 2000,
+ "name": "20.0",
  "min": 161,
- "file": "ui-1990.json",
- "size": 2047416,
- "notes": "Nouvel écran de démarrage, sans l’ancien menu. Nouvelle recherche plein écran : clavier, résultats en direct, onglets, tris et voix.",
- "sig": "fPCAgQjrjONP83yoxtL7TlHXB6ptzhL655mMSb8XTQqAksqoFIkxB0+N2oTkBmYTXnWccHCbj0+DXVnsW8k3r4cS/7aUYraRZTKBs5BXEHCCUS62VaHLTU4VvLi6dP62S5Q4vnOceDZUPP5S5eDwHAmPyzCc+/yq+TbwTzutj5ZE90J0A9xqDtV031deW9WL0ov5uPeAR+E3quOjdlx1kI/dmVp4dXLHNy1pKgg2zFswtZTdPW8EZ9Xw0IW3Ls7f0hG9ARQ3Lamf0Ktp6BwcFwQOjDONk/TsK2AEwXlCluvmYmOZLsdgW2SH1ucO6fgWjEKtTyYowBqvQVtRUeuSIuKbJ3+i9Dt0z5SGy3u4TM7/0ralDQTDAXP415Eo+Pgl2LvuK33tstMeuKK5WvYwIhXfG5bymrDXWBNtpeBYuSJP1eJQC3GfDwlq/CJCSNyyvwAOh3MpsUT1lPCIw+lX3BJIOwo+oF5b8ffFsbZa8VCiJf2+4bYC+C9HfoDqkqP4"
+ "file": "ui-2000.json",
+ "size": 2053784,
+ "notes": "Réglages : la case choisie se voit dans tous les thèmes. Voix : écoute mieux préparée, et clavier de la télé en secours (application 20.0).",
+ "sig": "gdTiratrz2pNoKo7pJ5CzOAChonWRQjdtHynmzPKlWgoklMTteM6rukURn2qDH6AKHC/2v9XqQBEvIijO2FP4A/H525KDx6V3OoddBbxhJLlxjRXHQXblV5u62wwy6smEFPG5MTRJuabtYk8KluiitxkADthgnjU5FOIq3D5pEsyzw1sO/txenHZWHIXa8G9Y5+AAhFy5YErSI1AhKbCavhXGXbGxnDNlUDZIBCm0/HH238j7A2RUrQWSU4SD6CLXWcQfUur28PXwmV4m8cofZJkpJ8+aHJTzZAZM+wdqEK8gkemajX1k00RcK0tUyKubaJAGqttd0SMoggjNZ8hrzJRlMKAP/eO10P5FxmgWPztXQohUAqax29V3lb5NZoibXNgO5IOfKALVdcb5fOKEUH8Ccl4YAusWeWQVoH0RFgdcFueJysab5rJ/l9wpS/TYYtxcUOPU53NijSgCaGvVeSZFPYyvK7WyPJpUrtA1VG46WN6nVq19m6u567KGgxY"
 }
