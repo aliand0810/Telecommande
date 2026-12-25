@@ -1,0 +1,177 @@
+{
+    "total":  17,
+    "personnages":  {
+                        "01":  {
+                                   "couleur":  "#3d8bff",
+                                   "accueil":  "On part dans quel monde ?",
+                                   "clic":  {
+                                                "message":  "Je t\u0027écoute ! Qu\u0027est-ce que tu veux regarder ?",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Chase"
+                               },
+                        "02":  {
+                                   "couleur":  "#ff5a4f",
+                                   "accueil":  "Prêt pour l\u0027aventure ?",
+                                   "clic":  {
+                                                "message":  "En route ! Voilà des aventures.",
+                                                "action":  "demande",
+                                                "texte":  "un film d\u0027aventure"
+                                            },
+                                   "nom":  "Marcus"
+                               },
+                        "03":  {
+                                   "couleur":  "#ffb020",
+                                   "accueil":  "Tu veux une surprise ?",
+                                   "clic":  {
+                                                "message":  "Je choisis pour toi !",
+                                                "action":  "surprise"
+                                            },
+                                   "nom":  "Ruben"
+                               },
+                        "04":  {
+                                   "couleur":  "#ff7ac0",
+                                   "accueil":  "Choisis ton monde !",
+                                   "clic":  {
+                                                "message":  "Dis-moi ce que tu aimes, je le cherche.",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Stella"
+                               },
+                        "05":  {
+                                   "couleur":  "#35c46a",
+                                   "accueil":  "On rigole un peu ?",
+                                   "clic":  {
+                                                "message":  "Prépare-toi à rire !",
+                                                "action":  "demande",
+                                                "texte":  "un film drôle"
+                                            },
+                                   "nom":  "Rocky"
+                               },
+                        "06":  {
+                                   "couleur":  "#ff8a2b",
+                                   "accueil":  "Je t\u0027attendais !",
+                                   "clic":  {
+                                                "message":  "Quel héros veux-tu voir ?",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Zuma"
+                               },
+                        "07":  {
+                                   "couleur":  "#22b8cf",
+                                   "accueil":  "On regarde quoi ?",
+                                   "clic":  {
+                                                "message":  "Regarde ces amis à poils et à plumes !",
+                                                "action":  "demande",
+                                                "texte":  "des histoires d\u0027animaux"
+                                            },
+                                   "nom":  "Everest"
+                               },
+                        "08":  {
+                                   "couleur":  "#9a6bff",
+                                   "accueil":  "Un peu de magie ?",
+                                   "clic":  {
+                                                "message":  "Demande-moi ce que tu veux.",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Ryder"
+                               },
+                        "09":  {
+                                   "couleur":  "#ffd84a",
+                                   "accueil":  "Plein de bonne humeur !",
+                                   "clic":  {
+                                                "message":  "Youpi ! On cherche un film drôle pour sourire !",
+                                                "action":  "demande",
+                                                "texte":  "un film drôle"
+                                            },
+                                   "nom":  "Joie"
+                               },
+                        "10":  {
+                                   "couleur":  "#3d8bff",
+                                   "accueil":  "Une belle histoire douce ?",
+                                   "clic":  {
+                                                "message":  "Dis-moi tout doucement ce que tu aimerais regarder.",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Tristesse"
+                               },
+                        "11":  {
+                                   "couleur":  "#ff4b3a",
+                                   "accueil":  "De l\u0027action tout de suite !",
+                                   "clic":  {
+                                                "message":  "Ça chauffe ! Voilà des super-héros pleins d\u0027énergie !",
+                                                "action":  "demande",
+                                                "texte":  "une série de super-héros"
+                                            },
+                                   "nom":  "Colère"
+                               },
+                        "12":  {
+                                   "couleur":  "#a86bff",
+                                   "accueil":  "Promis, rien qui fait peur !",
+                                   "clic":  {
+                                                "message":  "Ouf ! On part plutôt dans un monde de magie !",
+                                                "action":  "demande",
+                                                "texte":  "un film de magie"
+                                            },
+                                   "nom":  "Peur"
+                               },
+                        "13":  {
+                                   "couleur":  "#35c46a",
+                                   "accueil":  "Seulement le meilleur !",
+                                   "clic":  {
+                                                "message":  "Pas question de s\u0027ennuyer, je choisis une pépite !",
+                                                "action":  "surprise"
+                                            },
+                                   "nom":  "Dégoût"
+                               },
+                        "14":  {
+                                   "couleur":  "#ff7a22",
+                                   "accueil":  "J\u0027ai déjà tout préparé !",
+                                   "clic":  {
+                                                "message":  "J\u0027ai pensé à tout ! Dis-moi vite ton envie !",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Anxiété"
+                               },
+                        "15":  {
+                                   "couleur":  "#22c7b8",
+                                   "accueil":  "Oh, trop génial ce catalogue !",
+                                   "clic":  {
+                                                "message":  "Waouh ! Regarde ces grandes aventures incroyables !",
+                                                "action":  "demande",
+                                                "texte":  "un film d\u0027aventure"
+                                            },
+                                   "nom":  "Envie"
+                               },
+                        "16":  {
+                                   "couleur":  "#6b6fd6",
+                                   "accueil":  "Bof… on lance un truc ?",
+                                   "clic":  {
+                                                "message":  "Allez, un épisode court sans bouger du canapé.",
+                                                "action":  "demande",
+                                                "texte":  "quelque chose de court"
+                                            },
+                                   "nom":  "Ennui"
+                               },
+                        "17":  {
+                                   "couleur":  "#ff7ab8",
+                                   "accueil":  "Coucou… tu veux regarder quoi ?",
+                                   "clic":  {
+                                                "message":  "Chut… regarde ces adorables histoires d\u0027animaux !",
+                                                "action":  "demande",
+                                                "texte":  "des histoires d\u0027animaux"
+                                            },
+                                   "nom":  "Embarras"
+                               }
+                    },
+    "groupe":  [
+                   "banniere-six-chiots.png",
+                   "brigade-secours-cinema.png",
+                   "equipe-canine-complete.png",
+                   "escouade-chiots-alignes.png",
+                   "banniere-neuf-emotions.png",
+                   "equipe-vice-versa-complete.png",
+                   "cinq-emotions-originales.png",
+                   "duo-anxiete-et-peur.png"
+               ]
+}

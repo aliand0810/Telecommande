@@ -1,0 +1,135 @@
+{
+    "total":  13,
+    "personnages":  {
+                        "01":  {
+                                   "couleur":  "#ff7a18",
+                                   "accueil":  "Prêt à dépasser tes limites ?",
+                                   "clic":  {
+                                                "message":  "Kaméhaméha ! Dis-moi ce que tu veux regarder !",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Son Goku"
+                               },
+                        "02":  {
+                                   "couleur":  "#2b6cff",
+                                   "accueil":  "Place au prince des Saiyans !",
+                                   "clic":  {
+                                                "message":  "Pas de temps à perdre ! Voilà le meilleur de l\u0027action !",
+                                                "action":  "demande",
+                                                "texte":  "une série de super-héros"
+                                            },
+                                   "nom":  "Vegeta"
+                               },
+                        "03":  {
+                                   "couleur":  "#f5c400",
+                                   "accueil":  "On libère toute la puissance ?",
+                                   "clic":  {
+                                                "message":  "C\u0027est parti pour une grande aventure épique !",
+                                                "action":  "demande",
+                                                "texte":  "un film d\u0027aventure"
+                                            },
+                                   "nom":  "Son Gohan"
+                               },
+                        "04":  {
+                                   "couleur":  "#2fb344",
+                                   "accueil":  "Concentre ton énergie.",
+                                   "clic":  {
+                                                "message":  "Je t\u0027écoute. Quel titre cherches-tu ?",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Piccolo"
+                               },
+                        "05":  {
+                                   "couleur":  "#7950f2",
+                                   "accueil":  "Je viens du futur pour ce soir !",
+                                   "clic":  {
+                                                "message":  "En garde ! Voilà des aventures spectaculaires !",
+                                                "action":  "demande",
+                                                "texte":  "un film d\u0027aventure"
+                                            },
+                                   "nom":  "Trunks du Futur"
+                               },
+                        "06":  {
+                                   "couleur":  "#ff922b",
+                                   "accueil":  "On se détend devant un bon titre ?",
+                                   "clic":  {
+                                                "message":  "Haha ! Voilà de quoi bien rigoler !",
+                                                "action":  "demande",
+                                                "texte":  "un film drôle"
+                                            },
+                                   "nom":  "Krilin"
+                               },
+                        "07":  {
+                                   "couleur":  "#4dabf7",
+                                   "accueil":  "Tu as intérêt à choisir du lourd.",
+                                   "clic":  {
+                                                "message":  "Laisse-moi faire, je te sors une surprise au top.",
+                                                "action":  "surprise"
+                                            },
+                                   "nom":  "C-18"
+                               },
+                        "08":  {
+                                   "couleur":  "#ffd43b",
+                                   "accueil":  "Fusion réussie ! On lance quoi ?",
+                                   "clic":  {
+                                                "message":  "Tadam ! Un épisode rapide et explosif !",
+                                                "action":  "demande",
+                                                "texte":  "quelque chose de court"
+                                            },
+                                   "nom":  "Gotenks"
+                               },
+                        "09":  {
+                                   "couleur":  "#ae3ec9",
+                                   "accueil":  "Contemple ma forme finale !",
+                                   "clic":  {
+                                                "message":  "Voyons ce que ce catalogue a de plus puissant…",
+                                                "action":  "surprise"
+                                            },
+                                   "nom":  "Freezer"
+                               },
+                        "10":  {
+                                   "couleur":  "#51cf66",
+                                   "accueil":  "Un choix absolument parfait ?",
+                                   "clic":  {
+                                                "message":  "Dis-moi ton souhait, voyons s\u0027il est à la hauteur.",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Cell"
+                               },
+                        "11":  {
+                                   "couleur":  "#f06595",
+                                   "accueil":  "Buu veut regarder un super film !",
+                                   "clic":  {
+                                                "message":  "Hihi ! Place aux films les plus drôles !",
+                                                "action":  "demande",
+                                                "texte":  "un film drôle"
+                                            },
+                                   "nom":  "Majin Buu"
+                               },
+                        "12":  {
+                                   "couleur":  "#82c91e",
+                                   "accueil":  "Puissance maximale activée !",
+                                   "clic":  {
+                                                "message":  "Place aux combats et aux héros légendaires !",
+                                                "action":  "demande",
+                                                "texte":  "une série de super-héros"
+                                            },
+                                   "nom":  "Broly"
+                               },
+                        "13":  {
+                                   "couleur":  "#12b886",
+                                   "accueil":  "Quel est ton vœu ? Parle !",
+                                   "clic":  {
+                                                "message":  "Dis-moi le film ou la série que tu désires, j\u0027exauce ton vœu.",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Shenron"
+                               }
+                    },
+    "groupe":  [
+                   "equipe-dragon-ball-z-complete.png",
+                   "banniere-guerriers-z.png",
+                   "mechants-dragon-ball-z.png",
+                   "duo-goku-et-vegeta.png"
+               ]
+}

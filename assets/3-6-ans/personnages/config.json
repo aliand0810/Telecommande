@@ -1,0 +1,107 @@
+{
+    "total":  10,
+    "personnages":  {
+                        "01":  {
+                                   "couleur":  "#ff5fa2",
+                                   "accueil":  "Un petit coup de magie, miaou !",
+                                   "clic":  {
+                                                "message":  "Coucou ! Dis-moi quel dessin animé tu veux voir !",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "Gabby"
+                               },
+                        "02":  {
+                                   "couleur":  "#ff4d79",
+                                   "accueil":  "Attaque câlin ! On regarde quoi ?",
+                                   "clic":  {
+                                                "message":  "C\u0027est parti pour une belle aventure entre amis !",
+                                                "action":  "demande",
+                                                "texte":  "un film d\u0027aventure"
+                                            },
+                                   "nom":  "Pandy Pattes"
+                               },
+                        "03":  {
+                                   "couleur":  "#f59f00",
+                                   "accueil":  "Une jolie histoire toute douce ?",
+                                   "clic":  {
+                                                "message":  "Installe-toi bien, voilà un petit épisode tout doux !",
+                                                "action":  "demande",
+                                                "texte":  "quelque chose de court"
+                                            },
+                                   "nom":  "Polochat"
+                               },
+                        "04":  {
+                                   "couleur":  "#20c997",
+                                   "accueil":  "Ça pétille de magie !",
+                                   "clic":  {
+                                                "message":  "Plouf ! Regarde ces histoires pleines de magie !",
+                                                "action":  "demande",
+                                                "texte":  "un film de magie"
+                                            },
+                                   "nom":  "Marine"
+                               },
+                        "05":  {
+                                   "couleur":  "#38d9a9",
+                                   "accueil":  "Pluie de vermicelles et de rires !",
+                                   "clic":  {
+                                                "message":  "Youpi ! Prépare-toi à rigoler avec nous !",
+                                                "action":  "demande",
+                                                "texte":  "un film drôle"
+                                            },
+                                   "nom":  "P\u0027tit Chou"
+                               },
+                        "06":  {
+                                   "couleur":  "#ff8787",
+                                   "accueil":  "Tu veux une jolie surprise ?",
+                                   "clic":  {
+                                                "message":  "Tadam ! J\u0027ai fabriqué une surprise rien que pour toi !",
+                                                "action":  "surprise"
+                                            },
+                                   "nom":  "Bébé Boîte"
+                               },
+                        "07":  {
+                                   "couleur":  "#9775fa",
+                                   "accueil":  "En musique les chatons !",
+                                   "clic":  {
+                                                "message":  "Monte le son ! Dis-moi ce qui te ferait plaisir !",
+                                                "action":  "parler"
+                                            },
+                                   "nom":  "DJ Miaou"
+                               },
+                        "08":  {
+                                   "couleur":  "#f783ac",
+                                   "accueil":  "Bienvenue au jardin féerique !",
+                                   "clic":  {
+                                                "message":  "Un coup d\u0027ailes magiques et voilà nos amis animaux !",
+                                                "action":  "demande",
+                                                "texte":  "des histoires d\u0027animaux"
+                                            },
+                                   "nom":  "Fée Minette"
+                               },
+                        "09":  {
+                                   "couleur":  "#be4bdb",
+                                   "accueil":  "Tut-tut ! En route les amis !",
+                                   "clic":  {
+                                                "message":  "Attache ta ceinture, je choisis une surprise pour toi !",
+                                                "action":  "surprise"
+                                            },
+                                   "nom":  "Sacha"
+                               },
+                        "10":  {
+                                   "couleur":  "#3bc9db",
+                                   "accueil":  "Miaou ! J\u0027ai trouvé un trésor !",
+                                   "clic":  {
+                                                "message":  "Regarde ces super histoires rigolotes !",
+                                                "action":  "demande",
+                                                "texte":  "un film drôle"
+                                            },
+                                   "nom":  "Chacha"
+                               }
+                    },
+    "groupe":  [
+                   "banniere-gabby-et-les-chats.png",
+                   "equipe-maison-magique-complete.png",
+                   "duo-gabby-et-pandy-pattes.png",
+                   "gabby-pandy-et-sacha.png"
+               ]
+}
