@@ -1,9 +1,9 @@
 {
- "n": 2000,
- "name": "20.0",
+ "n": 2010,
+ "name": "20.1",
  "min": 161,
- "file": "ui-2000.json",
- "size": 2053784,
- "notes": "Réglages : la case choisie se voit dans tous les thèmes. Voix : écoute mieux préparée, et clavier de la télé en secours (application 20.0).",
- "sig": "gdTiratrz2pNoKo7pJ5CzOAChonWRQjdtHynmzPKlWgoklMTteM6rukURn2qDH6AKHC/2v9XqQBEvIijO2FP4A/H525KDx6V3OoddBbxhJLlxjRXHQXblV5u62wwy6smEFPG5MTRJuabtYk8KluiitxkADthgnjU5FOIq3D5pEsyzw1sO/txenHZWHIXa8G9Y5+AAhFy5YErSI1AhKbCavhXGXbGxnDNlUDZIBCm0/HH238j7A2RUrQWSU4SD6CLXWcQfUur28PXwmV4m8cofZJkpJ8+aHJTzZAZM+wdqEK8gkemajX1k00RcK0tUyKubaJAGqttd0SMoggjNZ8hrzJRlMKAP/eO10P5FxmgWPztXQohUAqax29V3lb5NZoibXNgO5IOfKALVdcb5fOKEUH8Ccl4YAusWeWQVoH0RFgdcFueJysab5rJ/l9wpS/TYYtxcUOPU53NijSgCaGvVeSZFPYyvK7WyPJpUrtA1VG46WN6nVq19m6u567KGgxY"
+ "file": "ui-2010.json",
+ "size": 2085341,
+ "notes": "Voix refaite pour les 7-10 ans : un appui, on parle, les titres arrivent. Le personnage reste immobile, sa bouche suit la voix, et il apparaît derrière l’affiche choisie.",
+ "sig": "OJScmLWaFohq4iS+O29Yx0/4V3twVOWwgQA3vsoL2CyDT6gQbHeV/WXehge2eTsn/XfYgHuq729uHXzLoXTZ8ZL87RJjh7g9sDOdFuvA2GLhysUZtukIgFc6+zNyUXfYH0hm54lFoD6+D21lJOd+wtyXWZN17IbMr8mxqtqiAaLostSnAhOureVu1nIsrVLjytWzzonOHq4rPlyjlVmeqgTpa8Pl7MLlvukjU6SK7iZr+Rcw8lvFLDFiQnvTYTL48rArSeHghrMLvWSaVwPti8SnEkSbQDRJbvmeCY2BZUnI/9J5HAx4PlO8HL3DFHjXzVzs6t+c5eKGKKtEPd2Grwa9CKKnhepcYnK9SiHx/H+14J6LBapqV6O8gnt6BlCJnvuMd1yFTQwdS51fs5EVs0pOHm46Mw2+pSPiuVP7TC5eAPh6y++Zgaffw1g2LqCNpcKD+S0Iw53N19f2iu9UUo0Y2otDEuRavtT+2Uaaw4aowKA55dL9jiKoqhyR7Cwo"
 }
