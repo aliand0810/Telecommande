@@ -245,7 +245,7 @@
 
   /* ===== Lecture en cours ===== */
   #np { display: none; position: relative; align-items: center; gap: 10px; margin: 0 10px 8px; padding: 8px 10px; border-radius: 16px; background: #232326; box-shadow: 0 6px 20px rgba(0,0,0,.5); overflow: hidden; flex: none; order: 3; }
-  body.npOn #np { display: flex; } body.gate #np { display: none !important; }
+  body.npOn #np { display: flex; } body.gate #np, body.lnOff #np { display: none !important; }
   body.isWeb #np { order: 1; margin: 8px 12px 0; }
   #np .npA { width: 44px; height: 44px; border-radius: 10px; background: #3a3a3c center/cover; flex: none; display: grid; place-items: center; }
   #np .npA.lg { background: linear-gradient(180deg, #ededed, #bcbcbc); } #np .npA img { max-width: 84%; max-height: 70%; }
@@ -701,13 +701,18 @@
   .wfH { margin: 22px 0 8px; font: 700 19px/1.2 Sa, Inter, sans-serif; color: #fff; } .wfA { margin: 0; padding: 0; list-style: none; counter-reset: z; } .wfA li { position: relative; padding: 12px 0 12px 34px; border-top: 1px solid rgba(160,190,215,.14); font-size: 15.5px; line-height: 1.45; color: #c9d2dc; counter-increment: z; } .wfA li:first-child { border-top: 0; } .wfA li::before { content: counter(z); position: absolute; left: 0; top: 12px; font: 700 20px/1.2 Sa, Inter, sans-serif; color: #8fe3ff; } .wfA b { display: block; color: #fff; }
   .wfP { display: grid; gap: 0; } .wfP div { display: grid; grid-template-columns: 1fr 74px 78px; gap: 10px; align-items: center; padding: 11px 0; border-top: 1px solid rgba(160,190,215,.14); font-size: 15px; color: #dfe6ed; } .wfP div:first-child { border-top: 0; } .wfP small { display: block; margin-top: 2px; font-size: 14px; color: #8b95a3; } .wfP u { display: block; height: 9px; border-radius: 5px; background: #2a323d; overflow: hidden; } .wfP u i { display: block; height: 100%; background: #8fe3ff; } .wfP em { font: 700 17px/1 Sa, Inter, sans-serif; font-style: normal; text-align: right; }
   .wfM { height: 110px; display: flex; align-items: flex-end; gap: 2px; margin-top: 12px; padding: 8px; border-radius: 14px; background: #10151c; overflow: hidden; } .wfM i { flex: none; width: 5px; border-radius: 2px 2px 0 0; background: #6fe3a5; } .wfM i.wm { background: #ffc45a; } .wfM i.wk { background: #ff5c6a; } .wfB { width: 100%; min-height: 50px; margin-top: 14px; border: 0; border-radius: 14px; background: #fff; color: #0d0e12; font: 700 16px/1.2 Inter, sans-serif; } .wfB.w { background: #2a2e38; color: #fff; }
-  #lnDir{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:60;display:none;align-items:center;gap:10px;padding:9px 10px 9px 13px;border-radius:14px;background:linear-gradient(90deg,rgba(14,22,40,.96),rgba(22,34,66,.96));border:1px solid rgba(90,150,255,.38);box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#eaf0ff;font-size:13px;line-height:1.25;animation:lnDirIn .28s ease}
-  #lnDir.on{display:flex}
-  #lnDir span{flex:1;min-width:0}
-  #lnDir button{flex:none;border:0;cursor:pointer;font:inherit}
-  #lnDir button:first-of-type{background:linear-gradient(90deg,#3b82f6,#2563eb);color:#fff;font-weight:600;padding:7px 13px;border-radius:10px}
-  #lnDir button.x{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);color:#9fb3d8;font-size:17px;line-height:1}
-  @keyframes lnDirIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  /* 21.0 : Ajouter du contenu, compte du fournisseur */
+  .naV { grid-template-columns: repeat(3, 1fr) !important; } .naV button { line-height: 1.2; padding: 8px 2px; } .naV small { display: block; font-size: 12px; font-weight: 500; opacity: .7; margin-top: 2px; }
+  #naQ { width: 100%; box-sizing: border-box; height: 46px; border: 0; border-radius: 14px; background: #22252d; color: #fff; font: inherit; font-size: 16px; padding: 0 14px; margin-bottom: 12px; }
+  .naF { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; } .naF button { border: 0; border-radius: 20px; min-height: 40px; background: #22252d; color: #dfe1e6; font: inherit; font-size: 14px; font-weight: 600; padding: 0 14px; } .naF small { opacity: .65; font-weight: 500; margin-left: 5px; } .naF button.on { background: #fff; color: #111; }
+  .naT { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; } .naT b { flex: 1; min-width: 0; font-size: 18px; line-height: 1.25; } .naT small { display: block; font-size: 13px; font-weight: 500; color: #a5a8b0; margin-top: 2px; } .naT button { flex: none; border: 0; border-radius: 12px; min-height: 42px; background: #22252d; color: #fff; font: inherit; font-size: 14px; font-weight: 600; padding: 0 13px; }
+  .naL { background: #17191f; border-radius: 18px; overflow: hidden; } .naL button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; border: 0; background: none; color: #fff; font: inherit; text-align: left; padding: 8px 14px; border-top: 1px solid rgba(255,255,255,.07); } .naL button:first-child { border-top: 0; } .naL .n { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; } .naL .n small { display: block; font-size: 13px; font-weight: 500; color: #a5a8b0; margin-top: 2px; } .naL em { font-style: normal; font-size: 14.5px; color: #a5a8b0; }
+  .naL .p { flex: none; width: 48px; height: 36px; border-radius: 8px; background: #2a2d36; display: flex; align-items: center; justify-content: center; overflow: hidden; } .naL .p.po { width: 38px; height: 56px; } .naL .p img { max-width: 100%; max-height: 100%; object-fit: contain; } .naL .p.po img { width: 100%; height: 100%; object-fit: cover; }
+  .naL .c { flex: none; width: 26px; height: 26px; border-radius: 8px; box-shadow: inset 0 0 0 2px #5b606b; color: transparent; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; } .naL .on .c { background: #2ee6a0; box-shadow: none; color: #06210f; } .naL .on { background: rgba(46,230,160,.09) !important; }
+  .naG { position: sticky; bottom: 10px; z-index: 5; display: none; width: 100%; min-height: 54px; margin-top: 14px; border: 0; border-radius: 16px; background: #2ee6a0; color: #06210f; font: inherit; font-size: 17px; font-weight: 700; box-shadow: 0 8px 26px rgba(0,0,0,.55); } .naG.on { display: block; } .naG.r { background: #ff6b72; color: #2a0508; }
+  .naM { width: 100%; min-height: 48px; margin-top: 10px; border: 0; border-radius: 14px; background: #22252d; color: #fff; font: inherit; font-size: 15px; font-weight: 600; } .naE { color: #a5a8b0; font-size: 15px; line-height: 1.45; text-align: center; padding: 26px 12px; }
+  .cxI { margin-top: 10px; border-top: 1px solid rgba(255,255,255,.08); } .cxI div { display: flex; justify-content: space-between; gap: 14px; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.08); } .cxI span { color: #a5a8b0; flex: none; } .cxI b { font-weight: 600; text-align: right; overflow-wrap: anywhere; } .cxI .ok, .cxS .ok { color: #2ee6a0; } .cxI .pr, .cxS .pr { color: #ffc45a; } .cxI .ko, .cxS .ko { color: #ff7b82; }
+  .cxS { display: none; font-size: 14px; line-height: 1.4; color: #c3c6cd; margin: 0 0 12px; } .cxS.on { display: block; } .cxS b { font-weight: 650; color: #fff; }
 </style>
 </head>
 <body>
@@ -826,7 +831,7 @@
   <section class="tab" id="t-vod">
     <div class="bar"><input type="search" id="vq_vod" placeholder="Rechercher un film" autocomplete="off"><select id="vs_vod"><option value="new">Récents</option><option value="az">A → Z</option><option value="note">Mieux notés</option><option value="def">Fournisseur</option></select><button class="vw" id="vm_vod" aria-label="Changer la présentation"></button></div>
     <div class="chips2" id="vg_vod"></div>
-    <div class="svStrip" id="svV_vod"></div>
+    <p class="cxS" id="cxS_vod"></p>
     <div id="cfV"></div>
     <div class="grid" id="vl_vod"><p class="emp">Chargement des films…</p></div>
   </section>
@@ -834,7 +839,7 @@
   <section class="tab" id="t-series">
     <div class="bar"><input type="search" id="vq_series" placeholder="Rechercher une série" autocomplete="off"><select id="vs_series"><option value="new">Récentes</option><option value="az">A → Z</option><option value="note">Mieux notées</option><option value="def">Fournisseur</option></select><button class="vw" id="vm_series" aria-label="Changer la présentation"></button></div>
     <div class="chips2" id="vg_series"></div>
-    <div class="svStrip" id="svV_series"></div>
+    <p class="cxS" id="cxS_series"></p>
     <div class="grid" id="vl_series"><p class="emp">Chargement des séries…</p></div>
   </section>
   <!-- ============ Replay ============ -->
@@ -871,9 +876,15 @@
   <section class="sub" id="t-set">
     <div class="card">
       <h3>📺 TV connectée</h3>
-      <p id="sInfo">—</p>
+      <p id="sInfo">—</p><div class="cxI" id="cxT"></div>
     </div>
-    <div class="card" id="svCard"><h3>🛰️ Serveur</h3><div id="svBody"><p class="thP">Lecture des informations de la télé…</p></div></div>
+    <div class="card" id="naCard">
+      <div class="pzSeg naV" id="naV"><button data-v="live" class="on">Chaînes<small>…</small></button><button data-v="vod">Films<small>…</small></button><button data-v="series">Séries<small>…</small></button></div>
+      <input id="naQ" type="search" placeholder="Chercher un titre" aria-label="Chercher un titre à ajouter" autocomplete="off">
+      <div class="naF" id="naF"></div>
+      <div id="naB"><p class="naE">La télé cherche…</p></div>
+      <button class="naG" id="naG"></button>
+    </div>
     <div class="card" id="wfCard"><h3>Mon Wi-Fi</h3><div id="wfX"></div></div>
     <div class="card" id="hoCard">
       <h3>Hors de chez moi</h3>
@@ -920,7 +931,6 @@
       <div class="aiR"></div>
       <div id="apLs"></div>
       <div class="poRow" style="margin-top:10px"><div style="flex:1"><b>Mises à jour automatiques</b><br><small style="color:var(--dim)">Vérifiées toutes les 6 h sur ton GitHub, installées en silence</small></div><button class="sw" id="apAu" aria-label="Mises à jour automatiques"></button></div>
-      <p class="thP" style="margin-top:10px">Télécommande de SZD TV ami : <a id="apRc" href="#" style="color:#8ab4ff">adresse de la télé, port 8898</a></p>
       <p class="thOk" id="apOk"></p>
     </div>
     <div class="card" id="spCard">
@@ -1035,7 +1045,7 @@
       <button class="btn alt" id="vibTest">Tester la vibration</button>
       <button class="btn alt" id="sndT">Son de clic : désactivé</button>
       <p id="vibInfo"></p>
-      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 20.5</p>
+      <p style="font-size:11px;opacity:.6">Télécommande AND TV · version 21.0</p>
       <p id="pwR"></p>
     </div>
   </section>
@@ -1169,7 +1179,7 @@
   document.addEventListener("visibilitychange", function () { if (!LN.on || !LN.k) return; if (document.hidden) LN.cache = Date.now(); else if (!LN.R.some(function (r) { return r.ok; }) || Date.now() - LN.cache > 20000) lnDemarre(); });
   addEventListener("online", function () { if (LN.on && LN.k) lnDemarre(); });
   /* au retour de la télé, ce qui était affiché de mémoire est relu */
-  function lnEtat(s) { var av = LN.st; LN.st = s; if (s !== "ok") { if (LN.chez != null) LN.av = { v: LN.chez, t: Date.now() }; LN.chez = null; document.body.classList.remove("chez"); } else if (av !== "ok" && LN.av && LN.av.v && Date.now() - LN.av.t < 6e5) { LN.chez = true; document.body.classList.add("chez"); } if (s === "ok") { LS.set("lnVu", LN.vu); clearTimeout(LN.att); if (av !== "ok") { LN.mem = {}; setTimeout(function () { if (LN.st !== "ok") return; if (LN.gate !== 1) lnOuvre(false); if (LN.relit) { LN.relit = 0; LIVE = null; CAT = null; RPL = null; var t = document.querySelector(".tab.on"); if (t) goTab(t.id.slice(2)); } pollNow(); LN.okT = Date.now(); Promise.resolve(lnChez()).then(function () { PR.d = 0; prVa(); }); uiLook(); lnVer(); }, 50); } } lnPeint(); }
+  function lnEtat(s) { var av = LN.st; LN.st = s; document.body.classList.toggle("lnOff", s !== "ok"); if (s !== "ok") { if (LN.chez != null) LN.av = { v: LN.chez, t: Date.now() }; LN.chez = null; document.body.classList.remove("chez"); } else if (av !== "ok" && LN.av && LN.av.v && Date.now() - LN.av.t < 6e5) { LN.chez = true; document.body.classList.add("chez"); } if (s === "ok") { LS.set("lnVu", LN.vu); clearTimeout(LN.att); if (av !== "ok") { LN.mem = {}; setTimeout(function () { if (LN.st !== "ok") return; if (LN.gate !== 1) lnOuvre(false); if (LN.relit) { LN.relit = 0; LIVE = null; CAT = null; RPL = null; var t = document.querySelector(".tab.on"); if (t) goTab(t.id.slice(2)); } pollNow(); LN.okT = Date.now(); Promise.resolve(lnChez()).then(function () { PR.d = 0; prVa(); }); uiLook(); lnVer(); }, 50); } } lnPeint(); }
 
   /* écran « À distance » */
   var LNX = { vide: ["Pas encore reliée à ta télé", "Entre le code affiché par la télé"], cherche: ["Recherche de ta télé…", ""], ok: ["Reliée à ta télé", ""], absente: ["Ta télé ne répond pas", "Elle est éteinte, en veille sans réseau, ou son code a changé"], reseau: ["Relais injoignable", "Vérifie la connexion de ce téléphone. Un VPN peut aussi bloquer le relais"] };
@@ -1202,14 +1212,15 @@
   }
   var lnLastKey = 0;
   function lnKeyBusy() { return LN.on && Date.now() - lnLastKey < 1400; }
-  function key(k, lng) {
-    lnLastKey = Date.now(); buzz(lng ? 35 : 12);
-    return api("/api/key?k=" + encodeURIComponent(k) + (lng ? "&long=1" : "")).then(function (r) {
-      setConn(true);
-      if (r.via === "cle" && !warned) { warned = true; toast("Hors d'AND TV : touche ☰ Plus → ⚙️ Réglages → « Autoriser sur la TV »", 5000); }
-      else if (r.via === "echec") toast("La TV n'a pas accepté la commande (vérifie la clé dans ⚙️)");
-    }).catch(function () { setConn(false); toast(LN.on ? "La télé n’est pas reliée : touche l’état en haut à droite" : "TV injoignable : même Wi-Fi ? AND TV installé ?"); });
-  }
+  /* 21.0 : une touche n'attend plus la réponse de la précédente. Avant, un appui long s'empilait et la télé continuait après le doigt levé.
+     Les appuis partent dans l'ordre ; une répétition (doigt maintenu) est sautée dès que la liaison prend du retard. */
+  var KQ = [], KV = 0, KT = 0, KD = 0;
+  function key(k, lng, rep) { if (rep && KQ.length + KV >= (LN.on ? 3 : 2)) return; lnLastKey = Date.now(); buzz(lng ? 35 : 12); KQ.push([k, lng]); keyVa(); }
+  function keyVa() { clearTimeout(KD); if (!KQ.length || KV >= (LN.on ? 6 : 1)) return; var d = LN.on ? 70 - (Date.now() - KT) : 0, x; if (d > 0) { KD = setTimeout(keyVa, d); return; } x = KQ.shift(); KV++; KT = Date.now();
+    fetch("/api/key?k=" + encodeURIComponent(x[0]) + (x[1] ? "&long=1" : ""), { method: "POST", body: "", cache: "no-store" }).then(function (r) { return r.json(); }).then(function (r) { KV--; keyVa(); setConn(true);
+      if (r.via === "cle" && !warned) { warned = true; toast("Hors d'AND TV : touche Plus, Réglages, Télécommandes, puis « Autoriser sur la TV »", 5000); }
+      else if (r.via === "echec") toast("La TV n'a pas accepté la commande (vérifie la clé dans Réglages, Télécommandes)");
+    }).catch(function () { KV--; KQ = []; setConn(false); toast(LN.on ? "La télé n’est pas reliée : touche l’état en haut à droite" : "TV injoignable : même Wi-Fi ? AND TV installé ?"); }); keyVa(); }
   function setConn(on) { if (LN.on) return lnPeint();
     connected = on; $("dot").className = "dot " + (on ? "on" : "off");
     $("stTxt").textContent = on ? (status.model || "TV") : "hors ligne";
@@ -1219,26 +1230,15 @@
   function bindHold(el, fire) {
     var t1, t2, active = false;
     var start = function (e) { e.preventDefault(); if (active) return; active = true; el.classList.add("down"); fire();
-      if (el.hasAttribute("data-rep")) t1 = setTimeout(function () { t2 = setInterval(fire, 170); }, 420); };
+      if (el.hasAttribute("data-rep")) t1 = setTimeout(function () { t2 = setInterval(function () { fire(true); }, 170); }, 420); };
     var end = function () { if (!active) return; active = false; el.classList.remove("down"); clearTimeout(t1); clearInterval(t2); };
     el.addEventListener("touchstart", start, { passive: false });
     el.addEventListener("touchend", end); el.addEventListener("touchcancel", end);
     el.addEventListener("mousedown", function (e) { if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return; start(e); });
     el.addEventListener("mouseup", end); el.addEventListener("mouseleave", end);
   }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-k]"), function (el) { bindHold(el, function () { key(el.dataset.k); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-k]"), function (el) { bindHold(el, function (rep) { key(el.dataset.k, false, rep === true); }); });
 
-  /* 20.7 : à la maison, le relais ajoute un aller-retour par Internet. Quand le téléphone joint vraiment la télé
-     sur le réseau local (LN.chez), on propose la version servie par la télé en http direct : réponse instantanée. */
-  (function () {
-    var d = document.createElement("div"); d.id = "lnDir";
-    d.innerHTML = '<span>\u26A1 \u00C0 la maison \u2014 passe en liaison directe (r\u00E9ponse instantan\u00E9e)</span><button type="button">Activer</button><button type="button" class="x" aria-label="Fermer">\u00D7</button>';
-    document.body.appendChild(d);
-    d.getElementsByTagName("button")[0].onclick = function () { buzz(12); location.href = "http://" + (status.ip || LS.get("ip", "192.168.1.4")) + ":8899/"; };
-    d.getElementsByTagName("button")[1].onclick = function () { buzz(6); LN.dirOff = 1; majDirect(); };
-  }());
-  function majDirect() { var d = $("lnDir"); if (!d) return; var T = $("t-remote"), B = document.body; d.classList.toggle("on", !!(LN.on && LN.chez === true && LN.st === "ok" && !LN.dirOff && !B.classList.contains("gate") && !B.classList.contains("sh") && T && T.classList.contains("on"))); }
-  setInterval(majDirect, 1500);
 
   /* OK : appui court = valider, appui long (0,6 s) = OK long (options) */
   (function () {
@@ -1255,8 +1255,10 @@
   function basFond() { var R = document.documentElement, c = document.body.classList; R.classList.toggle("sh", c.contains("sh")); R.classList.toggle("gt", c.contains("gate")); }
   if (window.MutationObserver) new MutationObserver(basFond).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   function rmFit() { var M = document.querySelector("main"), T = $("t-remote"), on = T.classList.contains("on") && !document.body.classList.contains("gate"); M.classList.toggle("rmF", on); if (!on) { M.classList.remove("duo"); return; } var H = M.clientHeight - 18, S = document.documentElement.style, k = document.querySelector(".rm.on"), ser = H < 560; M.classList.toggle("ser", ser); M.classList.remove("sansT"); if (!k || H < 200) return; var r = Math.max(42, Math.min(62, H * .078)), g = Math.max(8, Math.min(16, H * .0175)); S.setProperty("--r", r.toFixed(1) + "px"); S.setProperty("--g", g.toFixed(1) + "px"); if (k.id !== "m-keys") return; S.setProperty("--p", "10px"); var duo = M.clientWidth > 540 && H < 660; M.classList.toggle("duo", duo); var P = k.querySelector(".pad"), autres = 0, n = 0; Array.prototype.forEach.call(T.children, function (x) { if (x !== k && x.offsetHeight) { autres += x.offsetHeight; n++; } }); Array.prototype.forEach.call(k.children, function (x) { if (x !== P) autres += x.offsetHeight; n++; }); var libre = H - autres - (n - 1) * g - 2, der = k.lastElementChild; if (libre < 172 && document.body.classList.contains("npOn")) { M.classList.add("sansT"); libre += der.offsetHeight ? 0 : r + g; } S.setProperty("--p", Math.max(172, Math.min(336, M.clientWidth - 60, libre)).toFixed(0) + "px"); if (duo) { var haut = 0; Array.prototype.forEach.call(T.children, function (x) { if (x !== k && x.offsetHeight) haut += x.offsetHeight + g; }); M.classList.remove("sansT"); S.setProperty("--p", Math.max(168, Math.min(340, M.clientWidth * .42, H - haut - 4)).toFixed(0) + "px"); } }
-  addEventListener("resize", function () { vpFit(); setTimeout(vpFit, 350); }); addEventListener("orientationchange", function () { setTimeout(vpFit, 400); }); if (window.ResizeObserver) new ResizeObserver(function () { rmFit(); }).observe(document.querySelector("main")); setTimeout(function () { vpFit(); document.querySelector("header .logo").onclick = function () { LS.set("vpOff", LS.get("vpOff") ? 0 : 1); vpFit(); toast(LS.get("vpOff") ? "Affichage normal" : "Affichage plein écran"); }; }, 0); setTimeout(vpFit, 900);
-  function rmFitSoon() { rmFit(); var raf = window.requestAnimationFrame; if (raf) raf(function () { raf(rmFit); }); setTimeout(rmFit, 120); setTimeout(rmFit, 320); }
+  addEventListener("resize", function () { vpFit(); setTimeout(vpFit, 350); }); addEventListener("orientationchange", function () { setTimeout(vpFit, 400); }); if (window.ResizeObserver) new ResizeObserver(function () { rmFit(); }).observe(document.querySelector("main")); setTimeout(function () { vpFit(); LS.set("vpOff", 0); }, 0); setTimeout(vpFit, 900);
+  function vpTot() { [0, 150, 500, 1200].forEach(function (t) { setTimeout(vpFit, t); }); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) vpTot(); }); addEventListener("pageshow", vpTot); addEventListener("focus", vpTot); if (window.visualViewport) visualViewport.addEventListener("resize", function () { setTimeout(vpFit, 60); });
+  function rmFitSoon() { vpFit(); var raf = window.requestAnimationFrame; if (raf) raf(function () { raf(rmFit); }); setTimeout(rmFit, 120); setTimeout(rmFit, 320); }
   function rmSet(m) { if (!$("m-" + m)) m = "keys"; LS.set("rm", m); Array.prototype.forEach.call($("rmT").children, function (b) { b.classList.toggle("on", b.dataset.m === m); }); Array.prototype.forEach.call(document.querySelectorAll(".rm"), function (x) { x.classList.toggle("on", x.id === "m-" + m); }); rmFitSoon(); }
   Array.prototype.forEach.call($("rmT").children, function (b) { b.onclick = function () { rmSet(b.dataset.m); buzz(6); }; });
   $("numT").onclick = function () { rmSet("num"); buzz(6); };
@@ -1268,7 +1270,7 @@
       Array.prototype.forEach.call(document.querySelectorAll("nav button"), function (x) { x.classList.toggle("on", x === b); });
       Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (x) { x.classList.toggle("on", x.id === "t-" + b.dataset.t); }); rmFitSoon();
       var t = b.dataset.t;
-      if (t === "live") { loadLive(); if (pzOn()) pzOpen(); if ($("t-live").classList.contains("sq")) sqOpen(); } if (t === "replay") loadRp(); if (t === "vod" || t === "series") loadCat(t); if (t === "more") showSub(curSub);
+      if (t === "live") { loadLive(); if (pzOn()) pzOpen(); if ($("t-live").classList.contains("sq")) sqOpen(); } if (t === "replay") loadRp(); if (t === "vod" || t === "series") { loadCat(t); cxOuvre(); } if (t === "more") showSub(curSub);
       buzz(6);
     };
   });
@@ -2916,7 +2918,7 @@ var SLC = (function () {
     if (fu) { $("nfav").innerHTML = favBtnHtml(fu); favLoad().then(function () { if ($("nfav") && $("nfav").firstChild) favPaint($("nfav").firstChild, FAVS[fu]); });
       $("nfav").firstChild.onclick = function () { favToggle({ u: fu, n: fn, logo: NOW.logo, kind: fk }, this); }; }
     nowSeasFor = "";
-    Array.prototype.forEach.call($("shBody").querySelectorAll("[data-k]"), function (el) { bindHold(el, function () { key(el.dataset.k); }); });
+    Array.prototype.forEach.call($("shBody").querySelectorAll("[data-k]"), function (el) { bindHold(el, function (rep) { key(el.dataset.k, false, rep === true); }); });
     Array.prototype.forEach.call($("shBody").querySelectorAll("[data-by]"), function (b) { b.onclick = function () {
       var by = +b.dataset.by; if (NOW && NOW.dur) { NOW.pos = Math.max(0, Math.min(NOW.dur - 2000, NOW.pos + by)); paintNow(); } ctl("by", by); }; });
     $("nPP").onclick = function () { if (NOW) { NOW.paused = !NOW.paused; paintNow(); } ctl("toggle"); };
@@ -3097,7 +3099,7 @@ var SLC = (function () {
   function aiRun(next) { next.manuel = 1; if (status && status.adb === "ok") return next(); aiAsk(next); }
   /* bouton « Tout mettre à jour » : les applis d'abord, AND TV en dernier car elle redémarre */
   window.telAll = function () { if (uiNew() && !MST.available && !APL.some(function (a) { var r = apR[a[0]] || {}; return r.installed && r.latest && r.latest.code > r.code; })) return uiGo(); uiPend = uiNew(); aiRun(function () { var L = APL.map(function (a) { return a[0]; }).filter(function (d) { var r = apR[d] || {}; return r.installed && r.latest && r.latest.code > r.code; });
-    (function suite() { var d = L.shift(); if (!d) { getJ("/api/update?a=check").then(function (st) { if (st.available) { majPaint(st); majPose(); } else if (uiNew()) uiGo(); else toast("Tout est à jour"); }).catch(function () {}); return; }
+    (function suite() { var d = L.shift(); if (!d) { getJ("/api/update?a=check").then(function (st) { if (st.available) { majPaint(st); majPose(); } else if (uiNew()) uiGo(); else toast("Tout est à jour"); }).catch(function () { toast("La télé ne répond pas : mise à jour non vérifiée"); }); return; }
       var n = 0; apPost(d, "install").then(function v(r) { apPaint(d, r); if (++n > 90) return suite(); if (r.state === "error") { toast(r.msg || "Échec de l'installation", 4000); return suite(); } if (r.installed && r.latest && r.code >= r.latest.code) return suite(); setTimeout(function () { apPost(d).then(v).catch(suite); }, 1500); }).catch(function () { toast("Télé injoignable"); }); })(); }); };
 
   /* ---------- Mise à jour d'AND TV ---------- */
@@ -3206,12 +3208,12 @@ var SLC = (function () {
   /* ---------- Affichage : ce qui est visible dans AND TV ---------- */
   var PM = { view: "live", q: "", data: null };
   function pm(body) {
-    return api("/api/perm", JSON.stringify(body)).then(function (r) {
+    return api("/api/perm", JSON.stringify(body)).catch(function () { if (body.a !== "get") toast("La télé ne répond pas : rien n’a changé"); throw new Error("muette"); }).then(function (r) {
       if (r.err) { $("pmList").innerHTML = '<p class="emp">' + esc(r.err) + "</p>"; throw new Error(r.err); }
       return r;
     });
   }
-  function pmLoad() { $("pmList").innerHTML = '<p class="emp">Chargement…</p>'; pm({ a: "get", view: PM.view }).then(function (r) { PM.data = r; pmDraw(); }).catch(function () {}); }
+  function pmLoad() { $("pmList").innerHTML = '<p class="emp">Chargement…</p>'; pm({ a: "get", view: PM.view }).then(function (r) { PM.data = r; pmDraw(); }).catch(function (e) { if (e && e.message !== "muette") return; $("pmInfo").textContent = ""; $("pmList").innerHTML = '<p class="emp">La télé ne répond pas. Allume-la, puis réessaie.</p><button class="naM" id="pmRe">Réessayer</button>'; $("pmRe").onclick = function () { buzz(8); pmLoad(); }; }); }
   function pmDraw() {
     var G = (PM.data && PM.data.groups) || [], live = PM.view === "live";
     var on = G.filter(function (g) { return g.on; }).length;
@@ -3226,7 +3228,7 @@ var SLC = (function () {
       var g = row.dataset.g, G0 = G.filter(function (x) { return x.g === g; })[0];
       row.querySelector(".sw").onclick = function (e) {
         e.stopPropagation(); buzz(10); var nv = !G0.on; G0.on = nv; this.classList.toggle("on", nv); row.classList.toggle("off", !nv);
-        pm(live ? { a: "lg", g: g, on: nv, view: "live" } : { a: "vg", v: PM.view, g: g, on: nv, view: PM.view }).then(function (r) { PM.data = r; pmDraw(); toast((nv ? "Affiché : " : "Masqué : ") + G0.n); catDirty(); }).catch(function () {});
+        pm(live ? { a: "lg", g: g, on: nv, view: "live" } : { a: "vg", v: PM.view, g: g, on: nv, view: PM.view }).then(function (r) { PM.data = r; pmDraw(); toast((nv ? "Affiché : " : "Masqué : ") + G0.n); catDirty(); }).catch(function () { G0.on = !nv; pmDraw(); });
       };
       if (live) row.onclick = function () { pmChannels(g, G0.n); };
     });
@@ -3252,12 +3254,12 @@ var SLC = (function () {
       $("pcList").innerHTML = C.map(function (c, k) { return '<div class="pmRow' + (c.on ? "" : " off") + '" data-k="' + k + '"><span class="no">' + (c.no || "") + '</span><span class="lgw">' + (c.logo ? '<img src="' + esc(c.logo) + '" onerror="this.remove()">' : "") +
         '</span><div class="nm"><b>' + esc(c.n) + '</b></div><button class="sw' + (c.on ? " on" : "") + '"></button></div>'; }).join("");
       Array.prototype.forEach.call($("pcList").children, function (row) { var c = C[+row.dataset.k];
-        row.querySelector(".sw").onclick = function () { buzz(10); var nv = !c.on; c.on = nv; this.classList.toggle("on", nv); row.classList.toggle("off", !nv);
-          pm({ a: "lc", u: c.u, on: nv, g: g, view: "live" }).then(function (r2) { PM.data = r2; pmDraw(); catDirty(); }).catch(function () {}); }; });
+        row.querySelector(".sw").onclick = function () { buzz(10); var nv = !c.on, sw = this; c.on = nv; this.classList.toggle("on", nv); row.classList.toggle("off", !nv);
+          pm({ a: "lc", u: c.u, on: nv, g: g, view: "live" }).then(function (r2) { PM.data = r2; pmDraw(); catDirty(); }).catch(function () { c.on = !nv; sw.classList.toggle("on", !nv); row.classList.toggle("off", nv); }); }; });
     };
     $("pcAll").onclick = function () { buzz(20); pm({ a: "lcall", g: g, on: true, view: "live" }).then(function (r) { draw(r); catDirty(); }).catch(function () {}); };
     $("pcNone").onclick = function () { buzz(20); pm({ a: "lcall", g: g, on: false, view: "live" }).then(function (r) { draw(r); catDirty(); }).catch(function () {}); };
-    pm({ a: "get", view: "live", g: g }).then(draw).catch(function () {});
+    pm({ a: "get", view: "live", g: g }).then(draw).catch(function () { if ($("pcList")) $("pcList").innerHTML = '<p class="emp">La télé ne répond pas.</p>'; });
   }
 
   /* ---------- Épisode suivant automatique ---------- */
@@ -3594,14 +3596,14 @@ var SLC = (function () {
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 2090, TEL_NOM = "20.9";
+  var TEL_N = 2100, TEL_NOM = "21.0";
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
   setTimeout(uiLook, 1200); setInterval(function () { if (!document.hidden && !UGO) uiLook(); }, 6e5);
   setTimeout(telNew, 8000); setInterval(function () { if (!document.hidden) telNew(); }, 6e5);
-  /* ---------- 16.3 : applis de la télé (AND Accueil, SZD TV ami) ---------- */
-  var APL = [["accueil", "AND Accueil"], ["szd", "SZD TV ami"]], apR = {}, apT = {};
+  /* ---------- 16.3 : applis de la télé (AND Accueil) ---------- */
+  var APL = [["accueil", "AND Accueil"]], apR = {}, apT = {};
   function apPost(d, a) { return fetch("/api/app?d=" + d + (a ? "&a=" + a : ""), { method: "POST", cache: "no-store" }).then(function (r) { return r.json(); }); }
   function apBusy(r) { return r.state === "download" || r.state === "install" || r.state === "confirm"; }
   function apTxt(r) { var v = r.latest || {}; return r.state === "download" ? "Téléchargement " + (r.progress || 0) + " %" : apBusy(r) || r.state === "error" || r.state === "done" ? r.msg : r.installed ? (v.code > r.code ? "Version " + r.name + ", nouvelle version " + v.name : "À jour (" + (r.name || "") + ")") : v.name ? "Pas encore installée, version " + v.name : r.off ? "TV injoignable" : "Vérification…"; }
@@ -3615,7 +3617,7 @@ var SLC = (function () {
     APL.forEach(function (a) { apGet(a[0]); });
     var rc = $("apRc"); if (rc) rc.href = location.protocol === "http:" && location.hostname ? "http://" + location.hostname + ":8898/" : "#";
     var c = $("apCard"); if (!c || c.dataset.b) return; c.dataset.b = 1;
-    $("apAu").onclick = function () { var on = !$("apAu").classList.contains("on"); try { buzz(12); } catch (e) {} apPost("accueil", "auto&v=" + (on ? 1 : 0)).then(function (r) { apPaint("accueil", r); }).catch(function () {}); };
+    $("apAu").onclick = function () { var on = !$("apAu").classList.contains("on"); try { buzz(12); } catch (e) {} apPost("accueil", "auto&v=" + (on ? 1 : 0)).then(function (r) { apPaint("accueil", r); }).catch(function () { toast("La télé ne répond pas : rien n’a changé"); }); };
     c.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-ap]"); if (!b || b.disabled) return; var a = b.dataset.ap, d = b.dataset.d; try { buzz(15); } catch (e) {}
       if (a === "install") return aiRun(function () { $("apOk").textContent = "La télé télécharge et installe l'appli."; apPost(d, a).then(function (r) { apPaint(d, r); }).catch(function () { $("apOk").textContent = "TV injoignable"; }); });
       $("apOk").textContent = "Ouverture…";
@@ -3652,7 +3654,7 @@ var SLC = (function () {
       return '<div class="ctC' + (c.active ? " on" : "") + '" data-id="' + c.id + '"><div class="h"><b>' + (c.fav ? "★ " : "") + ctE(c.name) + "</b>" + (c.active ? '<span class="tag">ACTIF</span>' : "") + "</div>" +
         "<small>" + (c.type === "xtream" ? "Xtream · " + ctE(c.server) + " · " + ctE(c.user) : "M3U · " + ctE(c.url)) + "</small>" +
         (c.n ? "<small>" + c.n.live + " directs · " + c.n.vod + " films · " + c.n.series + " séries</small>" : "") +
-        (t ? '<p class="ctT ' + (t.wait ? "" : t.ok ? "ok" : "no") + '">' + (t.wait ? "🔌 Test en cours…" : ctE(t.msg)) + "</p>" : "") +
+        (t ? '<p class="ctT ' + (t.wait ? "" : t.ok ? "ok" : "no") + '">' + (t.wait ? "🔌 Test en cours…" : ctE(cxInfo(c) ? "✓ Serveur joint" : t.msg)) + "</p>" : "") + cxInfo(c) +
         (e ? '<div class="ctF"><label>Nom</label><input data-f="name" value="' + ctE(c.name) + '">' +
           (c.type === "xtream" ? '<label>Serveur</label><input data-f="server" value="' + ctE(c.server) + '" autocapitalize="off"><label>Utilisateur</label><input data-f="user" value="' + ctE(c.user) + '" autocapitalize="off">' +
             '<label>Mot de passe</label><div class="ctPw"><input data-f="pass" type="password" value="' + ctE(c.pass) + '" autocapitalize="off"><button data-a="eye">👁</button></div>' +
@@ -3663,7 +3665,7 @@ var SLC = (function () {
   }
   function ctSet(r, msg) { if (r && r.cats) CT = r; ctPaint(); if (msg != null) $("ctOk").textContent = msg; }
   function ctLoad() {
-    ctPost({}).then(function (r) { ctSet(r); }).catch(function () { CT = { err: "TV injoignable" }; ctPaint(); });
+    ctPost({}).then(function (r) { ctSet(r); cxAuto(); }).catch(function () { CT = { err: "TV injoignable" }; ctPaint(); }); cxTele();
     var B = $("ctList"); if (!B || B.dataset.b) return; B.dataset.b = 1;
     var tx = $("ctTx");
     var det = function () { clearTimeout(ctTm); var v = tx.value.trim(); if (!v) { $("ctDet").innerHTML = ""; $("ctNew").style.display = "none"; return; }
@@ -3693,6 +3695,50 @@ var SLC = (function () {
       if (a === "test") { ctPost({ test: id }).then(function (r) { ctSet(r); clearInterval(ctPoll); var n = 0;
         ctPoll = setInterval(function () { ctPost({}).then(function (r2) { ctSet(r2); var c = r2.cats.filter(function (x) { return x.id === id; })[0]; if (++n > 12 || !c || !c.test || !c.test.wait) clearInterval(ctPoll); }); }, 1200); }); } });
   }
+  /* ---------- 21.0 : compte du fournisseur (expiration, connexions…), lu par la télé ---------- */
+  var cxVu = {};
+  function cxJour(t) { return new Date(t * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+  /* expiration : [texte, classe]. Une télé d'avant la 21.0 ne donne que la phrase. */
+  function cxExp(t) { if (!t || t.wait) return null; if (t.exp) { var j = Math.ceil((t.exp * 1000 - Date.now()) / 864e5); return [cxJour(t.exp) + (j < 0 ? ", expiré" : j === 0 ? ", aujourd’hui" : ", dans " + j + (j > 1 ? " jours" : " jour")), j < 0 ? "ko" : j < 15 ? "pr" : "ok"]; } var m = /expire : ([^·]+)/.exec(t.msg || ""); return m ? [m[1].trim(), /illimit/.test(m[1]) ? "ok" : ""] : null; }
+  function cxInfo(c) { var t = c.test, L = [], e = cxExp(t); if (!t || t.wait || !t.ok && !t.st) return ""; var m = /connexions : (\d+) \/ (\d+)/.exec(t.msg || ""), a = t.max != null ? t.act : m && m[1], x = t.max != null ? t.max : m && m[2];
+    if (c.type !== "xtream") return ""; L.push(["Compte", t.st ? (/^active$/i.test(t.st) ? "Actif" : /^expired$/i.test(t.st) ? "Expiré" : /^banned$/i.test(t.st) ? "Bloqué" : /^disabled$/i.test(t.st) ? "Désactivé" : t.st) + (t.essai ? ", version d’essai" : "") : t.ok ? "Actif" : "À vérifier", t.ok ? "ok" : "ko"]); if (e) L.push(["Expiration", e[0], e[1]]); if (x) L.push(["Écrans utilisés", (a || 0) + " sur " + x, +a >= +x ? "pr" : ""]);
+    if (t.crea) L.push(["Ouvert le", cxJour(t.crea)]); if (t.fmts) L.push(["Formats", t.fmts]); if (t.fz) L.push(["Fuseau du serveur", t.fz]); return '<div class="cxI">' + L.map(function (r) { return "<div><span>" + r[0] + '</span><b class="' + (r[2] || "") + '">' + esc(r[1]) + "</b></div>"; }).join("") + "</div>"; }
+  function cxBarre() { var c = CT && CT.cats && CT.cats.filter(function (x) { return x.active; })[0], e = c && cxExp(c.test); ["vod", "series"].forEach(function (v) { var s = $("cxS_" + v); if (!s) return; s.classList.toggle("on", !!e); if (e) s.innerHTML = "<b>" + esc(c.name) + "</b>, expiration : <span class=\"" + e[1] + '">' + esc(e[0]) + "</span>"; }); }
+  /* le compte du catalogue utilisé est interrogé une seule fois par ouverture de la télécommande */
+  function cxAuto() { var c = CT && CT.cats && CT.cats.filter(function (x) { return x.active && x.type === "xtream"; })[0]; cxBarre(); if (!c || cxVu[c.id] || c.test && !c.test.wait) return; cxVu[c.id] = 1; ctPost({ test: c.id }).then(function (r) { ctRecu(r); var n = 0, i = setInterval(function () { ctPost({}).then(function (r2) { ctRecu(r2); var z = (r2.cats || []).filter(function (x) { return x.id === c.id; })[0]; if (++n > 12 || !z || !z.test || !z.test.wait) clearInterval(i); }).catch(function () { clearInterval(i); }); }, 1500); }).catch(function () { cxVu[c.id] = 0; }); }
+  function ctRecu(r) { if (!r || !r.cats) return; CT = r; if (!ctEd) ctPaint(); cxBarre(); }
+  function cxOuvre() { if (CT && CT.cats) return cxAuto(); ctPost({}).then(function (r) { ctRecu(r); cxAuto(); }).catch(function () {}); }
+  function cxTele() { var b = $("cxT"); if (!b || b.innerHTML) return; getJ("/api/diag").then(function (d) { var L = [["Android", d.android], ["Écran", d.ecran], ["Mémoire", d.memoire]].filter(function (r) { return r[1]; }); b.innerHTML = L.map(function (r) { return "<div><span>" + r[0] + "</span><b>" + esc(r[1]) + "</b></div>"; }).join(""); }).catch(function () {}); }
+
+  /* ---------- 21.0 : Ajouter du contenu, comme dans les réglages de la télé ---------- */
+  var NA = { v: "live", r: "", g: null, gn: "", q: "", R: null, L: [], S: {}, moi: 0 }, naW = { live: ["chaîne", "chaînes"], vod: ["film", "films"], series: ["série", "séries"] }, naTm = 0;
+  function naMot(n) { return n + " " + naW[NA.v][n > 1 ? 1 : 0]; }
+  function naItems() { return NA.g !== null || NA.r === "mine" || NA.q.length > 1; }
+  function naDem(plus) { var o = { v: NA.v, r: NA.r, q: NA.q.length > 1 ? NA.q : "" }; if (NA.g !== null) o.g = NA.g; if (naItems()) { o.liste = 1; o.o = plus ? NA.L.length : 0; } return o; }
+  function naVa(plus, extra) { var moi = ++NA.moi, o = naDem(plus); if (extra) for (var k in extra) o[k] = extra[k]; if (!plus && !extra) $("naB").innerHTML = '<p class="naE">La télé cherche…</p>';
+    return ctPost({ nad: o }).then(function (r) { if (moi !== NA.moi) return null; var n = r && r.nad; if (!n) { naDit(r && r.err ? r.err : "Il faut AND TV 21.0 sur la télé. Ouvre Réglages, puis Système et Mise à jour."); return null; } if (n.err) { naDit(n.err); return null; }
+      if (n.wait) { naDit("La télé charge son catalogue…"); setTimeout(function () { if (moi === NA.moi) naVa(); }, 2500); return null; } NA.R = n; NA.L = plus ? NA.L.concat(n.L) : n.L; naPeint(); return n; }).catch(function () { if (moi === NA.moi) naDit("La télé ne répond pas. Vérifie qu’AND TV est ouvert."); return null; }); }
+  function naDit(t) { $("naB").innerHTML = '<p class="naE">' + esc(t) + '</p><button class="naM" id="naRe">Réessayer</button>'; $("naRe").onclick = function () { naVa(); }; naBouton(); }
+  function naBouton() { var n = Object.keys(NA.S).length, b = $("naG"), m = NA.r === "mine"; b.classList.toggle("on", n > 0); b.classList.toggle("r", m); b.disabled = false; b.textContent = (m ? "Retirer " : "Ajouter ") + naMot(n); }
+  function naPeint() { var R = NA.R, f = [["", "Tout", null], ["dead", "En panne", R.r.dead], ["lang", NA.v === "vod" ? "Étrangers" : "Étrangères", R.r.lang], ["off", NA.v === "live" ? "Décochées" : "Catégories masquées", R.r.off], ["mine", "Mes ajouts", R.mine]], h = "", it = naItems();
+    Array.prototype.forEach.call($("naV").children, function (b) { b.classList.toggle("on", b.dataset.v === NA.v); b.querySelector("small").textContent = R.n[b.dataset.v].toLocaleString("fr-FR"); });
+    $("naF").innerHTML = f.filter(function (x) { return x[2] === null || x[2] || x[0] === NA.r; }).map(function (x) { return '<button data-r="' + x[0] + '"' + (x[0] === NA.r ? ' class="on"' : "") + ">" + x[1] + (x[2] ? "<small>" + x[2].toLocaleString("fr-FR") + "</small>" : "") + "</button>"; }).join("");
+    if (!it) { var G = R.groups; h = G.length ? '<div class="naT"><b>Choisis une catégorie</b></div><div class="naL">' + G.map(function (g, i) { return '<button data-g="' + i + '"><span class="n">' + esc(g[1]) + "</span><em>" + g[2].toLocaleString("fr-FR") + "</em>" + "<em>›</em></button>"; }).join("") + "</div>" : '<p class="naE">Tout est déjà affiché sur la télé.</p>'; }
+    else { var t = NA.g !== null ? NA.gn : NA.r === "mine" ? "Mes ajouts" : "Résultats", tous = NA.L.length && NA.L.every(function (x) { return NA.S[x[0]]; });
+      h = '<div class="naT">' + (NA.g !== null ? '<button data-a="ret" aria-label="Retour aux catégories">Retour</button>' : "") + "<b>" + esc(t) + "<small>" + naMot(R.tot) + "</small></b>" + (NA.L.length ? '<button data-a="tous">' + (tous ? "Aucun" : "Tout cocher") + "</button>" : "") + "</div>" + (NA.L.length ? '<div class="naL">' + NA.L.map(function (x, i) { return '<button data-i="' + i + '"' + (NA.S[x[0]] ? ' class="on"' : "") + '><span class="c">✓</span><span class="p' + (NA.v === "live" ? "" : " po") + '">' + (x[2] ? '<img loading="lazy" alt="" src="' + esc(x[2]) + '" onerror="this.remove()">' : "") + '</span><span class="n">' + esc(x[1]) + (NA.g === null || x[4] ? "<small>" + esc([NA.g === null ? x[3] : "", x[4]].filter(Boolean).join(", ")) + "</small>" : "") + "</span></button>"; }).join("") + "</div>" : '<p class="naE">' + (NA.r === "mine" ? "Tu n’as encore rien ajouté ici." : "Aucun résultat.") + "</p>") + (NA.L.length < R.tot ? '<button class="naM" data-a="plus">Afficher la suite</button>' : ""); }
+    $("naB").innerHTML = h; naBouton(); }
+  function naEnvoi() { var U = Object.keys(NA.S), m = NA.r === "mine", x = {}; if (!U.length) return; buzz(20); x[m ? "del" : "add"] = U; var b = $("naG"); b.disabled = true; b.textContent = "Envoi à la télé…";
+    ctPost({ nad: (function () { var o = naDem(false); for (var k in x) o[k] = x[k]; return o; }()) }).then(function (r) { var n = r && r.nad; if (!n || n.err || n.wait) { naBouton(); return toast(n && n.err || "La télé n’a pas répondu"); } NA.S = {}; NA.R = n; NA.L = n.L; var f = n.fait || 0; toast(naMot(f) + (m ? " retiré" : " ajouté") + (NA.v === "vod" ? "" : "e") + (f > 1 ? "s" : "") + (m ? "" : " sur la télé")); if (NA.g !== null && !n.tot) { NA.g = null; naVa(); } else if (m && !n.mine) { NA.r = ""; naVa(); } else naPeint(); setTimeout(catDirty, 2500); }).catch(function () { naBouton(); toast("La télé ne répond pas"); }); }
+  window.naLoad = function () { if (NA.R) return naVa(); NA.g = null; naVa(); };
+  $("naV").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; buzz(6); NA.v = b.dataset.v; NA.r = ""; NA.g = null; NA.S = {}; naVa(); };
+  $("naF").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; buzz(6); NA.r = b.dataset.r; NA.g = null; NA.S = {}; naVa(); };
+  $("naQ").addEventListener("input", function () { NA.q = this.value.trim(); clearTimeout(naTm); naTm = setTimeout(function () { NA.S = {}; naVa(); }, 350); });
+  $("naB").onclick = function (e) { var b = e.target.closest("button"), d = b && b.dataset; if (!d) return; buzz(6);
+    if (d.g != null) { var g = NA.R.groups[+d.g]; NA.g = g[0]; NA.gn = g[1]; NA.S = {}; naVa().then(function () { $("naCard").scrollIntoView({ block: "start" }); }); }
+    else if (d.i != null) { var u = NA.L[+d.i][0]; if (NA.S[u]) delete NA.S[u]; else NA.S[u] = 1; b.classList.toggle("on", !!NA.S[u]); naBouton(); }
+    else if (d.a === "ret") { NA.g = null; NA.S = {}; naVa(); } else if (d.a === "plus") { b.textContent = "Chargement…"; naVa(true); }
+    else if (d.a === "tous") { var t = NA.L.every(function (x) { return NA.S[x[0]]; }); NA.L.forEach(function (x) { if (t) delete NA.S[x[0]]; else NA.S[x[0]] = 1; }); naPeint(); } };
+  $("naG").onclick = naEnvoi;
   /* ---------- 10.5 : interface de la télé ---------- */
   var TH = null;
   function thPaint() {
@@ -3745,6 +3791,7 @@ var SLC = (function () {
   // [clé, icône, nom, sous-titre, valeur affichée, [[carte, onglet, mots cherchés]]]
   var R = [[
     ["cat", '<path d="M4 6h16M4 12h11M4 18h14"/>', "Catalogues", "Tes abonnements", function () { return one("#ctList .ctC.on .h b").replace(/^★ /, ""); }, [["ctCard", "Mes catalogues", "playlist m3u xtream lien serveur utilisateur mot de passe abonnement fournisseur iptv"]]],
+    ["nad", '<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>', "Ajouter du contenu", "Chaînes, films et séries non affichés", null, [["naCard", "Ajouter du contenu", "ajouter contenu chaîne film série étrangère panne masquée manquante"]]],
     ["ch", '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>', "Chaînes et guide", "Choisir ce que la télé affiche", null, "perm"],
     ["conf", '<path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/>', "Confort", "Accueil, démarrage, aperçus", null, [["uiCard", "Accueil d'AND TV", "accueil continuer regarder dernière chaîne démarrage aperçu ok fiche"]]],
     ["play", '<path d="M7 4l12 8-12 8z"/>', "Lecture", "Moteur, épisode suivant, signalétique", null, [["ouCard", "Où regarder", "où regarder télé téléphone demander choisir"], ["poCard", "Vidéos", "lecture vidéo moteur buffer reprise qualité"], ["sigCard", "Signalétique", "signalétique âge pictogramme csa avertissement"]]],
@@ -3755,7 +3802,7 @@ var SLC = (function () {
     ["prof", '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6.500 8-6.500s7 2 8 6.500"/>', "Profils", "Contrôle parental et code PIN", function () { var n = sec.querySelectorAll("#plList .sw.on").length; return n ? n + " protégé" + (n > 1 ? "s" : "") : ""; }, [["plCard", "Profils protégés", "profil code pin protéger verrou accès enfant"], ["snCard", "Contenu sensible", "sensible parental contrôle pin enfant âge"]]]
   ], [
     ["rc", '<rect x="8" y="2.500" width="8" height="19" rx="3"/><circle cx="12" cy="8" r="1.600"/><path d="M12 13v.1M12 16.500v.1"/>', "Télécommandes", "Contrôle TV, vibration, son", function () { return $("adbSt") && $("adbSt").classList.contains("ok") ? "Activé" : ""; }, [["adbCard", "Contrôle de la TV", "contrôle autoriser adb youtube netflix sony clé ip"], ["cfCard", "Ce téléphone", "vibration son clic confort écran accueil"]]],
-    ["sys", '<circle cx="12" cy="12" r="3.500"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/>', "Système", "Mises à jour, applis, dépannage", function () { return maj() || apn() ? "!Mise à jour" : ""; }, [["majCard", "Mise à jour", "mise à jour version apk automatique manuel"], ["apCard", "Applis de la télé", "accueil launcher and accueil autres applis szd ami installer"], ["rpCard", "Dépannage", "dépannage bug figé lent actualiser rafraîchir nettoyer cache redémarrer erreur plantage diagnostic"], ["jCard", "Lecture en panne", "diagnostic erreur bug lecture plantage"], ["tvCard", "TV connectée", "tv connectée adresse ip modèle sony"]]]
+    ["sys", '<circle cx="12" cy="12" r="3.500"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/>', "Système", "Mises à jour, applis, dépannage", function () { return maj() || apn() ? "!Mise à jour" : ""; }, [["majCard", "Mise à jour", "mise à jour version apk automatique manuel"], ["apCard", "Applis de la télé", "accueil launcher and accueil autres applis installer"], ["rpCard", "Dépannage", "dépannage bug figé lent actualiser rafraîchir nettoyer cache redémarrer erreur plantage diagnostic"], ["jCard", "Lecture en panne", "diagnostic erreur bug lecture plantage"], ["tvCard", "TV connectée", "tv connectée adresse ip modèle sony"]]]
   ]], ALL = R[0].concat(R[1]);
   var row = function (k, ic, n, d, v) { return '<button class="rgR" data-go="' + k + '">' + svg(ic) + "<span><b>" + n + "</b><small>" + d + "</small></span><em></em>" + CH + "</button>"; };
   var home = document.createElement("div"); home.id = "rgHome";
@@ -3776,7 +3823,7 @@ var SLC = (function () {
   function open(k, c) { var r = ALL.filter(function (x) { return x[0] === k; })[0]; if (!r) return;
     if (r[5] === "perm") { var b = document.querySelector('#seg button[data-s="perm"]'); if (b) b.click(); return; }
     pos = (main && main.scrollTop) || window.pageYOffset || 0; home.classList.add("off"); [].forEach.call(pages.children, function (x) { x.classList.toggle("on", x.dataset.p === k); });
-    tab(pages.querySelector('[data-p="' + k + '"]'), c || r[5][0][0]); up(0); }
+    tab(pages.querySelector('[data-p="' + k + '"]'), c || r[5][0][0]); up(0); if (k === "nad" && window.naLoad) window.naLoad(); }
   function back() { [].forEach.call(pages.children, function (x) { x.classList.remove("on"); }); home.classList.remove("off"); up(pos); }
   sec.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (!b) return;
     if (b.dataset.go) open(b.dataset.go, b.dataset.c); else if (b.classList.contains("rgBack")) back(); else if (b.parentNode.classList.contains("rgT")) tab(b.closest(".rgP"), b.dataset.c); });
@@ -3791,102 +3838,12 @@ var SLC = (function () {
   $("rgQ").oninput = find; $("rgX").onclick = function () { $("rgQ").value = ""; find(); };
 
   function sums() { ALL.forEach(function (r) { var e = home.querySelector('#rgM [data-go="' + r[0] + '"] em'), v = ""; try { v = r[4] ? r[4]() || "" : ""; } catch (x) {} var al = v.charAt(0) === "!"; if (al) v = v.slice(1); if (e && e.textContent !== v) e.textContent = v; if (e && e.classList.contains("al") !== al) e.classList.toggle("al", al); });
-    var i = $("sInfo"), l = i ? i.querySelectorAll("b") : [], ok = l.length > 1, t = ok ? l[0].textContent : "Télé", vs = one("#majInfo b"), d = ok ? "Connectée" + (vs ? ", AND TV " + vs : "") : /hors ligne|non connect/i.test(txt("stTxt")) ? "Injoignable : même Wi-Fi ?" : "Connexion…";
-    if ($("rgTn").textContent !== t) $("rgTn").textContent = t; if ($("rgTs").textContent !== d) $("rgTs").textContent = d; $("rgTv").classList.toggle("off", /Injoignable/.test(d));
+    var i = $("sInfo"), l = i ? i.querySelectorAll("b") : [], ok = l.length > 1, t = ok ? l[0].textContent : "Télé", vs = one("#majInfo b"), hl = /hors ligne|non reli|recherche/i.test(txt("stTxt")), d = hl ? /recherche/i.test(txt("stTxt")) ? "Recherche de la télé…" : "Ne répond pas : elle est peut-être éteinte" : ok ? "Connectée" + (vs ? ", AND TV " + vs : "") : /hors ligne|non connect/i.test(txt("stTxt")) ? "Injoignable : même Wi-Fi ?" : "Connexion…";
+    if ($("rgTn").textContent !== t) $("rgTn").textContent = t; if ($("rgTs").textContent !== d) $("rgTs").textContent = d; $("rgTv").classList.toggle("off", /Injoignable|Ne répond/.test(d));
     var m = maj(), a = apn(), u = $("rgUp"); if (u.classList.contains("on") !== (m || a)) u.classList.toggle("on", m || a); var w = m && a ? "AND TV et applis de la télé" : m ? "AND TV" : "Applis de la télé"; if (u.lastChild.textContent !== w) u.lastChild.textContent = w; }
   var mt = 0; new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(sums, 150); }).observe(sec, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"], characterData: true });
+  if ($("stTxt")) new MutationObserver(sums).observe($("stTxt"), { childList: true, characterData: true, subtree: true });
   sums();
-})();
-</script>
-<style id="svCss">
-#svCard .svRow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
-#svCard .svRow:last-child{border-bottom:0}
-#svCard .svRow span{color:var(--dim)}#svCard .svRow b{color:#fff;text-align:right;word-break:break-word;max-width:62%}
-#svCard .svSrc{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(79,216,255,.16)}
-#svCard .svSrc.on{border-color:rgba(79,216,255,.5);box-shadow:0 0 16px rgba(79,216,255,.1)}
-#svCard .svH{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-#svCard .svH b{font-size:15px;color:#fff;flex:1}
-#svCard .svBadge{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:99px;background:linear-gradient(135deg,#4fd8ff,#8b5cff);color:#06101e}
-.svExp{font-weight:700}.svExp.ok{color:#35d07f}.svExp.soon{color:#ffc45a}.svExp.no{color:#ff6b72}
-#svCard .svBtn{margin-top:10px;width:100%;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13.5px;cursor:pointer}
-.svStrip{display:none;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(79,216,255,.12),rgba(139,92,255,.12));border:1px solid rgba(79,216,255,.25);font-size:12.5px;color:#eaf0ff;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.5}
-.svStrip.on{display:flex}.svStrip b{color:#fff}.svStrip .x{color:var(--dim)}
-</style>
-<script>
-/* 20.9 : infos serveur (Réglages + catalogue) — module isolé, endpoints existants */
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var CT = null, SYS = {}, tested = {};
-  function gj(u) { return fetch(u, { cache: "no-store" }).then(function (r) { return r.json(); }); }
-  function post(o) { return fetch("/api/cats", { method: "POST", body: JSON.stringify(o || {}), cache: "no-store" }).then(function (r) { return r.json(); }); }
-  function fmtTs(v) { if (v == null || v === "") return ""; var n = +v; if (!n || isNaN(n)) return ""; var ms = n < 2e10 ? n * 1000 : n, d = new Date(ms); if (isNaN(d.getTime())) return ""; return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
-  function pick(o, ks) { if (!o) return null; for (var i = 0; i < ks.length; i++) { if (o[ks[i]] != null && o[ks[i]] !== "") return o[ks[i]]; } return null; }
-  function svExp(c) {
-    var t = c.test || {}, raw = pick(c, ["exp", "exp_date", "expiration", "expire"]) || pick(t, ["exp", "exp_date", "expiration", "expire"]);
-    var d = fmtTs(raw), msg = String(t.msg || "");
-    if (!d) { var m = /(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})/.exec(msg); if (m) d = m[1]; }
-    if (!d && /illimit/i.test(msg)) return { txt: "illimité", cls: "ok" };
-    if (!d && /expir[ée]/i.test(msg)) return { txt: "expiré", cls: "no" };
-    if (!d) return null;
-    var cls = "ok"; if (raw && +raw) { var ms2 = +raw < 2e10 ? +raw * 1000 : +raw, j = (ms2 - Date.now()) / 86400000; cls = j < 0 ? "no" : j < 15 ? "soon" : "ok"; }
-    return { txt: d, cls: cls };
-  }
-  function svStatus(c) { var t = c.test || {}; if (t.wait) return "test en cours…"; if (t.ok) return "actif"; if (t.msg) return t.msg; return "non testé"; }
-  function svCons(c) { var t = c.test || {}, a = pick(t, ["active", "active_cons", "cons"]), mx = pick(t, ["max", "maxcon", "max_connections"]); if (a == null && mx == null) return ""; return (a == null ? "?" : a) + (mx != null ? " / " + mx : "") + " connexion(s)"; }
-  function render() {
-    var box = $("svBody"); if (!box) return;
-    if (!CT) { box.innerHTML = '<p class="thP">Lecture des informations de la télé…</p>'; return; }
-    if (CT.err) { box.innerHTML = '<p class="thP">' + esc(CT.err) + "</p>"; return; }
-    var sys = [["AND TV", SYS.ver], ["Télé", SYS.model], ["Android", SYS.android], ["Écran", SYS.ecran], ["Mémoire", SYS.memoire]].filter(function (r) { return r[1]; });
-    var h = sys.map(function (r) { return '<div class="svRow"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
-    var cats = CT.cats || [];
-    if (!cats.length) h += '<p class="thP" style="margin-top:10px">Aucun serveur configuré sur la télé.</p>';
-    cats.forEach(function (c) {
-      var xt = c.type === "xtream", exp = svExp(c), cons = svCons(c), n = c.n || {};
-      h += '<div class="svSrc' + (c.active ? " on" : "") + '"><div class="svH"><b>' + (c.fav ? "★ " : "") + esc(c.name) + "</b>" + (c.active ? '<span class="svBadge">ACTIF</span>' : "") + "</div>";
-      h += '<div class="svRow"><span>Type</span><b>' + (xt ? "Xtream Codes" : "Liste M3U") + "</b></div>";
-      h += '<div class="svRow"><span>Serveur</span><b>' + esc(xt ? c.server : c.url) + "</b></div>";
-      if (xt && c.user) h += '<div class="svRow"><span>Utilisateur</span><b>' + esc(c.user) + "</b></div>";
-      if (n.live != null || n.vod != null || n.series != null) h += '<div class="svRow"><span>Contenu</span><b>' + (n.live || 0) + " directs · " + (n.vod || 0) + " films · " + (n.series || 0) + " séries</b></div>";
-      h += '<div class="svRow"><span>État</span><b>' + esc(svStatus(c)) + "</b></div>";
-      if (exp) h += '<div class="svRow"><span>Expiration</span><b class="svExp ' + exp.cls + '">' + esc(exp.txt) + "</b></div>";
-      if (cons) h += '<div class="svRow"><span>Connexions</span><b>' + esc(cons) + "</b></div>";
-      if (xt) h += '<button class="svBtn" data-test="' + esc(c.id) + '">🔌 ' + (exp ? "Actualiser l’état du serveur" : "Tester (voir l’expiration)") + "</button>";
-      h += "</div>";
-    });
-    box.innerHTML = h;
-    [].forEach.call(box.querySelectorAll("[data-test]"), function (b) { b.onclick = function () { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} b.textContent = "🔌 Test en cours…"; b.disabled = true; svTest(b.getAttribute("data-test")); }; });
-    strips();
-  }
-  function strips() {
-    ["vod", "series"].forEach(function (v) {
-      var s = $("svV_" + v); if (!s) return;
-      var cats = (CT && CT.cats) || [], a = cats.filter(function (c) { return c.active; })[0] || cats[0];
-      if (!a) { s.className = "svStrip"; s.innerHTML = ""; return; }
-      var exp = svExp(a), n = a.n || {};
-      s.className = "svStrip on";
-      s.innerHTML = "🛰️ <b>" + esc(a.name) + '</b> <span class="x">·</span> ' + (n.vod || 0) + " films · " + (n.series || 0) + " séries" + (exp ? ' <span class="x">·</span> expire : <b class="svExp ' + exp.cls + '">' + esc(exp.txt) + "</b>" : "");
-    });
-  }
-  function svTest(id) {
-    post({ test: id }).then(function (r) { if (r && r.cats) CT = r; render();
-      var n = 0, poll = setInterval(function () { post({}).then(function (r2) { if (r2 && r2.cats) CT = r2; render(); var c = (r2.cats || []).filter(function (x) { return x.id === id; })[0]; if (++n > 10 || !c || !c.test || !c.test.wait) clearInterval(poll); }).catch(function () { clearInterval(poll); }); }, 1500);
-    }).catch(function () { render(); });
-  }
-  function svLoad() {
-    Promise.all([post({}).catch(function () { return { err: "TV injoignable" }; }), gj("/api/status").catch(function () { return {}; }), gj("/api/diag").catch(function () { return {}; })])
-      .then(function (a) { CT = a[0]; var s = a[1] || {}, d = a[2] || {}; SYS = { ver: s.ver ? "AND TV " + s.ver : d.app || "", model: s.model || d.tv || "", android: d.android || "", ecran: d.ecran || "", memoire: d.memoire || "" }; render();
-        var act = ((CT && CT.cats) || []).filter(function (c) { return c.active && c.type === "xtream"; })[0];
-        if (act && !svExp(act) && !tested[act.id]) { tested[act.id] = 1; svTest(act.id); }
-      });
-  }
-  function hook(el, fn) { if (!el) return; if (window.MutationObserver) new MutationObserver(function () { if (el.classList.contains("on")) fn(); }).observe(el, { attributes: true, attributeFilter: ["class"] }); if (el.classList.contains("on")) fn(); }
-  var setSeen = 0;
-  hook($("t-set"), function () { if (!setSeen) { setSeen = 1; svLoad(); } else if (!CT || CT.err) svLoad(); });
-  var sb = document.querySelector('#seg button[data-s="set"]'); if (sb) sb.addEventListener("click", function () { setTimeout(function () { if (!CT || CT.err) svLoad(); }, 120); });
-  function stripHook() { if (CT && !CT.err) strips(); else svLoad(); }
-  hook($("t-vod"), stripHook); hook($("t-series"), stripHook);
 })();
 </script>
 

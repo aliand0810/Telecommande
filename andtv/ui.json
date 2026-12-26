@@ -1,9 +1,9 @@
 {
- "n": 2090,
- "name": "20.9",
+ "n": 2100,
+ "name": "21.0",
  "min": 161,
- "file": "ui-2090.json",
- "size": 2128765,
- "notes": "Barre du haut revenue au style classique ; filtres (Tout, Nouveautes, Favoris...) en pastilles claires avec selection et curseur bien distincts.",
- "sig": "Xf01Oe5E6XA4JYFRpkA56EAzHLMNKSDvbOd/ir5gAE7hRJJoHrw5kx0B+o17+9n7wYZtzDFU8iMLjcCvyQ9Cxf3jbo4Rzk3ZziEYWCsbqlzLeshTlVtTbc2iTbGuVLSEl+2iPa/ZW/YNqKNdOis6LaCH7Tsa0uYbISGxFImnGjkDsF7kPqsEDHhE5piENKpXymCJTGwn8orQfvXqxxWTsjjbSg6ilPAnhtnXe5i3wdhxyI8Z2wfrMevrtPaU1a5Nfn8EGlk9k4hlbRsGKyE+Omu0mpTVE2M1n4n21aRImdRM/VVviYGIfUsEhua6LpfoiMNjLUOJMOeAwbh+BvYD7qxcBomKfRUw0Eo8oIgM+lzoCf0G+OXcGEfGcz8lY2ZmXIDvH/fzxa3YIdPqf0AGomD6zJq1SjGWd4YvRcGFK5oXIzolJQyE0J0lgVokU5inb6f7vEJqwf8HSdKFQeAAIW+lo0SozpnbfhixaJJWYfBZy/hv5e0s+jMub8OqC59y"
+ "file": "ui-2100.json",
+ "size": 2136811,
+ "notes": "Directs : bouton Tous les groupes avec logos et nombre de chaines. Ajouter du contenu et details de l abonnement depuis le telephone. Ligne choisie a nouveau lisible dans les Directs.",
+ "sig": "BFtw62ElATe5pit+dBoxlvPXFKCfVkXV/ufsMP9yhzgwNTHGkOcGUfOBTqmR4TOcdQLJlVw0YPXBw6H2SyVkMp5kyNpnE5Zwuxud/Ppdi+PyIh4r84w41vS4tFjsrm19qrzckP1k76DvexOJTlJfbDzOohhF11qxV4e+kHsxhRxu6BMgg+j4z4lqNT/7L0ylUlBtuqP9ESgXmfeow9I9oOHLsfrzzniDdzpxZfAgvu+rI/IRcSz9eNG2ZCXCnXDxeH/bvLuVEgM5g+wrbaFulpevj//cIvSo0rRkpB7I+igHoEd+CbOuDEWFw/cO0/mvJkFnoOldF5NmZA2CLvb7v0om/3UUynk0Z8PSwP4CXMochOVCEt+T8h/Pl3oBuPymG+0wt1HSx9gElP77Gr2/xXDYYYoNz6aQ4nik29LWTLVlEz/2A5/CLhQ/YBBQRBnhheS7qUQDd4eGCb4dC9xv9s2ttyOe+ikvbe9TIzk0nRohhV6ZXeDUeTCbLvAtARyg"
 }
