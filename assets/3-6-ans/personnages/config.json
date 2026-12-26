@@ -1,107 +1,337 @@
 {
-    "total":  10,
-    "personnages":  {
-                        "01":  {
-                                   "couleur":  "#ff5fa2",
-                                   "accueil":  "Un petit coup de magie, miaou !",
-                                   "clic":  {
-                                                "message":  "Coucou ! Dis-moi quel dessin animé tu veux voir !",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Gabby"
-                               },
-                        "02":  {
-                                   "couleur":  "#ff4d79",
-                                   "accueil":  "Attaque câlin ! On regarde quoi ?",
-                                   "clic":  {
-                                                "message":  "C\u0027est parti pour une belle aventure entre amis !",
-                                                "action":  "demande",
-                                                "texte":  "un film d\u0027aventure"
-                                            },
-                                   "nom":  "Pandy Pattes"
-                               },
-                        "03":  {
-                                   "couleur":  "#f59f00",
-                                   "accueil":  "Une jolie histoire toute douce ?",
-                                   "clic":  {
-                                                "message":  "Installe-toi bien, voilà un petit épisode tout doux !",
-                                                "action":  "demande",
-                                                "texte":  "quelque chose de court"
-                                            },
-                                   "nom":  "Polochat"
-                               },
-                        "04":  {
-                                   "couleur":  "#20c997",
-                                   "accueil":  "Ça pétille de magie !",
-                                   "clic":  {
-                                                "message":  "Plouf ! Regarde ces histoires pleines de magie !",
-                                                "action":  "demande",
-                                                "texte":  "un film de magie"
-                                            },
-                                   "nom":  "Marine"
-                               },
-                        "05":  {
-                                   "couleur":  "#38d9a9",
-                                   "accueil":  "Pluie de vermicelles et de rires !",
-                                   "clic":  {
-                                                "message":  "Youpi ! Prépare-toi à rigoler avec nous !",
-                                                "action":  "demande",
-                                                "texte":  "un film drôle"
-                                            },
-                                   "nom":  "P\u0027tit Chou"
-                               },
-                        "06":  {
-                                   "couleur":  "#ff8787",
-                                   "accueil":  "Tu veux une jolie surprise ?",
-                                   "clic":  {
-                                                "message":  "Tadam ! J\u0027ai fabriqué une surprise rien que pour toi !",
-                                                "action":  "surprise"
-                                            },
-                                   "nom":  "Bébé Boîte"
-                               },
-                        "07":  {
-                                   "couleur":  "#9775fa",
-                                   "accueil":  "En musique les chatons !",
-                                   "clic":  {
-                                                "message":  "Monte le son ! Dis-moi ce qui te ferait plaisir !",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "DJ Miaou"
-                               },
-                        "08":  {
-                                   "couleur":  "#f783ac",
-                                   "accueil":  "Bienvenue au jardin féerique !",
-                                   "clic":  {
-                                                "message":  "Un coup d\u0027ailes magiques et voilà nos amis animaux !",
-                                                "action":  "demande",
-                                                "texte":  "des histoires d\u0027animaux"
-                                            },
-                                   "nom":  "Fée Minette"
-                               },
-                        "09":  {
-                                   "couleur":  "#be4bdb",
-                                   "accueil":  "Tut-tut ! En route les amis !",
-                                   "clic":  {
-                                                "message":  "Attache ta ceinture, je choisis une surprise pour toi !",
-                                                "action":  "surprise"
-                                            },
-                                   "nom":  "Sacha"
-                               },
-                        "10":  {
-                                   "couleur":  "#3bc9db",
-                                   "accueil":  "Miaou ! J\u0027ai trouvé un trésor !",
-                                   "clic":  {
-                                                "message":  "Regarde ces super histoires rigolotes !",
-                                                "action":  "demande",
-                                                "texte":  "un film drôle"
-                                            },
-                                   "nom":  "Chacha"
-                               }
-                    },
-    "groupe":  [
-                   "banniere-gabby-et-les-chats.png",
-                   "equipe-maison-magique-complete.png",
-                   "duo-gabby-et-pandy-pattes.png",
-                   "gabby-pandy-et-sacha.png"
-               ]
+  "total": 10,
+  "personnages": {
+    "01": {
+      "couleur": "#ff5fa2",
+      "accueil": "Un petit coup de magie, miaou !",
+      "clic": {
+        "message": "Coucou ! Dis-moi quel dessin animé tu veux voir !",
+        "action": "parler"
+      },
+      "nom": "Gabby",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "joyeux et magique",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-EloiseNeural",
+        "timbre": 1.22,
+        "vitesse": 1.06,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Un petit coup de magie, miaou !",
+          "clic": "Coucou ! Dis-moi quel dessin animé tu veux voir !",
+          "ecoute": "Je t'écoute, miaou ! Dis-moi quel dessin animé tu veux voir !",
+          "trouve": "Miaou, c'est magique ! Regarde ce que j'ai trouvé pour toi !",
+          "surprise": "On rétrécit et hop ! Voilà une super surprise magique !"
+        }
+      }
+    },
+    "02": {
+      "couleur": "#ff4d79",
+      "accueil": "Attaque câlin ! On regarde quoi ?",
+      "clic": {
+        "message": "C'est parti pour une belle aventure entre amis !",
+        "action": "demande",
+        "texte": "un film d'aventure"
+      },
+      "nom": "Pandy Pattes",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "câlin et espiègle",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-EloiseNeural",
+        "timbre": 1.15,
+        "vitesse": 1.08,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Attaque câlin ! On regarde quoi ?",
+          "clic": "C'est parti pour une belle aventure entre amis !",
+          "ecoute": "Attaque écoute ! Dis-moi vite ce qu'on regarde ensemble !",
+          "trouve": "Génial ! Regarde toutes ces belles aventures !",
+          "surprise": "Attaque surprise ! J'ai choisi ce super titre pour toi !"
+        }
+      }
+    },
+    "03": {
+      "couleur": "#f59f00",
+      "accueil": "Une jolie histoire toute douce ?",
+      "clic": {
+        "message": "Installe-toi bien, voilà un petit épisode tout doux !",
+        "action": "demande",
+        "texte": "quelque chose de court"
+      },
+      "nom": "Polochat",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "doux et rêveur",
+        "langue": "fr-CH",
+        "moteur": "fr-CH-ArianeNeural",
+        "timbre": 1.08,
+        "vitesse": 0.9,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Une jolie histoire toute douce ?",
+          "clic": "Installe-toi bien, voilà un petit épisode tout doux !",
+          "ecoute": "Dis-moi tout doucement quelle jolie histoire tu veux écouter.",
+          "trouve": "Oh, regarde ces belles histoires toutes douces !",
+          "surprise": "Ferme les yeux… voilà une jolie surprise toute confortable !"
+        }
+      }
+    },
+    "04": {
+      "couleur": "#20c997",
+      "accueil": "Ça pétille de magie !",
+      "clic": {
+        "message": "Plouf ! Regarde ces histoires pleines de magie !",
+        "action": "demande",
+        "texte": "un film de magie"
+      },
+      "nom": "Marine",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "pétillant et scintillant",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-DeniseNeural",
+        "timbre": 1.24,
+        "vitesse": 1.08,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Ça pétille de magie !",
+          "clic": "Plouf ! Regarde ces histoires pleines de magie !",
+          "ecoute": "Parle dans le coquillage magique, je t'écoute !",
+          "trouve": "Ça brille de mille feux ! Regarde ce que j'ai trouvé !",
+          "surprise": "Plouf, une surprise étincelante venue de l'océan !"
+        }
+      }
+    },
+    "05": {
+      "couleur": "#38d9a9",
+      "accueil": "Pluie de vermicelles et de rires !",
+      "clic": {
+        "message": "Youpi ! Prépare-toi à rigoler avec nous !",
+        "action": "demande",
+        "texte": "un film drôle"
+      },
+      "nom": "P'tit Chou",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "très aigu et gourmand",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-EloiseNeural",
+        "timbre": 1.38,
+        "vitesse": 1.1,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Pluie de vermicelles et de rires !",
+          "clic": "Youpi ! Prépare-toi à rigoler avec nous !",
+          "ecoute": "Youpi ! Dis à P'tit Chou ce qui te ferait plaisir !",
+          "trouve": "Pluie de vermicelles ! Regarde ces super dessins animés !",
+          "surprise": "Tadam ! Une surprise sucrée tout juste sortie du four !"
+        }
+      }
+    },
+    "06": {
+      "couleur": "#ff8787",
+      "accueil": "Tu veux une jolie surprise ?",
+      "clic": {
+        "message": "Tadam ! J'ai fabriqué une surprise rien que pour toi !",
+        "action": "surprise"
+      },
+      "nom": "Bébé Boîte",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "mignon et créatif",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-EloiseNeural",
+        "timbre": 1.3,
+        "vitesse": 1.04,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Tu veux une jolie surprise ?",
+          "clic": "Tadam ! J'ai fabriqué une surprise rien que pour toi !",
+          "ecoute": "Coucou ! Dis-moi ce qu'on va découvrir ensemble !",
+          "trouve": "Youpi, regarde toutes ces jolies trouvailles !",
+          "surprise": "Hop là ! J'ai bricolé une surprise rien que pour toi !"
+        }
+      }
+    },
+    "07": {
+      "couleur": "#9775fa",
+      "accueil": "En musique les chatons !",
+      "clic": {
+        "message": "Monte le son ! Dis-moi ce qui te ferait plaisir !",
+        "action": "parler"
+      },
+      "nom": "DJ Miaou",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "musical et groovy",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-RemyMultilingualNeural",
+        "timbre": 1.12,
+        "vitesse": 1.08,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "En musique les chatons !",
+          "clic": "Monte le son ! Dis-moi ce qui te ferait plaisir !",
+          "ecoute": "Le micro est à toi ! Dis-moi quel titre fait vibrer ton cœur !",
+          "trouve": "Quel rythme ! Regarde cette sélection au top !",
+          "surprise": "Mix surprise activé ! Monte le son et regarde ça !"
+        }
+      }
+    },
+    "08": {
+      "couleur": "#f783ac",
+      "accueil": "Bienvenue au jardin féerique !",
+      "clic": {
+        "message": "Un coup d'ailes magiques et voilà nos amis animaux !",
+        "action": "demande",
+        "texte": "des histoires d'animaux"
+      },
+      "nom": "Fée Minette",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "féerique et tendre",
+        "langue": "fr-BE",
+        "moteur": "fr-BE-CharlineNeural",
+        "timbre": 1.26,
+        "vitesse": 1.02,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Bienvenue au jardin féerique !",
+          "clic": "Un coup d'ailes magiques et voilà nos amis animaux !",
+          "ecoute": "Chuchote ton souhait magique, mes petites ailes t'écoutent !",
+          "trouve": "Oh, quelles merveilles ! Regarde ces jolies histoires !",
+          "surprise": "Un petit coup de baguette fleurie… voici ta surprise !"
+        }
+      }
+    },
+    "09": {
+      "couleur": "#be4bdb",
+      "accueil": "Tut-tut ! En route les amis !",
+      "clic": {
+        "message": "Attache ta ceinture, je choisis une surprise pour toi !",
+        "action": "surprise"
+      },
+      "nom": "Sacha",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "rapide et enjoué",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-SylvieNeural",
+        "timbre": 1.22,
+        "vitesse": 1.14,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Tut-tut ! En route les amis !",
+          "clic": "Attache ta ceinture, je choisis une surprise pour toi !",
+          "ecoute": "Vroum vroum ! Dis-moi à toute vitesse ce que tu veux voir !",
+          "trouve": "Bip bip ! On est arrivés devant plein de super titres !",
+          "surprise": "Départ turbo vers une surprise incroyable !"
+        }
+      }
+    },
+    "10": {
+      "couleur": "#3bc9db",
+      "accueil": "Miaou ! J'ai trouvé un trésor !",
+      "clic": {
+        "message": "Regarde ces super histoires rigolotes !",
+        "action": "demande",
+        "texte": "un film drôle"
+      },
+      "nom": "Chacha",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "malicieux et drôle",
+        "langue": "fr-CH",
+        "moteur": "fr-CH-FabriceNeural",
+        "timbre": 1.14,
+        "vitesse": 1.08,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Miaou ! J'ai trouvé un trésor !",
+          "clic": "Regarde ces super histoires rigolotes !",
+          "ecoute": "Psst ! Dis à Chacha quel trésor tu cherches aujourd'hui !",
+          "trouve": "Eurêka ! Regarde tous les trésors que Chacha a dénichés !",
+          "surprise": "Attention les yeux, Chacha a trouvé une surprise brillante !"
+        }
+      }
+    }
+  },
+  "groupe": [
+    "banniere-gabby-et-les-chats.png",
+    "equipe-maison-magique-complete.png",
+    "duo-gabby-et-pandy-pattes.png",
+    "gabby-pandy-et-sacha.png"
+  ]
 }

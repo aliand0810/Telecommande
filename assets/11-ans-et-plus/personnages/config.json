@@ -1,135 +1,763 @@
 {
-    "total":  13,
-    "personnages":  {
-                        "01":  {
-                                   "couleur":  "#ff7a18",
-                                   "accueil":  "Prêt à dépasser tes limites ?",
-                                   "clic":  {
-                                                "message":  "Kaméhaméha ! Dis-moi ce que tu veux regarder !",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Son Goku"
-                               },
-                        "02":  {
-                                   "couleur":  "#2b6cff",
-                                   "accueil":  "Place au prince des Saiyans !",
-                                   "clic":  {
-                                                "message":  "Pas de temps à perdre ! Voilà le meilleur de l\u0027action !",
-                                                "action":  "demande",
-                                                "texte":  "une série de super-héros"
-                                            },
-                                   "nom":  "Vegeta"
-                               },
-                        "03":  {
-                                   "couleur":  "#f5c400",
-                                   "accueil":  "On libère toute la puissance ?",
-                                   "clic":  {
-                                                "message":  "C\u0027est parti pour une grande aventure épique !",
-                                                "action":  "demande",
-                                                "texte":  "un film d\u0027aventure"
-                                            },
-                                   "nom":  "Son Gohan"
-                               },
-                        "04":  {
-                                   "couleur":  "#2fb344",
-                                   "accueil":  "Concentre ton énergie.",
-                                   "clic":  {
-                                                "message":  "Je t\u0027écoute. Quel titre cherches-tu ?",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Piccolo"
-                               },
-                        "05":  {
-                                   "couleur":  "#7950f2",
-                                   "accueil":  "Je viens du futur pour ce soir !",
-                                   "clic":  {
-                                                "message":  "En garde ! Voilà des aventures spectaculaires !",
-                                                "action":  "demande",
-                                                "texte":  "un film d\u0027aventure"
-                                            },
-                                   "nom":  "Trunks du Futur"
-                               },
-                        "06":  {
-                                   "couleur":  "#ff922b",
-                                   "accueil":  "On se détend devant un bon titre ?",
-                                   "clic":  {
-                                                "message":  "Haha ! Voilà de quoi bien rigoler !",
-                                                "action":  "demande",
-                                                "texte":  "un film drôle"
-                                            },
-                                   "nom":  "Krilin"
-                               },
-                        "07":  {
-                                   "couleur":  "#4dabf7",
-                                   "accueil":  "Tu as intérêt à choisir du lourd.",
-                                   "clic":  {
-                                                "message":  "Laisse-moi faire, je te sors une surprise au top.",
-                                                "action":  "surprise"
-                                            },
-                                   "nom":  "C-18"
-                               },
-                        "08":  {
-                                   "couleur":  "#ffd43b",
-                                   "accueil":  "Fusion réussie ! On lance quoi ?",
-                                   "clic":  {
-                                                "message":  "Tadam ! Un épisode rapide et explosif !",
-                                                "action":  "demande",
-                                                "texte":  "quelque chose de court"
-                                            },
-                                   "nom":  "Gotenks"
-                               },
-                        "09":  {
-                                   "couleur":  "#ae3ec9",
-                                   "accueil":  "Contemple ma forme finale !",
-                                   "clic":  {
-                                                "message":  "Voyons ce que ce catalogue a de plus puissant…",
-                                                "action":  "surprise"
-                                            },
-                                   "nom":  "Freezer"
-                               },
-                        "10":  {
-                                   "couleur":  "#51cf66",
-                                   "accueil":  "Un choix absolument parfait ?",
-                                   "clic":  {
-                                                "message":  "Dis-moi ton souhait, voyons s\u0027il est à la hauteur.",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Cell"
-                               },
-                        "11":  {
-                                   "couleur":  "#f06595",
-                                   "accueil":  "Buu veut regarder un super film !",
-                                   "clic":  {
-                                                "message":  "Hihi ! Place aux films les plus drôles !",
-                                                "action":  "demande",
-                                                "texte":  "un film drôle"
-                                            },
-                                   "nom":  "Majin Buu"
-                               },
-                        "12":  {
-                                   "couleur":  "#82c91e",
-                                   "accueil":  "Puissance maximale activée !",
-                                   "clic":  {
-                                                "message":  "Place aux combats et aux héros légendaires !",
-                                                "action":  "demande",
-                                                "texte":  "une série de super-héros"
-                                            },
-                                   "nom":  "Broly"
-                               },
-                        "13":  {
-                                   "couleur":  "#12b886",
-                                   "accueil":  "Quel est ton vœu ? Parle !",
-                                   "clic":  {
-                                                "message":  "Dis-moi le film ou la série que tu désires, j\u0027exauce ton vœu.",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Shenron"
-                               }
-                    },
-    "groupe":  [
-                   "equipe-dragon-ball-z-complete.png",
-                   "banniere-guerriers-z.png",
-                   "mechants-dragon-ball-z.png",
-                   "duo-goku-et-vegeta.png"
-               ]
+  "total": 23,
+  "personnages": {
+    "01": {
+      "couleur": "#ff7a18",
+      "accueil": "Prêt à dépasser tes limites ?",
+      "clic": {
+        "message": "Kaméhaméha ! Dis-moi ce que tu veux regarder !",
+        "action": "parler"
+      },
+      "nom": "Son Goku",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "héroïque et solaire",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-RemyMultilingualNeural",
+        "timbre": 1.06,
+        "vitesse": 1.1,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Prêt à dépasser tes limites ?",
+          "clic": "Kaméhaméha ! Dis-moi ce que tu veux regarder !",
+          "ecoute": "J'ai trop hâte ! Dis-moi quel film ou quelle série tu veux lancer !",
+          "trouve": "Génial ! Le niveau de puissance de ces titres est incroyable !",
+          "surprise": "Téléportation instantanée ! Regarde la surprise que j'ai trouvée !"
+        }
+      }
+    },
+    "02": {
+      "couleur": "#2b6cff",
+      "accueil": "Place au prince des Saiyans !",
+      "clic": {
+        "message": "Pas de temps à perdre ! Voilà le meilleur de l'action !",
+        "action": "demande",
+        "texte": "une série de super-héros"
+      },
+      "nom": "Vegeta",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "fier et intense",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-HenriNeural",
+        "timbre": 0.86,
+        "vitesse": 1.06,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Place au prince des Saiyans !",
+          "clic": "Pas de temps à perdre ! Voilà le meilleur de l'action !",
+          "ecoute": "Parle sans hésiter ! Quel titre est digne du prince des Saiyans ?",
+          "trouve": "Hmph, pas mal ! Voici l'élite du catalogue.",
+          "surprise": "Final Flash ! J'ai choisi moi-même ce titre de haut niveau !"
+        }
+      }
+    },
+    "03": {
+      "couleur": "#f5c400",
+      "accueil": "On libère toute la puissance ?",
+      "clic": {
+        "message": "C'est parti pour une grande aventure épique !",
+        "action": "demande",
+        "texte": "un film d'aventure"
+      },
+      "nom": "Son Gohan",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "déterminé et chaleureux",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-AntoineNeural",
+        "timbre": 1.08,
+        "vitesse": 1.06,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "On libère toute la puissance ?",
+          "clic": "C'est parti pour une grande aventure épique !",
+          "ecoute": "Je suis prêt ! Dis-moi quel univers tu as envie d'explorer !",
+          "trouve": "Super ! Regarde toutes ces belles découvertes !",
+          "surprise": "Puissance cachée révélée : voici une excellente surprise !"
+        }
+      }
+    },
+    "04": {
+      "couleur": "#2fb344",
+      "accueil": "Concentre ton énergie.",
+      "clic": {
+        "message": "Je t'écoute. Quel titre cherches-tu ?",
+        "action": "parler"
+      },
+      "nom": "Piccolo",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "calme et grave",
+        "langue": "fr-BE",
+        "moteur": "fr-BE-GerardNeural",
+        "timbre": 0.8,
+        "vitesse": 0.94,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Concentre ton énergie.",
+          "clic": "Je t'écoute. Quel titre cherches-tu ?",
+          "ecoute": "Fais le vide et parle clairement. Je t'écoute.",
+          "trouve": "Bien. Voici les titres qui correspondent à ta recherche.",
+          "surprise": "Un choix stratégique. Regarde ce titre que j'ai sélectionné."
+        }
+      }
+    },
+    "05": {
+      "couleur": "#7950f2",
+      "accueil": "Je viens du futur pour ce soir !",
+      "clic": {
+        "message": "En garde ! Voilà des aventures spectaculaires !",
+        "action": "demande",
+        "texte": "un film d'aventure"
+      },
+      "nom": "Trunks du Futur",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "vif et héroïque",
+        "langue": "fr-CH",
+        "moteur": "fr-CH-FabriceNeural",
+        "timbre": 1.05,
+        "vitesse": 1.07,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Je viens du futur pour ce soir !",
+          "clic": "En garde ! Voilà des aventures spectaculaires !",
+          "ecoute": "La machine temporelle est prête ! Dis-moi où l'on part ce soir !",
+          "trouve": "Mission réussie ! Regarde ces titres qui vont droit au but !",
+          "surprise": "J'ai rapporté cette surprise du futur spécialement pour toi !"
+        }
+      }
+    },
+    "06": {
+      "couleur": "#ff922b",
+      "accueil": "On se détend devant un bon titre ?",
+      "clic": {
+        "message": "Haha ! Voilà de quoi bien rigoler !",
+        "action": "demande",
+        "texte": "un film drôle"
+      },
+      "nom": "Krilin",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "amical et enjoué",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-ThierryNeural",
+        "timbre": 1.12,
+        "vitesse": 1.09,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "On se détend devant un bon titre ?",
+          "clic": "Haha ! Voilà de quoi bien rigoler !",
+          "ecoute": "Hé, dis-moi ce qui te tente ! Je m'occupe de fouiller le catalogue !",
+          "trouve": "Banco ! Regarde tout ce que j'ai déniché !",
+          "surprise": "Kienzan surprise ! Franchement, ce titre vaut le détour !"
+        }
+      }
+    },
+    "07": {
+      "couleur": "#4dabf7",
+      "accueil": "Tu as intérêt à choisir du lourd.",
+      "clic": {
+        "message": "Laisse-moi faire, je te sors une surprise au top.",
+        "action": "surprise"
+      },
+      "nom": "C-18",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "cool et assuré",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-VivienneMultilingualNeural",
+        "timbre": 0.96,
+        "vitesse": 1.02,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Tu as intérêt à choisir du lourd.",
+          "clic": "Laisse-moi faire, je te sors une surprise au top.",
+          "ecoute": "Je t'écoute. Dis-moi ce que tu veux voir, et choisis bien.",
+          "trouve": "Pas mal du tout. Voilà une sélection solide.",
+          "surprise": "J'ai choisi ce titre pour toi. Tu peux me remercier."
+        }
+      }
+    },
+    "08": {
+      "couleur": "#ffd43b",
+      "accueil": "Fusion réussie ! On lance quoi ?",
+      "clic": {
+        "message": "Tadam ! Un épisode rapide et explosif !",
+        "action": "demande",
+        "texte": "quelque chose de court"
+      },
+      "nom": "Gotenks",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "survolté et espiègle",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-EloiseNeural",
+        "timbre": 1.18,
+        "vitesse": 1.15,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Fusion réussie ! On lance quoi ?",
+          "clic": "Tadam ! Un épisode rapide et explosif !",
+          "ecoute": "Le grand Gotenks t'écoute ! Balance ton idée à fond la caisse !",
+          "trouve": "Boum ! Attaque des fantômes kamikazes : voilà des super titres !",
+          "surprise": "Technique secrète de Gotenks : une surprise super explosive !"
+        }
+      }
+    },
+    "09": {
+      "couleur": "#ae3ec9",
+      "accueil": "Contemple ma forme finale !",
+      "clic": {
+        "message": "Voyons ce que ce catalogue a de plus puissant…",
+        "action": "surprise"
+      },
+      "nom": "Freezer",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "théâtral et raffiné",
+        "langue": "fr-CH",
+        "moteur": "fr-CH-FabriceNeural",
+        "timbre": 0.96,
+        "vitesse": 0.98,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Contemple ma forme finale !",
+          "clic": "Voyons ce que ce catalogue a de plus puissant…",
+          "ecoute": "Ohohoh ! Formule ta requête, voyons ce qui mérite mon attention.",
+          "trouve": "Magnifique… contemple ces titres dignes d'un empereur.",
+          "surprise": "Quelle générosité de ma part : voici une surprise impériale !"
+        }
+      }
+    },
+    "10": {
+      "couleur": "#51cf66",
+      "accueil": "Un choix absolument parfait ?",
+      "clic": {
+        "message": "Dis-moi ton souhait, voyons s'il est à la hauteur.",
+        "action": "parler"
+      },
+      "nom": "Cell",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "éloquent et imposant",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-HenriNeural",
+        "timbre": 0.82,
+        "vitesse": 0.97,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Un choix absolument parfait ?",
+          "clic": "Dis-moi ton souhait, voyons s'il est à la hauteur.",
+          "ecoute": "Parle. Montre-moi si tes goûts approchent la perfection.",
+          "trouve": "Intéressant… voici une sélection véritablement parfaite.",
+          "surprise": "Pour le tournoi de ce soir, j'ai choisi cette surprise parfaite !"
+        }
+      }
+    },
+    "11": {
+      "couleur": "#f06595",
+      "accueil": "Buu veut regarder un super film !",
+      "clic": {
+        "message": "Hihi ! Place aux films les plus drôles !",
+        "action": "demande",
+        "texte": "un film drôle"
+      },
+      "nom": "Majin Buu",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "gourmand et enfantin",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-AntoineNeural",
+        "timbre": 1.28,
+        "vitesse": 1.08,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Buu veut regarder un super film !",
+          "clic": "Hihi ! Place aux films les plus drôles !",
+          "ecoute": "Buu t'écoute ! Dis à Buu quel film tu veux manger… euh, regarder !",
+          "trouve": "Hihi, trop bien ! Buu a trouvé plein de bons titres !",
+          "surprise": "Rayon chocolat ! Buu transforme ta soirée en super surprise !"
+        }
+      }
+    },
+    "12": {
+      "couleur": "#82c91e",
+      "accueil": "Puissance maximale activée !",
+      "clic": {
+        "message": "Place aux combats et aux héros légendaires !",
+        "action": "demande",
+        "texte": "une série de super-héros"
+      },
+      "nom": "Broly",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "puissant et légendaire",
+        "langue": "fr-BE",
+        "moteur": "fr-BE-GerardNeural",
+        "timbre": 0.74,
+        "vitesse": 0.96,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Puissance maximale activée !",
+          "clic": "Place aux combats et aux héros légendaires !",
+          "ecoute": "Exprime ta demande… toute la puissance du catalogue est prête !",
+          "trouve": "Énergie maximale ! Voici les titres les plus puissants !",
+          "surprise": "Onde légendaire ! Découvre ce titre choisi à pleine puissance !"
+        }
+      }
+    },
+    "13": {
+      "couleur": "#12b886",
+      "accueil": "Quel est ton vœu ? Parle !",
+      "clic": {
+        "message": "Dis-moi le film ou la série que tu désires, j'exauce ton vœu.",
+        "action": "parler"
+      },
+      "nom": "Shenron",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "solennel et majestueux",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-HenriNeural",
+        "timbre": 0.68,
+        "vitesse": 0.86,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Quel est ton vœu ? Parle !",
+          "clic": "Dis-moi le film ou la série que tu désires, j'exauce ton vœu.",
+          "ecoute": "Tu as réuni les sept Dragon Balls. Énonce ton souhait, je t'écoute.",
+          "trouve": "C'est chose très facile. Voici les œuvres qui répondent à ton vœu.",
+          "surprise": "Ton vœu est exaucé ! Les Dragon Balls t'offrent cette surprise."
+        }
+      }
+    },
+    "14": {
+      "couleur": "#00e5ff",
+      "accueil": "Transformation Kaiju activée !",
+      "clic": {
+        "message": "Coup de poing titanesque ! Voilà le meilleur de l'action !",
+        "action": "demande",
+        "texte": "une série de super-héros"
+      },
+      "nom": "Kaiju N° 8",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "colossal et héroïque",
+        "langue": "fr-BE",
+        "moteur": "fr-BE-GerardNeural",
+        "timbre": 0.72,
+        "vitesse": 0.94,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Transformation Kaiju activée !",
+          "clic": "Coup de poing titanesque ! Voilà le meilleur de l'action !",
+          "ecoute": "Énergie Kaiju au maximum ! Dis-moi quel titre tu veux lancer !",
+          "trouve": "Impact confirmé ! Regarde ces titres d'une puissance monstrueuse !",
+          "surprise": "Rugissement du Kaiju numéro huit ! Découvre cette surprise explosive !"
+        }
+      }
+    },
+    "15": {
+      "couleur": "#20c997",
+      "accueil": "Prêt pour la mission anti-Kaiju !",
+      "clic": {
+        "message": "Compte sur moi ! Dis-moi ce qu'on regarde ce soir !",
+        "action": "parler"
+      },
+      "nom": "Kafka Hibino",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "chaleureux et déterminé",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-HenriNeural",
+        "timbre": 0.96,
+        "vitesse": 1.08,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Prêt pour la mission anti-Kaiju !",
+          "clic": "Compte sur moi ! Dis-moi ce qu'on regarde ce soir !",
+          "ecoute": "Je n'abandonne jamais ! Dis-moi quel film ou quelle série te tente !",
+          "trouve": "Bingo ! Regarde tout ce que j'ai repéré sur le terrain !",
+          "surprise": "Promesse tenue ! Voilà une super surprise pour notre soirée !"
+        }
+      }
+    },
+    "16": {
+      "couleur": "#3b82f6",
+      "accueil": "Troisième unité, prête à faire feu.",
+      "clic": {
+        "message": "Cible verrouillée. Dis-moi quel titre tu souhaites lancer.",
+        "action": "parler"
+      },
+      "nom": "Mina Ashiro",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "calme et charismatique",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-VivienneMultilingualNeural",
+        "timbre": 0.94,
+        "vitesse": 0.97,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Troisième unité, prête à faire feu.",
+          "clic": "Cible verrouillée. Dis-moi quel titre tu souhaites lancer.",
+          "ecoute": "Ici la commandante Ashiro. Parle clairement, je t'écoute.",
+          "trouve": "Tir au but. Voici les meilleurs titres repérés pour toi.",
+          "surprise": "Déploiement spécial de la troisième unité : voici ma surprise."
+        }
+      }
+    },
+    "17": {
+      "couleur": "#38bdf8",
+      "accueil": "Je couvre tes arrières, on lance quoi ?",
+      "clic": {
+        "message": "Munitions givrantes prêtes ! Partons à l'aventure !",
+        "action": "demande",
+        "texte": "un film d'aventure"
+      },
+      "nom": "Reno Ichikawa",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "loyal et vif",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-RemyMultilingualNeural",
+        "timbre": 1.04,
+        "vitesse": 1.06,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Je couvre tes arrières, on lance quoi ?",
+          "clic": "Munitions givrantes prêtes ! Partons à l'aventure !",
+          "ecoute": "Dis-moi ta cible, je m'occupe de la trouver immédiatement !",
+          "trouve": "Mission accomplie ! Regarde cette sélection impeccable !",
+          "surprise": "J'ai pris l'initiative : regarde cette surprise de haut niveau !"
+        }
+      }
+    },
+    "18": {
+      "couleur": "#facc15",
+      "accueil": "Place au talent à l'état pur !",
+      "clic": {
+        "message": "Ma hache géante tranche net : voilà une pépite d'action !",
+        "action": "surprise"
+      },
+      "nom": "Kikoru Shinomiya",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "fier et énergique",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-DeniseNeural",
+        "timbre": 1.2,
+        "vitesse": 1.11,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Place au talent à l'état pur !",
+          "clic": "Ma hache géante tranche net : voilà une pépite d'action !",
+          "ecoute": "Évidemment que je vais trouver ! Dis-moi vite ce que tu veux voir !",
+          "trouve": "Et voilà, un score parfait ! Regarde ces super titres !",
+          "surprise": "Une prodige choisit toujours le meilleur : admire cette surprise !"
+        }
+      }
+    },
+    "19": {
+      "couleur": "#8b5cf6",
+      "accueil": "Mes deux sabres sont déjà prêts !",
+      "clic": {
+        "message": "Haha, rapide comme l'éclair ! Voilà un titre bien rythmé !",
+        "action": "demande",
+        "texte": "quelque chose de court"
+      },
+      "nom": "Soshiro Hoshina",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "malicieux et affûté",
+        "langue": "fr-CH",
+        "moteur": "fr-CH-FabriceNeural",
+        "timbre": 1.06,
+        "vitesse": 1.09,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Mes deux sabres sont déjà prêts !",
+          "clic": "Haha, rapide comme l'éclair ! Voilà un titre bien rythmé !",
+          "ecoute": "Haha, voyons voir ça… dis-moi quel genre d'histoire te plaît !",
+          "trouve": "En un éclair ! Regarde tout ce que mes lames ont déniché !",
+          "surprise": "Botte secrète du vice-commandant Hoshina : voici ta surprise !"
+        }
+      }
+    },
+    "20": {
+      "couleur": "#ec4899",
+      "accueil": "Le numéro un entre en scène !",
+      "clic": {
+        "message": "Je vois déjà l'avenir : tu vas adorer cette sélection !",
+        "action": "surprise"
+      },
+      "nom": "Gen Narumi",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "confiant et surpuissant",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-AntoineNeural",
+        "timbre": 0.96,
+        "vitesse": 1.07,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Le numéro un entre en scène !",
+          "clic": "Je vois déjà l'avenir : tu vas adorer cette sélection !",
+          "ecoute": "Parle au plus fort des Forces de Défense ! Tu veux lancer quoi ?",
+          "trouve": "Victoire écrasante ! Regarde ces titres de rang légendaire !",
+          "surprise": "Mieux qu'un boss final : voilà la surprise du commandant Narumi !"
+        }
+      }
+    },
+    "21": {
+      "couleur": "#f43f5e",
+      "accueil": "À fond la caisse, pas le temps d'attendre !",
+      "clic": {
+        "message": "Allez, on met le turbo avec des films pleins d'humour et d'action !",
+        "action": "demande",
+        "texte": "un film drôle"
+      },
+      "nom": "Iharu Furuhashi",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "fougueux et compétitif",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-ThierryNeural",
+        "timbre": 1.1,
+        "vitesse": 1.13,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "À fond la caisse, pas le temps d'attendre !",
+          "clic": "Allez, on met le turbo avec des films pleins d'humour et d'action !",
+          "ecoute": "Balance ton idée ! Je vais trouver plus vite que tout le monde !",
+          "trouve": "Haha, premier arrivé ! Regarde ces super trouvailles !",
+          "surprise": "Plein gaz ! Voilà une surprise qui envoie du lourd !"
+        }
+      }
+    },
+    "22": {
+      "couleur": "#14b8a6",
+      "accueil": "Précision maximale, choisissons bien.",
+      "clic": {
+        "message": "Dis-moi ta recherche, j'analyse tout le catalogue pour toi.",
+        "action": "parler"
+      },
+      "nom": "Haruichi Izumo",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "élégant et méthodique",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-RemyMultilingualNeural",
+        "timbre": 0.98,
+        "vitesse": 1.02,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Précision maximale, choisissons bien.",
+          "clic": "Dis-moi ta recherche, j'analyse tout le catalogue pour toi.",
+          "ecoute": "Je t'écoute attentivement. Quel titre cherches-tu ce soir ?",
+          "trouve": "Analyse terminée : voici les meilleurs résultats disponibles.",
+          "surprise": "Technologie Izumo approuvée : découvre cette excellente surprise."
+        }
+      }
+    },
+    "23": {
+      "couleur": "#84cc16",
+      "accueil": "Force maximale, prêt à lancer !",
+      "clic": {
+        "message": "En avant ! Voilà des grandes aventures solides et intenses !",
+        "action": "demande",
+        "texte": "un film d'aventure"
+      },
+      "nom": "Aoi Kaguragi",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "stoïque et discipliné",
+        "langue": "fr-BE",
+        "moteur": "fr-BE-GerardNeural",
+        "timbre": 0.88,
+        "vitesse": 0.98,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Force maximale, prêt à lancer !",
+          "clic": "En avant ! Voilà des grandes aventures solides et intenses !",
+          "ecoute": "Annonce ta demande. Je me charge de sécuriser les meilleurs titres.",
+          "trouve": "Objectif atteint. Voici une sélection solide pour ta soirée.",
+          "surprise": "Sélection d'élite validée : regarde cette surprise."
+        }
+      }
+    }
+  },
+  "groupe": [
+    "equipe-dragon-ball-z-complete.png",
+    "banniere-guerriers-z.png",
+    "mechants-dragon-ball-z.png",
+    "duo-goku-et-vegeta.png",
+    "equipe-kaiju-no-8-complete.png",
+    "banniere-forces-de-defense.png",
+    "duo-kaiju-no-8-et-kafka.png",
+    "commandants-kaiju-no-8.png"
+  ]
 }

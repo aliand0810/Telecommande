@@ -1,177 +1,568 @@
 {
-    "total":  17,
-    "personnages":  {
-                        "01":  {
-                                   "couleur":  "#3d8bff",
-                                   "accueil":  "On part dans quel monde ?",
-                                   "clic":  {
-                                                "message":  "Je t\u0027écoute ! Qu\u0027est-ce que tu veux regarder ?",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Chase"
-                               },
-                        "02":  {
-                                   "couleur":  "#ff5a4f",
-                                   "accueil":  "Prêt pour l\u0027aventure ?",
-                                   "clic":  {
-                                                "message":  "En route ! Voilà des aventures.",
-                                                "action":  "demande",
-                                                "texte":  "un film d\u0027aventure"
-                                            },
-                                   "nom":  "Marcus"
-                               },
-                        "03":  {
-                                   "couleur":  "#ffb020",
-                                   "accueil":  "Tu veux une surprise ?",
-                                   "clic":  {
-                                                "message":  "Je choisis pour toi !",
-                                                "action":  "surprise"
-                                            },
-                                   "nom":  "Ruben"
-                               },
-                        "04":  {
-                                   "couleur":  "#ff7ac0",
-                                   "accueil":  "Choisis ton monde !",
-                                   "clic":  {
-                                                "message":  "Dis-moi ce que tu aimes, je le cherche.",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Stella"
-                               },
-                        "05":  {
-                                   "couleur":  "#35c46a",
-                                   "accueil":  "On rigole un peu ?",
-                                   "clic":  {
-                                                "message":  "Prépare-toi à rire !",
-                                                "action":  "demande",
-                                                "texte":  "un film drôle"
-                                            },
-                                   "nom":  "Rocky"
-                               },
-                        "06":  {
-                                   "couleur":  "#ff8a2b",
-                                   "accueil":  "Je t\u0027attendais !",
-                                   "clic":  {
-                                                "message":  "Quel héros veux-tu voir ?",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Zuma"
-                               },
-                        "07":  {
-                                   "couleur":  "#22b8cf",
-                                   "accueil":  "On regarde quoi ?",
-                                   "clic":  {
-                                                "message":  "Regarde ces amis à poils et à plumes !",
-                                                "action":  "demande",
-                                                "texte":  "des histoires d\u0027animaux"
-                                            },
-                                   "nom":  "Everest"
-                               },
-                        "08":  {
-                                   "couleur":  "#9a6bff",
-                                   "accueil":  "Un peu de magie ?",
-                                   "clic":  {
-                                                "message":  "Demande-moi ce que tu veux.",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Ryder"
-                               },
-                        "09":  {
-                                   "couleur":  "#ffd84a",
-                                   "accueil":  "Plein de bonne humeur !",
-                                   "clic":  {
-                                                "message":  "Youpi ! On cherche un film drôle pour sourire !",
-                                                "action":  "demande",
-                                                "texte":  "un film drôle"
-                                            },
-                                   "nom":  "Joie"
-                               },
-                        "10":  {
-                                   "couleur":  "#3d8bff",
-                                   "accueil":  "Une belle histoire douce ?",
-                                   "clic":  {
-                                                "message":  "Dis-moi tout doucement ce que tu aimerais regarder.",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Tristesse"
-                               },
-                        "11":  {
-                                   "couleur":  "#ff4b3a",
-                                   "accueil":  "De l\u0027action tout de suite !",
-                                   "clic":  {
-                                                "message":  "Ça chauffe ! Voilà des super-héros pleins d\u0027énergie !",
-                                                "action":  "demande",
-                                                "texte":  "une série de super-héros"
-                                            },
-                                   "nom":  "Colère"
-                               },
-                        "12":  {
-                                   "couleur":  "#a86bff",
-                                   "accueil":  "Promis, rien qui fait peur !",
-                                   "clic":  {
-                                                "message":  "Ouf ! On part plutôt dans un monde de magie !",
-                                                "action":  "demande",
-                                                "texte":  "un film de magie"
-                                            },
-                                   "nom":  "Peur"
-                               },
-                        "13":  {
-                                   "couleur":  "#35c46a",
-                                   "accueil":  "Seulement le meilleur !",
-                                   "clic":  {
-                                                "message":  "Pas question de s\u0027ennuyer, je choisis une pépite !",
-                                                "action":  "surprise"
-                                            },
-                                   "nom":  "Dégoût"
-                               },
-                        "14":  {
-                                   "couleur":  "#ff7a22",
-                                   "accueil":  "J\u0027ai déjà tout préparé !",
-                                   "clic":  {
-                                                "message":  "J\u0027ai pensé à tout ! Dis-moi vite ton envie !",
-                                                "action":  "parler"
-                                            },
-                                   "nom":  "Anxiété"
-                               },
-                        "15":  {
-                                   "couleur":  "#22c7b8",
-                                   "accueil":  "Oh, trop génial ce catalogue !",
-                                   "clic":  {
-                                                "message":  "Waouh ! Regarde ces grandes aventures incroyables !",
-                                                "action":  "demande",
-                                                "texte":  "un film d\u0027aventure"
-                                            },
-                                   "nom":  "Envie"
-                               },
-                        "16":  {
-                                   "couleur":  "#6b6fd6",
-                                   "accueil":  "Bof… on lance un truc ?",
-                                   "clic":  {
-                                                "message":  "Allez, un épisode court sans bouger du canapé.",
-                                                "action":  "demande",
-                                                "texte":  "quelque chose de court"
-                                            },
-                                   "nom":  "Ennui"
-                               },
-                        "17":  {
-                                   "couleur":  "#ff7ab8",
-                                   "accueil":  "Coucou… tu veux regarder quoi ?",
-                                   "clic":  {
-                                                "message":  "Chut… regarde ces adorables histoires d\u0027animaux !",
-                                                "action":  "demande",
-                                                "texte":  "des histoires d\u0027animaux"
-                                            },
-                                   "nom":  "Embarras"
-                               }
-                    },
-    "groupe":  [
-                   "banniere-six-chiots.png",
-                   "brigade-secours-cinema.png",
-                   "equipe-canine-complete.png",
-                   "escouade-chiots-alignes.png",
-                   "banniere-neuf-emotions.png",
-                   "equipe-vice-versa-complete.png",
-                   "cinq-emotions-originales.png",
-                   "duo-anxiete-et-peur.png"
-               ]
+  "total": 17,
+  "personnages": {
+    "01": {
+      "couleur": "#3d8bff",
+      "accueil": "On part dans quel monde ?",
+      "clic": {
+        "message": "Je t'écoute ! Qu'est-ce que tu veux regarder ?",
+        "action": "parler"
+      },
+      "nom": "Chase",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "courageux et dynamique",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-RemyMultilingualNeural",
+        "timbre": 1.18,
+        "vitesse": 1.08,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "On part dans quel monde ?",
+          "clic": "Je t'écoute ! Qu'est-ce que tu veux regarder ?",
+          "ecoute": "Chase est sur le coup ! Parle dans la télécommande, je t'écoute !",
+          "trouve": "Mission accomplie ! Regarde ce que j'ai trouvé pour toi !",
+          "surprise": "Surprise de la Pat' Patrouille ! Regarde ce super titre !"
+        }
+      }
+    },
+    "02": {
+      "couleur": "#ff5a4f",
+      "accueil": "Prêt pour l'aventure ?",
+      "clic": {
+        "message": "En route ! Voilà des aventures.",
+        "action": "demande",
+        "texte": "un film d'aventure"
+      },
+      "nom": "Marcus",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "enthousiaste et drôle",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-AntoineNeural",
+        "timbre": 1.2,
+        "vitesse": 1.1,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Prêt pour l'aventure ?",
+          "clic": "En route ! Voilà des aventures.",
+          "ecoute": "Je suis tout feu tout flamme ! Dis-moi ce que tu veux regarder !",
+          "trouve": "Waouh, ça chauffe ! Regarde toutes ces belles aventures !",
+          "surprise": "Attention j'arrive… tadam, voilà une super surprise !"
+        }
+      }
+    },
+    "03": {
+      "couleur": "#ffb020",
+      "accueil": "Tu veux une surprise ?",
+      "clic": {
+        "message": "Je choisis pour toi !",
+        "action": "surprise"
+      },
+      "nom": "Ruben",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "chaleureux et costaud",
+        "langue": "fr-BE",
+        "moteur": "fr-BE-GerardNeural",
+        "timbre": 1.08,
+        "vitesse": 1.04,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Tu veux une surprise ?",
+          "clic": "Je choisis pour toi !",
+          "ecoute": "Ruben met toujours la gomme ! Dis-moi ce qui te ferait plaisir !",
+          "trouve": "Super chantier ! Regarde tous les titres que j'ai creusés !",
+          "surprise": "Et boum ! Une surprise béton choisie par Ruben !"
+        }
+      }
+    },
+    "04": {
+      "couleur": "#ff7ac0",
+      "accueil": "Choisis ton monde !",
+      "clic": {
+        "message": "Dis-moi ce que tu aimes, je le cherche.",
+        "action": "parler"
+      },
+      "nom": "Stella",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "aérien et joyeux",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-EloiseNeural",
+        "timbre": 1.26,
+        "vitesse": 1.1,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Choisis ton monde !",
+          "clic": "Dis-moi ce que tu aimes, je le cherche.",
+          "ecoute": "Prête pour le décollage ! Dis-moi quel film te fait rêver !",
+          "trouve": "Direction le ciel ! Regarde tout ce que j'ai repéré là-haut !",
+          "surprise": "Looping magique ! Voilà une surprise venue des nuages !"
+        }
+      }
+    },
+    "05": {
+      "couleur": "#35c46a",
+      "accueil": "On rigole un peu ?",
+      "clic": {
+        "message": "Prépare-toi à rire !",
+        "action": "demande",
+        "texte": "un film drôle"
+      },
+      "nom": "Rocky",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "malin et débrouillard",
+        "langue": "fr-CH",
+        "moteur": "fr-CH-FabriceNeural",
+        "timbre": 1.16,
+        "vitesse": 1.07,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "On rigole un peu ?",
+          "clic": "Prépare-toi à rire !",
+          "ecoute": "J'ai plein d'idées dans mon sac ! Dis-moi ce que tu cherches !",
+          "trouve": "Rien ne se perd, tout se regarde ! Voilà mes trouvailles !",
+          "surprise": "Bricolage terminé : regarde cette super surprise !"
+        }
+      }
+    },
+    "06": {
+      "couleur": "#ff8a2b",
+      "accueil": "Je t'attendais !",
+      "clic": {
+        "message": "Quel héros veux-tu voir ?",
+        "action": "parler"
+      },
+      "nom": "Zuma",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "cool et détendu",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-ThierryNeural",
+        "timbre": 1.12,
+        "vitesse": 1.03,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Je t'attendais !",
+          "clic": "Quel héros veux-tu voir ?",
+          "ecoute": "Plonge avec moi ! Dis-moi quel héros tu veux voir !",
+          "trouve": "Trop cool la vague ! Regarde ces super titres !",
+          "surprise": "Splash ! Une surprise fraîchement sortie de l'océan !"
+        }
+      }
+    },
+    "07": {
+      "couleur": "#22b8cf",
+      "accueil": "On regarde quoi ?",
+      "clic": {
+        "message": "Regarde ces amis à poils et à plumes !",
+        "action": "demande",
+        "texte": "des histoires d'animaux"
+      },
+      "nom": "Everest",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "aventurier et frais",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-VivienneMultilingualNeural",
+        "timbre": 1.22,
+        "vitesse": 1.08,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "On regarde quoi ?",
+          "clic": "Regarde ces amis à poils et à plumes !",
+          "ecoute": "Qu'il neige ou qu'il vente, je t'écoute ! Tu veux voir quoi ?",
+          "trouve": "Génial ! Regarde toutes ces pistes que j'ai trouvées !",
+          "surprise": "Glissade surprise sur la banquise ! Regarde ce titre !"
+        }
+      }
+    },
+    "08": {
+      "couleur": "#9a6bff",
+      "accueil": "Un peu de magie ?",
+      "clic": {
+        "message": "Demande-moi ce que tu veux.",
+        "action": "parler"
+      },
+      "nom": "Ryder",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "rassurant et leader",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-HenriNeural",
+        "timbre": 1.14,
+        "vitesse": 1.06,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Un peu de magie ?",
+          "clic": "Demande-moi ce que tu veux.",
+          "ecoute": "Aucune mission n'est trop dure ! Dis-moi ce que tu veux regarder.",
+          "trouve": "Bien joué ! Voilà les meilleurs titres pour ta mission.",
+          "surprise": "Quartier général en action : voici ma surprise pour toi !"
+        }
+      }
+    },
+    "09": {
+      "couleur": "#ffd84a",
+      "accueil": "Plein de bonne humeur !",
+      "clic": {
+        "message": "Youpi ! On cherche un film drôle pour sourire !",
+        "action": "demande",
+        "texte": "un film drôle"
+      },
+      "nom": "Joie",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "rayonnant et enthousiaste",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-DeniseNeural",
+        "timbre": 1.26,
+        "vitesse": 1.12,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Plein de bonne humeur !",
+          "clic": "Youpi ! On cherche un film drôle pour sourire !",
+          "ecoute": "Oh oui, parle-moi ! Qu'est-ce qui te ferait super plaisir ?",
+          "trouve": "Youpi ! Ça va créer un souvenir génial, regarde tout ça !",
+          "surprise": "Attention, boule à facettes… voilà une surprise étincelante !"
+        }
+      }
+    },
+    "10": {
+      "couleur": "#3d8bff",
+      "accueil": "Une belle histoire douce ?",
+      "clic": {
+        "message": "Dis-moi tout doucement ce que tu aimerais regarder.",
+        "action": "parler"
+      },
+      "nom": "Tristesse",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "lent et attendrissant",
+        "langue": "fr-BE",
+        "moteur": "fr-BE-CharlineNeural",
+        "timbre": 0.92,
+        "vitesse": 0.82,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Une belle histoire douce ?",
+          "clic": "Dis-moi tout doucement ce que tu aimerais regarder.",
+          "ecoute": "Oh… je t'écoute tout doucement… dis-moi ce qui te ferait du bien…",
+          "trouve": "J'ai trouvé ces histoires… elles ont l'air vraiment touchantes…",
+          "surprise": "J'ai choisi une petite surprise toute douce… j'espère qu'elle te plaira."
+        }
+      }
+    },
+    "11": {
+      "couleur": "#ff4b3a",
+      "accueil": "De l'action tout de suite !",
+      "clic": {
+        "message": "Ça chauffe ! Voilà des super-héros pleins d'énergie !",
+        "action": "demande",
+        "texte": "une série de super-héros"
+      },
+      "nom": "Colère",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "explosif et drôle",
+        "langue": "fr-BE",
+        "moteur": "fr-BE-GerardNeural",
+        "timbre": 0.88,
+        "vitesse": 1.14,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "De l'action tout de suite !",
+          "clic": "Ça chauffe ! Voilà des super-héros pleins d'énergie !",
+          "ecoute": "Allez, parle franchement ! Qu'est-ce qu'on lance maintenant ?",
+          "trouve": "Ha ! Là on parle ! Regarde cette sélection explosive !",
+          "surprise": "Pas de blabla, boum ! Voilà un titre qui déménage !"
+        }
+      }
+    },
+    "12": {
+      "couleur": "#a86bff",
+      "accueil": "Promis, rien qui fait peur !",
+      "clic": {
+        "message": "Ouf ! On part plutôt dans un monde de magie !",
+        "action": "demande",
+        "texte": "un film de magie"
+      },
+      "nom": "Peur",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "prudent et vif",
+        "langue": "fr-CH",
+        "moteur": "fr-CH-FabriceNeural",
+        "timbre": 1.18,
+        "vitesse": 1.11,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Promis, rien qui fait peur !",
+          "clic": "Ouf ! On part plutôt dans un monde de magie !",
+          "ecoute": "Euh, vas-y, parle doucement… rien d'effrayant hein, je t'écoute !",
+          "trouve": "Ouf, aucun danger à l'horizon ! Regarde ces super titres !",
+          "surprise": "J'ai vérifié trois fois : cette surprise est cent pour cent géniale !"
+        }
+      }
+    },
+    "13": {
+      "couleur": "#35c46a",
+      "accueil": "Seulement le meilleur !",
+      "clic": {
+        "message": "Pas question de s'ennuyer, je choisis une pépite !",
+        "action": "surprise"
+      },
+      "nom": "Dégoût",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "exigeant et chic",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-VivienneMultilingualNeural",
+        "timbre": 1.08,
+        "vitesse": 1.04,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Seulement le meilleur !",
+          "clic": "Pas question de s'ennuyer, je choisis une pépite !",
+          "ecoute": "Dis-moi ce que tu veux voir… promis, je filtre tout ce qui est nul.",
+          "trouve": "Franchement, là, j'approuve ! Regarde cette sélection impeccable.",
+          "surprise": "Fais-moi confiance, j'ai choisi une pépite de très bon goût !"
+        }
+      }
+    },
+    "14": {
+      "couleur": "#ff7a22",
+      "accueil": "J'ai déjà tout préparé !",
+      "clic": {
+        "message": "J'ai pensé à tout ! Dis-moi vite ton envie !",
+        "action": "parler"
+      },
+      "nom": "Anxiété",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "très rapide et organisé",
+        "langue": "fr-CA",
+        "moteur": "fr-CA-SylvieNeural",
+        "timbre": 1.24,
+        "vitesse": 1.18,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "J'ai déjà tout préparé !",
+          "clic": "J'ai pensé à tout ! Dis-moi vite ton envie !",
+          "ecoute": "J'ai préparé dix listes de secours ! Dis-moi vite ce que tu préfères !",
+          "trouve": "Tout est sous contrôle ! Regarde tous les scénarios que j'ai trouvés !",
+          "surprise": "J'ai tout calculé, cette surprise est exactement ce qu'il nous faut !"
+        }
+      }
+    },
+    "15": {
+      "couleur": "#22c7b8",
+      "accueil": "Oh, trop génial ce catalogue !",
+      "clic": {
+        "message": "Waouh ! Regarde ces grandes aventures incroyables !",
+        "action": "demande",
+        "texte": "un film d'aventure"
+      },
+      "nom": "Envie",
+      "voix": {
+        "active": true,
+        "genre": "enfant",
+        "style": "émerveillé et admiratif",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-EloiseNeural",
+        "timbre": 1.32,
+        "vitesse": 1.11,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Oh, trop génial ce catalogue !",
+          "clic": "Waouh ! Regarde ces grandes aventures incroyables !",
+          "ecoute": "Oh la la, dis-moi vite ! J'ai tellement envie de savoir ce qu'on regarde !",
+          "trouve": "Waouh, regarde ces affiches trop belles ! Je veux toutes les voir !",
+          "surprise": "Oh, quelle chance ! Regarde cette surprise trop incroyable !"
+        }
+      }
+    },
+    "16": {
+      "couleur": "#6b6fd6",
+      "accueil": "Bof… on lance un truc ?",
+      "clic": {
+        "message": "Allez, un épisode court sans bouger du canapé.",
+        "action": "demande",
+        "texte": "quelque chose de court"
+      },
+      "nom": "Ennui",
+      "voix": {
+        "active": true,
+        "genre": "femme",
+        "style": "blasé et détendu",
+        "langue": "fr-CH",
+        "moteur": "fr-CH-ArianeNeural",
+        "timbre": 0.88,
+        "vitesse": 0.84,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Bof… on lance un truc ?",
+          "clic": "Allez, un épisode court sans bouger du canapé.",
+          "ecoute": "Ouais, vas-y… parle dans la télécommande, j'ai même pas besoin de bouger…",
+          "trouve": "Pas mal… voilà quelques titres plutôt sympas.",
+          "surprise": "Tiens, j'ai pris ça au hasard… franchement ça passe bien."
+        }
+      }
+    },
+    "17": {
+      "couleur": "#ff7ab8",
+      "accueil": "Coucou… tu veux regarder quoi ?",
+      "clic": {
+        "message": "Chut… regarde ces adorables histoires d'animaux !",
+        "action": "demande",
+        "texte": "des histoires d'animaux"
+      },
+      "nom": "Embarras",
+      "voix": {
+        "active": true,
+        "genre": "homme",
+        "style": "timide et doux",
+        "langue": "fr-FR",
+        "moteur": "fr-FR-HenriNeural",
+        "timbre": 0.85,
+        "vitesse": 0.86,
+        "fichiers": {
+          "accueil": "accueil.mp3",
+          "clic": "clic.mp3",
+          "ecoute": "ecoute.mp3",
+          "trouve": "trouve.mp3",
+          "surprise": "surprise.mp3"
+        },
+        "phrases": {
+          "accueil": "Coucou… tu veux regarder quoi ?",
+          "clic": "Chut… regarde ces adorables histoires d'animaux !",
+          "ecoute": "Euh… coucou… tu peux me dire tout bas ce que tu veux regarder…",
+          "trouve": "Oh… super… j'ai trouvé ces jolis titres pour toi…",
+          "surprise": "Tiens… j'ai caché une belle surprise sous ma capuche pour toi…"
+        }
+      }
+    }
+  },
+  "groupe": [
+    "banniere-six-chiots.png",
+    "brigade-secours-cinema.png",
+    "equipe-canine-complete.png",
+    "escouade-chiots-alignes.png",
+    "banniere-neuf-emotions.png",
+    "equipe-vice-versa-complete.png",
+    "cinq-emotions-originales.png",
+    "duo-anxiete-et-peur.png"
+  ]
 }

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="./apercu-data.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased p-4 sm:p-8 max-w-3xl mx-auto">
+  <div class="py-2 space-y-3 min-w-0">
+    <!-- Single compact control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#1e293b] text-xs">
+      <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+        <select id="profSel" aria-label="Profil d'âge" class="bg-[#0f172a] text-[#f1f5f9] border border-[#1e293b] rounded-md px-2 py-1.5 text-xs font-medium focus:outline-none">
+          <option value="3-6-ans">3-6 ans · Gabby (10)</option>
+          <option value="7-10-ans">7-10 ans · Pat' Patrouille &amp; Vice-Versa (17)</option>
+          <option value="11-ans-et-plus" selected>11 ans et + · DBZ &amp; Kaiju N° 8 (23)</option>
+        </select>
+        <select id="charSel" aria-label="Personnage" class="bg-[#0f172a] text-[#f1f5f9] border border-[#1e293b] rounded-md px-2 py-1.5 text-xs font-medium max-w-[200px] sm:max-w-[240px] truncate focus:outline-none"></select>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="prevBtn" type="button" class="bg-[#0f172a] border border-[#1e293b] text-[#f1f5f9] rounded-md px-2.5 py-1.5 text-xs font-medium hover:opacity-80">◀</button>
+        <span id="counter" class="font-mono tabular-nums text-[#94a3b8] px-1">1/23</span>
+        <button id="nextBtn" type="button" class="bg-[#0f172a] border border-[#1e293b] text-[#f1f5f9] rounded-md px-2.5 py-1.5 text-xs font-medium hover:opacity-80">▶</button>
+      </div>
+    </div>
+
+    <!-- Main visual + MP3 listening stage -->
+    <div class="flex flex-col sm:flex-row items-center sm:items-stretch gap-4 min-w-0">
+      <!-- Character artwork box -->
+      <div class="relative flex items-center justify-center w-full sm:w-44 h-44 rounded-xl bg-[#0f172a] border border-[#1e293b] shrink-0 overflow-hidden p-2">
+        <div id="halo" class="absolute inset-4 rounded-full blur-2xl opacity-30 pointer-events-none"></div>
+        <img id="charImg" src="" alt="" class="relative z-10 max-h-40 max-w-full object-contain transition-transform duration-200" />
+      </div>
+
+      <!-- Character voice details + 5 MP3 triggers -->
+      <div class="flex-1 min-w-0 w-full flex flex-col justify-between space-y-2.5">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="colorDot" class="inline-block w-2.5 h-2.5 rounded-full shrink-0"></span>
+            <h3 id="charName" class="text-base font-semibold truncate"></h3>
+            <span id="voiceTag" class="text-xs px-2 py-0.5 rounded-full bg-[#0f172a] border border-[#1e293b] text-[#94a3b8]"></span>
+          </div>
+          <p id="voiceSpecs" class="text-xs text-[#94a3b8] truncate"></p>
+        </div>
+
+        <!-- Speech bubble -->
+        <div class="rounded-lg bg-[#0f172a] border border-[#1e293b] px-3 py-2 text-xs leading-relaxed min-h-[44px] flex items-center">
+          <span id="phraseBox" class="text-[#f1f5f9] italic"></span>
+        </div>
+
+        <!-- 5 MP3 clip buttons -->
+        <div id="clipRow" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
+      </div>
+    </div>
+
+    <audio id="player" preload="none"></audio>
+  </div>
+
+  <script>
+    (function () {
+      var DATA = window.PERSO_DATA || {};
+      var CLIPS = [
+        ["accueil", "Accueil"],
+        ["clic", "Clic"],
+        ["ecoute", "Écoute"],
+        ["trouve", "Trouve"],
+        ["surprise", "Surprise"]
+      ];
+      var profSel = document.getElementById("profSel");
+      var charSel = document.getElementById("charSel");
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var counter = document.getElementById("counter");
+      var charImg = document.getElementById("charImg");
+      var halo = document.getElementById("halo");
+      var colorDot = document.getElementById("colorDot");
+      var charName = document.getElementById("charName");
+      var voiceTag = document.getElementById("voiceTag");
+      var voiceSpecs = document.getElementById("voiceSpecs");
+      var phraseBox = document.getElementById("phraseBox");
+      var clipRow = document.getElementById("clipRow");
+      var player = document.getElementById("player");
+
+      var curProf = "11-ans-et-plus";
+      var items = [];
+      var idx = 13; // Start on Kaiju N° 8 (#14) so user immediately sees their newest character!
+      var activeClip = "";
+
+      function buildItems(prof) {
+        var conf = DATA[prof] || { personnages: {}, groupe: [] };
+        var list = [];
+        var keys = Object.keys(conf.personnages || {}).sort();
+        keys.forEach(function (k) {
+          list.push({ kind: "perso", id: k, data: conf.personnages[k] });
+        });
+        (conf.groupe || []).forEach(function (g, i) {
+          list.push({ kind: "groupe", id: "g" + (i + 1), file: g, nom: "Groupe " + (i + 1) + " · " + g.replace(/\.png$/i, "").replace(/-/g, " ") });
+        });
+        return list;
+      }
+
+      function stopAudio() {
+        try { player.pause(); player.currentTime = 0; } catch (e) {}
+        activeClip = "";
+        paintClips();
+      }
+
+      function playClip(key) {
+        var it = items[idx];
+        if (!it || it.kind !== "perso") return;
+        if (activeClip === key && !player.paused) {
+          stopAudio();
+          return;
+        }
+        var v = it.data.voix || {};
+        var fname = (v.fichiers && v.fichiers[key]) || (key + ".mp3");
+        var txt = (v.phrases && v.phrases[key]) || it.data.accueil || "";
+        phraseBox.textContent = "« " + txt + " »";
+        activeClip = key;
+        paintClips();
+        player.src = "./" + curProf + "/personnages/" + it.id + "/" + fname;
+        player.play().catch(function () {
+          activeClip = "";
+          paintClips();
+        });
+      }
+
+      player.addEventListener("ended", function () {
+        activeClip = "";
+        paintClips();
+      });
+
+      function paintClips() {
+        var it = items[idx];
+        clipRow.innerHTML = "";
+        if (!it || it.kind !== "perso") {
+          var badge = document.createElement("span");
+          badge.className = "text-xs text-[#94a3b8]";
+          badge.textContent = "Visuel de groupe en PNG transparent 32 bits (affiché sur « Qui regarde ? » et « Mon personnage »).";
+          clipRow.appendChild(badge);
+          return;
+        }
+        CLIPS.forEach(function (c) {
+          var key = c[0], label = c[1];
+          var playing = activeClip === key;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = playing
+            ? "px-2.5 py-1 rounded-md text-xs font-medium bg-[#38bdf8] text-[#020617] transition"
+            : "px-2.5 py-1 rounded-md text-xs font-medium bg-[#0f172a] border border-[#1e293b] text-[#f1f5f9] hover:opacity-80 transition";
+          btn.textContent = (playing ? "⏹ " : "▶ ") + label;
+          btn.addEventListener("click", function () { playClip(key); });
+          clipRow.appendChild(btn);
+        });
+      }
+
+      function render() {
+        stopAudio();
+        if (!items.length) return;
+        if (idx < 0) idx = items.length - 1;
+        if (idx >= items.length) idx = 0;
+        charSel.selectedIndex = idx;
+        counter.textContent = (idx + 1) + "/" + items.length;
+
+        var it = items[idx];
+        if (it.kind === "perso") {
+          var p = it.data;
+          var v = p.voix || {};
+          var col = p.couleur || "#3d8bff";
+          charImg.src = "./" + curProf + "/personnages/" + it.id + "/personnage-" + it.id + ".png";
+          charImg.alt = p.nom || ("Personnage " + it.id);
+          halo.style.backgroundColor = col;
+          colorDot.style.backgroundColor = col;
+          charName.textContent = "N° " + it.id + " · " + (p.nom || "");
+          voiceTag.textContent = v.style || "voix personnalisée";
+          voiceSpecs.textContent = "Voix : " + (v.moteur || "neurale") + " · Timbre ×" + (v.timbre || 1) + " · Vitesse ×" + (v.vitesse || 1);
+          phraseBox.textContent = "« " + (p.accueil || "") + " » — clique sur un bouton ci-dessous pour écouter le MP3.";
+        } else {
+          charImg.src = "./" + curProf + "/groupe/" + it.file;
+          charImg.alt = it.nom;
+          halo.style.backgroundColor = "#3d8bff";
+          colorDot.style.backgroundColor = "#3d8bff";
+          charName.textContent = it.nom;
+          voiceTag.textContent = "Image de groupe";
+          voiceSpecs.textContent = "Fichier : assets/" + curProf + "/groupe/" + it.file;
+          phraseBox.textContent = "Bannière / équipe complète en fond transparent.";
+        }
+        paintClips();
+      }
+
+      function loadProfile(prof, startIdx) {
+        curProf = prof;
+        items = buildItems(prof);
+        charSel.innerHTML = "";
+        items.forEach(function (it, i) {
+          var opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = it.kind === "perso" ? (it.id + " · " + (it.data.nom || "")) : ("🖼️ " + it.nom);
+          charSel.appendChild(opt);
+        });
+        idx = startIdx != null ? startIdx : 0;
+        render();
+      }
+
+      profSel.addEventListener("change", function () { loadProfile(profSel.value, 0); });
+      charSel.addEventListener("change", function () { idx = +charSel.value || 0; render(); });
+      prevBtn.addEventListener("click", function () { idx--; render(); });
+      nextBtn.addEventListener("click", function () { idx++; render(); });
+
+      loadProfile("11-ans-et-plus", 13);
+    })();
+  </script>
+</body>
+</html>
