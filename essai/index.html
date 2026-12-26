@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2060, UI_NAME = "20.6";
+var UI_N = 2070, UI_NAME = "20.7";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -4065,6 +4065,7 @@ document.addEventListener("keydown", function (e) {
   if (k === 78) { e.preventDefault(); toggleNav(); return; }
   var dir = { 37: "L", 38: "U", 39: "R", 40: "D" }[k];
   if (dir) { e.preventDefault(); moveFocus(dir); return; }
+  if (k === 186 || k === 406) { e.preventDefault(); if ($("menu").classList.contains("on")) { closeMenu ? closeMenu() : onTvBack(); } else openQuick(); return; }
   if (k === 77) { onTvMenu(); e.preventDefault(); }
   if (k === 27 || k === 8) { onTvBack(); e.preventDefault(); }
 });
@@ -8683,7 +8684,7 @@ axAppleApply(); mtPaint(); setTimeout(function () { mtLoad(); }, 4000); setInter
 
 
 /* ================= 12.2 : autres applis — SZD TV ami s'installe À CÔTÉ d'AND TV (identifiant fr.szd.tvami, port 8898) ================= */
-var APPS = [["accueil", "AND Accueil", "L'écran d'accueil de la télé : tes applis, tes chaînes, la météo et ton agenda."], ["szd", "SZD TV ami", "La version d'Armel, sans son serveur. S'installe à côté d'AND TV : rien n'est remplacé."]], APST = {};
+var APPS = [["accueil", "AND Accueil", "L'écran d'accueil de la télé : tes applis, tes chaînes, la météo et ton agenda."]], APST = {};
 function apRefresh(d) { if (!A.appStatus) return; setTimeout(function () { var st = {}; try { st = JSON.parse(A.appStatus(d)); } catch (e) {} APST[d] = st;
   if (SET.active && SET.sec === "sys" && $("setPane") && !(focused && focused.tagName === "INPUT")) { var k = focused && focused.dataset && focused.dataset.apx; renderCatalogs(); if (k) setFocus(document.querySelector('[data-apx="' + k + '"]')); }
   if (st.state === "download" || st.state === "install" || st.state === "confirm") setTimeout(function () { apRefresh(d); }, 1500); }, 0); }
@@ -13152,6 +13153,23 @@ window.__vo = (function () {
   function joue(evt) { return url(window.__pn && __pn.son ? __pn.son(evt) : "", evt); }
   return { joue: joue, url: url, stop: stop, on: on };
 })();
+/* ===== 20.7 : navigation plus fluide. Quand une affiche prend le focus, on réchauffe en avance les affiches voisines et le début des rangées proches, pour qu'elles soient déjà prêtes quand on arrive dessus. Léger : chaque image n'est demandée qu'une fois. ===== */
+(function () {
+  var vus = {}, en = 0, FILE = [], t = 0;
+  function warm(u) { if (!u || vus[u] || u.slice(0, 5) === "data:") return; vus[u] = 1; FILE.push(u); pompe(); }
+  function pompe() { if (en >= 3 || !FILE.length) return; var u = FILE.shift(), im = new Image(); en++; im.onload = im.onerror = function () { en--; pompe(); }; try { im.decoding = "async"; im.src = u; } catch (e) { en--; } pompe(); }
+  function src(e) { if (!e) return ""; if (e.tagName === "IMG") return e.currentSrc || e.src || e.getAttribute("src") || ""; var b = e.style && e.style.backgroundImage; var m = b && /url\((['"]?)(.*?)\1\)/.exec(b); return m ? m[2] : ""; }
+  function imgs(c, into) { if (!c) return; if (c.matches && c.matches("img, .fbg, .vbg, [style*=background-image]")) { var u = src(c); if (u) into.push(u); } var q = c.querySelectorAll ? c.querySelectorAll('img, .fbg, .vbg, [style*="background-image"]') : []; [].forEach.call(q, function (e) { var u = src(e); if (u) into.push(u); }); }
+  function autour(el) { var U = [], row = el.closest ? el.closest(".row, .nxR, .yrow, #live .lvL, .vgrid, .results, section, [data-vg]") : null, kids, i, me;
+    if (row) { kids = row.querySelectorAll(".card, .nxC, .vc, .lv, .res, .fca, .fep, [data-ci], [data-u]"); me = [].indexOf.call(kids, el); if (me < 0) me = 0; for (i = Math.max(0, me - 2); i < kids.length && i <= me + 6; i++) imgs(kids[i], U); }
+    var sib = row && (row.nextElementSibling || row.parentNode), next = sib && sib.querySelectorAll ? sib.querySelectorAll(".card, .nxC, .vc, .lv") : []; for (i = 0; i < next.length && i < 5; i++) imgs(next[i], U);
+    U.forEach(warm); }
+  function prog(el) { clearTimeout(t); if (!el || !el.closest) return; t = setTimeout(function () { try { autour(el); } catch (e) {} }, 90); }
+  var _sf = window.setFocus; if (typeof _sf === "function") { window.setFocus = function () { var r = _sf.apply(this, arguments); prog(focused); return r; }; }
+})();
+</script>
+<script>
+(function () { function h() { var n = document.getElementById("ncBtn"); if (n) n.style.setProperty("display", "none", "important"); } h(); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", h); setTimeout(h, 0); setTimeout(h, 600); }());
 </script>
 <script src="demo-player.js"></script>
 <script src="web.js"></script>

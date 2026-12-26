@@ -1,9 +1,9 @@
 {
- "n": 2060,
- "name": "20.4",
+ "n": 2070,
+ "name": "20.7",
  "min": 161,
- "file": "ui-2060.json",
- "size": 2122857,
- "notes": "Les personnages ont une voix : petits enregistrements lus à l'accueil et pendant la recherche. Réglable.",
- "sig": "Fi2gYN7GdhxkxYfwGOhIhLPS+aYQWE1c0XVaXxUbLjEgpoxQLywXUg2NIkQ49NWU651XpggikF3BH2P1rlXNbUR2vuXvzQSks0+xbWQtkr3OCH+MEKWEsL38mUzHtpCZPAVZnLAK8/lbkD7GIIYF6Kh9kzFd65ptkIvmeppjzH+C6aYtTm8Iz+X+lFn+ZZVcMDpMo7CgOviZBgalV6fG3fE9Cu7CJBHxeBGb7GPR4iizpkTkcYd6+97S5kulbxHvDspC8QGjYvP+icdCw/jG9ydKBm63FKt5krIoH2fNAVh5iFpiDXFf7FXjCqqe93Ni7kSUi/SIL4ILpiuOVpVVv9tjvJdCBIQ/4hyWl+XFlk0l+3ubKUzGFKKyPU3QvZq9P9ChcHm6KgsY2d8G4aW0vuMQkhaJG4rtbJiAvREVUx3UDXee68TxVfzGd2K7FbvMnOfIBaB9LYstRf5qUkMX6uENuZLu3knGoB8/p3MWQ+BYqXxO19r+iuqvVzcjAk9b"
+ "file": "ui-2070.json",
+ "size": 2125474,
+ "notes": "Réglages sans SZD TV ami, coin haut-gauche sans le « A », le bouton bleu ouvre le menu, navigation plus fluide (préchargement des affiches voisines).",
+ "sig": "I+GHcEpmVGFKPKBHeOctAlckhAV09zTtNStrcZefmkZSFZ2sw93r25z0Ksnl3uXNDpeFDPpSPZ0Ix084YjfflIfNjX6Q4TO/XxcQk+r+9yxN9nq+9jVX/DGJXqYggGFLq9RmYTIUHfsT2yWI7ISfqciu7iDLpeaiKGRK382oS3uxXkdAJaRaLxZKUGCHMxJBIowQ2kXQ4GQJ3JHCIgKSG86c4jGTsq63iLPVgTcFbEDZoA8NtWuE619EDwWnoHEtP7EJDL1XrECVMQenAEhcAPig+3S2X6FicZxRkzx2aBS9eCuKF/1xOdlPQ3LX8FN73jbj1jK7rxFMDfaydzffu6HWc9P2dqDEmDwu8FkhW+0N0p6yvJ/d4JX8qwZDqV9kIvjiMYAd7nm/cU50XHvUOVPEM3GDSPLGNb4kMKoqJoQwnYZoMefogW25o0+b3o2tTKDrKA3uFSlZ0eyyhQma2Y2X+afNiGFB8EHNc8zRYFdT+klD67hgSgTklc3/5jDw"
 }
