@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2070, UI_NAME = "20.7";
+var UI_N = 2080, UI_NAME = "20.8";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2841,6 +2841,34 @@ body.yt #ytAv.dvA, body.yt #ytAv.dvA.prof-kid { padding: 0; overflow: hidden; bo
 #dvE { position: absolute; left: 7vw; bottom: 4vh; width: 24vh; height: 26vh; pointer-events: none; animation: dvIn .25s ease-out both; }
 /* 20.4 : grande photo d'un sportif */
 #sfS .jC .jPh { position: absolute; left: 0; top: 0; width: 372px; height: 440px; overflow: hidden; } #sfS .jC .jPh img { position: absolute; max-width: none; display: block; }
+</style>
+<style id="fx208">
+/* ===== 20.8 : interface plus futuriste (barre du haut, Directs, defilement catalogue) ===== */
+@keyframes fxGlow { 0%,100% { opacity: .85; filter: drop-shadow(0 0 .35vh rgba(79,216,255,.6)); } 50% { opacity: 1; filter: drop-shadow(0 0 1.1vh rgba(139,92,255,.9)); } }
+@keyframes fxSheen { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes fxPulse { 0%,100% { box-shadow: inset 0 0 0 1px rgba(79,216,255,.4), 0 0 1.2vh rgba(79,216,255,.5); } 50% { box-shadow: inset 0 0 0 1px rgba(139,92,255,.55), 0 0 2.2vh rgba(139,92,255,.7); } }
+
+/* 1) Barre du haut : verre depoli + lisere neon anime */
+body.axApple #topbar { background: linear-gradient(180deg, rgba(10,15,28,.80), rgba(8,11,20,.52)) !important; -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); box-shadow: 0 1.4vh 3vh rgba(0,0,0,.42); position: relative; }
+body.axApple #topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(79,216,255,.75), rgba(139,92,255,.75), transparent); background-size: 200% 100%; animation: fxSheen 7s linear infinite; pointer-events: none; }
+body.axApple .axTab { transition: background .22s, color .22s, box-shadow .22s, transform .22s var(--ease) !important; }
+body.axApple .axTab.on { background: linear-gradient(135deg, rgba(79,216,255,.20), rgba(139,92,255,.22)) !important; color: #eaf6ff !important; box-shadow: inset 0 0 0 1px rgba(79,216,255,.45), 0 0 2.4vh rgba(79,216,255,.18) !important; }
+body.axApple .axTab.on::after { background: linear-gradient(90deg, #4fd8ff, #8b5cff) !important; height: .34vh !important; border-radius: 99vw; box-shadow: 0 0 1.2vh rgba(79,216,255,.85); animation: fxGlow 2.6s ease-in-out infinite; }
+body.axApple .axTab.focus { background: #fff !important; color: #06101e !important; box-shadow: 0 0 0 .16vw #4fd8ff, 0 0 3vh rgba(79,216,255,.5) !important; }
+body.axApple .vchip.focus { box-shadow: 0 0 0 .14vw #4fd8ff, 0 0 2vh rgba(79,216,255,.45) !important; }
+body.axApple .vchip.on { background: linear-gradient(135deg, rgba(79,216,255,.92), rgba(139,92,255,.92)) !important; color: #06101e !important; border-color: transparent !important; }
+
+/* 2) Defilement catalogue : degrades de bord + focus neon */
+.yrow { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3vw, #000 calc(100% - 3vw), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 3vw, #000 calc(100% - 3vw), transparent 100%); scroll-behavior: smooth; }
+.card { transition: transform .28s var(--ease), box-shadow .28s var(--ease), background .24s !important; }
+.card.focus { box-shadow: 0 0 0 .2vw rgba(79,216,255,.95), 0 0 3.6vh rgba(79,216,255,.4), 0 2.6vh 5vh rgba(0,0,0,.6) !important; }
+
+/* 3) Directs : verre + cellule "maintenant" neon + focus lumineux */
+#live .tvCell { transition: box-shadow .2s, background .2s; }
+#live .tvR.focus .tvCell:not(.tvNone), #live .tvCell.focus { box-shadow: inset .22vw 0 0 #4fd8ff, 0 0 2.4vh rgba(79,216,255,.32) !important; }
+#live .tvCell.now { background: linear-gradient(180deg, rgba(79,216,255,.22), rgba(139,92,255,.16)) !important; animation: fxPulse 3s ease-in-out infinite; }
+#live .prog.live .tm { text-shadow: 0 0 1vh rgba(79,216,255,.7); }
+#live .pv, #live .pvWrap { box-shadow: inset 0 0 0 1px rgba(79,216,255,.35), 0 0 4vh rgba(79,216,255,.14) !important; }
 </style>
 </head>
 <body>

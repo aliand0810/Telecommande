@@ -1,9 +1,9 @@
 {
- "n": 2070,
- "name": "20.7",
+ "n": 2080,
+ "name": "20.8",
  "min": 161,
- "file": "ui-2070.json",
- "size": 2125474,
- "notes": "Réglages sans SZD TV ami, coin haut-gauche sans le « A », le bouton bleu ouvre le menu, navigation plus fluide (préchargement des affiches voisines).",
- "sig": "I+GHcEpmVGFKPKBHeOctAlckhAV09zTtNStrcZefmkZSFZ2sw93r25z0Ksnl3uXNDpeFDPpSPZ0Ix084YjfflIfNjX6Q4TO/XxcQk+r+9yxN9nq+9jVX/DGJXqYggGFLq9RmYTIUHfsT2yWI7ISfqciu7iDLpeaiKGRK382oS3uxXkdAJaRaLxZKUGCHMxJBIowQ2kXQ4GQJ3JHCIgKSG86c4jGTsq63iLPVgTcFbEDZoA8NtWuE619EDwWnoHEtP7EJDL1XrECVMQenAEhcAPig+3S2X6FicZxRkzx2aBS9eCuKF/1xOdlPQ3LX8FN73jbj1jK7rxFMDfaydzffu6HWc9P2dqDEmDwu8FkhW+0N0p6yvJ/d4JX8qwZDqV9kIvjiMYAd7nm/cU50XHvUOVPEM3GDSPLGNb4kMKoqJoQwnYZoMefogW25o0+b3o2tTKDrKA3uFSlZ0eyyhQma2Y2X+afNiGFB8EHNc8zRYFdT+klD67hgSgTklc3/5jDw"
+ "file": "ui-2080.json",
+ "size": 2128947,
+ "notes": "Interface plus futuriste : barre du haut en verre depoli avec onglet actif neon, Directs et defilement du catalogue avec halos cyan/violet.",
+ "sig": "Y89pLJVh3hmsMMr2M1uGaV7p687YNS1ZydN9CbHck2l9UVO5GPPy1+EUDZrHCZO/0hWeKM5W/fRZ8iNSHk7nA6jbHKRLXAH4Ru9+d82Zfx/WeK53x742BRXgmI8fd/RoooE7jsglvb+CBR3rzVXWxvEgqRliU5UKz0Zoh9+eGK0xl/3hDC4tyKuoBYG4BAA2lco6j+f0PrIj4h5LKKg+HowJNH/hSPs3vz4J2IHOP9knKKj7hKqxRycTakBFl+iMoPZBsYo0+IAlpw3kd9eAjfuwOTzSP2rtER5R/OTpyo4vmbe+upqtvhVT1tIFcmNZ423TSlGvPXeDHI26H6yYkDKJPsZwJrbriTEasGp/8vo1uhZzkZ2ndmQPmfFR0uJyzhchHU8e3xtVS5MQmlmLqzx1VYOGiwpf28X1Rdc7WGkXABSZXxyTqzaac8i/GsWzQeGTN14pQMkcF+diHykueF6Zk34MmbEwV0bFd1HR2/ZC4E21r6fYyygwTwuU8hMQ"
 }
