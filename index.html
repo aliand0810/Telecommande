@@ -826,6 +826,7 @@
   <section class="tab" id="t-vod">
     <div class="bar"><input type="search" id="vq_vod" placeholder="Rechercher un film" autocomplete="off"><select id="vs_vod"><option value="new">Récents</option><option value="az">A → Z</option><option value="note">Mieux notés</option><option value="def">Fournisseur</option></select><button class="vw" id="vm_vod" aria-label="Changer la présentation"></button></div>
     <div class="chips2" id="vg_vod"></div>
+    <div class="svStrip" id="svV_vod"></div>
     <div id="cfV"></div>
     <div class="grid" id="vl_vod"><p class="emp">Chargement des films…</p></div>
   </section>
@@ -833,6 +834,7 @@
   <section class="tab" id="t-series">
     <div class="bar"><input type="search" id="vq_series" placeholder="Rechercher une série" autocomplete="off"><select id="vs_series"><option value="new">Récentes</option><option value="az">A → Z</option><option value="note">Mieux notées</option><option value="def">Fournisseur</option></select><button class="vw" id="vm_series" aria-label="Changer la présentation"></button></div>
     <div class="chips2" id="vg_series"></div>
+    <div class="svStrip" id="svV_series"></div>
     <div class="grid" id="vl_series"><p class="emp">Chargement des séries…</p></div>
   </section>
   <!-- ============ Replay ============ -->
@@ -871,6 +873,7 @@
       <h3>📺 TV connectée</h3>
       <p id="sInfo">—</p>
     </div>
+    <div class="card" id="svCard"><h3>🛰️ Serveur</h3><div id="svBody"><p class="thP">Lecture des informations de la télé…</p></div></div>
     <div class="card" id="wfCard"><h3>Mon Wi-Fi</h3><div id="wfX"></div></div>
     <div class="card" id="hoCard">
       <h3>Hors de chez moi</h3>
@@ -3591,7 +3594,7 @@ var SLC = (function () {
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 2080, TEL_NOM = "20.8";
+  var TEL_N = 2090, TEL_NOM = "20.9";
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
@@ -3795,5 +3798,97 @@ var SLC = (function () {
   sums();
 })();
 </script>
+<style id="svCss">
+#svCard .svRow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+#svCard .svRow:last-child{border-bottom:0}
+#svCard .svRow span{color:var(--dim)}#svCard .svRow b{color:#fff;text-align:right;word-break:break-word;max-width:62%}
+#svCard .svSrc{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(79,216,255,.16)}
+#svCard .svSrc.on{border-color:rgba(79,216,255,.5);box-shadow:0 0 16px rgba(79,216,255,.1)}
+#svCard .svH{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#svCard .svH b{font-size:15px;color:#fff;flex:1}
+#svCard .svBadge{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:99px;background:linear-gradient(135deg,#4fd8ff,#8b5cff);color:#06101e}
+.svExp{font-weight:700}.svExp.ok{color:#35d07f}.svExp.soon{color:#ffc45a}.svExp.no{color:#ff6b72}
+#svCard .svBtn{margin-top:10px;width:100%;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13.5px;cursor:pointer}
+.svStrip{display:none;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(79,216,255,.12),rgba(139,92,255,.12));border:1px solid rgba(79,216,255,.25);font-size:12.5px;color:#eaf0ff;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.5}
+.svStrip.on{display:flex}.svStrip b{color:#fff}.svStrip .x{color:var(--dim)}
+</style>
+<script>
+/* 20.9 : infos serveur (Réglages + catalogue) — module isolé, endpoints existants */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var CT = null, SYS = {}, tested = {};
+  function gj(u) { return fetch(u, { cache: "no-store" }).then(function (r) { return r.json(); }); }
+  function post(o) { return fetch("/api/cats", { method: "POST", body: JSON.stringify(o || {}), cache: "no-store" }).then(function (r) { return r.json(); }); }
+  function fmtTs(v) { if (v == null || v === "") return ""; var n = +v; if (!n || isNaN(n)) return ""; var ms = n < 2e10 ? n * 1000 : n, d = new Date(ms); if (isNaN(d.getTime())) return ""; return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
+  function pick(o, ks) { if (!o) return null; for (var i = 0; i < ks.length; i++) { if (o[ks[i]] != null && o[ks[i]] !== "") return o[ks[i]]; } return null; }
+  function svExp(c) {
+    var t = c.test || {}, raw = pick(c, ["exp", "exp_date", "expiration", "expire"]) || pick(t, ["exp", "exp_date", "expiration", "expire"]);
+    var d = fmtTs(raw), msg = String(t.msg || "");
+    if (!d) { var m = /(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})/.exec(msg); if (m) d = m[1]; }
+    if (!d && /illimit/i.test(msg)) return { txt: "illimité", cls: "ok" };
+    if (!d && /expir[ée]/i.test(msg)) return { txt: "expiré", cls: "no" };
+    if (!d) return null;
+    var cls = "ok"; if (raw && +raw) { var ms2 = +raw < 2e10 ? +raw * 1000 : +raw, j = (ms2 - Date.now()) / 86400000; cls = j < 0 ? "no" : j < 15 ? "soon" : "ok"; }
+    return { txt: d, cls: cls };
+  }
+  function svStatus(c) { var t = c.test || {}; if (t.wait) return "test en cours…"; if (t.ok) return "actif"; if (t.msg) return t.msg; return "non testé"; }
+  function svCons(c) { var t = c.test || {}, a = pick(t, ["active", "active_cons", "cons"]), mx = pick(t, ["max", "maxcon", "max_connections"]); if (a == null && mx == null) return ""; return (a == null ? "?" : a) + (mx != null ? " / " + mx : "") + " connexion(s)"; }
+  function render() {
+    var box = $("svBody"); if (!box) return;
+    if (!CT) { box.innerHTML = '<p class="thP">Lecture des informations de la télé…</p>'; return; }
+    if (CT.err) { box.innerHTML = '<p class="thP">' + esc(CT.err) + "</p>"; return; }
+    var sys = [["AND TV", SYS.ver], ["Télé", SYS.model], ["Android", SYS.android], ["Écran", SYS.ecran], ["Mémoire", SYS.memoire]].filter(function (r) { return r[1]; });
+    var h = sys.map(function (r) { return '<div class="svRow"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
+    var cats = CT.cats || [];
+    if (!cats.length) h += '<p class="thP" style="margin-top:10px">Aucun serveur configuré sur la télé.</p>';
+    cats.forEach(function (c) {
+      var xt = c.type === "xtream", exp = svExp(c), cons = svCons(c), n = c.n || {};
+      h += '<div class="svSrc' + (c.active ? " on" : "") + '"><div class="svH"><b>' + (c.fav ? "★ " : "") + esc(c.name) + "</b>" + (c.active ? '<span class="svBadge">ACTIF</span>' : "") + "</div>";
+      h += '<div class="svRow"><span>Type</span><b>' + (xt ? "Xtream Codes" : "Liste M3U") + "</b></div>";
+      h += '<div class="svRow"><span>Serveur</span><b>' + esc(xt ? c.server : c.url) + "</b></div>";
+      if (xt && c.user) h += '<div class="svRow"><span>Utilisateur</span><b>' + esc(c.user) + "</b></div>";
+      if (n.live != null || n.vod != null || n.series != null) h += '<div class="svRow"><span>Contenu</span><b>' + (n.live || 0) + " directs · " + (n.vod || 0) + " films · " + (n.series || 0) + " séries</b></div>";
+      h += '<div class="svRow"><span>État</span><b>' + esc(svStatus(c)) + "</b></div>";
+      if (exp) h += '<div class="svRow"><span>Expiration</span><b class="svExp ' + exp.cls + '">' + esc(exp.txt) + "</b></div>";
+      if (cons) h += '<div class="svRow"><span>Connexions</span><b>' + esc(cons) + "</b></div>";
+      if (xt) h += '<button class="svBtn" data-test="' + esc(c.id) + '">🔌 ' + (exp ? "Actualiser l’état du serveur" : "Tester (voir l’expiration)") + "</button>";
+      h += "</div>";
+    });
+    box.innerHTML = h;
+    [].forEach.call(box.querySelectorAll("[data-test]"), function (b) { b.onclick = function () { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} b.textContent = "🔌 Test en cours…"; b.disabled = true; svTest(b.getAttribute("data-test")); }; });
+    strips();
+  }
+  function strips() {
+    ["vod", "series"].forEach(function (v) {
+      var s = $("svV_" + v); if (!s) return;
+      var cats = (CT && CT.cats) || [], a = cats.filter(function (c) { return c.active; })[0] || cats[0];
+      if (!a) { s.className = "svStrip"; s.innerHTML = ""; return; }
+      var exp = svExp(a), n = a.n || {};
+      s.className = "svStrip on";
+      s.innerHTML = "🛰️ <b>" + esc(a.name) + '</b> <span class="x">·</span> ' + (n.vod || 0) + " films · " + (n.series || 0) + " séries" + (exp ? ' <span class="x">·</span> expire : <b class="svExp ' + exp.cls + '">' + esc(exp.txt) + "</b>" : "");
+    });
+  }
+  function svTest(id) {
+    post({ test: id }).then(function (r) { if (r && r.cats) CT = r; render();
+      var n = 0, poll = setInterval(function () { post({}).then(function (r2) { if (r2 && r2.cats) CT = r2; render(); var c = (r2.cats || []).filter(function (x) { return x.id === id; })[0]; if (++n > 10 || !c || !c.test || !c.test.wait) clearInterval(poll); }).catch(function () { clearInterval(poll); }); }, 1500);
+    }).catch(function () { render(); });
+  }
+  function svLoad() {
+    Promise.all([post({}).catch(function () { return { err: "TV injoignable" }; }), gj("/api/status").catch(function () { return {}; }), gj("/api/diag").catch(function () { return {}; })])
+      .then(function (a) { CT = a[0]; var s = a[1] || {}, d = a[2] || {}; SYS = { ver: s.ver ? "AND TV " + s.ver : d.app || "", model: s.model || d.tv || "", android: d.android || "", ecran: d.ecran || "", memoire: d.memoire || "" }; render();
+        var act = ((CT && CT.cats) || []).filter(function (c) { return c.active && c.type === "xtream"; })[0];
+        if (act && !svExp(act) && !tested[act.id]) { tested[act.id] = 1; svTest(act.id); }
+      });
+  }
+  function hook(el, fn) { if (!el) return; if (window.MutationObserver) new MutationObserver(function () { if (el.classList.contains("on")) fn(); }).observe(el, { attributes: true, attributeFilter: ["class"] }); if (el.classList.contains("on")) fn(); }
+  var setSeen = 0;
+  hook($("t-set"), function () { if (!setSeen) { setSeen = 1; svLoad(); } else if (!CT || CT.err) svLoad(); });
+  var sb = document.querySelector('#seg button[data-s="set"]'); if (sb) sb.addEventListener("click", function () { setTimeout(function () { if (!CT || CT.err) svLoad(); }, 120); });
+  function stripHook() { if (CT && !CT.err) strips(); else svLoad(); }
+  hook($("t-vod"), stripHook); hook($("t-series"), stripHook);
+})();
+</script>
+
 </body>
 </html>

@@ -1,9 +1,9 @@
 {
- "n": 2080,
- "name": "20.8",
+ "n": 2090,
+ "name": "20.9",
  "min": 161,
- "file": "ui-2080.json",
- "size": 2128947,
- "notes": "Interface plus futuriste : barre du haut en verre depoli avec onglet actif neon, Directs et defilement du catalogue avec halos cyan/violet.",
- "sig": "Y89pLJVh3hmsMMr2M1uGaV7p687YNS1ZydN9CbHck2l9UVO5GPPy1+EUDZrHCZO/0hWeKM5W/fRZ8iNSHk7nA6jbHKRLXAH4Ru9+d82Zfx/WeK53x742BRXgmI8fd/RoooE7jsglvb+CBR3rzVXWxvEgqRliU5UKz0Zoh9+eGK0xl/3hDC4tyKuoBYG4BAA2lco6j+f0PrIj4h5LKKg+HowJNH/hSPs3vz4J2IHOP9knKKj7hKqxRycTakBFl+iMoPZBsYo0+IAlpw3kd9eAjfuwOTzSP2rtER5R/OTpyo4vmbe+upqtvhVT1tIFcmNZ423TSlGvPXeDHI26H6yYkDKJPsZwJrbriTEasGp/8vo1uhZzkZ2ndmQPmfFR0uJyzhchHU8e3xtVS5MQmlmLqzx1VYOGiwpf28X1Rdc7WGkXABSZXxyTqzaac8i/GsWzQeGTN14pQMkcF+diHykueF6Zk34MmbEwV0bFd1HR2/ZC4E21r6fYyygwTwuU8hMQ"
+ "file": "ui-2090.json",
+ "size": 2128765,
+ "notes": "Barre du haut revenue au style classique ; filtres (Tout, Nouveautes, Favoris...) en pastilles claires avec selection et curseur bien distincts.",
+ "sig": "Xf01Oe5E6XA4JYFRpkA56EAzHLMNKSDvbOd/ir5gAE7hRJJoHrw5kx0B+o17+9n7wYZtzDFU8iMLjcCvyQ9Cxf3jbo4Rzk3ZziEYWCsbqlzLeshTlVtTbc2iTbGuVLSEl+2iPa/ZW/YNqKNdOis6LaCH7Tsa0uYbISGxFImnGjkDsF7kPqsEDHhE5piENKpXymCJTGwn8orQfvXqxxWTsjjbSg6ilPAnhtnXe5i3wdhxyI8Z2wfrMevrtPaU1a5Nfn8EGlk9k4hlbRsGKyE+Omu0mpTVE2M1n4n21aRImdRM/VVviYGIfUsEhua6LpfoiMNjLUOJMOeAwbh+BvYD7qxcBomKfRUw0Eo8oIgM+lzoCf0G+OXcGEfGcz8lY2ZmXIDvH/fzxa3YIdPqf0AGomD6zJq1SjGWd4YvRcGFK5oXIzolJQyE0J0lgVokU5inb6f7vEJqwf8HSdKFQeAAIW+lo0SozpnbfhixaJJWYfBZy/hv5e0s+jMub8OqC59y"
 }
