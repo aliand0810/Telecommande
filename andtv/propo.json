@@ -1,22 +1,25 @@
 {
- "n": 2230,
+ "n": 2231,
  "name": "22.3",
  "min": 161,
- "file": "ui-2230.json",
- "size": 2187464,
+ "file": "ui-2231.json",
+ "size": 2191541,
  "notes": "Photos des buteurs bien cadrées dans la page Foot. Onglet Replay à côté des Directs, avec les programmes à revoir et le voyage dans le temps. Nouveau guide des chaînes, bouton Ce soir et rappels.",
- "sig": "L4aPCLi15vlmJFtohElSWaJc7A+QJNqG+YKbMHu1KNl7GKt4UGD1nhCNZYM+5aIgUW2Yy0ey9x9ZTtSRqhjSAg3p05HyBWC3bWY0fJiay/3da/qkI8u6ZuZl1yuPBPnMbLYhhEqIGWWBJvR6Wd3DfpnvMX7idbc+zruHy/qUhRhlehRBvmERAQwAOZAo6mrv+JSJ3CPum9mT/GhqSClJhJ0I5KRwyony2hOItXCWpBcUC93TDpTN3ngZSJID3OwLh43O9rJCQyMakR2R7i5mLpPR2PZ+5CJQOwfkJjvNfGr9OB5kEWhpA05IHKaP2ltKbe5qKKVZrVT2PvtC5XhNsaHwJBZmcNDpzVQcR8+N+NeXpJI8lgXpxQYyGqcg6ZxAr7whQpgwBAPkfgrs+ES4Aw4fE1h8L7VGUeZGkCyeTo0jg0ynEFKfzyX/ou1ur4lc3QyWH0hknEkNQPLeDcRYiC3aAoBih8PWfYCnYujM05C0rVeFaL4+Gxv0RZnoyIBM",
+ "sig": "DDKxGJRW++N6xVmTmNNG7PrlAe51g27C+fZk1QIMuNMauBraSyLhtpeddgfGehzlQi+5qS5xomfkWVVv4nm5r82Y14QbM9NiWNZjM47JU4/2GQu4hdh2gqEbF7szQFLWVmySGA4GTaFtd0W7PZxk+iE7aZejgUUUuo/lhxDFMJfjzO0pXnmK7Uegwq4m2Gu/RJZaYGts5C18RuTqNh88YZyGAEAiPNILGnHxcBM5kQ+tJgzV+91DAPu+hsvHlu3oXMb3AdkG3py1wH/dPH+ePkTl0KwNZU08QdtnklwNnrwcVkNONYfbWmoj4MU9vnKr5/tdxEjQx8Abfq5kbxdXlDH852If/cl3hduds5jDXguc4cP0eUomD0hhIs5myG1S8vpX49KAJ9mPDxE24XqNbFNUmamtztOGT/PlJZQIo0odZMdc/NZoEdtOomHCKwTxuIp4mg3lPzMFSSFtq5z8IrrJhohr9jEXnoZPnJUia0LWBlObxzzH0fl4Gyx/hb3g",
  "page": "essai/propo.html",
  "title": "Proposition 22.3 : Replay, voyage dans le temps et guides",
  "points": [
+  "« Revoir depuis le début » pendant un direct : bon programme, bonne heure de début, puis retour au direct",
   "Onglet Replay à côté des Directs : À revoir, Voyage dans le temps, Chaînes",
   "Nouveau guide d’une chaîne (touche Guide sur une chaîne) et bouton « Ce soir » dans les Directs",
   "Photos des buteurs bien cadrées",
-  "Dans le lecteur de la télé (captures) : guide de gauche refait et préparation de la chaîne avant le lancement"
+  "Dans le lecteur de la télé (captures) : retour au début, guide de gauche refait et préparation de la chaîne avant le lancement"
  ],
  "img": [
-  "andtv/propo-2230-1.jpg",
-  "andtv/propo-2230-2.jpg"
+  "andtv/propo-2231-1.jpg",
+  "andtv/propo-2231-2.jpg",
+  "andtv/propo-2231-3.jpg",
+  "andtv/propo-2231-4.jpg"
  ],
  "montre": 1
 }
