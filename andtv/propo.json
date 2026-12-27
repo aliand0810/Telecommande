@@ -1,1 +1,22 @@
-{}
+{
+ "n": 2280,
+ "name": "22.8",
+ "min": 161,
+ "file": "ui-2280.json",
+ "size": 2349595,
+ "notes": "Rappels : la carte s’affiche dans la chaîne en cours, avec « Mettre la chaîne » qui répond à OK.",
+ "sig": "YCyuifK9TxPWseDJaNTBA5iC18LHrAPWC5L6aE0gbm8RyvVD9mphXZgXhswLdZv9EgfiksRQerhgOwSljzsGfK08MNCxRMByvjK2wYv8uGgVblJSs4z8DCRhLDQ7Oy+isHmuPu8ezei1Y67lW47SStRH1meIOI6gJC2z5ak98jhIpXCXSVMyhfNuZus3DYd7TN3HC2GVodlJFpjW6DVlNzxLOcICWEolvgpcciasfdl6DTGEH8j9NLI9sBbW2cw3jVEyJ/RGH6fCFIf0xSjoPvEbODtwM7HeJ6vkvn3pgMPbFWazOjF20YyvY7MyTjjtmNzcHYKyZRwiJw0/b5yiB5sdRD1Gp/EHG4a1YhAf+HdXmOWdgtU8cDZJoLTWTwDQgpDj0lzxlJ6ARD5Db1xmhhIT6j/f1fqL0sz3IEkrRJELpwz31IciaOgT1n2C8B3gShNqw035a/KSyGrd6KMy5veyxMRO1+xfMkImjNsiwq9L8XnfjvV32IDN06t36r89",
+ "page": "essai/propo.html",
+ "title": "Proposition 22.8 : rappels pendant une chaîne",
+ "points": [
+  "Le rappel s’affiche dans la chaîne en cours : logo, programme, compte à rebours",
+  "« Mettre la chaîne » répond à OK et change de chaîne tout de suite",
+  "« Me prévenir au début » : un deuxième rappel quand le programme commence",
+  "Pour essayer ici : « Voir le changement »"
+ ],
+ "montre": true,
+ "appli": true,
+ "img": [
+  "andtv/propo-2280-1.jpg"
+ ]
+}
