@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2241, UI_NAME = "22.4";
+var UI_N = 2250, UI_NAME = "22.5";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -7940,7 +7940,7 @@ function catTest(c) {
 var CTEST = {};
 /* 22.0 : l'aperçu sur PC reprend l'affichage de cette télé. Seuls des réglages d'affichage et les listes du profil partent : jamais le catalogue avec ses identifiants, ni les codes. */
 window.apercuMe = function () {
-  var K = ["navOpt", "uiTheme", "uiCol", "uiAmb", "hintMode", "theme", "wall", "vitrine", "sportPref", "thKidAuto", "vmode", "vlMode", "homeChip", "nav109", "nav138", "vmOpt", "axOpt", "ax125", "lite", "lite135", "sansTitres", "fluide", "giTone", "sportCh", "axCity"], o = { r: {}, c: "", p: "" };
+  var K = ["navOpt", "uiTheme", "uiCol", "uiAmb", "hintMode", "theme", "wall", "vitrine", "sportPref", "thKidAuto", "vmode", "vlMode", "homeChip", "nav109", "nav138", "vmOpt", "axOpt", "ax125", "lite", "lite135", "sansTitres", "fluide", "giTone", "sportCh", "axCity", "accTel"], o = { r: {}, c: "", p: "" };
   K.forEach(function (k) { var v = localStorage.getItem("onda_" + k); if (v != null && v.length < 40000) o.r[k] = v; });
   try { var c = cat(activeId); o.c = c ? c.name : ""; } catch (e) {}
   try { o.p = PROF.name; o.prof = { id: "p0", name: PROF.name, type: PROF.type }; ["theme", "vit", "av", "ck", "avImg", "avFace", "ov", "band"].forEach(function (k) { var v = PROF[k]; if (v != null && JSON.stringify(v).length < 60000) o.prof[k] = v; }); } catch (e) {}
@@ -13596,7 +13596,7 @@ window.__vx = (function () {
     if (!PIN.on) return _rt ? _rt.apply(this, arguments) : undefined;
     try { n = A.pinLen ? A.pinLen() : 4; } catch (e) {} t = t.replace(/\D/g, "").slice(0, n); if (t.length === n) { PIN.v = t.slice(0, n - 1); pinDigit(t.charAt(n - 1)); } else { PIN.v = t; pinPaint(""); } };
   /* Réglages, Profils */
-  var _sb = setBuild; setBuild = function () { _sb.apply(this, arguments); var P = $("setPane"), g; if (SET.sec !== "prof" || !P || P.querySelector("[data-act20]")) return; g = P.querySelector("[data-pnj]"); g = g && g.previousElementSibling; var h = '<div class="sgrp">Accord des parents</div><div class="sRow f" data-act20="1"><i>📱</i><div class="tx"><b>Donner l\'accès depuis le téléphone</b><small>' + (permis() ? "Chaque téléphone relié à la télé peut répondre à la place du code" : "Le code se tape seulement sur la télé") + '</small></div><span class="ssw' + (permis() ? " on" : "") + '"></span></div>'; if (g) g.insertAdjacentHTML("beforebegin", h); else P.insertAdjacentHTML("beforeend", h); };
+  var _sb = setBuild; setBuild = function () { _sb.apply(this, arguments); var P = $("setPane"), g; if (SET.sec !== "prof" || !P || P.querySelector("[data-act20]")) return; g = P.querySelector("[data-pnj]"); g = g && g.previousElementSibling; var h = '<div class="sgrp">Accord des parents</div><div class="sRow f" data-act20="1"><i>📱</i><div class="tx"><b>Donner l\'accès depuis le téléphone</b><small>' + (permis() ? "Chaque téléphone ou PC relié à la télé peut répondre à la place du code" : "Le code se tape seulement sur la télé") + '</small></div><span class="ssw' + (permis() ? " on" : "") + '"></span></div>'; if (g) g.insertAdjacentHTML("beforebegin", h); else P.insertAdjacentHTML("beforeend", h); };
   var _ac = activate; activate = function (el) { if (!el || !el.dataset || !el.dataset.act20) return _ac.apply(this, arguments); S("accTel", !permis()); renderCatalogs(); setFocus(document.querySelector("[data-act20]")); };
 })();
 /* ===== 20.6 : la voix des personnages. Chaque personnage a ses petits enregistrements (accueil, clic, écoute, trouvé, surprise) dans son dossier, lus au bon moment. Jamais pendant que le micro écoute : seulement avant le signal. Coupable dans Réglages, Profils. Rien ne bloque si un son manque ou s'il n'y a pas Internet. ===== */
