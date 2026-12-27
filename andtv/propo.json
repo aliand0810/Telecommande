@@ -1,1 +1,25 @@
-{}
+{
+ "n": 2240,
+ "name": "22.4",
+ "min": 161,
+ "file": "ui-2240.json",
+ "size": 2275569,
+ "notes": "Touche Guide : le guide TV complet, avec filtres, dates et rappels. Replay : choix par date. Sport : la chaîne de chaque match et la photo de son stade.",
+ "sig": "nnJ3S/6ZHzAr6ZxmsvjDGJk5jzTWWPnZmziNQc4wxlOpoKCEP5gc2Gr3/wwLQ7rWA1W6QmAidOJQhecSoXL3XJ0DyXwcOcCnZ4aJgjzZ3opfGepPm5Pn89DmtXZU1MhOfS2KAn7TnubPS6PpAvecqUpb6oHnUfbELVgdJ6B7jAv7Bvdi0YZtuliSUfNGsK9Ccc30GLmzIxiyyj8Q6xLr7jkT+NRZaHGHUJKcerx8rX8SlnERigszCZAKOTYb/opNBKQk1hfg/zfkDT9h/l3MZsZv4syv4JOhVRPEVdPcNkCHQbFsH+6OOz7FiAr695y9eRNC4/W+LkpxtXmI6fPQYyHomip+xs1cfvC2nAZc/AyOAZCWs0MFYEUK+DRL6zMa2O8rI81ZEQTjZarVxONKeUlgiqq/dM4tp2jg9SJQqwOJvedlEjSeeeF2gI2fivq8xxtPUUup6CxFuDHCxUNtiwPx+DPzntU26CinSpd2f4ERzeX82YquA4iIvNBF5AY9",
+ "page": "essai/propo.html",
+ "title": "Proposition 22.4 : Guide TV, dates du Replay et chaînes des matchs",
+ "points": [
+  "Touche Guide : le guide TV complet s’ouvre partout, même pendant une chaîne. Filtres, dates, Ce soir, rappels",
+  "Replay : une rangée de dates pour choisir directement le jour",
+  "Sport : la chaîne de chaque match, trouvée dans le guide TV France puis dans celui de ton fournisseur",
+  "Sport : la photo du stade où se joue le match, derrière l’affiche",
+  "Pour essayer ici : bouton Guide TV sous l’aperçu, ou onglet Sport puis un match du jour"
+ ],
+ "montre": true,
+ "appli": true,
+ "img": [
+  "andtv/propo-2240-1.jpg",
+  "andtv/propo-2240-2.jpg",
+  "andtv/propo-2240-3.jpg"
+ ]
+}
