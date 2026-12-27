@@ -1,8 +1,8 @@
 {
- "code": 183,
- "name": "20.1",
+ "code": 184,
+ "name": "22.1",
  "apk": "ANDTV.apk",
- "size": 25006082,
- "notes": "Voix refaite pour les 7-10 ans : un appui, on parle, les titres arrivent. Le personnage reste immobile, sa bouche suit la voix, et il apparaît derrière l’affiche choisie. Touche micro de la télécommande.",
- "date": "2026-12-25"
+ "size": 25051138,
+ "notes": "Réserve des directs renforcée : une chaîne coupée se reconnecte sans attendre que la réserve soit vide. Chaînes en double trouvées et essayées bien plus vite. Films et séries : 5 minutes d’avance, réglable jusqu’à 10.",
+ "date": "2026-12-27"
 }

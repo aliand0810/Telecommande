@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2200, UI_NAME = "22.0";
+var UI_N = 2210, UI_NAME = "22.1";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -3478,14 +3478,14 @@ function normName(n) {
 }
 function srcOrder(it) { var so = sources[it.u]; if (so && so.length) return so; var f = findLive(it.u); return [{ u: it.u, n: it.n, c: f ? f.cat : activeId }]; }
 function saveSrc(it, list) { if (list.length <= 1 && list[0] && list[0].u === it.u) delete sources[it.u]; else sources[it.u] = list; S("sources", sources); syncPins(); if (data[activeId]) saveIndex(data[activeId]); }
+/* 22.1 : table nom -> chaînes, faite une fois par catalogue (avant : toutes les chaînes relues et renommées pour chaque favori) */
+function srcTable(k) { var L = data[k].live, d = data[k], t = d._srcT; if (t && t.L === L && t.n === L.length) return t.m; var m = Object.create(null); for (var i = 0; i < L.length; i++) { var x = L[i], nx = x._nk; if (nx == null || x._nn !== x.n) { nx = normName(x.n); try { Object.defineProperty(x, "_nk", { value: nx, writable: true, configurable: true }); Object.defineProperty(x, "_nn", { value: x.n, writable: true, configurable: true }); } catch (e) {} } if (nx) (m[nx] = m[nx] || []).push(x); }
+  try { Object.defineProperty(d, "_srcT", { value: { L: L, n: L.length, m: m }, writable: true, configurable: true }); } catch (e) {} return m; }
 function suggestSources(it) {
   var key = normName(it.n), key2 = normName(nm(it)), have = {}, out = [];
   srcOrder(it).forEach(function (q) { have[q.u] = 1; });
   if (!key) return out;
-  for (var k in data) data[k].live.forEach(function (x) {
-    if (have[x.u]) return; var nx = normName(x.n);
-    if (nx && (nx === key || nx === key2)) { have[x.u] = 1; out.push({ u: x.u, n: x.n, c: k }); }
-  });
+  for (var k in data) { var m = srcTable(k); [m[key], key2 && key2 !== key ? m[key2] : null].forEach(function (L) { (L || []).forEach(function (x) { if (!have[x.u]) { have[x.u] = 1; out.push({ u: x.u, n: x.n, c: k }); } }); }); }
   return out.slice(0, 15);
 }
 function catName(id) { var c = cat(id); return c ? c.name : "lien manuel"; }
@@ -3540,18 +3540,16 @@ function srcAction(el) {
     Promise.all(todo.map(function (c) { return ensure(c.id); })).then(function () { renderSrc('[data-sact="add"]'); toast("Recherche terminée dans " + cats.length + " catalogue(s)"); });
   }
 }
-/* Associe automatiquement les sources des chaînes favorites et épinglées */
+/* Associe automatiquement les sources des chaînes favorites et épinglées. 22.1 : tout de suite avec les catalogues ouverts, puis avec les autres dès qu'ils arrivent ; un seul enregistrement à la fin */
 function autoSources() {
-  var todo = cats.filter(function (c) { return !data[c.id]; });
-  Promise.all(todo.map(function (c) { return ensure(c.id); })).then(function () {
-    var seen = {}, nb = 0, ch = 0;
-    favs.filter(function (f) { return f.kind === "live"; }).concat(pinned).forEach(function (p) {
-      if (seen[p.u]) return; seen[p.u] = 1; var it = resolve(p), sug = suggestSources(it);
-      if (sug.length) { saveSrc(it, srcOrder(it).concat(sug)); nb += sug.length; ch++; }
-    });
-    toast(nb ? nb + " source(s) ajoutée(s) sur " + ch + " chaîne(s)" : "Aucune nouvelle source trouvée pour tes favoris et épinglées");
-    renderCatalogs();
-  });
+  if (autoSources.on) return toast("Recherche des doublons déjà en cours"); autoSources.on = 1;
+  var todo = cats.filter(function (c) { return !data[c.id]; }), nb = 0, vues = {}, T = [], seen = {};
+  favs.filter(function (f) { return f.kind === "live"; }).concat(pinned).forEach(function (p) { if (!seen[p.u]) { seen[p.u] = 1; T.push(p); } });
+  function passe() { var n = 0; T.forEach(function (p) { try { var it = resolve(p), sug = suggestSources(it); if (sug.length) { sources[it.u] = srcOrder(it).concat(sug); n += sug.length; vues[it.u] = 1; } } catch (e) {} }); nb += n; if (n) S("sources", sources); return n; }
+  function fini() { autoSources.on = 0; if (nb) { syncPins(); if (data[activeId]) saveIndex(data[activeId]); } var ch = Object.keys(vues).length; toast(nb ? nb + " source(s) ajoutée(s) sur " + ch + " chaîne(s)" : "Aucune nouvelle source trouvée pour tes favoris et épinglées"); if (cur === "catalogs") renderCatalogs(); }
+  passe(); if (!todo.length) return fini();
+  toast((nb ? nb + " source(s) ajoutée(s). " : "") + "Recherche dans " + todo.length + " autre(s) catalogue(s)…");
+  Promise.all(todo.map(function (c) { return Promise.race([ensure(c.id).catch(function () {}), new Promise(function (r) { setTimeout(r, 25000); })]).then(passe); })).then(fini, fini);
 }
 
 /* Ouvert depuis l'appli TV Sony (touche verte) : menu d'édition de la chaîne en cours */
@@ -8605,7 +8603,8 @@ jgSync();
    Une chaîne masquée est retestée chaque jour ; un seul succès la réaffiche. Plusieurs versions (SD, HD, FHD…) : masquée seulement si toutes sont en panne. */
 var HL = { db: S("chHealth") || {}, on: S("chHideDead") !== false, run: S("chTestRun") !== false, last: 0, busy: false, idx: 0, pass: S("chPass") || null };
 var HL_EVENT = /\blive ?\d|\bppv\b|event|[ée]v[ée]nement|multiplex|dazn ?\d|canal\+? ?live|rmc ?sport ?(live|[5-9])|l'?[ée]quipe ?live|ligue ?1\+? ?(vip|\d)|bein ?sports? ?(max|connect)|match ?\d|\bevent\b/i;
-var HL_KEY = function (it) { return String(it.n || "").toUpperCase().replace(/^\s*[\[|(]?\s*[A-Z]{2}\s*[\]|)]?\s*[-:|]\s*/, "").replace(/\b(FHD|UHD|HEVC|HD|SD|4K|H265|RAW|VIP|50 ?FPS)\b/g, "").replace(/[^A-Z0-9+]/g, ""); };
+var HL_KEY = function (it) { if (it._hk != null && it._hn === it.n) return it._hk; var k = HL_KEY0(it); try { Object.defineProperty(it, "_hk", { value: k, writable: true, configurable: true }); Object.defineProperty(it, "_hn", { value: it.n, writable: true, configurable: true }); } catch (e) {} return k; };
+var HL_KEY0 = function (it) { return String(it.n || "").toUpperCase().replace(/^\s*[\[|(]?\s*[A-Z]{2}\s*[\]|)]?\s*[-:|]\s*/, "").replace(/\b(FHD|UHD|HEVC|HD|SD|4K|H265|RAW|VIP|50 ?FPS)\b/g, "").replace(/[^A-Z0-9+]/g, ""); };
 function hlSave() { S("chHealth", HL.db); }
 function hlState(u) { var r = HL.db[u]; if (!r) return "?"; if (r.ev) return "ev"; if (r.ok && (!r.f || !r.f.length)) return "ok"; var f = r.f || [];
   var days = {}, hours = {}; f.forEach(function (x) { var d = new Date(x.t); days[d.toDateString()] = 1; hours[Math.floor(d.getHours() / 3)] = 1; });
@@ -8934,7 +8933,7 @@ function qlPicto(q) { return q ? '<span class="qlP ql-' + q + '">' + (q === "4k"
 var _sl125 = showLive;
 showLive = function (items) { var L = items || [];
   try { if (QL.f) L = L.filter(function (it) { if (ADD[it.u]) return true; var r = qlRank(it); return QL.f === "4k" ? r >= 4 : QL.f === "fhd" ? r >= 3 : r >= 2; });
-    if (QL.best) { var best = {}; L.forEach(function (it) { var k = HL_KEY(it), b = best[k]; if (!b || qlRank(it) > qlRank(b)) best[k] = it; }); L = L.filter(function (it) { return best[HL_KEY(it)] === it || ADD[it.u]; }); } } catch (e) {}
+    if (QL.best) { var best = {}, rg = {}; L.forEach(function (it) { var k = HL_KEY(it), r = qlRank(it); if (!best[k] || r > rg[k]) { best[k] = it; rg[k] = r; } }); L = L.filter(function (it) { return best[HL_KEY(it)] === it || ADD[it.u]; }); } } catch (e) {}
   var r = _sl125.call(this, L);
   try { var bar = document.querySelector("#live .dvBar"); if (bar && !bar.querySelector("[data-qlf]")) bar.insertAdjacentHTML("beforeend", '<span class="qlSep"></span>' + [["4k", "4K"], ["fhd", "Full HD"], ["hd", "HD et +"]].map(function (x) { return '<div class="dvB f' + (QL.f === x[0] ? " fOn" : "") + '" data-qlf="' + x[0] + '">' + qlPicto(x[0] === "hd" ? "hd" : x[0]) + (x[0] === "hd" ? " et +" : "") + "</div>"; }).join("") +
       '<div class="dvB f' + (QL.best ? " fOn" : "") + '" data-qlb="1">★ Meilleure version</div>'); } catch (e) {}
@@ -9254,13 +9253,13 @@ var NET = { mode: "renforce", best: S("netBest") !== false };
 try { var nm0 = A.uiStr ? A.uiStr("netMode") : ""; if (nm0) NET.mode = nm0; } catch (e) {}
 if (!S("net131")) { S("net131", 1); try { A.uiSetS("netMode", "renforce"); } catch (e) {} }
 var NET_M = [["equilibre", "⚖️", "Équilibré", "Petite réserve : démarre très vite, mais coupe plus facilement si la connexion faiblit"],
-  ["renforce", "🛡", "Renforcé (conseillé)", "Grande réserve (jusqu'à 3 min d'avance), démarre en haute qualité et baisse un peu si le réseau faiblit, sans couper"],
+  ["renforce", "🛡", "Renforcé (conseillé)", "Grande réserve, démarre en haute qualité et baisse un peu si le réseau faiblit, sans couper"],
   ["max", "🚀", "Qualité maximale", "Toujours la meilleure qualité du flux, grande réserve · à choisir avec une bonne connexion (câble Ethernet)"]];
 /* « enrichir » une chaîne : ses autres versions (SD, HD, Full HD, 4K) servent de secours, la meilleure qui marche passe en premier */
 function netVariants(it) { try { if (!it || !it.u || it.u.indexOf("/live/") < 0) return []; var L = secRaw(data[activeId], "live") || [], k = HL_KEY(it);
   return L.filter(function (x) { return HL_KEY(x) === k && hlState(x.u) !== "dead"; }).sort(function (a, b) { return qlRank(b) - qlRank(a); }); } catch (e) { return []; } }
 var _lite131 = lite;
-lite = function (x) { var o = _lite131(x); if (!NET.best) return o; var V = netVariants(x); if (V.length > 1) { var a = o.a ? o.a.slice() : [o.u]; V.forEach(function (v) { if (a.indexOf(v.u) < 0) a.push(v.u); }); if (a[0] !== o.u) a.unshift(o.u); o.a = a; } return o; };
+lite = function (x) { var o = _lite131(x); if (!NET.best) return o; var V = netVariants(x); if (V.length > 1) { var a = o.a ? o.a.slice() : [o.u]; V.forEach(function (v) { if (a.length < 6 && a.indexOf(v.u) < 0) a.push(v.u); }); if (a[0] !== o.u) a.unshift(o.u); o.a = a; } return o; };
 var _play131 = play;
 play = function (it, list) { if (NET.best && it && it.u && it.u.indexOf("/live/") >= 0) { var V = netVariants(it), b = V[0];
     if (b && b !== it && qlRank(b) > qlRank(it) && hlState(b.u) !== "doubt") { toast("📶 Version " + (QL.txt[qlOf(b.n)] || "meilleure") + " de la chaîne choisie"); it = b; } }
@@ -9269,16 +9268,17 @@ var _sb131 = setBuild;
 setBuild = function () { _sb131(); if (SET.sec !== "play" || !$("setPane")) return;
   $("setPane").insertAdjacentHTML("beforeend", '<div class="sgrp">Débit et qualité · contre les coupures</div>' + NET_M.map(function (m) { var on = NET.mode === m[0];
       return '<div class="sRow f" data-netm="' + m[0] + '"><i>' + m[1] + '</i><div class="tx"><b>' + m[2] + "</b><small>" + m[3] + '</small></div><span class="ssw' + (on ? " on" : "") + '"></span></div>'; }).join("") +
-    '<div class="sRow f" data-ahead="1"><i>⏬</i><div class="tx"><b>Avance de chargement des films et séries : ' + ({ "180": "3 minutes", "60": "1 minute", "0": "désactivée" }[aheadGet()] || "3 minutes") + '</b><small>Le film se charge à l\'avance sur la télé et absorbe les coupures. OK pour changer</small></div></div>' +
-    '<div class="sRow f" data-livea="1"><i>📡</i><div class="tx"><b>Avance du direct : ' + ({ "60": "1 minute", "30": "30 secondes", "0": "désactivée" }[liveaGet()] || "1 minute") + '</b><small>Les chaînes gardent une réserve pour absorber les coupures ; l\'image est un peu en retard sur le vrai direct. OK pour changer</small></div></div>' +
+    '<div class="sRow f" data-ahead="1"><i>⏬</i><div class="tx"><b>Avance de chargement des films et séries : ' + aheadTxt(aheadGet()) + '</b><small>Le film se charge à l\'avance sur la télé et absorbe les coupures. OK pour changer</small></div></div>' +
+    '<div class="sRow f" data-livea="1"><i>📡</i><div class="tx"><b>Avance du direct : ' + ({ "60": "1 minute", "30": "30 secondes", "0": "désactivée" }[liveaGet()] || "1 minute") + '</b><small>La réserve se remplit toute seule pendant que tu regardes. Si le serveur coupe, la chaîne se reconnecte sans attendre qu\'elle soit vide. OK pour changer</small></div></div>' +
     '<div class="sRow f" data-netb="1"><i>📶</i><div class="tx"><b>Toujours la meilleure version de la chaîne</b><small>Si une chaîne existe en SD, HD, Full HD ou 4K, AND TV lance la meilleure qui marche ; les autres servent de secours si elle coupe</small></div><span class="ssw' + (NET.best ? " on" : "") + '"></span></div>' +
     '<div class="note" style="margin:1vh 0 2vh">Le nouveau réglage s\'applique à la prochaine chaîne ou au prochain film. Pour voir ce que donne ta connexion : touche i pendant la lecture → tuile « Réseau (réel) ».</div>'); };
 function liveaGet() { try { return (A.uiStr && A.uiStr("liveSec")) || S("liveSec") || "60"; } catch (e) { return "60"; } }
-function aheadGet() { try { return (A.uiStr && A.uiStr("aheadSec")) || S("aheadSec") || "180"; } catch (e) { return "180"; } }
+function aheadGet() { try { return (A.uiStr && A.uiStr("aheadSec")) || S("aheadSec") || "300"; } catch (e) { return "300"; } }
+function aheadTxt(v) { return { "600": "10 minutes", "300": "5 minutes", "180": "3 minutes", "60": "1 minute", "0": "désactivée" }[v] || v + " s"; }
 var _sa131 = setAct;
 setAct = function (el) { var d = el.dataset;
   if (d.livea) { var nl = { "60": "30", "30": "0", "0": "60" }[liveaGet()] || "60"; S("liveSec", nl); try { A.uiSetS("liveSec", nl); } catch (e) {} toast("📡 Avance du direct : " + { "60": "1 minute", "30": "30 secondes", "0": "désactivée" }[nl]); renderCatalogs(); setFocus(document.querySelector("[data-livea]")); return; }
-  if (d.ahead) { var na = { "180": "60", "60": "0", "0": "180" }[aheadGet()] || "180"; S("aheadSec", na); try { A.uiSetS("aheadSec", na); } catch (e) {} toast("⏬ Avance : " + { "180": "3 minutes", "60": "1 minute", "0": "désactivée" }[na]); renderCatalogs(); setFocus(document.querySelector("[data-ahead]")); return; }
+  if (d.ahead) { var na = { "300": "600", "600": "180", "180": "60", "60": "0", "0": "300" }[aheadGet()] || "300"; S("aheadSec", na); try { A.uiSetS("aheadSec", na); } catch (e) {} toast("⏬ Avance : " + aheadTxt(na)); renderCatalogs(); setFocus(document.querySelector("[data-ahead]")); return; }
   if (d.netm) { NET.mode = d.netm; try { A.uiSetS("netMode", d.netm); } catch (e) {} toast("Débit : " + NET_M.filter(function (m) { return m[0] === d.netm; })[0][2]); renderCatalogs(); setFocus(document.querySelector('[data-netm="' + d.netm + '"]')); return; }
   if (d.netb) { NET.best = !NET.best; S("netBest", NET.best); toast(NET.best ? "📶 Meilleure version des chaînes" : "Version choisie dans la liste"); renderCatalogs(); setFocus(document.querySelector("[data-netb]")); return; }
   return _sa131(el); };
@@ -9809,8 +9809,8 @@ var GRP = { v: 0, m: {} };
   /* versions d'une chaîne : table faite une fois (avant : 5 000 chaînes relues pour chacune des 100 voisines à chaque lancement) */
   var NV = {};
   netVariants = function (it) { try { if (!it || !it.u || it.u.indexOf("/live/") < 0) return []; var L = secRaw(data[activeId], "live") || [], k = L.length + "|" + (HL.pass ? HL.pass.n : 0);
-      if (NV.a !== L[0] || NV.id !== activeId || NV.k !== k) { var m = {}; L.forEach(function (x) { var h = x._hk || (x._hk = HL_KEY(x)); (m[h] = m[h] || []).push(x); }); NV = { a: L[0], id: activeId, k: k, m: m }; }
-      return (NV.m[it._hk || HL_KEY(it)] || []).filter(function (x) { return hlState(x.u) !== "dead"; }).sort(function (a, b) { return qlRank(b) - qlRank(a); }); } catch (e) { return []; } };
+      if (NV.a !== L[0] || NV.id !== activeId || NV.k !== k) { var m = {}; L.forEach(function (x) { var h = HL_KEY(x); (m[h] = m[h] || []).push(x); }); NV = { a: L[0], id: activeId, k: k, m: m }; }
+      return (NV.m[HL_KEY(it)] || []).filter(function (x) { return hlState(x.u) !== "dead"; }).sort(function (a, b) { return qlRank(b) - qlRank(a); }); } catch (e) { return []; } };
   /* menu de gauche retiré : inutile de mesurer sa position (forçait un recalcul complet de la page) */
   var _nm = navMark; navMark = function () { if (ncMode()) return; return _nm(); };
 })();

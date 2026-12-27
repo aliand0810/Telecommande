@@ -1,9 +1,9 @@
 {
- "n": 2200,
- "name": "22.0",
+ "n": 2210,
+ "name": "22.1",
  "min": 161,
- "file": "ui-2200.json",
- "size": 2138279,
- "notes": "Une amelioration proposee peut etre essayee puis validee depuis la page PC, et la tele l installe.",
- "sig": "KHzjfpYeabDxm5aydENOW81EmWAb7yyymWiBfqU3gDdPxak5oou1KOV/ypOVK7UcT75s1CTDbZvG15tqVd5zKzyJL43AdWDXfqsJs3AsToMF/mb3sg2F1SFXAIkJDC57dFUmmXM1YJ5DXKgvrcWzL0R5lFmYtslsfYdkqJ9NF7ETE2bgzW/qbGp6nJvKetE3qydxWQt6Oi+RjpQZ5OY9k0nCtiHxW3SNm2Kva9fiaYQNnvRlKa7iOgCJQCUZpaLxBWSIJ5p5ncxXwVKinp3OzYe6lBb3BaMKntAFwx99cYwMeQHAVFiJhzhk3kG0V7YY7kRuSNCEvROBvBhjh3GUk7IIF31EgSDZWp7cw4Vx+KzZTx70yvwepkHjIV+Yg5N6753rgYan6hsW/RLIJWEPHBa44G3L84EspNOJL6il4IiK2ROiUvi/odiEne/nUZXMEjlMOM0pCDz7ZlYb0/LPdTgaDPk4ZroUefFQa9rcCUfAwEdyJQGwNM5W+1GmFCpf"
+ "file": "ui-2210.json",
+ "size": 2140291,
+ "notes": "Doublons des chaînes trouvés bien plus vite, réserve des films réglable jusqu’à 10 minutes.",
+ "sig": "YdAlOpBvvFQQTssrOIyA9fk1P1jOOvZueG3hbZb26czQvmQR1lw4Dq0bKS8xkIsk64Aq2MxghaVEHZ2NPuKLrD8BXoIrDpHAjpDg2DHEiS8mnEKgsOcS3RFSduyKFiYRaZ476H/9ghPL/eCawp0Cpu3xCMdlIVhGZaIvbone6ZtnWYZnpee85OZaAqs7IesOaBydgVkj0ldCfGYVl0jp9tzo7dHhNu2hcVeJmtjYBCEWhCslPtHImInuvSAzWVf0iE9b0HvYEFfMk1+h91Qe4XjI83qIwgPHcyDrZ7xgOKK7RWbrcxKIL4hAUTZndOezFqKO/7huvPAZ7JJY4oPi9ICdwXkgOfsNk2OB+z9QZiH+8ImSPUxbx0Dv/gZGKBa9+iiiTm0PpDaAmHY0XaMCToOH9XXzeNEAvyCsc1/80gePut3DADQndHu6HMmIjBRQPZN8y3nWyhKbeb6vl1Gso/hxFe6eJFutP31P4FK03osiMigMPR1K7YMls8evCYIt"
 }
