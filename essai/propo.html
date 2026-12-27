@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2280, UI_NAME = "22.8";
+var UI_N = 2281, UI_NAME = "22.8";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -12376,7 +12376,7 @@ var RX = { view: "wall", fil: "dispo", H: S("rpHealth") || {}, PH: {}, P: {}, T:
   var _am = axTabsMark; axTabsMark = function () { _am.apply(this, arguments); if (on()) [].forEach.call(document.querySelectorAll(".axTab"), function (e) { e.classList.toggle("on", e.dataset.axgo === "replay"); }); };
   (function () { var q = AXT.map(function (x) { return x[0]; }).indexOf("live") + 1, t = $("axTabs"), v = t && t.querySelector('[data-axgo="live"]'); AXT.splice(q, 0, ["replay", "Replay"]); if (v) v.insertAdjacentHTML("afterend", '<div class="axTab f" data-axgo="replay">Replay</div>'); })();
   var _go = go; go = function (v) { if (v === "catalogs" && cur !== "catalogs") GT.dep = cur; return _go.apply(this, arguments); };
-  window.__montre = function () { if (cur !== "home") go("home"); rappelVoir(); };
+  window.__montre = function () { if (cur !== "home") go("home"); introVoir(); var k = setInterval(function () { if (!$("inX")) { clearInterval(k); setTimeout(rappelVoir, 700); } }, 300); };
   /* ================= 22.4 : dates à choisir, partout dans le Replay ================= */
   var MO = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   function dateK(k) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return d; }

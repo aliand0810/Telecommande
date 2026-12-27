@@ -1,22 +1,23 @@
 {
- "n": 2280,
+ "n": 2281,
  "name": "22.8",
  "min": 161,
- "file": "ui-2280.json",
- "size": 2349595,
- "notes": "Rappels : la carte s’affiche dans la chaîne en cours, avec « Mettre la chaîne » qui répond à OK.",
- "sig": "YCyuifK9TxPWseDJaNTBA5iC18LHrAPWC5L6aE0gbm8RyvVD9mphXZgXhswLdZv9EgfiksRQerhgOwSljzsGfK08MNCxRMByvjK2wYv8uGgVblJSs4z8DCRhLDQ7Oy+isHmuPu8ezei1Y67lW47SStRH1meIOI6gJC2z5ak98jhIpXCXSVMyhfNuZus3DYd7TN3HC2GVodlJFpjW6DVlNzxLOcICWEolvgpcciasfdl6DTGEH8j9NLI9sBbW2cw3jVEyJ/RGH6fCFIf0xSjoPvEbODtwM7HeJ6vkvn3pgMPbFWazOjF20YyvY7MyTjjtmNzcHYKyZRwiJw0/b5yiB5sdRD1Gp/EHG4a1YhAf+HdXmOWdgtU8cDZJoLTWTwDQgpDj0lzxlJ6ARD5Db1xmhhIT6j/f1fqL0sz3IEkrRJELpwz31IciaOgT1n2C8B3gShNqw035a/KSyGrd6KMy5veyxMRO1+xfMkImjNsiwq9L8XnfjvV32IDN06t36r89",
+ "file": "ui-2281.json",
+ "size": 2349705,
+ "notes": "Animation de lancement en vraie 4K. Rappels : la carte s’affiche dans la chaîne en cours, avec « Mettre la chaîne ».",
+ "sig": "YkNd0DMw6p0nT75TcO3l9kmQ++LAMhttPpa42QGSoyPm3ePWW6EQWbxYOTP7pZxAEYmjjHdYvfeeiCY3DISabHq0MqtIEgJScX7bpem0vuosjEzG55YvN2I2MrttPu8kmBB9sRSgkcsF57+wt5DEfyN4cvChpKxJOQ5fZHORhDws0xqlZA87uGSGK6SEWZT1kKrnS/7N0xZLjvQp4hgfD0GEpVndOgpPCmYiQsvkYWiT6BkxCxHW6UWlTu0IxVw1R4pgqKhCARbSky4FCk2GajaJMuKRAy75ca1LY+iFc+HZ83FpTT8ejVLETO7EuQiQ4BPkNeHQOPMFUXyd2DTqoS7lf1eTa3UZX4GiDuJthHaTGqCWTSOmb3b8CYEEqfDHAu7vN2JHHsCzPaxrCJ4d+vCXochS7kyfdsQ6lklG7diq/PxhJhFwLkejOwoy1R69JshNyLMvaurHTG+mXlNbVsZrxogiX2AoNn/1YnsfV9it+LtVRe53Ak/9eMflwPg5",
  "page": "essai/propo.html",
- "title": "Proposition 22.8 : rappels pendant une chaîne",
+ "title": "Proposition 22.8 : animation 4K et rappels",
  "points": [
-  "Le rappel s’affiche dans la chaîne en cours : logo, programme, compte à rebours",
-  "« Mettre la chaîne » répond à OK et change de chaîne tout de suite",
+  "Animation de lancement redessinée en vraie 4K, 30 images par seconde",
+  "Le rappel s’affiche dans la chaîne en cours, avec « Mettre la chaîne » qui répond à OK",
   "« Me prévenir au début » : un deuxième rappel quand le programme commence",
   "Pour essayer ici : « Voir le changement »"
  ],
  "montre": true,
  "appli": true,
  "img": [
-  "andtv/propo-2280-1.jpg"
+  "andtv/propo-2281-1.jpg",
+  "andtv/propo-2281-2.jpg"
  ]
 }
