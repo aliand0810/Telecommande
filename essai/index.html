@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2300, UI_NAME = "23.0";
+var UI_N = 2310, UI_NAME = "23.1";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -3538,7 +3538,9 @@ window.onUiPrefs = function () { try {
 } catch (e) {} };
 /* ---- Aperçu vidéo (lecteur natif posé sur la zone #pv) ---- */
 var pvT = null, pvCur = null, infoCache = {};
-function stopPv() { clearTimeout(pvT); if (pvCur) { pvCur = null; try { A.stopPreview(); } catch (e) {} } var m = $("pvMsg"); if (m) { m.classList.remove("hide"); } }
+/* 23.1 : pvVif reste vrai tant que l'aperçu n'a pas été réellement arrêté, même si la page l'a oublié */
+var pvVif = null; function pvJoue(u, x, y, w, h) { pvVif = { u: u, t: Date.now() }; A.preview(u, x, y, w, h); }
+function stopPv() { clearTimeout(pvT); if (pvCur || pvVif) { pvCur = pvVif = null; try { A.stopPreview(); } catch (e) {} } var m = $("pvMsg"); if (m) { m.classList.remove("hide"); } }
 function schedulePreview(el) {
   clearTimeout(pvT);
   var m = itemOf(el); if (!m) return;
@@ -3550,7 +3552,7 @@ function schedulePreview(el) {
     var box = $("pv"); if (!box || cur !== "live" || anyOverlay()) return;
     var r = box.getBoundingClientRect(); pvCur = it.u;
     if (msg) msg.textContent = "Chargement de l'aperçu…";
-    A.preview(it.u, r.left, r.top, r.width, r.height);
+    pvJoue(it.u, r.left, r.top, r.width, r.height);
   }, 1200);
 }
 window.onPreviewState = function (st) {
@@ -12218,10 +12220,10 @@ var RX = { view: "wall", fil: "dispo", H: S("rpHealth") || {}, PH: {}, P: {}, T:
   /* aperçu : le vrai enregistrement, dans le cadre ; s'il ne démarre pas, on teste l'adresse pour dire pourquoi */
   function libre() { return on() && !document.hidden && !anyOverlay() && !(typeof PIN !== "undefined" && PIN.on) && !($("mtP")); }
   function apercu(ch, p) { if (!libre() || RX.view !== "temps" || RX.L[RX.pi] !== p) return; if ($("rxVf") && !RX.PH[ch.u + p.s]) $("rxVf").innerHTML = verdict("te"); if (!uiP("pvAuto", true)) return verifie(ch, p); lance(ch, p, $("rxF").querySelector(".im")); }
-  function lance(ch, p, box) { var r = box.getBoundingClientRect(), u = rpUrl(ch, p.s + Math.min(6e5, (p.e - p.s) * .2), 10, ""); if (p.ss) u = rpUrl(ch, p.s, 20, p.ss); RX.pv = { ch: ch, p: p }; pvCur = u; try { A.preview(u, r.left, r.top, r.width, r.height); } catch (e) { RX.pv = null; } }
+  function lance(ch, p, box) { var r = box.getBoundingClientRect(), u = rpUrl(ch, p.s + Math.min(6e5, (p.e - p.s) * .2), 10, ""); if (p.ss) u = rpUrl(ch, p.s, 20, p.ss); RX.pv = { ch: ch, p: p }; pvCur = u; try { pvJoue(u, r.left, r.top, r.width, r.height); } catch (e) { RX.pv = null; } }
   function verifie(ch, p) { if (RX.busy) return; essai(ch, p, function (x) { if (x.ok == null) { if ($("rxVf") && RX.L[RX.pi] === p) $("rxVf").innerHTML = verdict(null, p.e > Date.now()); return; } juge(ch, p, x.ok, x.why); }); }
   var _ps = window.onPreviewState; window.onPreviewState = function (st) { var v = RX.pv; if (!v) return _ps && _ps.apply(this, arguments); if (st === "loading") return; if (st === "playing") { if (v.wall) { note(v.ch, 1); clearTimeout(RX.t2); RX.t2 = setTimeout(function () { if (RX.pv === v) { stopPv(); RX.pv = null; } }, 18000); } else juge(v.ch, v.p, 1); return; } RX.pv = null; pvCur = null; if (v.wall) essai(v.ch, null, function () {}); else if (on()) verifie(v.ch, v.p); };
-  function murApercu(e) { clearTimeout(RX.t1); if (RX.pv) { stopPv(); RX.pv = null; } if (RX.run || !uiP("pvAuto", true)) return; RX.t1 = setTimeout(function () { if (!libre() || focused !== e || RX.busy) return; var ch = RP.chs[+e.dataset.rpc], t = Math.floor((Date.now() - 2 * 36e5) / 6e4) * 6e4, r = e.querySelector(".im").getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) return; RX.pv = { ch: ch, wall: 1 }; var u = rpUrl(ch, t, 10); pvCur = u; try { A.preview(u, r.left, r.top, r.width, r.height); } catch (x) { RX.pv = null; } }, 1700); }
+  function murApercu(e) { clearTimeout(RX.t1); if (RX.pv) { stopPv(); RX.pv = null; } if (RX.run || !uiP("pvAuto", true)) return; RX.t1 = setTimeout(function () { if (!libre() || focused !== e || RX.busy) return; var ch = RP.chs[+e.dataset.rpc], t = Math.floor((Date.now() - 2 * 36e5) / 6e4) * 6e4, r = e.querySelector(".im").getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) return; RX.pv = { ch: ch, wall: 1 }; var u = rpUrl(ch, t, 10); pvCur = u; try { pvJoue(u, r.left, r.top, r.width, r.height); } catch (x) { RX.pv = null; } }, 1700); }
   /* tests en coulisse : une chaîne à la fois, jamais pendant un aperçu ni quand on navigue */
   setInterval(function () { if (!libre() || RX.view !== "wall" || RX.busy || !A.probe) return; if (RX.run) { var r = RX.run; if (r.i >= r.L.length) { RX.run = null; tete(); toast("Test terminé"); if (focused && focused.closest(".rxH2")) wall(); return; } var c = r.L[r.i++]; tete(); return essai(c, null, function () {}); }
     if (pvCur || RX.pv || Date.now() - HL_IDLE < 2500) return; var W = $("rxW"); if (!W) return; var e = [].filter.call(W.children, function (x) { var b = x.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0 && !etat(RP.chs[+x.dataset.rpc]); })[0]; if (e) essai(RP.chs[+e.dataset.rpc], null, function () {}); }, 1300);
@@ -12428,7 +12430,7 @@ var RX = { view: "wall", fil: "dispo", H: S("rpHealth") || {}, PH: {}, P: {}, T:
   function gvDetail() { var ch = Q.L[Q.c], p = Q.p, I = $("gvI"), n = Date.now(); if (!I) return; if (!ch) { I.innerHTML = ""; return; } var d = p && !p.vide && p.s <= n && n < p.e, x = p && !p.vide ? desc(ch, p) : "", o = !p || p.vide ? (p && p.s <= n && n < p.e ? "Regarder la chaîne" : "") : d ? "Regarder" : p.s > n ? (rappele(ch, p) ? "Enlever le rappel" : "Me le rappeler 10 min avant") : ch.ar > 0 && p.s >= max(ch) ? "Revoir ce programme" : "";
     I.innerHTML = '<div class="c">' + giLogo(ch) + (numOf(ch) ? numOf(ch) + "&nbsp; " : "") + esc(nm(ch)) + (d ? '<em class="d">En direct</em>' : "") + (p && !p.vide ? "<em>" + (d ? "" : jour(p.s) + ", ") + deux(p.s) + " – " + deux(p.e) + (d ? ", encore " + duree({ s: n, e: Math.max(p.e, n + 6e4) }) : ", " + duree(p)) + "</em>" : "") + "</div><h2>" + esc(p && !p.vide ? p.t || "Programme" : "Pas de guide à cette heure") + "</h2>" + (x ? "<p>" + esc(x) + "</p>" : "") + '<div class="o">' + (o ? "<b>OK</b>" + o : "") + (p && !p.vide ? "<i>OK long : options</i>" : "") + "<i>P+ P− page</i><i>Rouge, vert : jour</i></div>" + (window.catBande && p && !p.vide ? catBande(ch, p) : ""); I.classList.toggle("ct", !!I.querySelector(".ctB")); fond(ch, p && !p.vide ? p : null);
     var F = $("gvF"), k = p && !p.vide ? cle([ch, p]) : ch.u; if ((!GT.pv || !window.Android) && F.dataset.k !== k) { F.dataset.k = k; F.firstChild.innerHTML = K.vue(ch, p && !p.vide ? p : { t: "" }); } clearTimeout(GT.lt); if (d && !(GT.pv && GT.pv.u === ch.u) && uiP("pvAuto", true)) GT.lt = setTimeout(function () { if (vue("gri") && Q.L[Q.c] === ch && !anyOverlay() && !document.hidden) gvLance(ch); }, GT.pv ? 2600 : 1700); }
-  function gvLance(ch) { var F = $("gvF"); if (!F || !ch) return; var r = F.getBoundingClientRect(); stopPv(); GT.pv = { u: ch.u }; pvCur = ch.u; try { A.preview(ch.u, r.left, r.top, r.width, r.height); } catch (e) { GT.pv = null; } }
+  function gvLance(ch) { var F = $("gvF"); if (!F || !ch) return; var r = F.getBoundingClientRect(); stopPv(); GT.pv = { u: ch.u }; pvCur = ch.u; try { pvJoue(ch.u, r.left, r.top, r.width, r.height); } catch (e) { GT.pv = null; } }
   function gvStop() { clearTimeout(GT.lt); if (GT.pv) { GT.pv = null; stopPv(); } if ($("gvF")) $("gvF").classList.remove("v"); }
   var _ps = window.onPreviewState; window.onPreviewState = function (st) { if (!GT.pv) return _ps && _ps.apply(this, arguments); var F = $("gvF"); if (st === "playing") { if (F && window.Android) { F.classList.add("v"); F.firstChild.innerHTML = ""; F.dataset.k = ""; } return; } if (st === "loading") return; GT.pv = null; pvCur = null; if (F) { F.classList.remove("v"); F.dataset.k = ""; } };
   function gvTemps(t, garde) { var B = gvBornes(); Q.t0 = Math.max(B[0], Math.min(B[1], demi(t))); if (!garde) { Q.tf = Math.max(Q.t0, Math.min(Q.tf, Q.t0 + H3 - 6e4)); if (Q.L[Q.c]) Q.p = gvA(Q.L[Q.c], Q.tf); } gvDessine(); clearTimeout(GT.vt); GT.vt = setTimeout(gvVeut, 260); }
@@ -14086,6 +14088,25 @@ var MLV = (function () {
   /* Directs : le menu d'une chaîne signale le titre qui passe en ce moment */
   window.catMenu = function (it, p) { try { if (kidOn() || !p) return []; var x = (trouve(p) || [])[0]; return !x || x.pr ? [] : [["liste", lieu(x) + " : " + nomP(x), etat(x.it) || "Ajouter", function () { setTimeout(function () { ouvre(it, p); }, 60); }]]; } catch (e) { return []; } };
   window.__ct = { V: function () { return V; }, trouve: trouve, titres: titres, annee: annee, ouvre: ouvre, essai: function () { var d = data[activeId], it = d && d.vod && d.vod.filter(function (x) { return x.logo; })[0], ch = d && d.live && d.live[0]; if (!it || !ch) return; var n = Date.now(); ouvre(ch, { s: n + 36e5, e: n + 3 * 36e5, t: nm(it).replace(/\s*\(\d{4}\)/, ""), d: "" }); } };
+})();
+/* ===== 23.1 : la sélection reste toujours visible, et aucun aperçu ne continue de jouer hors de sa page ===== */
+(function () {
+  var der = "", t0 = 0;
+  function dans(e) { return !!e && document.body.contains(e) && !!e.offsetWidth; }
+  /* la page est-elle bien devant (pas de fiche, de menu ni d'écran posé dessus) ? */
+  function devant(V) { if (!V || !V.offsetWidth || document.hidden || anyOverlay() || typeof PIN !== "undefined" && PIN.on || FI.on || $("inX")) return false; var X = [[.3, .8], [.5, .62], [.12, .9]]; return X.some(function (p) { var e = document.elementFromPoint(innerWidth * p[0], innerHeight * p[1]); return !!e && (e === V || V.contains(e) || e === document.body || e === document.documentElement); }); }
+  function pareil(V, f) { var d = f && f.dataset, k, e; if (!d) return null; for (k in d) if (k === "u" || k === "splc" || k === "cbk" || k === "hx") { try { e = V.querySelector(".f[data-" + k + '="' + CSS.escape(d[k]) + '"]'); } catch (x) {} if (dans(e)) return e; } return null; }
+  function remet() {
+    if (dans(focused)) { t0 = 0; if (cur === "live" && focused.dataset && focused.dataset.u && focused.closest("#live")) der = focused.dataset.u; return false; }
+    if (["live", "home", "vod", "series", "sport"].indexOf(cur) < 0) return false; var V = $(cur); if (!devant(V)) return false; if (!t0) { t0 = Date.now(); if (cur !== "live") return false; } if (cur !== "live" && Date.now() - t0 < 900) return false;
+    var e = pareil(V, focused); if (!e && cur === "live") { try { e = der && V.querySelector('.tvR[data-u="' + CSS.escape(der) + '"]'); } catch (x) {} if (!dans(e)) e = [].filter.call(V.querySelectorAll(".tvR[data-u]"), dans)[0]; } if (!dans(e)) e = [].filter.call(V.querySelectorAll(".f"), dans)[0]; if (!e) return false; t0 = 0; setFocus(e); return true; }
+  setInterval(remet, 350);
+  var _go = go; go = function (v) { var r = _go.apply(this, arguments); if (v === "live") [60, 250].forEach(function (d) { setTimeout(remet, d); }); return r; };
+  /* une flèche sur une sélection perdue la fait d'abord réapparaître */
+  var _mf = moveFocus; moveFocus = function () { if (cur === "live" && !dans(focused) && remet()) return; return _mf.apply(this, arguments); };
+  /* aperçus : dès que leur cadre n'est plus à l'écran, le son et l'image s'arrêtent */
+  function permis() { if (document.hidden) return false; if (cur === "live") return dans($("pv")); return cur === "catalogs" && dans($("rxV")); }
+  setInterval(function () { if (pvVif && Date.now() - pvVif.t > 400 && !permis()) stopPv(); }, 500);
 })();
 </script>
 <script>

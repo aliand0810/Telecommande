@@ -1,8 +1,8 @@
 {
- "code": 190,
- "name": "22.9",
+ "code": 191,
+ "name": "23.1",
  "apk": "ANDTV.apk",
- "size": 76382334,
- "notes": "Sport : score et minute des matchs en cours sur les cartes des chaînes. Directs : une animation d’ouverture différente selon le genre du programme.",
+ "size": 76386430,
+ "notes": "Corrections : la sélection reste visible dans les Directs et le son d’une chaîne quittée s’arrête toujours. Guide : une émission trouvée dans tes films ou séries s’ajoute à Ma liste.",
  "date": "2026-12-27"
 }
