@@ -1,9 +1,9 @@
 {
- "n": 2282,
- "name": "22.8",
+ "n": 2291,
+ "name": "22.9",
  "min": 161,
- "file": "ui-2282.json",
- "size": 2349705,
- "notes": "Animation de lancement en vraie 4K. Rappels : la carte s’affiche dans la chaîne en cours, avec « Mettre la chaîne ».",
- "sig": "uUJq7NHrLifUk5Q8Ly10JA+Zr0MRwlcyuR1U3D1Nr1o2kZiSdNZqeokSWm0xTedQK+3DHtRftaScrz8TgPdkY/hCGzEek88ZkCMEJO5QH53+aRmslmsSGV6sSOG/T4Dhu/a7LgKMdzJzcl2do8TU7RvwDGZFmeppvIrfGVCSAVbnGSmc3y0kiE2QxA0dOmboBITQWv0jQwsrbKuCB4+DhqJ7Q3C+2dAFcbyUZlheBNAv9sHXk4SieNcDfu3Y/DF8X9QN08o8KRDMFYabNJbRfz57HnMpZ1lGmh6Gu8Atn+A5VxvtgxFOv60yfjQN87xrLju9e5x+1pSLdpRbXYqcLJj8R/i0B+vz6vpGormws8xh/W2NxS7YZZ2a9+L0gbhctURhdCaNF8ql3qebjhTLFD8F5tJqeMdeRpv4rAv6z84ls3XJueYMeBLX4WqHvDHnds8qjuCPz9m/EbMRf4749K3dUxQ89PtWlebVC7VbhLP8ft9GY1O7gW4IYhpRcg8F"
+ "file": "ui-2291.json",
+ "size": 2377457,
+ "notes": "Sport : score et minute des matchs en cours sur les cartes. Directs : une animation d’ouverture selon le genre du programme.",
+ "sig": "SDKQ7mY4oRBuHsKlw996qaBHP5d6KYQ0ygBSzw5t/s/LJCzTRigrf0awdR+yiOgLVWhLpBg0kAGpy8hQhq3BrPZwHN9ljwBr2PtKpi920NDhustNMlzJojlGoLTauBh1euVdy1qcFws4xul5AI3MIxdTLtBvVITN5TafN4QiJIap/P5dnxbSWurepkaaa8QFvuoLF1by6tfAl29oV7G+Y7Y66hg1lhBLSYxgOkttwnF84Ttdy7d3gwvLuGPW79lJkC+/CkXkU3fb+CUxqdnnXzTGJEAil20aygXJ8sWXkhbHlN1/TYnyY/tP94mkGPmKwFN4cG/7cvpArDwDrtGNNVdBjI2Jm1TUIOBgIcAas+4mOmzwERniabQRdQoXkscQMNcWca/GVsTZmJww/hYNmGLrk5s/HxQyPUp1Gk4XNxP+87qcoLmjVxyKsldXA1gbhRlL+i7rYbYIy+/HUhMsxH9Cz5j3p5tOqMo/RO7UGEapwnkH5XWwvDgaBh2BidtA"
 }

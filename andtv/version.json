@@ -1,8 +1,8 @@
 {
- "code": 189,
- "name": "22.8",
+ "code": 190,
+ "name": "22.9",
  "apk": "ANDTV.apk",
- "size": 76361854,
- "notes": "Animation de lancement en vraie 4K. Rappels : la carte s’affiche dans la chaîne en cours et « Mettre la chaîne » répond à OK.",
+ "size": 76382334,
+ "notes": "Sport : score et minute des matchs en cours sur les cartes des chaînes. Directs : une animation d’ouverture différente selon le genre du programme.",
  "date": "2026-12-27"
 }
