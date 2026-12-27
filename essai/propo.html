@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2281, UI_NAME = "22.8";
+var UI_N = 2290, UI_NAME = "22.9";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2814,6 +2814,14 @@ body #spAl { z-index: 9100; }
 #jlDr { position: absolute; left: 868px; top: 72px; width: 368px; height: 590px; overflow: hidden; } #jlDr .im { position: relative; height: 206px; border-radius: 16px; overflow: hidden; background: #0d131a; } #jlDr .jlI { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(120deg, var(--p1), var(--p2)); color: rgba(255,255,255,.4); } #jlDr .jlI svg { width: 84px; height: 84px; } #jlDr .jlI img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 28%; } #jlDr .im > .lo { position: absolute; left: 14px; bottom: 14px; margin: 0; }
 #jlDr h2 { margin: 16px 0 0; font: 700 25px/1.16 Sa, Inter, sans-serif; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } #jlDr .m { margin-top: 7px; font-size: 15px; color: #8fe3ff; font-variant-numeric: tabular-nums; } #jlDr p { margin: 9px 0 0; font-size: 15px; line-height: 1.45; color: #c5ced8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } #jlDr h4 { margin: 18px 0 6px; font: 600 17px/1.2 Sa, Inter, sans-serif; color: #dfe7ef; } #jlDr .su div { display: flex; height: 30px; align-items: center; font-size: 15px; } #jlDr .su span { flex: none; width: 58px; color: #8b95a3; font-variant-numeric: tabular-nums; } #jlDr .su b { min-width: 0; font-weight: 500; color: #dfe7ef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #jlB { position: absolute; left: 44px; bottom: 16px; display: flex; font-size: 14px; line-height: 22px; color: #8b95a3; } #jlB span { margin-right: 26px; } #jlB b { color: #fff; font-weight: 600; }
+/* ===== 22.9 : score sur les cartes des chaînes sport, ouverture animée ===== */
+#sport .spLc.mv .spLt { justify-content: center; background: linear-gradient(180deg, #1d2b40, #16202e); } #sport .spLc .mq { display: flex; align-items: center; justify-content: center; gap: .75vw; width: 100%; } #sport .mq .e { flex: none; display: flex; align-items: center; justify-content: center; width: 2.9vw; height: 2.9vw; font: 700 .9vw/1 Inter, Roboto, sans-serif; color: #c9d6e4; } #sport .mq .e img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; } #sport .mq strong { font: 700 1.75vw/1 Sa, Inter, sans-serif; color: #fff; white-space: nowrap; }
+#sport .spLc .spLt > u { position: absolute; right: .6vw; top: .8vh; z-index: 2; padding: .15vw .45vw; border-radius: .4vw; background: #ff4d5e; color: #fff; font: 600 .72vw/1.25 Inter, Roboto, sans-serif; text-decoration: none; } #sport .spLc .mq.but strong { color: #ffd84d; } #sport .spLc .mq.but + u { background: #ffd84d; color: #05070b; } #sport .spLc .spLt { height: 11vh; } #sport .spLc.mv .mq { padding-top: 2.9vh; box-sizing: border-box; }
+#sport .spLc.focus { background: #fff; } #sport .spLc.focus .spLn, #sport .spLc.focus .spLp { color: #05070b !important; opacity: 1; } #sport .spLc.focus .spLp small, #sport .spLc.focus .spLs { color: #46505c !important; opacity: 1; } #sport .spLc.focus .spLb { background: rgba(5,7,11,.16); } #sport .spLc.focus .spLb i { background: #0d86b8; }
+.slBc .slSc { margin-left: .5vw; padding: .1vw .45vw; border-radius: .35vw; background: #ff4d5e; color: #fff; font: 700 .95vw/1.2 Sa, Inter, sans-serif; }
+#enX { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9990; background: #060a12; transition: opacity .32s; } #enX.fin { opacity: 0; } #enX canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } #enX .b { position: absolute; left: 16%; right: 16%; top: 48%; transform: translateY(-50%); text-align: center; animation: enE .32s ease-out; } @keyframes enE { from { opacity: 0; transform: translateY(-50%) scale(.92); } }
+#enX .l { position: relative; width: 15.6vw; height: 9.4vw; margin: 0 auto; border-radius: 1.35vw; background: #eef2f6; } #enX .l i, #enX .e i { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); font: 700 2.4vw/1 Inter, Roboto, sans-serif; color: #1b2632; } #enX .l img { position: absolute; left: 8%; top: 13%; width: 84%; height: 74%; object-fit: contain; } #enX .v { display: flex; align-items: center; justify-content: center; gap: 3.1vw; } #enX .e { position: relative; width: 9.9vw; height: 9.9vw; } #enX .e i { color: #fff; } #enX .e img { width: 100%; height: 100%; object-fit: contain; }
+#enX strong { font: 700 5vw/1 Sa, Inter, sans-serif; color: #fff; text-shadow: 0 .2vw .8vw rgba(0,0,0,.7); } #enX h2 { margin: 2.1vw 0 0; font: 700 3vw/1.15 Inter, Roboto, sans-serif; color: #fff; text-shadow: 0 .15vw .75vw rgba(0,0,0,.7); } #enX p { margin: .95vw 0 0; font: 500 1.56vw/1.2 Inter, Roboto, sans-serif; color: #d5dfe9; text-shadow: 0 .1vw .6vw rgba(0,0,0,.7); }
 /* ===== 22.8 : carte de rappel ===== */
 body #spAl.on { display: block; box-sizing: border-box; right: 2.9vw; top: 2.8vw; width: 33.4vw; padding: 1.56vw; border: 0; border-radius: 1.46vw; background: rgba(11,17,25,.97); box-shadow: 0 1vw 3vw rgba(0,0,0,.55); color: #f1f5f9; }
 #spAl .rpH { display: flex; align-items: center; } #spAl .rpL { position: relative; flex: none; width: 9.4vw; height: 5.6vw; margin-right: 1.25vw; border-radius: .85vw; background: #e9edf2; } #spAl .rpL i { position: absolute; left: 0; right: 0; top: 0; line-height: 5.6vw; text-align: center; font: 700 1.8vw/5.6vw Inter, Roboto, sans-serif; color: #1b2632; } #spAl .rpL img { position: absolute; left: 8%; top: 10%; width: 84%; height: 80%; object-fit: contain; }
@@ -12376,7 +12384,7 @@ var RX = { view: "wall", fil: "dispo", H: S("rpHealth") || {}, PH: {}, P: {}, T:
   var _am = axTabsMark; axTabsMark = function () { _am.apply(this, arguments); if (on()) [].forEach.call(document.querySelectorAll(".axTab"), function (e) { e.classList.toggle("on", e.dataset.axgo === "replay"); }); };
   (function () { var q = AXT.map(function (x) { return x[0]; }).indexOf("live") + 1, t = $("axTabs"), v = t && t.querySelector('[data-axgo="live"]'); AXT.splice(q, 0, ["replay", "Replay"]); if (v) v.insertAdjacentHTML("afterend", '<div class="axTab f" data-axgo="replay">Replay</div>'); })();
   var _go = go; go = function (v) { if (v === "catalogs" && cur !== "catalogs") GT.dep = cur; return _go.apply(this, arguments); };
-  window.__montre = function () { if (cur !== "home") go("home"); introVoir(); var k = setInterval(function () { if (!$("inX")) { clearInterval(k); setTimeout(rappelVoir, 700); } }, 300); };
+  window.__montre = function () { __en.essai(); };
   /* ================= 22.4 : dates à choisir, partout dans le Replay ================= */
   var MO = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   function dateK(k) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return d; }
@@ -12905,7 +12913,7 @@ var SLE = (function () {
   var BD = { at: 0, h: "", G: [], tq: {} };
   function bande() { if (kidOn() || !activeId || !data[activeId]) return ""; var n = Date.now(), sv = V, L = []; if (V.on || n - BD.at < 45000 && BD.h) return BD.h; V = { on: false, C: chaines(), dq: {}, tq: BD.tq, gm: null, L: [], f: "", s0: 0 };
     try { relie(); V.C.forEach(function (c) { c.p = progs(c); c.c = c.p[0] && c.p[0].s <= n ? c.p[0] : null; }); L = direct().filter(function (g) { return g.y !== "g" && g.st !== "re"; }); BD.G = L.slice(0, 3); BD.at = n;
-      BD.h = !L.length ? "" : '<h2 class="slBh">En ce moment sur tes chaînes sport</h2><div class="slBd">' + BD.G.map(function (g, i) { return '<div class="slBc f" data-slb="' + i + '" data-cbk="slb' + i + '">' + logo(g.L[0].x) + '<div class="x"><small>' + (g.st === "in" ? '<u class="dlv">En direct</u>' : "") + E(g.L[0].x.n) + "</small><b>" + E(g.T.t) + "</b><em>" + E(g.T.s) + "</em></div></div>"; }).join("") + '<div class="slBc tt f" data-slb="t" data-cbk="slbt"><b>Tout voir</b><small>' + L.length + " en ce moment, programme et chaînes</small></div></div>"; } catch (e) { BD.h = ""; }
+      BD.h = !L.length ? "" : '<h2 class="slBh">En ce moment sur tes chaînes sport</h2><div class="slBd">' + BD.G.map(function (g, i) { return '<div class="slBc f" data-slb="' + i + '" data-cbk="slb' + i + '">' + logo(g.L[0].x) + '<div class="x"><small>' + (g.st === "in" ? '<u class="dlv">En direct</u>' : "") + E(g.L[0].x.n) + (g.ev && g.ev.st === "in" && g.ev.sc && !spPref().hide ? '<strong class="slSc">' + E(g.ev.sc) + "</strong>" : "") + "</small><b>" + E(g.T.t) + "</b><em>" + E(g.T.s) + "</em></div></div>"; }).join("") + '<div class="slBc tt f" data-slb="t" data-cbk="slbt"><b>Tout voir</b><small>' + L.length + " en ce moment, programme et chaînes</small></div></div>"; } catch (e) { BD.h = ""; }
     V = sv; if (window.OU) OU.guide(); return BD.h; }
   window.slBande = bande;
   var _acS = activate; activate = function (el) { var d = el && el.dataset; if (!d || !d.slb) return _acS.apply(this, arguments); if (d.slb === "t") return ouvre(); var g = BD.G[+d.slb]; if (g) lance(g.L[0].x); };
@@ -13887,6 +13895,131 @@ function lvPil(o) { var P = o.slice(1, 14); lvTop(o).forEach(function (g) { if (
   window.rappelDebut = function (id) { change(id, function (a) { a.shown = 0; a.w = a.t; }); };
   window.rappelVa = function (id) { var a = un(id); if (a) { R.a = a; va(); } };
   window.rappelVoir = function () { var d = activeId && data[activeId], it = d && d.live && d.live[0]; spBanner({ essai: 1, id: "essai", t: Date.now() + 600000, n: "Le programme que tu attends", ch: it ? { u: it.u, n: nm(it) } : null }); };
+})();
+/* ===== 22.9 : matchs en cours. Toutes les rencontres de foot du moment en une seule demande (ESPN) ; les scores vont sur les cartes des chaînes, dans « Sport à la télé » et dans l'agenda. ===== */
+var MLV = (function () {
+  var H = 3600000, M = { L: [], at: 0, b: null, old: {}, but: {} }, U = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?limit=300";
+  var LG = { 700: ["eng.1", "Premier League"], 710: ["fra.1", "Ligue 1"], 740: ["esp.1", "Liga"], 730: ["ita.1", "Serie A"], 720: ["ger.1", "Bundesliga"], 775: ["uefa.champions", "Ligue des champions"], 776: ["uefa.europa", "Europa League"], 20296: ["uefa.europa.conf", "Conference League"], 3952: ["fra.coupe_de_france", "Coupe de France"], 3926: ["fra.2", "Ligue 2"], 3908: ["caf.nations", "Coupe d'Afrique"], 606: ["fifa.world", "Coupe du monde"], 2395: ["uefa.nations", "Ligue des nations"], 3920: ["eng.league_cup", "Carabao Cup"], 3918: ["eng.fa", "FA Cup"], 3951: ["esp.copa_del_rey", "Coupe du Roi"], 3956: ["ita.coppa_italia", "Coupe d'Italie"], 3954: ["ger.dfb_pokal", "Coupe d'Allemagne"], 715: ["por.1", "Liga Portugal"], 3901: ["bel.1", "Championnat belge"], 725: ["ned.1", "Eredivisie"], 735: ["sco.1", "Championnat écossais"], 21231: ["ksa.1", "Saudi Pro League"], 3946: ["tur.1", "Süper Lig"], 770: ["usa.1", "MLS"] };
+  function lit(j) { return (j.events || []).map(function (e) { var c = (e.competitions || [])[0] || {}, P = c.competitors || [], h = P.filter(function (x) { return x.homeAway === "home"; })[0] || P[0], a = P.filter(function (x) { return x !== h; })[0], s = e.status || {}, y = s.type || {}, l = (/~l:(\d+)/.exec(e.uid || "") || [])[1], g = LG[l] || ["", c.altGameNote || ""], n = function (x) { return (x.team || {}).shortDisplayName || (x.team || {}).displayName || "?"; }; if (!h || !a || /canceled|postponed/i.test(y.name || "")) return null;
+    var d = String(y.shortDetail || y.detail || ""), m = y.state !== "in" ? "" : /^HT|half/i.test(d) && !/'/.test(d) ? "Mi-temps" : String(s.displayClock || d).replace(/'?$/, "'").replace(/^0'$/, "Début");
+    return { id: String(e.id), sp: "foot", lg: g[0], ln: g[1], t: Date.parse(e.date), st: y.state || "pre", m: m, ha: (h.team || {}).displayName, aa: (a.team || {}).displayName, a: n(h), b: n(a), ga: (h.team || {}).logo || "", gb: (a.team || {}).logo || "", sc: y.state === "pre" ? "" : (h.score || 0) + " – " + (a.score || 0) }; }).filter(Boolean); }
+  function rends(L) { var n = Date.now(); L.forEach(function (e) { if (e.st === "in" && M.old[e.id] && M.old[e.id] !== e.sc) M.but[e.id] = n; M.old[e.id] = e.sc; }); M.L = L; M.at = n;
+    /* mêmes numéros que l'agenda : il profite des mêmes scores */
+    var W = {}; L.forEach(function (e) { W[e.id] = e; }); if (typeof CB !== "undefined") [CB.wk, CB.day].forEach(function (Q) { (Q || []).forEach(function (e) { var x = W[String(e.id)]; if (x && x.st !== "pre") { e.st = x.st; e.sc = x.sc; } }); }); }
+  function charge(max) { if (M.b) return M.b; if (Date.now() - M.at < (max || 40000)) return Promise.resolve(); return (M.b = spGet(U, 30000).then(function (j) { rends(lit(j)); }).catch(function () { M.at = Date.now() - 20000; }).then(function () { M.b = null; })); }
+  /* tous les matchs connus : ceux du moment, puis l'agenda des autres sports */
+  function tous() { var v = {}, o = M.L.slice(); o.forEach(function (e) { v[e.id] = 1; }); if (typeof CB !== "undefined") (CB.wk || []).concat(CB.day || []).forEach(function (e) { if (e.b && !v[String(e.id)]) { v[String(e.id)] = 1; o.push(e); } }); return o; }
+  /* le match d'un programme : les deux équipes dans le titre, à la bonne heure */
+  function du(p) { if (!p || !window.OU || typeof SLE === "undefined") return null; if (p.mv_ && Date.now() - p.mv_.at < 15000) return p.mv_.e; var q = { s: p.s, e: p.e, t: p.t, d: p.d || "", c: p.c || "" }, T = SLE.cotes(q), r = null; if (T) { var z = " " + OU.no(T.join(" / ")) + " "; tous().some(function (e) { if (p.s > e.t + 3 * H || p.e < e.t - H) return false; if (!e.K_) e.K_ = OU.cles(e); if (OU.dans(z, e.K_[0]) && OU.dans(z, e.K_[1])) { r = e; return true; } return false; }); } p.mv_ = { at: Date.now(), e: r }; return r; }
+  function direct(e) { return !!e && (e.st === "in" || e.st === "pre" && e.t < Date.now() && Date.now() - e.t < 2 * H); }
+  function chaud(e) { return M.but[e.id] && Date.now() - M.but[e.id] < 90000; }
+  return { M: M, lit: lit, rends: rends, charge: charge, tous: tous, du: du, direct: direct, chaud: chaud };
+})();
+(function () {
+  function ec(u, n) { return '<span class="e">' + (u ? '<img src="' + esc(u) + '" onerror="this.parentNode.textContent=\'' + esc(initials(n || "?")).replace(/'/g, "") + "'\">" : esc(initials(n || "?"))) + "</span>"; }
+  function tete(e) { var c = spPref().hide, s = e.st !== "pre" && e.sc && !c ? e.sc : "", b = !c && MLV.chaud(e); return '<div class="mq' + (b ? " but" : "") + '">' + ec(e.ga, e.ha || e.a) + "<strong>" + (s ? esc(s) : "–") + "</strong>" + ec(e.gb, e.aa || e.b) + "</div><u>" + (b ? "But !" : e.st === "post" ? "Terminé" : e.m && !c ? esc(e.m) : MLV.direct(e) ? "En direct" : "À " + spHm(e.t)) + "</u>"; }
+  function sel(D) { return D[0] === "foot" ? function (e) { return e.sp === "foot"; } : function (e) { return e.sp === D[0]; }; }
+  /* les matchs en cours que le guide ne rattache à aucune carte */
+  function seuls(D, vu) { var ok = sel(D), T = (spPref().teams || []).map(function (x) { return String(x).toLowerCase(); }); return MLV.tous().filter(function (e) { return ok(e) && e.st === "in" && e.lg && !vu[e.id]; }).map(function (e) { var v = window.OU && OU.su ? OU.su(e.id) : null, x = v && v.L && v.L[0]; return { e: e, x: x && x.sc >= 2.6 ? x : null, v: v }; }).sort(function (a, b) { return !!b.x - !!a.x || T.some(function (t) { return (b.e.ha + b.e.aa).toLowerCase().indexOf(t) >= 0; }) - T.some(function (t) { return (a.e.ha + a.e.aa).toLowerCase().indexOf(t) >= 0; }) || a.e.t - b.e.t; }).slice(0, 14); }
+  function cartes(L, D) { var n = Date.now(); return L.map(function (x, i) {
+    if (x.seul) { var e = x.e, c = x.c, w = c ? c.c.n : ""; return '<div class="spLc f mv" data-splc="' + i + '"><div class="spLt">' + tete(e) + '</div><div class="spLn">' + esc(e.a + " – " + e.b) + '</div><div class="spLp">' + esc(e.ln || "") + '</div><div class="spLs">' + esc(w ? "Sur " + w : "OK : le match en détail") + "</div></div>"; }
+    var it = x.it, p = x.p, m = x.m, pct = p ? Math.max(2, Math.min(100, Math.round(100 * (n - p.s) / (p.e - p.s)))) : 0;
+    return '<div class="spLc f' + (m ? " mv" : "") + '" data-splc="' + i + '"><div class="spLt">' + (m ? tete(m) : giLogo(it)) + (spNo(it) ? '<span class="no">' + esc(spNo(it)) + "</span>" : "") + '</div><div class="spLn">' + esc(nm(it)) + "</div>" + (p ? '<div class="spLp">' + (m ? esc(m.a + " – " + m.b) + "<small>" + esc(m.ln || "") + "</small>" : spTit(p)) + '</div><div class="spLb"><i style="width:' + pct + '%"></i></div><div class="spLs">' + spHm(p.s) + " – " + spHm(p.e) + (x.n ? ", puis " + esc(SLC.titre({ t: x.n.t }).t) : "") + "</div>" : '<div class="spLp dim">Programme inconnu</div><div class="spLs">Pas de guide pour cette chaîne</div>') + "</div>"; }).join(""); }
+  function cle(x) { return x ? x.seul ? "m" + x.e.id : x.it.u : ""; }
+  spLivePaint = function () {
+    var el = $("spLive"); if (!el || !SP.live) return; var D = SP.liveD || spDef(SP.sp), mine = spPref().chans || [], k0 = focused && focused.dataset && focused.dataset.splc != null && el.contains(focused) ? cle(SP.liveShown[+focused.dataset.splc]) : "", sl = el.scrollLeft;
+    var hit = function (x) { return !!x.p && D[5].test(x.p.t + " " + (x.p.d || "").slice(0, 120)); }; SP.live.forEach(function (x) { var m = MLV.du(x.p); x.m = m && (m.st !== "pre" || MLV.direct(m)) ? m : null; });
+    var sc = function (x) { return (x.m && x.m.st !== "post" ? 16 : 0) + (hit(x) ? 4 : x.p && SP_ANY.test(x.p.t + " " + (x.p.d || "").slice(0, 120)) ? 2 : 0) + (mine.indexOf(x.it.u) >= 0 ? 1 : 0); };
+    var L = SP.live.filter(function (x) { return SP.lf === "all" || hit(x) || x.m && sel(D)(x.m); }).sort(function (a, b) { return sc(b) - sc(a) || (+spNo(a.it) || 9999) - (+spNo(b.it) || 9999); }), vu = {}; L.forEach(function (x) { if (x.m) vu[x.m.id] = 1; });
+    var a = L.filter(function (x) { return x.m && x.m.st !== "post"; }), S0 = seuls(D, vu).map(function (z) { return { seul: 1, e: z.e, c: z.x }; }); SP.liveShown = L = a.concat(S0, L.filter(function (x) { return a.indexOf(x) < 0; })).slice(0, 34);
+    if (!L.length) { el.innerHTML = '<div class="note">' + (SP.live.length < spChans().slice(0, 48).length ? "Lecture du guide TV…" : "Rien en " + esc(D[2].toLowerCase()) + " en ce moment sur tes chaînes sport. Choisis « Toutes mes chaînes sport » pour voir ce qui passe.") + "</div>"; el.__h = ""; return; }
+    var h = cartes(L, D); if (el.__h !== h || !el.firstChild) { el.__h = h; el.innerHTML = h; el.scrollLeft = sl; if (k0) for (var i = 0; i < L.length; i++) if (cle(L[i]) === k0) { setFocus(el.querySelector('[data-splc="' + i + '"]')); break; } }
+    if (S0.length && window.OU && OU.cherche) S0.slice(0, 8).forEach(function (z) { if (!z.c && !z.e.q_) { z.e.q_ = 1; OU.cherche(OU.match(z.e)).then(function (v) { if (v && v.L.length) prochain(300); }); } });
+  };
+  var pT = 0; function prochain(ms) { clearTimeout(pT); pT = setTimeout(function () { if (cur === "sport" && !document.hidden) spLivePaint(); }, ms); }
+  var _a = activate; activate = function (el) { if (el && el.dataset && el.dataset.splc != null) { var x = SP.liveShown[+el.dataset.splc]; if (x && x.seul) { if (x.c) { var d = data[activeId]; play(x.c.it, d ? d.live : [x.c.it]); } else if (x.e.sp === "foot" && x.e.lg) sfMatch(x.e.lg, x.e.id, {}); return; } } return _a.apply(this, arguments); };
+  /* les scores : dès l'ouverture de Sport, puis toutes les 40 secondes tant que la page est regardée */
+  function tour() { if (document.hidden || kidOn() && spPref().menu === false) return; if (cur === "sport" || window.__sl && __sl.V().on) MLV.charge(38000).then(function () { prochain(30); }); }
+  var _go = go; go = function (v) { var r = _go.apply(this, arguments); if (v === "sport") setTimeout(tour, 400); return r; }; setInterval(tour, 20000);
+  window.__mlv = { peint: function () { spLivePaint(); }, tete: tete };
+})();
+/* ===== 22.9 : ouverture d'une chaîne. Une animation différente selon le genre du programme, le temps que l'image arrive. Dans l'application, c'est le lecteur qui la dessine. ===== */
+(function () {
+  var K = [[/jeunesse|enfant|dessin|anim[eé]|cartoon|disney|gulli|tiji|nick(?:elodeon)?|boomerang|piwi|\bkids?\b|canal ?j/i, 4], [/musique|concert|clips?\b|\bmtv\b|mezzo|trace|mcm|\bhits?\b|op[ée]ra|festival|karaok/i, 3], [/journal|\binfos?\b|\bjt\b|20 ?h|actualit|bfm|cnews|\blci\b|franceinfo|politique|m[ée]t[ée]o|\bnews\b|reportage/i, 2], [/documentaire|d[ée]couverte|nature|animaux|voyage|histoire|science|ushua|plan[eè]te|geographic|patrimoine|terres?\b/i, 5], [/s[ée]rie|feuilleton|saison|[ée]pisode|t[ée]l[ée]novela|soap|polar/i, 6], [/\bfilm|cin[ée]|t[ée]l[ée]film|ocs|paramount|com[ée]die|thriller|drame|western/i, 1], [/divertissement|\bjeu|quiz|spectacle|t[ée]l[ée].?r[ée]alit|magazine|talk|vari[ée]t|humour|[ée]mission|cuisine/i, 7]];
+  var autre = 0;
+  function genre(it, p, m) { if (m || typeof SLC !== "undefined" && SLC.est && SLC.est(nm(it), it.g ? gnm(it.g) : "")) return 0; var a = p ? (p.c || "") + " " : "", b = p ? p.t + " " : "", g = nm(it) + " " + (it.g ? gnm(it.g) : ""), i, j, T = [a, b, g]; if (p && SP_ANY.test(a)) return 0; for (j = 0; j < 3; j++) if (T[j].trim()) for (i = 0; i < K.length; i++) if (K[i][0].test(T[j])) return K[i][1]; if (p && p.e - p.s > 75 * 60000 && new Date(p.s).getHours() >= 20) return 1; autre = (autre + 1) % 3; return [8, 6, 7][autre]; }
+  function prog(it) { var n = Date.now(), L = giFill(it, (infoCache[it.u] || {}).a) || []; return L.filter(function (x) { return x.s <= n && n < x.e; })[0] || (SP.live || []).filter(function (x) { return x.it === it; }).map(function (x) { return x.p; })[0] || null; }
+  function fiche(it) { var p = prog(it), m = p && window.MLV !== undefined ? MLV.du(p) : null, T = p ? SLC.titre({ t: p.t, c: p.c }) : null, o = { k: genre(it, p, m), c: nm(it), logo: (window.giLg ? giLg(it) : it.logo) || "", t: T ? T.t : "", d: p ? nm(it) + ", " + spHm(p.s) + " – " + spHm(p.e) : "" }; if (m && m.ga && m.gb) { o.ga = m.ga; o.gb = m.gb; o.t = m.a + " – " + m.b; o.sc = m.st !== "pre" && m.sc && !spPref().hide ? m.sc : ""; o.d = [m.ln, nm(it)].filter(Boolean).join(", "); } return o; }
+  function direct(it) { return !!it && !!it.u && !isSerU(it.u) && !it.sr && !/\/(?:movie|series|timeshift)\//.test(it.u) && !/^Replay/.test(it.g || "") && !!(activeId && data[activeId] && data[activeId].live && (data[activeId].live.indexOf(it) >= 0 || data[activeId].map && data[activeId].map[it.u])); }
+  var _p = play; play = function (it) { if (S("entree") !== false && direct(it)) try { var o = fiche(it); if (window.ENTREE) ENTREE.prepare(JSON.stringify(o)); else if (!window.Android) montre(o, 2600); } catch (e) {} return _p.apply(this, arguments); };
+
+  /* ---- la même animation sur le PC ---- */
+  var g = null, al = 0;
+  function co(c, a) { return "rgba(" + (c >> 16 & 255) + "," + (c >> 8 & 255) + "," + (c & 255) + "," + Math.max(0, Math.min(1, a)) + ")"; }
+  function rnd(i) { var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
+  function cer(x, y, r, c, a) { if (r <= 0) return; g.fillStyle = co(c, a); g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }
+  function st(w, c, a) { g.lineWidth = w; g.lineCap = g.lineJoin = "round"; g.strokeStyle = co(c, a); }
+  function ann(x, y, r, d, w, e, c, a) { st(e, c, a); g.beginPath(); g.arc(x, y, r, d, d + w); g.stroke(); }
+  function lig(x, y, z, q, e, c, a) { st(e, c, a); g.beginPath(); g.moveTo(x, y); g.lineTo(z, q); g.stroke(); }
+  function rec(x, y, w, h, r, c, a) { g.fillStyle = co(c, a); if (!r) return g.fillRect(x, y, w, h); r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); }
+  function hal(x, y, r, c, a) { var q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, co(c, a)); q.addColorStop(.45, co(c, a * .35)); q.addColorStop(1, co(c, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  function deb(x, y) { g.beginPath(); g.moveTo(x, y); } function va(x, y) { g.lineTo(x, y); } function plein(c, a) { g.closePath(); g.fillStyle = co(c, a); g.fill(); } function trait(w, c, a) { st(w, c, a); g.stroke(); }
+  function e0(t) {
+    hal(960, 1080, 1100, 0x1f9d63, .5); hal(960, 300, 900, 0x2a6cff, .22);
+    for (var i = 0; i < 15; i++) lig(960 + (i - 7) * 26, 640, 960 + (i - 7) * 330, 1080, 2, 0xbfffe0, .20);
+    for (var i = 0; i < 9; i++) { var f = (i / 9.0 + t * .16) % 1, y = 640 + 440 * f * f; lig(0, y, 1920, y, 1 + 3 * f, 0xbfffe0, .30 * f); }
+    for (var i = 0; i < 4; i++) { var x = i < 2 ? 120 + i * 260 : 1540 + (i - 2) * 260, a = Math.sin(t * 1.1 + i * 1.7) * .34 + (i < 2 ? .42 : -.42), l = 1300; deb(x - 8, -10); va(x + 8, -10); va(x + l * Math.sin(a + .085), l * Math.cos(a + .085)); va(x + l * Math.sin(a - .085), l * Math.cos(a - .085)); plein(0xdff4ff, .085); hal(x, 0, 90, 0xffffff, .7); }
+    for (var i = 0; i < 26; i++) { var k = (t * .62 - i * .011) % 1.25; if (k < 0) continue; var x = -80 + 2080 * k, y = 900 - 1500 * k * (1.04 - k) * .9; cer(x, y, i == 0 ? 17 : 13 - i * .45, i == 0 ? 0xffffff : 0x9fe8ff, i == 0 ? 1 : .34 - i * .012); }
+  }
+  function e1(t) {
+    hal(960, 500, 900, 0xc7912c, .30); hal(960, -60, 700, 0xffe2a8, .35); var a = Math.sin(t * .9) * .05;
+    deb(940, -20); va(980, -20); va(960 + 760 + 300 * a, 1080); va(960 - 760 + 300 * a, 1080); plein(0xffe7b8, .055); deb(950, -20); va(970, -20); va(960 + 420 + 300 * a, 1080); va(960 - 420 + 300 * a, 1080); plein(0xffe7b8, .06);
+    for (var s = 0; s < 2; s++) { var y = s == 0 ? 0 : 984; rec(0, y, 1920, 96, 0, 0x05070b, .82); for (var i = -1; i < 19; i++) { var x = i * 108 + (t * 150 * (s == 0 ? 1 : -1) % 108); rec(x + 26, y + 24, 56, 48, 10, 0xffe2a8, .30); } }
+    var u = t % 1; ann(960, 500, 372, -1.5708, 6.2832 * u, 10, 0xffd98a, .75); ann(960, 500, 396, 0, 6.2832, 2, 0xffd98a, .28); ann(960, 500, 348, 0, 6.2832, 2, 0xffd98a, .28); lig(540, 500, 1380, 500, 1.5, 0xffd98a, .16); lig(960, 110, 960, 890, 1.5, 0xffd98a, .16);
+    for (var i = 0; i < 46; i++) { var k = (rnd(i) + t * (.03 + .05 * rnd(i + 90))) % 1, y = 1080 * k, x = 960 + (rnd(i + 40) - .5) * 1500 * (.15 + k); cer(x, y, 1.5 + 2.5 * rnd(i + 7), 0xfff0cf, .5 * (1 - k)); }
+  }
+  function e2(t) {
+    hal(960, 500, 900, 0x1c5fe0, .45); var R = 400; ann(960, 500, R, 0, 6.2832, 3, 0x9fd4ff, .6);
+    for (var i = 0; i < 9; i++) { var w = R * Math.cos((i / 9.0 + t * .10) % 1 * 3.1416); for (var j = 0; j < 24; j++) { var a = -1.5708 + j * .1309, b = a + .1309; lig(960 + w * Math.cos(a), 500 + R * Math.sin(a), 960 + w * Math.cos(b), 500 + R * Math.sin(b), 1.6, 0x7fc4ff, .34); } }
+    for (var i = 1; i < 6; i++) { var y = 500 - R + i * R / 3, q = Math.sqrt(Math.max(0, R * R - (y - 500) * (y - 500))); lig(960 - q, y, 960 + q, y, 1.6, 0x7fc4ff, .30); }
+    for (var i = 0; i < 3; i++) { var k = (t * .5 + i / 3.0) % 1; ann(960, 500, R + 620 * k, 0, 6.2832, 4 * (1 - k) + 1, 0x5cc8ff, .45 * (1 - k)); }
+    for (var i = 0; i < 12; i++) { var y = 60 + i * 86, x = (rnd(i) * 2400 + t * (300 + 420 * rnd(i + 5))) % 2500 - 400; lig(x, y, x + 180 + 200 * rnd(i + 9), y, 3, i % 4 == 0 ? 0xff5a6a : 0x5cc8ff, .30); }
+  }
+  function e3(t) {
+    hal(500, 1000, 900, 0xa22cf0, .42); hal(1450, 1000, 900, 0xf02c8a, .36);
+    for (var i = 0; i < 64; i++) { var h = 60 + 330 * Math.abs(Math.sin(t * 3.1 + i * .41) * Math.sin(t * 1.7 + i * .17 + 1)) * (.45 + .55 * Math.sin(i / 63.0 * 3.1416)), x = 24 + i * 29.4; rec(x, 1080 - h, 18, h + 20, 9, i % 2 == 0 ? 0xd86bff : 0xff6bb8, .72); rec(x, 0, 18, h * .34, 9, 0xd86bff, .20); }
+    for (var i = 0; i < 4; i++) { var k = (t * .8 + i / 4.0) % 1; ann(960, 470, 260 + 640 * k, 0, 6.2832, 8 * (1 - k) + 1, 0xff9be0, .34 * (1 - k)); }
+  }
+  function e4(t) {
+    hal(300, 200, 800, 0xffb52e, .42); hal(1600, 900, 900, 0x23b7ff, .45); hal(1500, 120, 600, 0xff5fa2, .34);
+    for (var i = 0; i < 34; i++) { var k = (rnd(i) + t * (.10 + .14 * rnd(i + 30))) % 1, r = 22 + 58 * rnd(i + 60), x = 1920 * rnd(i + 3) + 46 * Math.sin(t * 1.6 + i), y = 1180 - 1300 * k; var c = i % 5 == 0 ? 0xffc93c : i % 5 == 1 ? 0xff6fae : i % 5 == 2 ? 0x49d3ff : i % 5 == 3 ? 0x7be36a : 0xb58bff; cer(x, y, r, c, .50); ann(x, y, r, 0, 6.2832, 3, 0xffffff, .35); cer(x - r * .34, y - r * .36, r * .19, 0xffffff, .75); }
+    for (var i = 0; i < 16; i++) { var x = 1920 * rnd(i + 200), y = 1000 * rnd(i + 220), s = (16 + 18 * rnd(i + 5)) * (.6 + .4 * Math.sin(t * 4 + i * 2)), a = t * 1.2 + i; deb(x + s * Math.cos(a), y + s * Math.sin(a)); for (var j = 1; j < 10; j++) { var q = j % 2 == 0 ? s : s * .45; va(x + q * Math.cos(a + j * .62832), y + q * Math.sin(a + j * .62832)); } plein(0xfff3b0, .8); }
+  }
+  function e5(t) {
+    hal(960, 720, 1150, 0xff9a3c, .50); var m = 700 - 170 * Math.min(1, t * .55); hal(960, m, 330, 0xffe3a6, .85); cer(960, m, 96, 0xfff3d2, .95);
+    for (var n = 0; n < 4; n++) { var b = 660 + n * 104; deb(0, 1090); for (var i = 0; i < 49; i++) { var x = i * 40, z = x + t * (14 + n * 34) + n * 700; va(x, b - 90 * Math.sin(z * .0031 + n) - 44 * Math.sin(z * .0083 + n * 2) - 14 * Math.sin(z * .021)); } va(1920, 1090); plein(n == 0 ? 0x4b5f8f : n == 1 ? 0x2f4a78 : n == 2 ? 0x1b335a : 0x0c1c36, n == 0 ? .75 : .95); }
+    for (var i = 0; i < 7; i++) { var x = (i * 74 + t * 130) % 2300 - 200, y = 250 + i * 26 - 30 * Math.sin(t + i), w = 22 * Math.sin(t * 7 + i); deb(x - 30, y - w); va(x, y); va(x + 30, y - w); trait(4, 0x14233d, .8); }
+  }
+  function e6(t) {
+    hal(960, 540, 1000, 0xd23b55, .40); hal(960, 1080, 800, 0x6a2bd8, .34); var o = Math.min(1, t * .8); o = o * o * (3 - 2 * o);
+    for (var i = 0; i < 24; i++) { var c = i < 12 ? i : 23 - i, d = o * (520 - c * 34), x = i * 80 + (i < 12 ? -d : d), l = .30 + .22 * Math.sin(i * 1.3 + t * .8); rec(x, 0, 78, 1080, 0, 0x7d1830, l); rec(x + 12, 0, 16, 1080, 0, 0xff8a9c, .13); rec(x + 58, 0, 18, 1080, 0, 0x12030a, .34); }
+    hal(960, 480, 520 + 40 * Math.sin(t * 2), 0xffe9ee, .16); for (var i = 0; i < 40; i++) cer(1920 * rnd(i) + 20 * Math.sin(t + i), 1080 * ((rnd(i + 50) + t * .04) % 1), 1.5 + 2 * rnd(i + 9), 0xffd3da, .5 * rnd(i + 70));
+  }
+  function e7(t) {
+    hal(960, 540, 900, 0x12b5a6, .40); hal(200, 100, 700, 0xff8a3c, .30); hal(1720, 100, 700, 0xffd23c, .28);
+    for (var i = 0; i < 9; i++) { var k = (t * .32 + i / 9.0) % 1, w = 380 + 1900 * k * k, h = 230 + 1150 * k * k; deb(960 - w / 2, 500 - h / 2); va(960 + w / 2, 500 - h / 2); va(960 + w / 2, 500 + h / 2); va(960 - w / 2, 500 + h / 2); va(960 - w / 2, 500 - h / 2); trait(3 + 5 * k, i % 3 == 0 ? 0xffd23c : i % 3 == 1 ? 0x3ce6d2 : 0xff8a5c, .60 * Math.sin(k * 3.1416)); }
+    for (var i = 0; i < 60; i++) { var k = (rnd(i) + t * (.22 + .2 * rnd(i + 8))) % 1, x = 1920 * rnd(i + 20) + 60 * Math.sin(t * 2 + i), y = 1160 * k - 40, a = t * 5 + i, c = i % 4 == 0 ? 0xffd23c : i % 4 == 1 ? 0xff6f7d : i % 4 == 2 ? 0x3ce6d2 : 0xffffff; lig(x - 12 * Math.cos(a), y - 9 * Math.sin(a), x + 12 * Math.cos(a), y + 9 * Math.sin(a), 9, c, .75); }
+  }
+  function e8(t) {
+    hal(960, 560, 1100, 0x1b66d6, .42);
+    for (var n = 0; n < 2; n++) for (var i = 0; i < 22; i++) { deb(-10, 540); for (var j = 0; j < 33; j++) { var X = j / 32.0, d = i / 21.0; va(X * 1940 - 10, 560 + n * 60 + 150 * Math.sin(X * 5.6 + t * 1.5 + d * 1.3 + n * 2.4) + 70 * Math.sin(X * 11 - t * 1.1 + d * 2) * (n == 0 ? 1 : -1)); } trait(i % 7 == 0 ? 3 : 1.6, i % 7 == 0 ? 0xc4f0ff : 0x4aa8ff, i % 7 == 0 ? .55 : .26); }
+    for (var i = 0; i < 60; i++) cer((1920 * rnd(i) + t * 60 * (.4 + rnd(i + 3))) % 1920, 560 + (rnd(i + 30) - .5) * 520, 1.5 + 2.5 * rnd(i + 60), 0xbfe8ff, .25 + .5 * rnd(i + 80));
+  }
+  var E = [e0, e1, e2, e3, e4, e5, e6, e7, e8];
+  function lg(u, n, k) { return '<div class="' + k + '"><i>' + esc(initials(n || "?")) + "</i>" + (u ? '<img src="' + esc(u) + '" onload="this.previousSibling.style.display=\'none\'" onerror="this.remove()">' : "") + "</div>"; }
+  function montre(o, ms) { var X = $("enX"), t0 = Date.now(), moi = ++al; if (X) X.remove(); X = document.createElement("div"); X.id = "enX"; X.innerHTML = '<canvas width="1920" height="1080"></canvas><div class="b">' + (o.ga && o.gb ? '<div class="v">' + lg(o.ga, "", "e") + "<strong>" + esc(o.sc || "–") + "</strong>" + lg(o.gb, "", "e") + "</div>" : lg(o.logo, o.c, "l")) + "<h2>" + esc(o.t || o.c) + "</h2>" + (o.d ? "<p>" + esc(o.d) + "</p>" : "") + "</div>"; document.body.appendChild(X); var c = X.querySelector("canvas").getContext("2d");
+    (function im() { if (moi !== al || !X.parentNode) return; var t = Date.now() - t0; g = c; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#060a12"; c.fillRect(0, 0, 1920, 1080); E[o.k](t / 1000); if (t > ms) { X.classList.add("fin"); setTimeout(function () { X.remove(); }, 340); return; } requestAnimationFrame(im); })(); }
+  window.__en = { montre: montre, fiche: fiche, genre: genre, T: ["Sport", "Cinéma", "Info", "Musique", "Jeunesse", "Nature", "Série", "Jeux et divertissement", "Général"], essai: function () { var i = 0, C = ["Le Grand Match", "La Grande Traversée", "Le Journal de 20 h", "Concert du soir", "Les Petits Explorateurs", "Terres sauvages", "Les Ombres du Port", "Le Grand Quiz", "Programme en direct"]; (function s() { if (i > 8) return; montre({ k: i, c: __en.T[i], t: C[i], d: __en.T[i] + ", 20:30 – 22:05" }, 2300); i++; setTimeout(s, 2700); })(); } };
 })();
 </script>
 <script>
