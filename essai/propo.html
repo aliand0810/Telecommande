@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2260, UI_NAME = "22.6";
+var UI_N = 2270, UI_NAME = "22.7";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2814,6 +2814,8 @@ body #spAl { z-index: 9100; }
 #jlDr { position: absolute; left: 868px; top: 72px; width: 368px; height: 590px; overflow: hidden; } #jlDr .im { position: relative; height: 206px; border-radius: 16px; overflow: hidden; background: #0d131a; } #jlDr .jlI { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(120deg, var(--p1), var(--p2)); color: rgba(255,255,255,.4); } #jlDr .jlI svg { width: 84px; height: 84px; } #jlDr .jlI img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 28%; } #jlDr .im > .lo { position: absolute; left: 14px; bottom: 14px; margin: 0; }
 #jlDr h2 { margin: 16px 0 0; font: 700 25px/1.16 Sa, Inter, sans-serif; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } #jlDr .m { margin-top: 7px; font-size: 15px; color: #8fe3ff; font-variant-numeric: tabular-nums; } #jlDr p { margin: 9px 0 0; font-size: 15px; line-height: 1.45; color: #c5ced8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } #jlDr h4 { margin: 18px 0 6px; font: 600 17px/1.2 Sa, Inter, sans-serif; color: #dfe7ef; } #jlDr .su div { display: flex; height: 30px; align-items: center; font-size: 15px; } #jlDr .su span { flex: none; width: 58px; color: #8b95a3; font-variant-numeric: tabular-nums; } #jlDr .su b { min-width: 0; font-weight: 500; color: #dfe7ef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #jlB { position: absolute; left: 44px; bottom: 16px; display: flex; font-size: 14px; line-height: 22px; color: #8b95a3; } #jlB span { margin-right: 26px; } #jlB b { color: #fff; font-weight: 600; }
+/* ===== 22.7 : animation de lancement (aperçu PC) ===== */
+#inX { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 99999; background: #03101c; transition: opacity .42s; } #inX.fin { opacity: 0; } #inX video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; } #inX p { position: absolute; left: 0; right: 0; bottom: 4.8vw; margin: 0; text-align: center; font: 500 1.15vw/1.2 Inter, Roboto, sans-serif; color: #c9d6e4; } #inX > i { position: absolute; left: 39%; width: 22%; bottom: 3.4vw; height: .32vw; border-radius: 1vw; background: rgba(255,255,255,.2); overflow: hidden; } #inX s { display: block; height: 100%; width: 0; border-radius: 1vw; background: #5cc8ff; transition: width .35s; }
 /* ===== 19.3 : tableau des chaînes ===== */
 #rename { z-index: 9100 !important; } #rename .box { width: 52vw; } #rename .sub { font-size: 1.1vw; line-height: 1.4; } #cgX { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9050; background: #05070b; overflow: hidden; } #cgS { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; color: #f1f5f9; font: 500 17px/1.3 Inter, Roboto, sans-serif; }
 #cgG { position: absolute; left: 44px; top: 30px; width: 404px; } #cgC { position: absolute; left: 476px; top: 30px; width: 760px; } .cgR { display: flex; align-items: center; height: 54px; margin-bottom: 4px; padding: 0 16px 0 14px; box-sizing: border-box; border-radius: 13px; white-space: nowrap; } #cgC .cgR { background: #0d131a; }
@@ -12371,7 +12373,7 @@ var RX = { view: "wall", fil: "dispo", H: S("rpHealth") || {}, PH: {}, P: {}, T:
   var _am = axTabsMark; axTabsMark = function () { _am.apply(this, arguments); if (on()) [].forEach.call(document.querySelectorAll(".axTab"), function (e) { e.classList.toggle("on", e.dataset.axgo === "replay"); }); };
   (function () { var q = AXT.map(function (x) { return x[0]; }).indexOf("live") + 1, t = $("axTabs"), v = t && t.querySelector('[data-axgo="live"]'); AXT.splice(q, 0, ["replay", "Replay"]); if (v) v.insertAdjacentHTML("afterend", '<div class="axTab f" data-axgo="replay">Replay</div>'); })();
   var _go = go; go = function (v) { if (v === "catalogs" && cur !== "catalogs") GT.dep = cur; return _go.apply(this, arguments); };
-  window.__montre = function () { if (cur !== "sport") go("sport"); if (window.slOuvre && !(window.__sl && __sl.V().on)) slOuvre(); };
+  window.__montre = function () { if (cur !== "home") go("home"); introVoir(); };
   /* ================= 22.4 : dates à choisir, partout dans le Replay ================= */
   var MO = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   function dateK(k) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return d; }
@@ -13825,6 +13827,31 @@ function lvPil(o) { var P = o.slice(1, 14); lvTop(o).forEach(function (g) { if (
     stopPv(); $("menu").classList.remove("qs", "af", "rich"); $("menu").classList.add("on", "gp"); menuBack = bk; setFocus($("menuItems").children[Math.max(0, L.indexOf(now))]); };
   var _cm = closeMenu; closeMenu = function () { $("menu").classList.remove("gp"); return _cm.apply(this, arguments); };
   var _a = activate; activate = function (el) { if (cur === "live" && el && el.dataset && el.dataset.tg != null) note(el.dataset.tg); return _a.apply(this, arguments); };
+})();
+/* ===== 22.7 : préparation au lancement, pendant l'animation. Tout ce qui ralentissait la première ouverture d'une page est lu ici ; l'application ouvre l'accès quand __intro() répond « ok ». ===== */
+(function () {
+  var P = { p: 5, m: "Préparation d’AND TV", ok: false, n: 0 };
+  function dit(p, m) { P.p = p; if (m) P.m = m; }
+  function dors(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  /* attend une condition, sans jamais bloquer plus longtemps que prévu */
+  function quand(f, max) { var t0 = Date.now(); return new Promise(function (ok) { (function essai() { var v = false; try { v = f(); } catch (e) {} if (v || Date.now() - t0 > max) return ok(!!v); setTimeout(essai, 120); })(); }); }
+  function images(U, max) { var n = U.length; if (!n) return Promise.resolve(); return Promise.race([dors(max), new Promise(function (ok) { U.forEach(function (u) { var i = new Image(); i.onload = i.onerror = function () { if (!--n) ok(); }; i.src = u; }); })]); }
+  function prepare() { var moi = ++P.n, d = null; P.ok = false; dit(10, "Chargement de tes chaînes"); var fin = function () { if (moi === P.n) { dit(100, "C’est prêt"); P.ok = true; } }; if (!activeId || !cat(activeId)) { fin(); return; }
+    Promise.resolve(ensure(activeId)).then(function (x) { d = x || data[activeId]; if (!d) throw 0; dit(30); return dors(40); })
+      .then(function () { return quand(function () { return !d.pend || !Object.keys(d.pend).length; }, 24000); })
+      .then(function () { byNoV(d); dit(40, "Chargement des films"); return dors(40); }).then(function () { return d.vod.length; })
+      .then(function () { dit(55, "Chargement des séries"); return dors(40); }).then(function () { return d.series.length; })
+      .then(function () { dit(68, "Préparation du guide"); if (window.giWant) giWant(byNoV(d).slice(0, 20)); return quand(function () { return GI.map || GI.ko; }, 3000); })
+      .then(function () { dit(82, "Préparation de l’accueil"); return quand(function () { return cur !== "home" || $("home").querySelectorAll(".f").length > 3; }, 3000); })
+      .then(function () { var h = innerHeight, U = [].filter.call(document.querySelectorAll("#" + cur + " img"), function (i) { return i.src && !i.complete && i.getBoundingClientRect().top < h * 1.6; }).map(function (i) { return i.src; }), q = function (L) { return (L || []).slice(0, 14).map(function (x) { return x.logo; }).filter(Boolean); }; return images(U.concat(q(d.vod), q(d.series)).slice(0, 50), 3500); })
+      .then(fin, fin); }
+  window.__intro = function () { return P.ok ? "ok" : P.p + "|" + P.m; };
+  if (window.Android) setTimeout(prepare, 500);
+  /* aperçu sur le PC : la même animation, avec la vraie préparation */
+  window.introVoir = function () { if ($("inX")) return; var X = document.createElement("div"), t0 = Date.now(), V; X.id = "inX"; X.innerHTML = '<video src="intro.mp4" playsinline></video><p></p><i><s></s></i>'; document.body.appendChild(X); V = X.querySelector("video"); V.onended = function () { V.muted = true; V.currentTime = 2.5; V.play(); }; var j = V.play(); if (j && j.catch) j.catch(function () { V.muted = true; V.play().catch(function () {}); }); prepare();
+    var k = setInterval(function () { var s = Date.now() - t0; X.querySelector("p").textContent = P.m; X.querySelector("s").style.width = P.p + "%"; if (P.ok && s > 4000 || s > 30000) { clearInterval(k); X.classList.add("fin"); setTimeout(function () { X.remove(); }, 450); } }, 200); };
+  window.addEventListener("keydown", function (e) { if ($("inX")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  ["onTvOk", "onTvBack", "onTvAction", "onTvLong", "onTvChannel", "onTvDigit"].forEach(function (n) { var f = window[n]; if (f) window[n] = function () { if ($("inX")) return true; return f.apply(this, arguments); }; });
 })();
 </script>
 <script>
