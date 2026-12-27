@@ -1,9 +1,9 @@
 {
- "n": 2100,
- "name": "21.0",
+ "n": 2200,
+ "name": "22.0",
  "min": 161,
- "file": "ui-2100.json",
- "size": 2136811,
- "notes": "Directs : bouton Tous les groupes avec logos et nombre de chaines. Ajouter du contenu et details de l abonnement depuis le telephone. Ligne choisie a nouveau lisible dans les Directs.",
- "sig": "BFtw62ElATe5pit+dBoxlvPXFKCfVkXV/ufsMP9yhzgwNTHGkOcGUfOBTqmR4TOcdQLJlVw0YPXBw6H2SyVkMp5kyNpnE5Zwuxud/Ppdi+PyIh4r84w41vS4tFjsrm19qrzckP1k76DvexOJTlJfbDzOohhF11qxV4e+kHsxhRxu6BMgg+j4z4lqNT/7L0ylUlBtuqP9ESgXmfeow9I9oOHLsfrzzniDdzpxZfAgvu+rI/IRcSz9eNG2ZCXCnXDxeH/bvLuVEgM5g+wrbaFulpevj//cIvSo0rRkpB7I+igHoEd+CbOuDEWFw/cO0/mvJkFnoOldF5NmZA2CLvb7v0om/3UUynk0Z8PSwP4CXMochOVCEt+T8h/Pl3oBuPymG+0wt1HSx9gElP77Gr2/xXDYYYoNz6aQ4nik29LWTLVlEz/2A5/CLhQ/YBBQRBnhheS7qUQDd4eGCb4dC9xv9s2ttyOe+ikvbe9TIzk0nRohhV6ZXeDUeTCbLvAtARyg"
+ "file": "ui-2200.json",
+ "size": 2138279,
+ "notes": "Une amelioration proposee peut etre essayee puis validee depuis la page PC, et la tele l installe.",
+ "sig": "KHzjfpYeabDxm5aydENOW81EmWAb7yyymWiBfqU3gDdPxak5oou1KOV/ypOVK7UcT75s1CTDbZvG15tqVd5zKzyJL43AdWDXfqsJs3AsToMF/mb3sg2F1SFXAIkJDC57dFUmmXM1YJ5DXKgvrcWzL0R5lFmYtslsfYdkqJ9NF7ETE2bgzW/qbGp6nJvKetE3qydxWQt6Oi+RjpQZ5OY9k0nCtiHxW3SNm2Kva9fiaYQNnvRlKa7iOgCJQCUZpaLxBWSIJ5p5ncxXwVKinp3OzYe6lBb3BaMKntAFwx99cYwMeQHAVFiJhzhk3kG0V7YY7kRuSNCEvROBvBhjh3GUk7IIF31EgSDZWp7cw4Vx+KzZTx70yvwepkHjIV+Yg5N6753rgYan6hsW/RLIJWEPHBa44G3L84EspNOJL6il4IiK2ROiUvi/odiEne/nUZXMEjlMOM0pCDz7ZlYb0/LPdTgaDPk4ZroUefFQa9rcCUfAwEdyJQGwNM5W+1GmFCpf"
 }

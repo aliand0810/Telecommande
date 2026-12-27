@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2100, UI_NAME = "21.0";
+var UI_N = 2200, UI_NAME = "22.0";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -7879,8 +7879,17 @@ function catTest(c) {
 }
 /* ---- téléphone : /api/cats ---- */
 var CTEST = {};
+/* 22.0 : l'aperçu sur PC reprend l'affichage de cette télé. Seuls des réglages d'affichage et les listes du profil partent : jamais le catalogue avec ses identifiants, ni les codes. */
+window.apercuMe = function () {
+  var K = ["navOpt", "uiTheme", "uiCol", "uiAmb", "hintMode", "theme", "wall", "vitrine", "sportPref", "thKidAuto", "vmode", "vlMode", "homeChip", "nav109", "nav138", "vmOpt", "axOpt", "ax125", "lite", "lite135", "sansTitres", "fluide", "giTone", "sportCh", "axCity"], o = { r: {}, c: "", p: "" };
+  K.forEach(function (k) { var v = localStorage.getItem("onda_" + k); if (v != null && v.length < 40000) o.r[k] = v; });
+  try { var c = cat(activeId); o.c = c ? c.name : ""; } catch (e) {}
+  try { o.p = PROF.name; o.prof = { id: "p0", name: PROF.name, type: PROF.type }; ["theme", "vit", "av", "ck", "avImg", "avFace", "ov"].forEach(function (k) { var v = PROF[k]; if (v != null && JSON.stringify(v).length < 60000) o.prof[k] = v; }); } catch (e) {}
+  o.favs = favs.slice(0, 400); o.recent = recent.slice(0, 30); o.myList = myList.slice(0, 200); o.pinned = pinned.slice(0, 60);
+  try { o.res = JSON.parse(A.resumeAll ? A.resumeAll() : "{}"); } catch (e) { o.res = {}; }
+  return o; };
 window.remoteCats = function (j) {
-  var o = {}; try { o = j ? JSON.parse(j) : {}; } catch (e) {}
+  var o = {}; try { o = j ? JSON.parse(j) : {}; } catch (e) {} if (o.apercu) { try { return JSON.stringify({ apercu: window.apercuMe() }); } catch (e) { return "{}"; } }
   var res = {}; if (o.nad) { try { return JSON.stringify({ nad: window.nadRemote(o.nad) }); } catch (e) { return JSON.stringify({ nad: { err: "La télé n'a pas pu lire son catalogue." } }); } }
   if (o.text != null) { var arr = catParse(o.text); res.found = arr.map(function (x) { var ex = catSame(x); return { type: x.type, name: x.name, server: x.server, user: x.user, url: x.url, fmt: x.fmt, src: x.src, exists: ex ? ex.name : "" }; });
     if (o.apply && arr.length) { var made = []; arr.forEach(function (x, k) { if (catSame(x)) return; var n = catMk(x); if (o.name && k === 0) n.name = o.name; cats.push(n); made.push(n.name); });
@@ -11742,8 +11751,8 @@ var UIU = { st: "", next: null, at: 0 };
   function live() { try { return JSON.parse(localStorage.getItem("onda_uiLive") || "null"); } catch (e) { return null; } }
   function repaint() { if (cur === "catalogs" && document.querySelector('[data-act="majauto"]')) showMaj(); }
   var _us = updSt; updSt = function () { var s = _us(); if (s.cur && UI_NAME) s.cur = UI_NAME; if (/autre cl|INCOMPATIBLE|signature/i.test(s.msg || "")) s.msg = "Installation refusée : la version de la télé a été signée avec l'ancienne clé. Désinstalle AND TV une seule fois, puis réinstalle-la."; return s; };
-  window.uiCheck = function (go) { UIU.at = Date.now(); if (UIU.busy) return Promise.resolve(); UIU.busy = 1; if (go) { UIU.st = "Recherche…"; repaint(); }
-    return get(BASE + "ui.json?t=" + Date.now()).then(function (b) { var j = JSON.parse(b), lv = live(), code = +_us().curCode || 0; if (!(j.n > UI_N) || j.n === +localStorage.getItem("onda_uiBad") || (j.min && code && code < j.min)) { UIU.st = ""; UIU.next = null; return; } UIU.next = j;
+  window.uiCheck = function (go, propo) { UIU.at = Date.now(); if (UIU.busy) return Promise.resolve(); UIU.busy = 1; if (go) { UIU.st = "Recherche…"; repaint(); }
+    return get(BASE + (propo ? "propo.json" : "ui.json") + "?t=" + Date.now()).then(function (b) { var j = JSON.parse(b), lv = live(), code = +_us().curCode || 0; if (!(j.n > UI_N) || j.n === +localStorage.getItem("onda_uiBad") || (j.min && code && code < j.min)) { UIU.st = ""; UIU.next = null; return; } UIU.next = j;
       if (lv && lv.n >= j.n) { UIU.st = "ready"; return; } if (!go && _us().auto === false) { UIU.st = "found"; return; } UIU.st = "Téléchargement de l'interface " + j.name + "…"; repaint();
       return get(BASE + j.file + "?n=" + j.n).then(function (p) { p = p.trim(); return verify(p, j.sig).then(function () { var o = JSON.parse(p); if (o.n !== j.n || !/window\.__andOk = 1/.test(o.h)) throw new Error("fichier incomplet"); return put({ n: o.n, h: o.h }); }); }).then(function () { localStorage.setItem("onda_uiLive", JSON.stringify({ n: j.n, name: j.name })); localStorage.removeItem("onda_uiTry"); UIU.st = "ready"; toast("Interface " + j.name + " prête : elle s'appliquera à la prochaine ouverture"); }); })
       .catch(function (e) { UIU.st = go || UIU.next ? "Interface non mise à jour : " + (e && e.message || "erreur") : ""; }).then(function () { UIU.busy = 0; repaint(); }); };
@@ -11812,7 +11821,7 @@ function clAmb(cur, at) { return '<div class="kcA">' + [["vive", "Lumineuse", "L
 
 /* 16.5.1 : mise à jour de l'interface depuis le téléphone (par /api/theme, déjà relié à la page) */
 (function () { var _r = window.remoteTheme; window.remoteTheme = remoteTheme = function (j) { var o = {}; try { o = j ? JSON.parse(j) : {}; } catch (e) {}
-  if (o.ui === "go") uiCheck(true); else if (o.ui === "apply" && o.lit && UIU.st === "ready") UIU.att = 1; else if (o.ui === "apply" && UIU.st === "ready") setTimeout(function () { location.reload(); }, 400);
+  if (o.ui === "go") uiCheck(true, !!o.propo); else if (o.ui === "apply" && o.lit && UIU.st === "ready") UIU.att = 1; else if (o.ui === "apply" && UIU.st === "ready") setTimeout(function () { location.reload(); }, 400);
   var r = _r.apply(this, arguments); try { var x = JSON.parse(r); x.ui = { n: UI_N, name: UI_NAME, st: UIU.st }; return JSON.stringify(x); } catch (e) { return r; } }; })();
 
 /* 18.9 : l'accueil, les films et les séries se parcourent ligne par ligne, dans les deux sens et pour tous les profils. Un affichage refait en arrière-plan garde la place du curseur. */
