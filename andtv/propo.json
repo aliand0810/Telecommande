@@ -1,16 +1,22 @@
 {
- "n": 2220,
- "name": "22.2",
+ "n": 2230,
+ "name": "22.3",
  "min": 161,
- "file": "ui-2220.json",
- "size": 2140327,
- "notes": "Photos des buteurs bien rondes et bien cadrées dans la page Foot.",
- "sig": "e5nhPSprNb/gejv8hQ7ebehADTAf8BdbjLVj8oWZJ+ETg3ggGKVDGDVyMYdNgRRmjS9tpnuu3M6pRqAh4/SusKCxZ1a38WZKdR6PgM2Gc4/90AkJmePETVouJC4D965rtDwZPUhlo64RfnHm2c0yenu+ug/cdL/eFR257jtVQRzftb77O2r5jRmIHOfbyET+uSUi3K9b5MfCOR0Z3FiLNUnYh6frQFM6bCONEiQM7Uu85aOJYk0qV/Gxe2S3E0mcpllez3oddM9w01vUipWX1gzW4Yv2E0xn9twRd1S8XynRh4cj+lZrAS7ZvZzl1vQ5IbLuKfolbUgdjQAsLOhu6wvxocNX2PWWo2YDg2rkxMv4rwbY8VS2WtiAQOAuXoKRWWdKXIA0di9arcYHvUzEkHoocI75ekY8f7UB4ngufRtjoXlxO0ue6A8jzTTBDJD8rZqV/Uute0nR7CwVDP/V0X4GdDdhN6glVPEaj6vin8ms51mE3RPyGzs+HitUDWmE",
+ "file": "ui-2230.json",
+ "size": 2187464,
+ "notes": "Photos des buteurs bien cadrées dans la page Foot. Onglet Replay à côté des Directs, avec les programmes à revoir et le voyage dans le temps. Nouveau guide des chaînes, bouton Ce soir et rappels.",
+ "sig": "L4aPCLi15vlmJFtohElSWaJc7A+QJNqG+YKbMHu1KNl7GKt4UGD1nhCNZYM+5aIgUW2Yy0ey9x9ZTtSRqhjSAg3p05HyBWC3bWY0fJiay/3da/qkI8u6ZuZl1yuPBPnMbLYhhEqIGWWBJvR6Wd3DfpnvMX7idbc+zruHy/qUhRhlehRBvmERAQwAOZAo6mrv+JSJ3CPum9mT/GhqSClJhJ0I5KRwyony2hOItXCWpBcUC93TDpTN3ngZSJID3OwLh43O9rJCQyMakR2R7i5mLpPR2PZ+5CJQOwfkJjvNfGr9OB5kEWhpA05IHKaP2ltKbe5qKKVZrVT2PvtC5XhNsaHwJBZmcNDpzVQcR8+N+NeXpJI8lgXpxQYyGqcg6ZxAr7whQpgwBAPkfgrs+ES4Aw4fE1h8L7VGUeZGkCyeTo0jg0ynEFKfzyX/ou1ur4lc3QyWH0hknEkNQPLeDcRYiC3aAoBih8PWfYCnYujM05C0rVeFaL4+Gxv0RZnoyIBM",
  "page": "essai/propo.html",
- "title": "Proposition 22.2 : photos des buteurs",
+ "title": "Proposition 22.3 : Replay, voyage dans le temps et guides",
  "points": [
-  "Page Foot, classement des buteurs : photos rondes et bien cadrées à partir du 4e",
-  "Le nom et la barre de buts ont plus de place",
-  "À voir dans Sport, Foot, Ligue 1"
- ]
+  "Onglet Replay à côté des Directs : À revoir, Voyage dans le temps, Chaînes",
+  "Nouveau guide d’une chaîne (touche Guide sur une chaîne) et bouton « Ce soir » dans les Directs",
+  "Photos des buteurs bien cadrées",
+  "Dans le lecteur de la télé (captures) : guide de gauche refait et préparation de la chaîne avant le lancement"
+ ],
+ "img": [
+  "andtv/propo-2230-1.jpg",
+  "andtv/propo-2230-2.jpg"
+ ],
+ "montre": 1
 }
