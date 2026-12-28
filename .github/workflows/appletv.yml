@@ -1,0 +1,47 @@
+name: Apple TV
+on:
+  push:
+    branches: [main]
+    paths: ["appletv/**", ".github/workflows/appletv.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compile:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            appletv
+            .github
+      - name: Compiler
+        run: |
+          set -o pipefail; mkdir -p sortie; cd appletv
+          { xcodebuild -version; xcodebuild -showsdks | grep -i tv; xcrun simctl list runtimes; } | tee ../sortie/journal.txt
+          brew install xcodegen >/dev/null; xcodegen generate | tee -a ../sortie/journal.txt
+          xcodebuild -project ANDTV.xcodeproj -scheme ANDTV -configuration Release -destination 'generic/platform=tvOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee complet.txt | grep -E "error|warning:|BUILD" | tail -60 | tee -a ../sortie/journal.txt
+          mkdir -p Payload; cp -R dd/Build/Products/Release-appletvos/ANDTV.app Payload/; zip -qry ../sortie/ANDTV-AppleTV.ipa Payload
+          plutil -p Payload/ANDTV.app/Info.plist | tee -a ../sortie/journal.txt; lipo -info Payload/ANDTV.app/ANDTV | tee -a ../sortie/journal.txt
+      - name: Essayer dans le simulateur
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          cd appletv; J=../sortie/journal.txt
+          xcodebuild -project ANDTV.xcodeproj -scheme ANDTV -configuration Release -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|BUILD" | tee -a $J
+          ID=$(xcrun simctl list devices available | grep -E "Apple TV 4K" | tail -1 | grep -oE "[0-9A-F-]{36}"); echo "simulateur $ID" | tee -a $J
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -1 | tee -a $J
+          xcrun simctl install "$ID" ds/Build/Products/Release-appletvsimulator/ANDTV.app
+          for e in accueil fichier flux touches; do
+            xcrun simctl terminate "$ID" fr.aliandpro.andtv 2>/dev/null || true
+            xcrun simctl launch "$ID" fr.aliandpro.andtv -$e | tee -a $J; sleep 22
+            xcrun simctl io "$ID" screenshot ../sortie/ecran-$e.png 2>&1 | tail -1 | tee -a $J
+          done
+      - name: Publier
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view appletv-essai >/dev/null 2>&1 || gh release create appletv-essai --prerelease --target "$GITHUB_SHA" --title "AND TV pour Apple TV (essai)" --notes "Application d'essai, non signée : à installer avec son propre identifiant Apple."
+          echo "commit $GITHUB_SHA, compilation ${{ job.status }}" >> sortie/journal.txt
+          gh release upload appletv-essai sortie/* --clobber
