@@ -1,9 +1,9 @@
 {
- "n": 2800,
- "name": "28.0",
+ "n": 2810,
+ "name": "28.1",
  "min": 161,
- "file": "ui-2800.json",
- "size": 2587197,
- "notes": "Accueil : grande affiche plein écran avec ta dernière chaîne, les films, les séries et le sport, et trois panneaux qui changent tout seuls. Gauche et droite pour changer d’affiche.",
- "sig": "mFz56/mvjjwPTgiAFcIMpobrf4JOqy9kzUlPi2OOBGdR3TzBjWuLzUci0c3l10Mu/Ei1+NVTchXsc+zxsOsuUMll9qZdX6aXeUz/VDhbhDpOpUJ39nLH6O/t9tXfeMG7Jv9TYPpEAqaT45mbUb6mq01CJ47kKW9w2Fd3K6iyTdYZ2LqBcBtpY0MD3i4E+Qrk5Fx2cV8O67cev6N98N9dpYdgXUrYaKMOTmkgVViIRKDtToe+xKKBvxLKlMOm7pSa7XR/fZl5777g1HZv689VpCEV3PVW5FsTzfl/ezotGv+qEC/qKbl0+niXUSSNwGzH2PZkP0ADUv+ZuoKEQgyTGMWXmRwV454MREB9QTuAJMnENovQX9fIYLi2hCqRTUOS9kov+QWXv4uC3eL2yXL8XRxTrac/4MpskZ165AX+AzfqiJoCk2bD9iQ3kcJz+ef5C3PSB3oeTWzraAJcbmZpFnAUaTpu/7pvcK3DcoLtvy+g7YXWt3JS09nXfZrsqcsM"
+ "file": "ui-2810.json",
+ "size": 2620242,
+ "notes": "Sport : fiche de combat UFC et MMA sur le bouton rouge, avec face-à-face, chiffres, parcours, carte de la soirée et diagnostic. Accueil : album photo de la pochette du film ou de la série.",
+ "sig": "IUoinvKrUJ/w5W8kKc4A/pP8JPqzmdIohbiTDDfW8+FUZFeXs++uLf3INg6IKdVIvnT4BBFIp6xbhYQ7d0j/kV8RDlfEX21Rgd0BiDG/4vzlMvrN3fGD9eXVwecu/1zKilrHj0FN0cLt+NvmUEa090eDIeg14Uq1gn59mJSUQD5HxYEld0i2gg0QKTralEYlQ36qwM7CrjtAHSylyIXVADsER5z9h0NrlhEsqFxdt7BmeSVse1GWW2aesVoobR9t19SGyaUIRW2Hm9vRv/2+ji4i5vY5NC5oJSaVymoqrIybLy8VT59MNQX/OdklztXk1AWBflg/zBuYt9HU8DbzdASACrDc358sZKL/nEN814JxyLGs5eViY4mBWO+1/LmBMENzwGMZ1glJZsqzoqwvBvcritkurrZWBbPrHLGdwrXDFBTjsQEEOriFrHl1JFZkU4orNStabvWWaiFU6d6ZkyTvCj+oxTrM73PytC9FQPtgFZrTVK64TueXH26kYAdD"
 }
