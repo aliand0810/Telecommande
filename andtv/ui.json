@@ -1,9 +1,9 @@
 {
- "n": 2630,
- "name": "26.3",
+ "n": 2700,
+ "name": "27.0",
  "min": 161,
- "file": "ui-2630.json",
- "size": 2557209,
- "notes": "Bouton rouge : les onglets de la fiche sont remplis (compositions, chiffres, joueurs, classement, matchs), saison complète pour les sports mécaniques. Sport : la vidéo d’aperçu ne reste plus par-dessus les autres pages.",
- "sig": "Qe0Sxyj5nKFZhZQqK1uww2MXlX6nDsoMkL8dEqM2Lng0yfjmFg8HYGKE4tDaG72lh3bloerPDFuNllHchDvhM+pTVRdAfaQ8gljm+vrjPKi6nsbBG7pGmVLK2rwlbj0Q/76CqE2o9190A61SZeUObV5rk/tzOUJ0brrlpq+kft9/lB4R0mL1jLySVZ6vdVdY+xZNBcI1r88IAUjTEZQ++AOtR7Lwn+0QJpQHTGJ40qGscjWPASvmknFdevjiUn4EMeJykx8N8kIz1i90HbCnSRLRyMjc/7SFDzDaawrlbLRgm/M06H2U/O09YvVo0Ws/74RO3rj0kKZzwl7lX+ZXsczcfD3RJysYQdM+FsVnnY+7lH1b4ftII5eEwRJ2RzY7d6ZmcNP5fVnd8l3wQ7ku2smjUm0+85LDYH/jIsZ5Lp7pfjOrtny6RlR5fDwI9nPQAxhzQEq5v3GDt0we9tNwD9nDL04EF1ZqOE+W0ErE0FPT4W1nMP+S1YRgNf9EylUD"
+ "file": "ui-2700.json",
+ "size": 2567765,
+ "notes": "Directs : barre de navigation à gauche de la liste. Flèche gauche pour la sélectionner, haut et bas pour défiler, mode rapide ou précis, OK pour choisir la chaîne.",
+ "sig": "A4xvYjZZ6sZygaR7DkLp4yDFRb/GlN+dY5eu7CM8Ih4F3/00K94MG3RuwYdhayggSPU5vUfXfLDPeV/G9vmn95jrZVMKObhn8m3fEFofEJk8tTCV40HQr7FMJqmjsAdA3ZaJSFjMBiWEOSDIhlH+kBrOD1yEWyv+nDOiu7+E1zu6C6u1/H30tLwUuuAGa37AnDHASjepsAgQ1F05K3AKMptfS0LtIZkbfK+w/zGss9XmiJEu3jtBZEJ8BSBGOjdasriTL0taYdmrutY502MLfBbADDcRGTnTCHqnSJaB9UMIXZZ1P84LAWDaikIpMcjjow9xuy79pDkW3jGQWZ622K+JKEHSqM7DTooQef+MJSkDgH2tfWHBZZIs5N2xjDDnsm2fMug03pTGixXpMvtewV4goK3x+pv4G1OmEBrCBUuZ6FuYa3IHJHTujCnjOhoi8biI/Xy6slZORjVlIR35c4IkhEqwJYzxFUPgqT0v7t7K5T4rpOglnuYyKlKunlOU"
 }

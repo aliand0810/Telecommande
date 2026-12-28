@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2630, UI_NAME = "26.3";
+var UI_N = 2700, UI_NAME = "27.0";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -2834,6 +2834,15 @@ body #spAl { z-index: 9100; }
 .fcC .a.focus { background: #f4f7fa; box-shadow: 0 0 0 .28vw #f4f7fa !important; outline: none !important; transform: none !important; } .fcC .b { display: flex; align-items: center; justify-content: center; height: 2.6vw; margin-top: .5vw; border-radius: .8vw; background: #26344a; font-size: 1.05vw; font-weight: 650; cursor: pointer; } .fcC .b.on { background: none; box-shadow: inset 0 0 0 .12vw rgba(142,227,255,.55); color: #8ee3ff; } .fcC .b.focus { background: #f4f7fa !important; color: #05070b !important; box-shadow: none !important; outline: none !important; transform: none !important; }
 .fcC .a.focus > b, .fcC .a.focus > b small { color: #05070b; } .fcC .a.focus > em { color: #0a6187; } .fcC .a.focus .fcI { background: #223047; } .fcC .a.focus::after { display: none; } .fcC .a.focus > b { margin-top: .35vw; } .fcC .a.focus > b small { color: #46505c; } .fcC .a.focus .fcI { height: 8.350vw; }
 #hb2 .hL .h2i svg.sI, #hb2 .hL .h2i svg { flex: none; } #hb2 .h2i.sp > svg { width: 1.6vw; height: 1.6vw; margin-right: .55vw; } #hb2 .h2i.sp { padding: 0 1.15vw 0 .95vw !important; } #hb2 .h2i.sp > small { display: inline-block; min-width: 1.25vw; margin-left: .55vw; padding: .14vw .35vw; box-sizing: border-box; border-radius: .7vw; background: #ff4d5e; color: #fff; opacity: 1; font-size: .88vw; font-weight: 700; line-height: 1.1vw; text-align: center; }
+/* ===== 27.0 : barre de navigation rapide, à gauche de la liste des chaînes ===== */
+#tvRail { position: fixed; z-index: 70; left: .75vw; width: .5vw; border-radius: 99px; background: rgba(255,255,255,.13); box-shadow: none !important; transform: none !important; outline: 0; cursor: pointer; }
+#tvRail i { position: absolute; left: 0; right: 0; height: 2px; background: #05070b; } #tvRail u { position: absolute; left: 0; right: 0; top: 0; border-radius: 99px; background: #cfd9e4; will-change: transform; }
+#tvRail.f.focus { left: .55vw; width: .9vw; background: rgba(143,227,255,.2) !important; } #tvRail.focus u { background: #7fe0ff; box-shadow: 0 0 0 .16vw rgba(127,224,255,.35), 0 0 1.6vw rgba(80,200,255,.75); } #tvRail.focus.pr u { background: #ffc857; box-shadow: 0 0 0 .16vw rgba(255,200,87,.35), 0 0 1.6vw rgba(255,190,70,.7); } #tvRail.focus i { height: 3px; }
+#tvLoupe { position: fixed; z-index: 71; left: 2.4vw; width: 34vw; box-sizing: border-box; padding: 2vh 1.5vw 1.7vh; border-radius: 1.2vw; background: #0b121d; box-shadow: 0 0 0 .1vw rgba(127,224,255,.4), 0 3vh 7vh rgba(0,0,0,.7); color: #fff; font-family: Inter, Roboto, sans-serif; } #tvLoupe.pr { box-shadow: 0 0 0 .1vw rgba(255,200,87,.45), 0 3vh 7vh rgba(0,0,0,.7); }
+#tvLoupe .h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2vh; } #tvLoupe .h b { font: 700 2.3vw/1 Sa, Inter, sans-serif; } #tvLoupe .h b small { margin-left: .5vw; font: 500 1.1vw/1 Inter, Roboto, sans-serif; color: #aab6c3; }
+#tvLoupe .m { display: flex; padding: .25vw; border-radius: .8vw; background: #1a2433; font-size: 1.05vw; font-weight: 600; } #tvLoupe .m span { padding: .9vh .9vw; border-radius: .6vw; color: #aab6c3; } #tvLoupe .m .on { background: #7fe0ff; color: #05070b; } #tvLoupe.pr .m .on { background: #ffc857; }
+#tvLoupe .l > div { display: flex; align-items: center; height: 5vh; padding: 0 .9vw; border-radius: .8vw; font-size: 1.15vw; font-weight: 550; color: #c3ceda; } #tvLoupe .l em { flex: none; width: 3.2vw; font-style: normal; font-weight: 650; color: #8b99a8; } #tvLoupe .l b { flex: 1; min-width: 0; font-weight: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #tvLoupe .l > div.on { height: 9vh; margin: .5vh 0; background: #f4f7fa; color: #05070b; font-size: 1.4vw; font-weight: 700; } #tvLoupe .l .on em { color: #2b3846; } #tvLoupe .l .on small { display: block; margin-top: .5vh; font: 500 1.05vw/1.2 Inter, Roboto, sans-serif; color: #46505c; overflow: hidden; text-overflow: ellipsis; } #tvLoupe .l .tvLg { flex: none; margin-left: .8vw; width: 5vw; height: 6vh; background: #1b2433; color: #fff; }
+#tvLoupe .g { margin-top: 1.2vh; font-size: 1.05vw; color: #aab6c3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #tvLoupe .a { margin-top: 1.1vh; font-size: 1.05vw; color: #aab6c3; } #tvLoupe .a b { margin: 0 .4vw 0 0; font-weight: 650; color: #fff; } #tvLoupe .a span { margin-right: 1.1vw; }
 /* ===== 26.0 : centre de match ===== */
 #miX { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9000; overflow: hidden; }
 /*MI*/
@@ -9712,6 +9721,10 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
       d = GL.y - GL.p; if (d > m) GL.p = GL.y - m; else if (d < -m) GL.p = GL.y + m; d = GL.y - GL.p; GL.p += d * (1 - Math.exp(-dt / 55)); if (Math.abs(GL.y - GL.p) < .6) { GL.p = GL.y; GL.on = 0; } G.scrollTop = GL.p; if (GL.on) requestAnimationFrame(pas); }); }
   function posn(r) { var L = lists.grid_live || [], e = $("tvPos"), m; if (!r || !NV.fast || L.length < 20) { if (e) e.className = ""; var G = $("grid_live"); if (G) G.classList.remove("vite"); return; } if (!e) { e = document.createElement("div"); e.id = "tvPos"; document.body.appendChild(e); } $("grid_live").classList.add("vite");
     m = itemOf(r); if (!m) return; e.className = "on"; e.innerHTML = (rang(r) + 1) + " / " + L.length + "<small>" + esc(nm(m.it)) + "</small>"; }
+  /* aller à une ligne précise sans créer toutes celles d'avant */
+  window.tvVers = function (k) { var L = lists.grid_live || [], G = $("grid_live"), nl = $("tvNowL"), h, R, a, b; if (!G || !nl || !L[k]) return null; h = rowH(G); TV.a = TV.a || 0;
+    if (k < TV.a + Math.min(3, TV.a) || k >= TV.n - (TV.n < L.length ? 6 : 0)) { a = Math.max(0, Math.min(L.length - 40, k - 14)); b = Math.min(L.length, a + 40); [].forEach.call(G.querySelectorAll(".tvR"), function (r) { r.remove(); }); nl.insertAdjacentHTML("beforebegin", lignes(a, b)); TV.a = a; TV.n = b; cale(G, h); }
+    R = G.querySelectorAll(".tvR")[k - TV.a]; if (R) { around(R); glisse(G, TV.ho + k * h - TV.hh * 1.13, TV.hh, Math.abs(TV.ho + k * h - G.scrollTop) > h * 12); } return R || null; };
   /* double appui : tout en haut ou tout en bas de la liste */
   window.tvSaut = function (d) { var L = lists.grid_live || [], G = $("grid_live"), nl = $("tvNowL"), h, R; if (!G || !nl || !L.length) return false; h = rowH(G);
     var a = d === "D" ? Math.max(0, L.length - 60) : 0, b = Math.min(L.length, a + 60);
@@ -14627,6 +14640,46 @@ window.sportIc = (function () {
 window.sportNb = function (k) { try { if (typeof kidOn === "function" && kidOn()) return 0; if (k === "foot" || k === "basket" || k === "rugby") return MLV.tous().filter(function (e) { return e.sp === k && e.st === "in" && (k !== "foot" || e.lg); }).length; if (k === "ufc" || k === "mma" || k === "boxe") return CB.ev.filter(function (e) { return e.st === "in" && (k === "ufc" ? e.lg === "ufc" : k === "mma" ? e.sp === "mma" && e.lg !== "ufc" : e.sp === "boxe"); }).length; } catch (e) {} return 0; };
 /* retour d'une chaîne : l'aperçu d'avant est toujours coupé, et rien ne démarre derrière le lecteur */
 (function () { var r = window.onTvResume, h = window.onAppHide; window.onTvResume = function () { PVD.loin = 0; pvVif = pvVif || {}; stopPv(); return r && r.apply(this, arguments); }; window.onAppHide = function () { PVD.loin = 1; pvVif = null; return h && h.apply(this, arguments); }; })();
+/* ===== 27.0 : barre de navigation rapide. ◀ depuis la liste la sélectionne ; ▲ ▼ font défiler, vite ou chaîne par chaîne ; ▶ ou OK revient à la liste sur la chaîne choisie. ===== */
+(function () {
+  var B = { on: 0, k: 0, d: 0, pr: false, rep: 0, t: 0, dir: "", L: null, to: 0 }, E = function (x) { return esc(String(x == null ? "" : x)); };
+  function li() { return lists.grid_live || []; }
+  function rail() { return $("tvRail"); }
+  function ligne(e) { return e && e.classList && e.classList.contains("tvR") && e.dataset.u; }
+  function cadre() { var G = $("grid_live"), r = G && G.getBoundingClientRect(); return r && r.height > 80 ? { y: r.top + 4, h: Math.min(r.bottom, innerHeight) - r.top - 16 } : null; }
+  /* séparations : une par groupe, si la liste les suit */
+  function pose() { var L = li(), G = $("grid_live"), P = G && G.closest(".tvG"), e = rail(), c, n = [], i, h; if (!P || L.length < 25 || !(c = cadre())) { if (e && e !== focused) e.parentNode.removeChild(e); return; }
+    if (!e || e.parentNode !== P) { if (e) e.parentNode.removeChild(e); e = document.createElement("div"); e.id = "tvRail"; e.className = "f"; P.appendChild(e); B.L = null; }
+    if (B.L !== L || B.y !== c.y || B.h !== c.h) { B.L = L; B.y = c.y; B.h = c.h; e.style.top = c.y + "px"; e.style.height = c.h + "px"; for (i = 1; i < L.length; i++) if (L[i].g !== L[i - 1].g) n.push(i); if (n.length > 40) n = []; h = B.u = Math.max(26, c.h * Math.min(.5, 6 / L.length)); e.innerHTML = n.map(function (x) { return '<i style="top:' + (100 * x / L.length).toFixed(2) + '%"></i>'; }).join("") + '<u style="height:' + h + 'px"></u>'; }
+    curseur(); }
+  function curseur() { var e = rail(), u = e && e.lastChild, n = li().length; if (u && u.style) u.style.transform = "translateY(" + ((B.h - B.u) * (n > 1 ? B.k / (n - 1) : 0)).toFixed(1) + "px)"; }
+  function encours(it) { var a = (infoCache[it.u] || {}).a, n = Date.now(), p; try { p = (giFill(it, a) || []).filter(function (x) { return x.s <= n && n < x.e; })[0]; } catch (x) {} return p && p.t || ""; }
+  function loupe() { var L = li(), e = $("tvLoupe"), k = B.k, h = "", j, it, p, y; if (!B.on) { if (e) e.parentNode.removeChild(e); return; } if (!e) { e = document.createElement("div"); e.id = "tvLoupe"; document.body.appendChild(e); } e.className = B.pr ? "pr" : "";
+    for (j = k - 2; j <= k + 2; j++) { it = L[j]; if (!it) { h += "<div></div>"; continue; } p = j === k ? encours(it) : ""; h += '<div class="' + (j === k ? "on" : "") + '"><em>' + E(numOf(it) || j + 1) + "</em><b>" + E(nm(it)) + (p ? "<small>" + E(p) + "</small>" : "") + "</b>" + (j === k ? giLogo(it) : "") + "</div>"; }
+    it = L[k]; e.innerHTML = '<div class="h"><b>' + (k + 1) + "<small>sur " + L.length + '</small></b><div class="m"><span class="' + (B.pr ? "" : "on") + '">Rapide</span><span class="' + (B.pr ? "on" : "") + '">Précis</span></div></div><div class="l">' + h + "</div>" + (it && it.g ? '<div class="g">Groupe : ' + E(gnm(it.g)) + "</div>" : "") + '<div class="a"><span><b>▲ ▼</b>' + (B.pr ? "une chaîne" : "défiler vite") + "</span><span><b>◀</b>" + (B.pr ? "rapide" : "précis") + "</span><span><b>OK</b>choisir</span></div>";
+    y = B.y + (B.h - B.u) * (L.length > 1 ? k / (L.length - 1) : 0) + B.u / 2 - e.offsetHeight / 2; e.style.top = Math.round(Math.max(70, Math.min(innerHeight - e.offsetHeight - 16, y))) + "px"; }
+  /* la liste derrière suit dès qu'on ralentit : pendant le mouvement, seules la barre et la loupe bougent */
+  function suit(net) { clearTimeout(B.to); var f = function () { if (B.on) tvVers(B.k); }; if (net) return f(); B.to = setTimeout(f, B.pr ? 90 : 160); }
+  function va(k) { var n = li().length; k = Math.max(0, Math.min(n - 1, k)); if (k === B.k) return; B.k = k; curseur(); loupe(); suit(); }
+  function entre() { var r = rail(), m = focused && itemOf(focused); if (!r || !m) return false; B.k = B.d = Math.max(0, li().indexOf(m.it)); B.on = 1; B.pr = false; B.rep = 0; setFocus(r); curseur(); loupe(); return true; }
+  function sort(k) { clearTimeout(B.to); B.on = 0; loupe(); NV.fast = false; NV.rep = 0; var r = tvVers(k == null ? B.k : k); if (r) setFocus(r); return !!r; }
+  function pas(dir) { var n = Date.now(), L = li().length, s; B.rep = dir === B.dir && n - B.t < 170 ? B.rep + 1 : 0; B.dir = dir; B.t = n; s = B.pr ? B.rep > 14 ? 2 : 1 : Math.max(3, Math.min(25, Math.round(L / 70))) * (B.rep > 22 ? 3 : B.rep > 8 ? 2 : 1); va(B.k + (dir === "D" ? s : -s)); }
+
+  var _mf = moveFocus; moveFocus = function (dir) {
+    if (cur === "live" && !anyOverlay()) { if (focused && focused === rail()) { if (!B.on) { B.on = 1; loupe(); } if (dir === "U" || dir === "D") return pas(dir); if (dir === "L") { B.pr = !B.pr; B.rep = 0; rail().classList.toggle("pr", B.pr); return loupe(); } return sort(); }
+      if (dir === "L" && ligne(focused) && rail()) { if (entre()) return; } }
+    return _mf.apply(this, arguments); };
+  var _ac = activate; activate = function (el) { if (el && el === rail()) return sort(); return _ac.apply(this, arguments); };
+  var _tb = window.onTvBack; window.onTvBack = function () { if (B.on && focused === rail()) { sort(B.d); return true; } return _tb ? _tb.apply(this, arguments) : false; };
+  var _sf = setFocus; setFocus = function (el) { var r = _sf.apply(this, arguments), e = rail(), m; if (B.on && focused !== e) { clearTimeout(B.to); B.on = 0; loupe(); if (e) e.classList.remove("pr"); } if (cur === "live" && ligne(focused)) { m = itemOf(focused); if (m) { B.k = Math.max(0, li().indexOf(m.it)); if (e) curseur(); else pose(); } } return r; };
+  var _sl = showLive; showLive = function () { var r = _sl.apply(this, arguments); B.on = 0; loupe(); B.k = 0; pose(); return r; };
+  var _go = go; go = function () { if (B.on) { clearTimeout(B.to); B.on = 0; loupe(); } return _go.apply(this, arguments); };
+  var _hf = helpFor; helpFor = function (el) { return el && el.id === "tvRail" ? "" : _hf.apply(this, arguments); };
+  window.addEventListener("resize", pose); setInterval(function () { if (cur === "live" && !document.hidden) { pose(); if (B.on && focused !== rail()) { B.on = 0; loupe(); } } }, 1500);
+  /* souris (PC) */
+  document.addEventListener("click", function (ev) { var e = rail(); if (!e || ev.target !== e && ev.target.parentNode !== e) return; ev.stopImmediatePropagation(); ev.preventDefault(); if (!B.on) { B.on = 1; B.d = B.k; setFocus(e); } va(Math.round((ev.clientY - B.y) / B.h * (li().length - 1))); loupe(); }, true);
+  window.__rail = { B: B, pose: pose };
+})();
 </script>
 <script>
 (function () { function h() { var n = document.getElementById("ncBtn"); if (n) n.style.setProperty("display", "none", "important"); } h(); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", h); setTimeout(h, 0); setTimeout(h, 600); }());
