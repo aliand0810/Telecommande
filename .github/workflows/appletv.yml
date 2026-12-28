@@ -6,9 +6,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: appletv
+  cancel-in-progress: true
 jobs:
   compile:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix: { machine: [macos-15, macos-26, macos-15-intel] }
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -43,5 +49,6 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release view appletv-essai >/dev/null 2>&1 || gh release create appletv-essai --prerelease --target "$GITHUB_SHA" --title "AND TV pour Apple TV (essai)" --notes "Application d'essai, non signée : à installer avec son propre identifiant Apple."
-          echo "commit $GITHUB_SHA, compilation ${{ job.status }}" >> sortie/journal.txt
+          echo "machine ${{ matrix.machine }}, commit $GITHUB_SHA, compilation ${{ job.status }}" >> sortie/journal.txt
+          cp sortie/journal.txt "sortie/journal-${{ matrix.machine }}.txt"
           gh release upload appletv-essai sortie/* --clobber
