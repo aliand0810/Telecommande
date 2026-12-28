@@ -1,9 +1,9 @@
 {
- "n": 2621,
- "name": "26.2",
+ "n": 2630,
+ "name": "26.3",
  "min": 161,
- "file": "ui-2621.json",
- "size": 2530772,
- "notes": "Directs : texte de la chaîne sélectionnée lisible avec tous les thèmes, défilement plus rapide et plus fluide, double appui haut ou bas pour aller au début ou à la fin. Fiche du match à la bonne taille. Replay : la page s’affiche autour de l’image sans couper la chaîne, avec la barre de réserve.",
- "sig": "O2yIXeDckSCFFL0O2ezS+IGC1meiIJVUCOmeL/f+jxUirsWoA4BXxyoZcd2ZYSqEnunX6Ky3I9ARqOzeehgnugfSiAjAlUtSFO+e4X/Q29QPZE+btlVfZy52R4HKIaxMfpWNh4zPLBqjBfiXGs+P7NGcU+muCTXbRAFphMvArPoMHX/I0ok6CYUNhwtXVZKET7cjU5n3IKkACHv5zvgUzdO0QHmgKojp8Cyc7Um1hPYN8wbmJx1vmBqj4QN6vDlauk9W1oKEDVJb+9ucT3j+g085KV+hdcmA+1de4gBhYk49npmEqq/3C9n0tZpSyelTLigNkq7oekLny6NWR8Zl3q3++ezDraa7aPwv5apYJTncaLhinGobeaHRvfomJE31Qz4TIR2uVqjv+aV+K5aZHOpcT7vq1fvyrM6pINXS81a8vfRtEsNIg1pd9OXuJv8Ql4YQzxssKNgx7cjCQU7CTq8tg2/LRdXTz4lfb7DAvZcBafe0Zz4wJPx1/NYNH884"
+ "file": "ui-2630.json",
+ "size": 2557209,
+ "notes": "Bouton rouge : les onglets de la fiche sont remplis (compositions, chiffres, joueurs, classement, matchs), saison complète pour les sports mécaniques. Sport : la vidéo d’aperçu ne reste plus par-dessus les autres pages.",
+ "sig": "Qe0Sxyj5nKFZhZQqK1uww2MXlX6nDsoMkL8dEqM2Lng0yfjmFg8HYGKE4tDaG72lh3bloerPDFuNllHchDvhM+pTVRdAfaQ8gljm+vrjPKi6nsbBG7pGmVLK2rwlbj0Q/76CqE2o9190A61SZeUObV5rk/tzOUJ0brrlpq+kft9/lB4R0mL1jLySVZ6vdVdY+xZNBcI1r88IAUjTEZQ++AOtR7Lwn+0QJpQHTGJ40qGscjWPASvmknFdevjiUn4EMeJykx8N8kIz1i90HbCnSRLRyMjc/7SFDzDaawrlbLRgm/M06H2U/O09YvVo0Ws/74RO3rj0kKZzwl7lX+ZXsczcfD3RJysYQdM+FsVnnY+7lH1b4ftII5eEwRJ2RzY7d6ZmcNP5fVnd8l3wQ7ku2smjUm0+85LDYH/jIsZ5Lp7pfjOrtny6RlR5fDwI9nPQAxhzQEq5v3GDt0we9tNwD9nDL04EF1ZqOE+W0ErE0FPT4W1nMP+S1YRgNf9EylUD"
 }
