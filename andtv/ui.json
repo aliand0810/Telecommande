@@ -1,9 +1,9 @@
 {
- "n": 2700,
- "name": "27.0",
+ "n": 2710,
+ "name": "27.1",
  "min": 161,
- "file": "ui-2700.json",
- "size": 2567765,
- "notes": "Directs : barre de navigation à gauche de la liste. Flèche gauche pour la sélectionner, haut et bas pour défiler, mode rapide ou précis, OK pour choisir la chaîne.",
- "sig": "A4xvYjZZ6sZygaR7DkLp4yDFRb/GlN+dY5eu7CM8Ih4F3/00K94MG3RuwYdhayggSPU5vUfXfLDPeV/G9vmn95jrZVMKObhn8m3fEFofEJk8tTCV40HQr7FMJqmjsAdA3ZaJSFjMBiWEOSDIhlH+kBrOD1yEWyv+nDOiu7+E1zu6C6u1/H30tLwUuuAGa37AnDHASjepsAgQ1F05K3AKMptfS0LtIZkbfK+w/zGss9XmiJEu3jtBZEJ8BSBGOjdasriTL0taYdmrutY502MLfBbADDcRGTnTCHqnSJaB9UMIXZZ1P84LAWDaikIpMcjjow9xuy79pDkW3jGQWZ622K+JKEHSqM7DTooQef+MJSkDgH2tfWHBZZIs5N2xjDDnsm2fMug03pTGixXpMvtewV4goK3x+pv4G1OmEBrCBUuZ6FuYa3IHJHTujCnjOhoi8biI/Xy6slZORjVlIR35c4IkhEqwJYzxFUPgqT0v7t7K5T4rpOglnuYyKlKunlOU"
+ "file": "ui-2710.json",
+ "size": 2573661,
+ "notes": "Fiche du match : même score en haut et dans la liste, et chaque but placé à sa minute sur la bande du bas avec le nom du buteur.",
+ "sig": "uLhRZheeTAQSy5cofJReyc5sQx6AC4wONNXlw+1jKQaLgoXby0V6G1hALeEvG7MHWwhEkb245kt8QTcjekmrYll/QfPxCNtlyAUJbz1dBJcMBj35YYbzUBY9MPBQanZ23gQTQRYiTjOWgsQcbPAfEr6B3Hp0Hw1bmCIm4vIoHneRp8Lz0505fboLHVcn+n4cSWSCj7G0Dg7SAFUOCR4OxKmqRDbfw+te/xJV3qxb04+zgOVhw6vkWrqQbyaPDnCJubV2FcAxgBiBQgzu4941b3sqlRTnseoSsnCrze+bxRSrmtBt19DfKwNZFnIAozB+ntlyEGKwv0eAfHJ5buiLOSAba1uwCmRvFE6oXbYOvoYSCroy387c7UlkomeO+YL18hrFclTbVq4tJdq2a8JtfVm72S1B0WcCYKUuY+KLYpggPlfKE0yL4m+w/MPD0V2HtpWXdiuk+mmLKl7MauYDSwWQszjvXWanAT6NWhzvbFDI9sVQ0VNQag/3brTbiwi/"
 }
