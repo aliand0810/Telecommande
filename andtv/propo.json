@@ -1,1 +1,25 @@
-{}
+{
+ "n": 2620,
+ "name": "26.2",
+ "min": 161,
+ "file": "ui-2620.json",
+ "size": 2530772,
+ "notes": "Directs : texte de la chaîne sélectionnée lisible avec tous les thèmes, défilement plus rapide et plus fluide, double appui haut ou bas pour aller au début ou à la fin. Fiche du match à la bonne taille. Replay : la page s’affiche autour de l’image sans couper la chaîne, avec la barre de réserve.",
+ "sig": "C57LmtNISN/ajtfUeBl9bnXaMWCbRyO5nCG1rdEaXsRD6C8vMkGO1ehwVkHd2wAN2H5vmdb0KWa/IZjvXQAxW56XyJtL+hFcjkkQt1pc4EaJnCwxJzrJWU99jSBQ0ZnMc/32jXU3Z726r+RrwGwNHHFg1NFivwDqM+pUVvPEmkEmNU3q+z+HE9XoGvDZTe9CeNVgKx8fnyl2VrWvQBuDtJtOals+heQygp8dCdf4HyNKOLbNqylwVs0jTFvgD+qQ06a2cZEjg9PayllswQaoXEUFDp6j70bG+qtFYD5TE2GeJvHxTTqHHMhCo+8fT+V8irDI2BJ+vi5x46UJgPSQQKG6dW38WNwuvTq1s0orrplpz/YJ0aCV4tWQzc3RI1kOxq7zKzDyIsaqY2waxVh3PKZBRBUBDS7QQky2cAZV6WFZNFOr5Q1KWTQRlwuP/dalaCyun3WRJbLh9hN7TavJYgDbYZmp6fdZraVZf9B2hUKACPeELgQsSRjgGbhYaucO",
+ "page": "essai/propo.html",
+ "title": "Proposition 26.2 : Directs, replay et match",
+ "points": [
+  "Directs : texte de la chaîne sélectionnée lisible avec tous les thèmes",
+  "Directs : défilement rapide, double appui haut ou bas pour le début ou la fin de la liste",
+  "Bouton vert : le replay s’affiche autour de l’image, la chaîne continue",
+  "Bouton rouge : fiche du match à la bonne taille",
+  "Barre de réserve à côté de l’image"
+ ],
+ "montre": true,
+ "appli": true,
+ "img": [
+  "andtv/propo-2620-1.jpg",
+  "andtv/propo-2620-2.jpg",
+  "andtv/propo-2620-3.jpg"
+ ]
+}
