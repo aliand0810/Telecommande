@@ -1,8 +1,8 @@
 {
- "code": 196,
- "name": "26.2",
+ "code": 197,
+ "name": "29.0",
  "apk": "ANDTV.apk",
- "size": 76435582,
- "notes": "Bouton vert : le replay s’affiche autour de l’image sans couper la chaîne. Bouton rouge : fiche du match à la bonne taille. Barre de réserve à côté de l’image. Directs : texte lisible, défilement rapide, double appui haut ou bas.",
+ "size": 76472446,
+ "notes": "Bouton rouge disponible aussi pendant un replay : la fiche du combat suit la lecture. Sport à revoir, UFC et boxe en direct avec leur chaîne, combattants en favoris.",
  "date": "2026-12-28"
 }
