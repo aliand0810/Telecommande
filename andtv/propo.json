@@ -1,23 +1,23 @@
 {
- "n": 2600,
- "name": "26.0",
+ "n": 2610,
+ "name": "26.1",
  "min": 161,
- "file": "ui-2600.json",
- "size": 2494359,
- "notes": "Bouton rouge pendant une chaîne de sport : la fiche du match autour de l’image, avec équipes, chiffres, joueurs, classement et autres matchs.",
- "sig": "elUW7FRiJrEjvuet1+OKh3i7eV0DLQ1+bHNWG57+27aXBj6bE47TrwlbA6pOZZBwO601EFZg+PaVKjTdvxn+Lhi0s8lYiC3gnf7Y8TgWr+SJWTAvjWFqCPZ/RwIBnyKQXJUaAoJbU8JsYzr/nqme04ZLojXfhCsYqiUq3k2Bzr/ZEP9zN3fs6rVLs2VY6Ue3I8OizHwouj7TldQJwnRd9bQlhKt713ML226vGfq9BTbZ1PJz6ik74MbbPwCFcu1BBZ2IfrDgQmNcyr4rWvqfmCvfrOyzTr7hs0lfby+i9FnK0Sl4OuBoXxnmvp8OF9dwcJDEZqJPOz92BcALPH2+9QyCpvcYH0ml1Eaw7L7rnB/OAFWgr7bG1xG+Q6ItAK25CMxsOe98rbf9sF+LjFpJG1cH8EquzuFVpLBgd657/ki3dzJrgePpabtcha6Mv0Abt3gfY7GS6I7hOUMC9wG8MryBZxl651mmNq9/vVq2irXQI+4bY9REWB/LlgvaJvjo",
+ "file": "ui-2610.json",
+ "size": 2517766,
+ "notes": "Bouton rouge : fiche du match sur les chaînes de sport, guide des programmes ailleurs. Mes combattants : nouvelle page avec portraits et prochain combat.",
+ "sig": "YibO5Y9bs246My//WLNscdRu5WKoIHbjhgGx9WcGip7ULc4/y8XwGKHrFe+TEmteobES4GS2GRhWJFIpsY2Tf22kyR5fmxvLv3SDS+i/KxcvSGmNt06huwsKrwJN7JOYpQX39Vd1UGPBaJt77tGe3V0zu6NHx102udMJa7WOsGt7mONxm01Fe/TCfT0t56uNEZs4+CfQwHvC3K54ggNcdo4klhTMChqo2GGqJNMyqFW0zIulzYjGn7F9Lr9/v7t3c/dwhnW4z5OK/PmItHEp5u1qo2dghhyk5vEZIcvKHY+OpJpcxZ+5xklKd7O3h/pPHGOBv84h6zr45Pq/81k9k9fRrPUGyJ0slNPro85qM12XlHQmpfYa6fI5LQ8Y3QA6kktCFVPwAO3CGCs9XkmvtL4TFgN13a6r8JUXOCbfZMegYwu/nvmCId9ZH7AoirhL4H/DGseaci15P7Claf+R1cDiF/5+YWW96bPv+lU0YbSBJetsuddeQl4j1VyeF5Nq",
  "page": "essai/propo.html",
- "title": "Proposition 26.0 : le centre de match",
+ "title": "Proposition 26.1 : centre de match et combattants",
  "points": [
-  "Bouton rouge pendant une chaîne de sport : la fiche du match s’ouvre autour de l’image, la chaîne continue",
-  "Équipes sur le terrain, chiffres et tirs, joueurs un par un, classement",
-  "Courbe de domination, buts et cartons sous l’image",
-  "Onglet Matchs pour ouvrir une autre rencontre en cours"
+  "Bouton rouge sur une chaîne de sport : la fiche du match autour de l’image",
+  "Bouton rouge ailleurs : le guide des programmes, sans les mesures du direct",
+  "Mes combattants : portraits, prochain combat en grand, combattants à suivre",
+  "Barre des sports : un dessin par sport et le nombre de rencontres en direct"
  ],
  "montre": true,
  "appli": true,
  "img": [
-  "andtv/propo-2600-1.jpg",
-  "andtv/propo-2600-2.jpg"
+  "andtv/propo-2610-1.jpg",
+  "andtv/propo-2610-2.jpg"
  ]
 }
