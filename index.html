@@ -3790,7 +3790,7 @@ var SLE = (function () {
       try { buzz(12); } catch (e) {} plPost(o).then(function (r) { if (r.err) { $("plOk").textContent = "⚠️ " + r.err; plLoad(); return; } plPaint(r); $("plOk").textContent = on ? "✓ Code demandé pour ce profil" : "✓ Protection retirée"; }).catch(function () { $("plOk").textContent = "TV injoignable"; }); });
   }
   /* ---------- 16.3 : la télé a reçu une page plus récente que celle affichée ---------- */
-  var TEL_N = 2261, TEL_NOM = "22.6";
+  var TEL_N = 2500, TEL_NOM = "25.0";
   function telNew() { fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var TEL_N = (\d+)/.exec(t); if (!m || +m[1] <= TEL_N || $("telNew")) return;
     var b = document.createElement("button"); b.id = "telNew"; b.textContent = "Nouvelle version de la télécommande : toucher pour l'afficher"; b.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:14px;padding:14px;font:600 14px inherit;font-family:inherit;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.5)";
     b.onclick = function () { location.reload(); }; document.body.appendChild(b); }).catch(function () {}); }
@@ -4119,6 +4119,7 @@ var SLE = (function () {
     if (k === "Return") { if (I) return pvInfo(false); if ($("pvB").classList.contains("on") && live) return $("pvB").classList.remove("on"); return closeSheet(); }
     if (k === "GGuide" && live && ciFen() && ciFen().onTvGuideTV) { var gu = RB + "/live/r/r/" + (PV.i + 1) + ".m3u8"; closeSheet(); return ciFen().onTvGuideTV(gu); } if (k === "Display" || k === "Red" || k === "GGuide") return pvInfo(k === "Red" || k === "Display" ? null : true);
     if (k === "VolumeUp" || k === "VolumeDown") { v.muted = false; PV.vol = Math.max(0, Math.min(1, Math.round((v.volume + (k === "VolumeUp" ? .05 : -.05)) * 20) / 20)); v.volume = PV.vol; return pvDit("Volume " + Math.round(PV.vol * 100) + " %"); } if (k === "Mute") { v.muted = !v.muted; return pvDit(v.muted ? "Son coupé" : "Son remis"); }
+    if (k === "Green" && live && ciFen() && ciFen().onTvTemps) { var gr = RB + "/live/r/r/" + (PV.i + 1) + ".m3u8"; if (!ciFen().__tm.peut(gr)) return pvDit("Pas de replay sur cette chaîne"); closeSheet(); return ciFen().onTvTemps(gr); }
     if (k === "Yellow" && live && ciFen() && ciFen().jlOuvre) { var gj = RB + "/live/r/r/" + (PV.i + 1) + ".m3u8"; closeSheet(); return ciFen().jlOuvre(gj); }
     if (k === "Play") { v.paused ? v.play() : v.pause(); return pvBan(); } if (k === "Home" || k === "Onda") { closeSheet(); return ciVa("Home"); }
     if (/^Num\d$/.test(k) && live) { PV.num = (PV.num || "") + k.slice(3); pvDit("Chaîne " + PV.num); clearTimeout(PV.nt); PV.nt = setTimeout(function () { var x = LIVE.filter(function (c) { return String(c.no) === PV.num; })[0]; PV.num = ""; x ? pvLance(x.i) : pvDit("Numéro inconnu"); }, 1500); return; }

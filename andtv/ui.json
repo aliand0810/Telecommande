@@ -1,9 +1,9 @@
 {
- "n": 2410,
- "name": "24.1",
+ "n": 2501,
+ "name": "25.0",
  "min": 161,
- "file": "ui-2410.json",
- "size": 2426235,
- "notes": "Corrections : la page Sport ne se fige plus, une chaîne lancée depuis Sport s’ouvre proprement, l’animation de démarrage reste jusqu’à ce que tout soit prêt.",
- "sig": "XiMIFCmHfSe5fRZCY4k6kNvmTKsiIQfutMYwDJpW71ulgdLxEnEiypHz88cqcYIg7eV/WIba+Xa6K/0B9fJ+dmfLnzOJdMncI4DmVYRFEOMkjj2EuCORX02ulNagSlDf7ftuaaunHfH02nYpbZM2Zg29fF3ZZWKc3T51y4TTp18B207QAdsk0tHhFh/W8yd9/g6TEroOV0NX3CMmTbPq8ZA++hSL33zZMRVxgFEfDQjMD0DZK5oIkHBY2QWMGj7nAM130H8b8Fy6yQq9us00/XOI0a2yRdTVgDZXoVakOMU3oko8qx3BTnBQHVrMfobUFZX9zGFnn1rp3O6ONfRgJo5E8YLbjFyzTLt/omrNdkco7V5GJIaGL/cvf/eeN+SlB0KuJHnCnSBWQjNYUv3fYtQad0EJ+Mk/Sh1H1XkDWMjLzwrCntpbAgusO+nqnZf/BhNbE5HPC9c2CsH2pzSAyWG5rmRV0M09mByhMbkl/9b/l+24btsvo+Pdv5ekUQ2F"
+ "file": "ui-2501.json",
+ "size": 2451692,
+ "notes": "Bouton vert pendant une chaîne : tout son replay sur une page, avec l’image, par jour, par programme ou par heure, et depuis le début.",
+ "sig": "uVGOe5g/ICH++lT+wgB5cldTDdS4HQZ4GH4LI5BwCv1NzCQ3dkD/GslyCWMEtMvC0ndXoOWKsg/6fKjZhFm1bJQ3pyouvwPfQ64HgcuZfMouWXIAHSilL1RTHfj4lD8NBRYR3GUr8aWOyirkHHwBYu7ECRoXnOZcGiPwhsAXt8xSfwyycsRabLGJQXmPYdLKCz4GejtgYmo6+6k1t8c2vfXhbBLLGTZjtmq7jKDa2FntCNbWA5R6F3O5+tvA0wgtmV3fSNbkjgKDclPxdXUtXY0fh+8Q2ovSqkwbVYoAe5uUJ2qW5xsV7aJU8+el5nKa3f50yf+xPO98EG7ogsyRhiikGRWorJBIP3FAS4k12Ua/mcVsZ6c9efrLv0qZ52ni+C+gGvjuYfvdJF23zPxScbWsHenS2qK3NxApe1FBwC8apUjBamctgLuhsCQU/VEHcpANRA5/bTtMmtECvFzY6tKEEoxdPKHRwPC7WqkdFaw055yhrzrOwyL77SD/k72Q"
 }

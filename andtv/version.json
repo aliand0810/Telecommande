@@ -1,8 +1,8 @@
 {
- "code": 193,
- "name": "24.1",
+ "code": 194,
+ "name": "25.0",
  "apk": "ANDTV.apk",
- "size": 76394622,
- "notes": "Corrections : la page Sport ne se fige plus, une chaîne lancée depuis Sport s’ouvre proprement, l’animation de démarrage reste jusqu’à ce que tout soit prêt.",
+ "size": 76402814,
+ "notes": "Bouton vert pendant une chaîne : tout son replay sur une page, avec l’image, par jour, par programme ou par heure, et depuis le début. Une indication le rappelle à chaque chaîne qui a du replay.",
  "date": "2026-12-28"
 }
