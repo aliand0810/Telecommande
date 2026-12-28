@@ -1,8 +1,8 @@
 {
- "code": 191,
- "name": "23.1",
+ "code": 192,
+ "name": "24.0",
  "apk": "ANDTV.apk",
- "size": 76386430,
- "notes": "Corrections : la sélection reste visible dans les Directs et le son d’une chaîne quittée s’arrête toujours. Guide : une émission trouvée dans tes films ou séries s’ajoute à Ma liste.",
- "date": "2026-12-27"
+ "size": 76394622,
+ "notes": "Sport : la chaîne choisie en direct au centre, les chaînes de chaque côté, le résultat du match dessous. Corrections : plus de plantage au retour au direct, moins de connexions au serveur.",
+ "date": "2026-12-28"
 }

@@ -1,9 +1,9 @@
 {
- "n": 2310,
- "name": "23.1",
+ "n": 2401,
+ "name": "24.0",
  "min": 161,
- "file": "ui-2310.json",
- "size": 2397468,
- "notes": "Corrections : la sélection reste visible dans les Directs, et le son d’une chaîne quittée s’arrête toujours. Guide : ajouter une émission à Ma liste.",
- "sig": "XSQVBINHHAcn3YR6fGIFujW7gzLUbWP/t7ynV2Ad5Qlfta4GaQZNcDvT3PUnEdQJ0lU5Y1cTYV1Eo5L0eFFEVVwk3LLgP2lRI2ws+eDJ9n6sV9k8uxo7g7wGP0WE0OF4tV4MjJ6FXVU6xnXumi3ZZbTAsirRAoU4HxrRmNIsBDjQ0F+Am9RJGr9EGOAW0YQTwXdfsoV+dRCrWa8d1tjnuQA7coai8ny24R1WgylAuX5Vl2+710tVq8/4fmIPrnBw+3e8xPSuzyqJgr/QyIpuqeQw1yH7oP16QNyRIj67vaXcGsdrW/9JvS5grNF5NUwt+zvku1wEBiSPLcUmpe0aQOPuTaTT7UXDOuz/TSSo9wtGZ6Un5RByKNcISL4sbBZwgod6OdxqQ2+BghqP82pXhBqGwnu3rH4GBaJQKf69pYIX5blKaOvCEAulGw7etUDqOzU3VCBAqxdyKATkFfpOdr/c+TwQE+FtWAfcYxjBZvOXFoyz+gWQD2WJNgx4O6R1"
+ "file": "ui-2401.json",
+ "size": 2423721,
+ "notes": "Sport : la chaîne en direct au centre, les chaînes de chaque côté, le résultat du match dessous. Corrections : retour au direct, connexions au serveur.",
+ "sig": "F98l4CRZ/1Qn2hM3Pynrs9zdsvBj4VQD6xTqsIBS0AsmqwwR3EkbXvhGdW8gjcaebk3PnG3X+jZSd7VvZ+vWchtk3cXPc6wcgeameR2JtSH+8hrpqobLg7vFPjepDqXIFnoZCWWyJNLZWyitgPejX6Zx37seMpzEqOZd4+YchjF6+2tz+geINctFOxDSSRt5lWyLeHpolxDhIb9u3P2q+zZ8TgdB7xRFAkCH/Jjatmz4YQixReBh5DVAZi5QT2vrA73RGHUiOhL3B6hScDlAlvRCZ+2o/NBj+EK8ACw4RrES6QjWvDPh7LGSEKWb87ppp02mREl0CEyf+mj0q8ZftE+/Rwrvdpmruh13i+dgP2DOkchRwLmUEkMN4u9QVt/ynskbVVB8WUjOwDW3B0M23nlwV24fKdowdSODVFVnm/K38BBFeGfBbZVviddfnIU8EV0KytWdx22ZplhhSqQMBst1x5gY15Q6FWht2w5BXvWIAGzmQyTl7KCquDZPXAJy"
 }
