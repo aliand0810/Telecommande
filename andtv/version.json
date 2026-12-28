@@ -1,8 +1,8 @@
 {
- "code": 192,
- "name": "24.0",
+ "code": 193,
+ "name": "24.1",
  "apk": "ANDTV.apk",
  "size": 76394622,
- "notes": "Sport : la chaîne choisie en direct au centre, les chaînes de chaque côté, le résultat du match dessous. Corrections : plus de plantage au retour au direct, moins de connexions au serveur.",
+ "notes": "Corrections : la page Sport ne se fige plus, une chaîne lancée depuis Sport s’ouvre proprement, l’animation de démarrage reste jusqu’à ce que tout soit prêt.",
  "date": "2026-12-28"
 }
