@@ -1,8 +1,8 @@
 {
- "code": 195,
- "name": "26.1",
+ "code": 196,
+ "name": "26.2",
  "apk": "ANDTV.apk",
- "size": 76427390,
- "notes": "Bouton rouge : fiche du match sur les chaînes de sport, guide des programmes ailleurs. Mes combattants : nouvelle page avec portraits et prochain combat. Barre des sports avec les rencontres en direct.",
+ "size": 76435582,
+ "notes": "Bouton vert : le replay s’affiche autour de l’image sans couper la chaîne. Bouton rouge : fiche du match à la bonne taille. Barre de réserve à côté de l’image. Directs : texte lisible, défilement rapide, double appui haut ou bas.",
  "date": "2026-12-28"
 }

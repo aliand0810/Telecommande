@@ -1,9 +1,9 @@
 {
- "n": 2611,
- "name": "26.1",
+ "n": 2621,
+ "name": "26.2",
  "min": 161,
- "file": "ui-2611.json",
- "size": 2517766,
- "notes": "Bouton rouge : fiche du match sur les chaînes de sport, guide des programmes ailleurs. Mes combattants : nouvelle page avec portraits et prochain combat.",
- "sig": "Mqn9NBu2r3FVcnJy/H+dibxBPc0WBF/HCsPOmlpKgSmJQ9JlaeON7SQFl65YoryyGEOMEbNmz3z1xzQS2VYJCnNl1FCMeXAiBbBfmXUm5pKcyrUvgdNptUlgowBF64zT7pRzvPBHn/80oBS5QhZA+1smvOCcnBSdzZiXAAMOOmat5zWraeYqJ1Ouu3BrGC0TYYYsjvEPQWm/okIEe1E9fj51r8puOQ7bxZUXnoxkkcf/y86H37h1qZAz2k4Hv4dHmiYGp0irQ3CNzV6t5szts3xXFzaRv40htM7zKO93DoNb5vtrJnSjLat+jnWusbLZl51VeNFIT3EsATPodJ8IqcbT/oIfOnt7Fm+zFIFn49OoFQ4XGftVlmzOuc3die7pUbpzDtBTABvYm81gEDQEwgrVFGeTUHsGUDv7/BdYHnKgJRbAm1mzDL3iibkFOaNunOJfzWIfYgc3MP9YjiCLqeZs9o0rpcmKI3uZeCwYE53UZJ2Z2JksL1PuIbClWVjs"
+ "file": "ui-2621.json",
+ "size": 2530772,
+ "notes": "Directs : texte de la chaîne sélectionnée lisible avec tous les thèmes, défilement plus rapide et plus fluide, double appui haut ou bas pour aller au début ou à la fin. Fiche du match à la bonne taille. Replay : la page s’affiche autour de l’image sans couper la chaîne, avec la barre de réserve.",
+ "sig": "O2yIXeDckSCFFL0O2ezS+IGC1meiIJVUCOmeL/f+jxUirsWoA4BXxyoZcd2ZYSqEnunX6Ky3I9ARqOzeehgnugfSiAjAlUtSFO+e4X/Q29QPZE+btlVfZy52R4HKIaxMfpWNh4zPLBqjBfiXGs+P7NGcU+muCTXbRAFphMvArPoMHX/I0ok6CYUNhwtXVZKET7cjU5n3IKkACHv5zvgUzdO0QHmgKojp8Cyc7Um1hPYN8wbmJx1vmBqj4QN6vDlauk9W1oKEDVJb+9ucT3j+g085KV+hdcmA+1de4gBhYk49npmEqq/3C9n0tZpSyelTLigNkq7oekLny6NWR8Zl3q3++ezDraa7aPwv5apYJTncaLhinGobeaHRvfomJE31Qz4TIR2uVqjv+aV+K5aZHOpcT7vq1fvyrM6pINXS81a8vfRtEsNIg1pd9OXuJv8Ql4YQzxssKNgx7cjCQU7CTq8tg2/LRdXTz4lfb7DAvZcBafe0Zz4wJPx1/NYNH884"
 }
