@@ -87,14 +87,14 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         let m = Moteur(); apercu = m; m.vue.frame = CGRect(x: r.minX * K, y: r.minY * K, width: r.width * K, height: r.height * K); m.vue.layer.cornerRadius = 12 * K; m.vue.isHidden = true; view.insertSubview(m.vue, belowSubview: avis); if let b = barre { view.bringSubviewToFront(b) }
         m.etat = { [weak self, weak m] e in guard let s = self, let m, s.apercu === m else { return }
             switch e { case .charge: s.js("window.onPreviewState&&onPreviewState('loading')"); case .joue: m.vue.isHidden = false; s.js("window.onPreviewState&&onPreviewState('playing')"); case .rate, .fini: s.montreApercu("", .zero); s.js("window.onPreviewState&&onPreviewState('error')"); case .pause: break } }
-        m.joue([u], depart: 0)
+        m.joue([u], depart: 0, direct: u.contains("/live/"), presse: true)
     }
     private func joue(_ o: [String: Any]) {
-        let avant = apercu != nil; montreApercu("", .zero); if lecteur != nil, let f = fiche, f.vue.superview != nil, (o["u"] as? String) != lecteur?.adresse { fermeFiche(dit: true) }
-        if let l = lecteur { l.joue(o); return }
+        let avant = apercu != nil, garde = apercu?.cede(pour: o["u"] as? String ?? ""); montreApercu("", .zero); if lecteur != nil, let f = fiche, f.vue.superview != nil, (o["u"] as? String) != lecteur?.adresse { fermeFiche(dit: true) }
+        if let l = lecteur { l.joue(o, reserve: garde); return }
         let l = Lecteur(frame: view.bounds); lecteur = l; view.insertSubview(l, belowSubview: avis); js("window.onAppHide&&onAppHide()")
         l.versPage = { [weak self] in self?.js($0) }; l.ferme = { [weak self] in self?.fermeLecteur() }; l.menu = { [weak self] _ in self?.menuLecteur() }
-        DispatchQueue.main.asyncAfter(deadline: .now() + (avant ? 0.8 : 0)) { [weak l] in l?.joue(o) }   // un seul flux à la fois chez beaucoup de fournisseurs
+        DispatchQueue.main.asyncAfter(deadline: .now() + (avant && garde == nil ? 0.8 : 0)) { [weak l] in if let l { l.joue(o, reserve: garde) } else { garde?.arrete() } }   // un seul flux à la fois chez beaucoup de fournisseurs
     }
     private func fermeLecteur() { guard let l = lecteur else { return }; barre?.removeFromSuperview(); barre = nil; fermeFiche(dit: true); l.arrete(); lecteur = nil; UIView.animate(withDuration: 0.2, animations: { l.alpha = 0 }) { _ in l.removeFromSuperview() }; js("window.onTvResume&&onTvResume()") }
 
@@ -205,7 +205,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         if abs(dx) > abs(dy) { if abs(dx) > c { glisse = t; touche(dx > 0 ? .droite : .gauche) } } else if abs(dy) > c, lecteur == nil || fiche != nil || barre != nil { glisse = t; touche(dy > 0 ? .bas : .haut) }
     }
 
-    @objc private func dort() { montreApercu("", .zero); if let l = lecteur, !l.moteur.enPause { l.direct ? fermeLecteur() : l.moteur.pause(true) }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
+    @objc private func dort() { montreApercu("", .zero); if let l = lecteur { if l.direct { fermeLecteur() } else if !l.moteur.enPause { l.moteur.pause(true) } }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
     @objc private func revient() { if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; becomeFirstResponder() }
 }
 

@@ -162,7 +162,7 @@
   }
   function va(it, dir, sp) {
     var v = String(RP[pf() + it.u] || "").split(","), pos = +v[0] || 0, dur = +v[1] || 0, x = trouve(it.u) || {}; if (dir || it.rs || dur && pos > dur * .95 || pos < 30000) pos = 0; J.it = it; J.pos = -1;
-    dis("joue", { u: it.u, a: it.a || [], n: it.n || J.t || "", no: it.no || 0, logo: x.logo || it.logo || "", dir: dir, pos: pos, nb: J.L.length, i: J.i, rep: !!it.rs || /timeshift|utc=|catchup/i.test(it.u) });
+    dis("joue", { u: it.u, a: it.a || [], n: it.n || J.t || "", no: it.no || 0, logo: x.logo || it.logo || "", dir: dir, av: +(U.liveSec || 60), pos: pos, nb: J.L.length, i: J.i, rep: !!it.rs || /timeshift|utc=|catchup/i.test(it.u) });
     if (sp) tire("epg", { s: sp }).then(function (b) { if (J.it !== it) return; var n = Date.now(), L = JSON.parse(b).filter(function (p) { return p.e > n; }); dis("programme", it.u, L.slice(0, 2)); }).catch(function () {});
   }
   /* le lecteur natif raconte ce qui se passe */

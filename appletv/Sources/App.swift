@@ -4,7 +4,7 @@ import AVFoundation
 @main
 final class App: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
-    func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool { Reserve.menage();
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
         try? AVAudioSession.sharedInstance().setActive(true)
         let w = UIWindow(frame: UIScreen.main.bounds)
