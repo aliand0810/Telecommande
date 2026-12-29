@@ -32,7 +32,7 @@
       A.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (x) { if (n + x[1] < 300000) { n += x[1]; o[x[2]] = x[3]; } });
       if (o.onda_cats) dis("range", "miroir", JSON.stringify(o));
     }
-    var _s = Storage.prototype.setItem; Storage.prototype.setItem = function (k) { var r = _s.apply(this, arguments); if (this === L && String(k).indexOf(P) === 0) { clearTimeout(t); t = setTimeout(copie, 4000); } return r; };
+    var _s = Storage.prototype.setItem; Storage.prototype.setItem = function (k) { var r = _s.apply(this, arguments); if (this === L && String(k).indexOf(P) === 0) { if (!t) t = setTimeout(function () { t = 0; copie(); }, 3000); } return r; };
     setTimeout(copie, 20000);
   })();
 
