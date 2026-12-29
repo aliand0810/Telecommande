@@ -8,7 +8,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private var toile: Toile?, fiche: Toile?, ficheVerte = false, fichePrete = false, attente: [String] = []
     private var lecteur: Lecteur?, apercu: Moteur?, barre: Barre?
     private let avis = UILabel(), rideau = UIImageView(), clef = UserDefaults.standard
-    private var K: CGFloat { view.bounds.width / 1280 }
+    private var K: CGFloat { view.bounds.width / 1280 }, dormi = Date()
     private var neuf = true, erreurs: [String] = [], minuteur: Timer?, long: Timer?, longFait = false, cacheAvis: Task<Void, Never>?, glisse = CGPoint.zero, rideauLa = true
 
     override func viewDidLoad() {
@@ -26,11 +26,12 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     /* ---- la page ---- */
     private func lit(_ k: String) -> Any { (clef.string(forKey: k)).flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) } ?? [String: Any]() }
     private func demarre() {
+        Interface.commence()
         toile?.vue.removeFromSuperview(); toile = nil
         var T: [String: Any] = ["version": Appareil.version, "neuf": neuf, "cats": Pont.caches(), "journal": clef.string(forKey: "journal") ?? ""]; neuf = false
         for k in ["ui", "sens", "reprise", "vu"] { T[k] = lit(k) }; if clef.string(forKey: "miroir") != nil { T["miroir"] = lit("miroir") }
         guard let f = Bundle.main.url(forResource: "tvos", withExtension: "js"), let js = try? String(contentsOf: f, encoding: .utf8),
-              let t = Toile(avecScript: "window.__TVOS=\(enJS(T));\n" + js, zoom: K, fichiers: { u, r in Pont.sert(u, r) }) else { return echec() }
+              let t = Toile(avecScript: "window.__TVOS=\(enJS(T));\n" + js, zoom: 1, fichiers: { u, r in Pont.sert(u, r) }) else { return echec() }
         toile = t; t.vue.frame = view.bounds; t.vue.alpha = 0.01; view.insertSubview(t.vue, at: 0)
         t.message = { [weak self] m in self?.recoit(m) }; t.question = { [weak self] m in self?.repond(m) ?? "" }
         t.mort = { [weak self] in self?.demarre() }
@@ -40,8 +41,9 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     /// l'accueil est montré quand la page se dit prête (ou après 12 s)
     private func leve(_ n: Int = 0) {
         toile?.js("window.__intro?String(__intro()):'ok'") { [weak self] r, _ in guard let s = self else { return }
-            if (r as? String) == "ok" || n > 48 { UIView.animate(withDuration: 0.45) { s.toile?.vue.alpha = 1; s.rideau.alpha = 0 }; s.rideauLa = false } else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { s.leve(n + 1) } } }
+            if (r as? String) == "ok" || n > 48 { UIView.animate(withDuration: 0.45) { s.toile?.vue.alpha = 1; s.rideau.alpha = 0 }; s.rideauLa = false; if (r as? String) == "ok" { Interface.bonne() }; s.nouveaute(); s.toile?.js("innerWidth+'x'+innerHeight") { r, _ in NSLog("ANDTV page %@, interface %d", r as? String ?? "?", Interface.enCours) } } else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { s.leve(n + 1) } } }
     }
+    private func nouveaute() { Task { try? await Task.sleep(nanoseconds: 20_000_000_000); if let n = await Interface.cherche() { dit("Interface \(n) prête : elle s'affichera au prochain démarrage") } } }
     private func echec() { rideau.image = nil; let l = UILabel(frame: view.bounds.insetBy(dx: 200, dy: 200)); l.numberOfLines = 0; l.textAlignment = .center; l.font = .systemFont(ofSize: 40); l.textColor = .white; l.text = "Cette version de tvOS ne permet pas d'afficher AND TV.\n\n\(Appareil.modele), tvOS \(UIDevice.current.systemVersion)\nEnvoie une photo de cet écran."; view.addSubview(l) }
     func js(_ s: String) { toile?.js(s) }
 
@@ -65,7 +67,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "refuse": lecteur?.refuse(s(1))
         case "programme": if a.count > 2, let L = a[2] as? [[String: Any]] { lecteur?.programme(s(1), L) }
         case "ferme": fermeLecteur()
-        case "apercu": montreApercu(s(1), CGRect(x: d(2), y: d(3), width: d(4), height: d(5)))
+        case "apercu": montreApercu(s(1), CGRect(x: d(2), y: d(3), width: d(4), height: d(5)), d(6))
         case "pousse": if fichePrete { fiche?.js("maj(\(s(1)))") } else { attente.append(s(1)) }
         case "fiche": fermeFiche(dit: false)
         case "clavier": clavier(s(1), s(2), secret: (a[3] as? Bool) ?? false) { [weak self] t in self?.js("__texte(\(enJS(t)))") }
@@ -77,7 +79,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     }
 
     /* ---- vidéo ---- */
-    private func montreApercu(_ u: String, _ r: CGRect) {
+    private func montreApercu(_ u: String, _ r: CGRect, _ large: Double = 1280) {
+        let K = view.bounds.width / (large > 0 ? large : 1280)
         apercu?.arrete(); apercu?.vue.removeFromSuperview(); apercu = nil; guard !u.isEmpty, lecteur == nil else { return }
         let m = Moteur(); apercu = m; m.vue.frame = CGRect(x: r.minX * K, y: r.minY * K, width: r.width * K, height: r.height * K); m.vue.layer.cornerRadius = 12 * K; m.vue.isHidden = true; view.insertSubview(m.vue, belowSubview: avis); if let b = barre { view.bringSubviewToFront(b) }
         m.etat = { [weak self, weak m] e in guard let s = self, let m, s.apercu === m else { return }
@@ -127,7 +130,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
             Choix(code ? "Changer le code des parents" : "Créer le code des parents", nil) { [weak self] in self?.clavier("Nouveau code : 4 à 8 chiffres", "", secret: true, chiffres: true) { t in self?.toile?.js("__tvosCode(\(enJS(t)))") { r, _ in self?.dit((r as? String) == "1" ? "Code enregistré" : "Il faut 4 à 8 chiffres") } } },
             code ? Choix("Retirer le code", nil) { [weak self] in self?.js("__tvosCode('')"); self?.dit("Code retiré") } : nil,
             Choix(tmdb ? "Changer la clé TMDB" : "Ajouter la clé TMDB", nil) { [weak self] in self?.clavier("Clé TMDB", "", secret: false) { t in self?.js("__tvosTmdb(\(enJS(t)))") } },
-            Choix("Diagnostic", nil) { [weak self] in self?.dit("AND TV \(Appareil.version)\n\(Appareil.modele), tvOS \(UIDevice.current.systemVersion)\nAdresse \(Sony.ici() ?? "inconnue")\n" + (self?.erreurs.last ?? "Aucune erreur relevée"), 14) }].compactMap { $0 })
+            Choix("Diagnostic", nil) { [weak self] in self?.dit("AND TV \(Appareil.version), interface \(Interface.enCours)\n\(Appareil.modele), tvOS \(UIDevice.current.systemVersion)\nAdresse \(Sony.ici() ?? "inconnue")\n" + (self?.erreurs.last ?? "Aucune erreur relevée"), 14) }].compactMap { $0 })
     }
     private func importe() {
         dit("Recherche de la télé Sony sur le Wi-Fi…", 20)
@@ -190,8 +193,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         if abs(dx) > abs(dy) { if abs(dx) > c { glisse = t; touche(dx > 0 ? .droite : .gauche) } } else if abs(dy) > c, lecteur == nil || fiche != nil || barre != nil { glisse = t; touche(dy > 0 ? .bas : .haut) }
     }
 
-    @objc private func dort() { montreApercu("", .zero); if let l = lecteur, !l.moteur.enPause { l.direct ? fermeLecteur() : l.moteur.pause(true) }; js("window.onAppHide&&onAppHide()") }
-    @objc private func revient() { if lecteur == nil { js("window.onTvResume&&onTvResume()") }; becomeFirstResponder() }
+    @objc private func dort() { montreApercu("", .zero); if let l = lecteur, !l.moteur.enPause { l.direct ? fermeLecteur() : l.moteur.pause(true) }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
+    @objc private func revient() { if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; becomeFirstResponder() }
 }
 
 struct Choix { let nom: String, couleur: UIColor?, fait: () -> Void; init(_ n: String, _ c: UIColor?, _ f: @escaping () -> Void) { nom = n; couleur = c; fait = f } }

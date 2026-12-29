@@ -1,12 +1,15 @@
 vide|1|45
 import|12~js:importCats(JSON.stringify([{type:'m3u',name:'Essai',url:'http://127.0.0.1:8991/liste.m3u',fav:true}]))|40
 accueil|1|30
-directs|12~js:go('live')~3~B~B~5|32
-lecture|12~js:go('live')~3~B~B~2~O~10~O|40
+directs|12~js:go('live')~3~B~B~5|40
+lecture|12~js:go('live')~3~B~B~2~O~10~O~O|38
 fichematch|12~js:go('live')~3~B~B~B~2~O~9~js:__mi.sport=function(){return 1}~M~1|38
 fiche|12~js:go('live')~3~B~B~B~2~O~9~js:__mi.sport=function(){return 1}~M~1~O~9|48
-film|12~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film',JSON.stringify(data[activeId].vod.map(lite)),0,'')~14~D~D~1|48
+film|12~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film',JSON.stringify(data[activeId].vod.map(lite)),0,'')~14|31
 couleurs|12~M~1|24
 reglages|12~js:__reglages()~1~D~1|26
 sport|12~js:go('sport')~12|42
 menu|12~js:go('live')~3~B~P~2|28
+film2|12~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film',JSON.stringify(data[activeId].vod.map(lite)),0,'')~10~M~1|36
+clavier|12~js:go('catalogs')~2~js:dis_=document.createElement('input');dis_.placeholder='Nom';document.body.appendChild(dis_);dis_.focus();focused=dis_~1~O~2|26
+guide|12~js:go('live')~3~B~B~M~1~D~O~3|30

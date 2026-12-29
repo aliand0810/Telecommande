@@ -35,7 +35,7 @@ jobs:
           python3 page.py | tee -a $J
           brew install xcodegen >/dev/null; which pod || brew install cocoapods >/dev/null
           xcodegen generate | tee -a $J; pod install 2>&1 | tail -8 | tee -a $J
-          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -destination 'generic/platform=tvOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee complet.txt | grep -E "error|BUILD" | sort -u | head -60 | tee -a $J
+          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -destination 'generic/platform=tvOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee complet.txt | grep -E " error:|BUILD (SUCC|FAIL)|warning: unre" | sort -u | head -60 | tee -a $J
           mkdir -p Payload; cp -R dd/Build/Products/Release-appletvos/ANDTV.app Payload/; zip -qry ../sortie/ANDTV-AppleTV.ipa Payload
           plutil -p Payload/ANDTV.app/Info.plist | grep -E "Version|Identifier|Icon|DisplayName" | tee -a $J; lipo -info Payload/ANDTV.app/ANDTV | tee -a $J; ls -la Payload/ANDTV.app Payload/ANDTV.app/Frameworks | tee -a $J; du -sh Payload ../sortie/*.ipa | tee -a $J
       - name: Essayer dans le simulateur
@@ -43,7 +43,7 @@ jobs:
         timeout-minutes: 30
         run: |
           cd appletv; J=../sortie/journal.txt
-          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|BUILD" | sort -u | head -30 | tee -a $J
+          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E " error:|BUILD (SUCC|FAIL)|warning: unre" | sort -u | head -30 | tee -a $J
           ID=$(xcrun simctl list devices available | grep -E "Apple TV 4K" | tail -1 | grep -oE "[0-9A-F-]{36}"); echo "simulateur $ID" | tee -a $J
           xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -1 | tee -a $J
           (cd essais; nohup python3 serveur.py >../serveur.txt 2>&1 &) ; sleep 1

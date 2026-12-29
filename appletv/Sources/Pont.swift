@@ -60,6 +60,7 @@ enum Pont {
         let c = u.path == "/" || u.path.isEmpty ? "/index.html" : u.path
         guard !c.contains("..") else { throw Refus("refusé") }
         let t = ["html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8", "json": "application/json; charset=utf-8", "png": "image/png", "jpg": "image/jpeg", "svg": "image/svg+xml", "woff2": "font/woff2", "mp3": "audio/mpeg", "mp4": "video/mp4", "webp": "image/webp"][(c as NSString).pathExtension.lowercased()] ?? "application/octet-stream"
+        if c == "/index.html", let d = Interface.page() { return (d, t) }
         if let d = try? Data(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page" + c), options: .mappedIfSafe) { return (d, t) }
         let (d, r) = try await images.data(from: URL(string: "https://aliand0810.github.io/Telecommande/essai")!.appendingPathComponent(c))
         guard (r as? HTTPURLResponse)?.statusCode == 200 else { throw Refus("absent") }; return (d, t)
@@ -99,7 +100,7 @@ enum Pont {
     }
     static func vide(tout: Bool) {
         images.configuration.urlCache?.removeAllCachedResponses()
-        for f in (try? FileManager.default.contentsOfDirectory(at: dossier, includingPropertiesForKeys: nil)) ?? [] where tout || !f.lastPathComponent.hasPrefix("cat_") { try? FileManager.default.removeItem(at: f) }
+        for f in (try? FileManager.default.contentsOfDirectory(at: dossier, includingPropertiesForKeys: nil)) ?? [] where !f.lastPathComponent.hasPrefix("ui-") && (tout || !f.lastPathComponent.hasPrefix("cat_")) { try? FileManager.default.removeItem(at: f) }
     }
 
     /// signature des mises à jour de l'interface (clé RSA publique au format SPKI)
@@ -112,72 +113,95 @@ enum Pont {
     }
 }
 
-/// Le guide TV : téléchargé une fois toutes les six heures, lu au fur et à mesure.
+/// Le guide TV : téléchargé une fois toutes les six heures, lu au fur et à mesure. Chaque lecture se fait à part : les petites demandes n'attendent pas derrière.
 actor Programmes {
     static let commun = Programmes()
+    typealias Prog = [String: Any]
     private static let H = 3600000.0
     private static let sources = ["https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz", "https://xmltvfr.fr/xmltv/xmltv_tnt.xml.gz"]
-    private var cours: [String: Task<URL, Error>] = [:], memoire: [String: (Date, [String: [[String: Any]]])] = [:], garde: [String: (Date, Any)] = [:], vus: Set<String> = []
-    private var now: Double { Date().timeIntervalSince1970 * 1000 }
+    private var taches: [String: (Date, Task<Any, Error>)] = [:], vus: Set<String> = []
+    private static var now: Double { Date().timeIntervalSince1970 * 1000 }
 
-    private func fichier(_ s: String) async throws -> URL {
-        if let t = cours[s] { return try await t.value }
-        let t = Task<URL, Error> {
+    /// garde un résultat h heures ; une seule lecture à la fois pour la même demande ; un échec n'est pas gardé
+    private func une(_ k: String, _ h: Double, _ f: @escaping () async throws -> Any) async throws -> Any {
+        if let t = taches[k], -t.0.timeIntervalSinceNow < h * 3600 { return try await t.1.value }
+        let t = Task<Any, Error>.detached(priority: .utility) { try await f() }; taches[k] = (Date(), t)
+        do { return try await t.value } catch { taches[k] = (Date().addingTimeInterval(60 - h * 3600), t); throw error }
+    }
+    private func fichier(_ s: String) async throws -> String {
+        try await une("f|" + s, 5.9) {
             var h: UInt64 = 14695981039346656037; for b in s.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
             let f = Pont.dossier.appendingPathComponent("epg_\(String(h, radix: 16)).xml"), a = (try? f.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
-            if -a.timeIntervalSinceNow < 21600 { return f }
+            if -a.timeIntervalSinceNow < 21600 { return f.path }
             guard let u = Pont.adresse(s) else { throw Refus("adresse incorrecte") }
             let (d, r) = try await Pont.session.download(from: u); let c = (r as? HTTPURLResponse)?.statusCode ?? 0
             if c >= 400 { throw Refus("HTTP \(c)") }
-            try? FileManager.default.removeItem(at: f); try FileManager.default.moveItem(at: d, to: f); return f
-        }
-        cours[s] = t; defer { cours[s] = nil }; return try await t.value
+            try? FileManager.default.removeItem(at: f); try FileManager.default.moveItem(at: d, to: f); return f.path
+        } as! String
     }
-
-    func chaines(_ u: String) async throws -> Any { Guide.chaines(try await fichier(u).path) }
+    func chaines(_ u: String) async throws -> Any { let f = try await fichier(u); return try await une("c|" + u, 1) { Guide.chaines(f) } }
 
     func epg(_ s: String) async throws -> Any {
         if s.hasPrefix("x|") {
-            let p = s.dropFirst(2).components(separatedBy: "|"); let L = (try? await court(p[0])) ?? []
+            let p = s.dropFirst(2).components(separatedBy: "|"); let L = (try? await Self.court(p[0])) ?? []
             return !L.isEmpty || p.count < 3 || p[1].isEmpty || p[2].isEmpty ? L : try await xml(p[1], p[2])
         }
         guard s.hasPrefix("xml|"), let i = s.lastIndex(of: "|"), i > s.index(s.startIndex, offsetBy: 3) else { return [Any]() }
         return try await xml(String(s[s.index(s.startIndex, offsetBy: 4)..<i]), String(s[s.index(after: i)...]))
     }
-    private func court(_ u: String) async throws -> [[String: Any]] {
-        let o = try JSONSerialization.jsonObject(with: try await Pont.charge(u)) as? [String: Any], n = now
+    private static func court(_ u: String) async throws -> [Prog] {
+        let o = try JSONSerialization.jsonObject(with: try await Pont.charge(u)) as? Prog, n = now
         let nb = { (x: Any?) -> Double in (x as? NSNumber)?.doubleValue ?? Double(x as? String ?? "") ?? 0 }, t = { (x: Any?) -> String in let s = x as? String ?? ""; return Data(base64Encoded: s).flatMap { String(data: $0, encoding: .utf8) } ?? s }
-        return (o?["epg_listings"] as? [[String: Any]] ?? []).compactMap { x in let e = nb(x["stop_timestamp"]) * 1000; return e > 0 && e < n ? nil : ["s": nb(x["start_timestamp"]) * 1000, "e": e, "t": t(x["title"]), "d": t(x["description"])] }
+        return (o?["epg_listings"] as? [Prog] ?? []).compactMap { x in let e = nb(x["stop_timestamp"]) * 1000; return e > 0 && e < n ? nil : ["s": nb(x["start_timestamp"]) * 1000, "e": e, "t": t(x["title"]), "d": t(x["description"])] }
     }
-    private func xml(_ u: String, _ id: String) async throws -> [[String: Any]] {
-        if let m = memoire[u], -m.0.timeIntervalSinceNow < 3600 { return suite(m.1[id.lowercased()]) }
-        let f = try await fichier(u); if let m = memoire[u], -m.0.timeIntervalSinceNow < 3600 { return suite(m.1[id.lowercased()]) }
-        let n = now, r = Guide.programmes(f.path, ids: nil, bas: true, de: n - Self.H, a: n + 14 * Self.H, texte: 300, image: false) as? [String: [[String: Any]]] ?? [:]
-        if memoire.count > 3 { memoire.removeAll() }; memoire[u] = (Date(), r); return suite(r[id.lowercased()])
+    private func xml(_ u: String, _ id: String) async throws -> [Prog] {
+        let f = try await fichier(u), r = try await une("x|" + u, 1) { Self.lis(f, nil, true, -1, 14, 300, false) } as? [String: [Prog]] ?? [:], n = Self.now
+        return Array((r[id.lowercased()] ?? []).filter { ($0["e"] as? Double ?? 0) > n }.sorted { ($0["s"] as? Double ?? 0) < ($1["s"] as? Double ?? 0) }.prefix(16))
     }
-    private func suite(_ L: [[String: Any]]?) -> [[String: Any]] {
-        let n = now; return Array((L ?? []).filter { ($0["e"] as? Double ?? 0) > n }.sorted { ($0["s"] as? Double ?? 0) < ($1["s"] as? Double ?? 0) }.prefix(16))
+    private static func lis(_ f: String, _ ids: Set<String>?, _ bas: Bool, _ de: Double, _ a: Double, _ texte: Int32, _ image: Bool) -> [String: [Prog]] {
+        let n = now, t = Date(), r = Guide.programmes(f, ids: ids, bas: bas, de: n + de * H, a: n + a * H, texte: texte, image: image) as? [String: [Prog]] ?? [:]
+        NSLog("ANDTV guide : %d chaînes en %.1f s", r.count, -t.timeIntervalSinceNow); return r
     }
 
     /// guide France : images des programmes, programmes passés pour le replay, affiches de sport
     func guide(_ q: String, ids: [String]) async throws -> Data {
-        switch q {
-        case "ch", "prog":
-            let (ch, p) = try await tenu("gi", 6) { f, n in (Guide.chaines(f).compactMap { ($0 as? [String: String]).map { [$0["id"] ?? "", $0["n"] ?? "", $0["icon"] ?? ""] } }, Guide.programmes(f, ids: nil, bas: false, de: n - Self.H, a: n + 12 * Self.H, texte: 220, image: true) as? [String: [[String: Any]]] ?? [:]) }
-            if q == "ch" { return try Pont.json(ch) }; var o: [String: Any] = [:]; for i in ids { o[i] = p[i] ?? [] }; return try Pont.json(o)
-        case "sport":
-            let L: [Any] = try await tenu("sport", 14) { f, n in Guide.affiches(f, maintenant: n) }; return try Pont.json(["at": now, "#sport": L] as [String: Any])
-        default:
-            if !Set(ids).isSubset(of: vus) { vus.formUnion(ids); garde["passe"] = nil }; let S = vus
-            let p: [String: [[String: Any]]] = try await tenu("passe", 6) { f, n in Guide.programmes(f, ids: S, bas: false, de: n - 96 * Self.H, a: n + 6 * Self.H, texte: 320, image: true) as? [String: [[String: Any]]] ?? [:] }
-            var o: [String: Any] = [:]; for i in ids { o[i] = p[i] ?? [] }; return try Pont.json(o)
-        }
-    }
-    private func tenu<T>(_ k: String, _ h: Double, _ lit: (String, Double) -> T) async throws -> T {
-        if let g = garde[k], -g.0.timeIntervalSinceNow < h * 3600, let v = g.1 as? T { return v }
         var x: Error = Refus("guide indisponible")
-        for s in Self.sources { do { let f = try await fichier(s); if let g = garde[k], -g.0.timeIntervalSinceNow < h * 3600, let v = g.1 as? T { return v }; let v = lit(f.path, now); garde[k] = (Date(), v); return v } catch { x = error } }
+        for s in Self.sources { do {
+            let f = try await fichier(s); var p: [String: [Prog]] = [:]
+            switch q {
+            case "ch": return try Pont.json(try await une("gc|" + s, 6) { Guide.chaines(f).compactMap { ($0 as? [String: String]).map { [$0["id"] ?? "", $0["n"] ?? "", $0["icon"] ?? ""] } } })
+            case "sport": return try Pont.json(["at": Self.now, "#sport": try await une("gs|" + s, 14) { Guide.affiches(f, maintenant: Self.now) }] as Prog)
+            case "prog": p = try await une("gp|" + s, 6) { Self.lis(f, nil, false, -1, 12, 220, true) } as? [String: [Prog]] ?? [:]
+            default:
+                if !Set(ids).isSubset(of: vus) { vus.formUnion(ids); taches["gv|" + s] = nil }; let S = vus
+                p = try await une("gv|" + s, 6) { Self.lis(f, S, false, -96, 6, 320, true) } as? [String: [Prog]] ?? [:]
+            }
+            var o: Prog = [:]; for i in ids { o[i] = p[i] ?? [] }; return try Pont.json(o)
+        } catch { x = error } }
         throw x
+    }
+}
+
+/// Mises à jour de l'interface : la même version signée que la télé Sony, prise en compte au démarrage suivant.
+enum Interface {
+    private static let cle = "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAubLxgyBnoSOfiO/T8CquYWw3KR+liQTwEsb4Cq2MJ+IGet22IZDCbBa9qzKqVZV53km6NV/epuGoyljDMq+9oQCPf/BAr8tXZzCSPZpA23U8sDThf8A43+u4e9hbikiliiGha+SZRPkQ2ZOKp5RxwIt975h5dPLOOwp+RtIO2ggehGv8wgwpXULXwkw80wC5mUWxLHm0fUnIecbK33PbJuE/5yGOfQpsrAdfUADUh9nDBkI8/SpQgTdtHszIORTq8pSglJW6ddw3+dUaXon0xqqt18Rokh1letZ/sUlBkPLpS1SpuBBzuqEpzU8g90sbELL6C3bxbPKlqvENiWO7PL9Ngqrv2IzE9X2zn7hUGZ/gb7Z1L9dZVloEtfz/mZwChuA95mtmCjG4qvHXw0OHSNfikPjJyWuoklVkOdxSgLNLcXn8mmpNN/FRlkaf27kRCyBNNgFi7u88Bn3swm6lF6lIgb0qH9iNP+9YgSkZX66oCfKEmyrNAMm0kYWq9BQxAgMBAAE="
+    private static let base = "https://aliand0810.github.io/Telecommande/andtv/", D = UserDefaults.standard
+    static let livree: Int = Int((try? String(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page/version.txt"), encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "") ?? 0
+    private static func garde(_ n: Int) -> URL { Pont.dossier.appendingPathComponent("ui-\(n).html") }
+    /// numéro de la page à montrer
+    static var active: Int { let n = D.integer(forKey: "uiN"); return n > livree && FileManager.default.fileExists(atPath: garde(n).path) ? n : livree }
+    static var enCours = 0
+    static func page() -> Data? { let n = active; if n > livree, let d = try? Data(contentsOf: garde(n)) { return d }; return try? Data(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page/index.html")) }
+    /// deux démarrages ratés : retour à la page livrée avec l'application
+    static func commence() { enCours = active; guard enCours > livree else { return }; let e = D.integer(forKey: "uiEssai"); if e >= 2 { D.set(enCours, forKey: "uiMauvaise"); D.removeObject(forKey: "uiN"); D.removeObject(forKey: "uiEssai"); enCours = livree } else { D.set(e + 1, forKey: "uiEssai") } }
+    static func bonne() { D.removeObject(forKey: "uiEssai") }
+    /// rend le nom de la version si elle vient d'être téléchargée
+    static func cherche() async -> String? {
+        guard let d = try? await Pont.charge(base + "ui.json?t=\(Int(Date().timeIntervalSince1970))"), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let n = o["n"] as? Int, let f = o["file"] as? String, let s = o["sig"] as? String,
+              f.range(of: "^ui-\\d+\\.json$", options: .regularExpression) != nil, n > active, n != D.integer(forKey: "uiMauvaise"), let p = try? await Pont.charge(base + f),
+              Pont.verifie(cle, s, p.base64EncodedString()), let j = (try? JSONSerialization.jsonObject(with: p)) as? [String: Any], j["n"] as? Int == n, let h = j["h"] as? String, h.count > 100_000 else { return nil }
+        let a = D.integer(forKey: "uiN"); do { try Data(h.utf8).write(to: garde(n), options: .atomic) } catch { return nil }
+        D.set(n, forKey: "uiN"); if a > 0, a != n { try? FileManager.default.removeItem(at: garde(a)) }; NSLog("ANDTV interface %d prête", n); return j["name"] as? String ?? "\(n)"
     }
 }
 
