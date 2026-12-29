@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 2940, UI_NAME = "29.4";
+var UI_N = 2960, UI_NAME = "29.6";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -9197,11 +9197,12 @@ function qlOf(n) { n = String(n || ""); var u = n.toUpperCase();
   if (/\b(UHD|4K|2160P?)\b|ᵁᴴᴰ|⁴ᴷ/.test(u)) return "4k"; if (/\b(FHD|FULL ?HD|1080[PI]?)\b|ᶠᴴᴰ/.test(u)) return "fhd";
   if (/\b(HEVC|H\.?265|X265)\b/.test(u)) return "hevc"; if (/\b(HD\+?|720P?)\b|ᴴᴰ/.test(u)) return "hd"; if (/\b(SD|576P?|480P?)\b|ˢᴰ/.test(u)) return "sd"; return ""; }
 function qlRank(it) { var q = qlOf(it.n); return q === "hevc" ? 3 : QL.rank[q] || 0; }
+function ql295(it, b) { var q = AX.badges ? qlOf(it.n) : "", n = nm(it); if (b) return q ? '<span class="tvQ">' + qlPicto(q) + "</span>" : ""; return q ? n.replace(/(\s*(\b(4K|UHD|FHD|FULL ?HD|HEVC|H\.?265|X265|HD\+?|SD|1080[PI]?|720P?|2160P?|576P?)\b|ᴴᴰ|ᶠᴴᴰ|ᵁᴴᴰ|ˢᴰ|⁴ᴷ))+\s*$/i, "").trim() || n : n; }
 function qlPicto(q) { return q ? '<span class="qlP ql-' + q + '">' + (q === "4k" ? '4K<em class="qs">UHD</em>' : q === "fhd" ? 'FULL<em class="qs">HD</em>' : QL.txt[q]) + "</span>" : ""; }
 /* pictogrammes dans les listes de chaînes, l'aperçu et le guide : à la place des petites étiquettes */
-(function () { var SEL = ".row2 .rt b, .card .nm, .pvInfo .pn, .yht", wait = false;
+(function () { var SEL = ".row2 .rt b, .card .nm, .pvInfo .pn, .yht, #tvInfo .tvIc > span:last-child", wait = false;
   function one(el) { if (!AX.badges || el.querySelector(".qlP")) return; var row = el.closest("[data-u],[data-i]"), it = null;
-    try { var d = data[activeId], u = row && row.dataset.u; if (u && d && d.map) it = d.map[u]; } catch (e) {}
+    try { var d = data[activeId], u = row && row.dataset.u; if (u && d && d.map) it = d.map[u]; if (!it && el.closest("#tvInfo")) { it = focused && itemOf(focused); it = it && it.it; } } catch (e) {}
     var q = it ? qlOf(it.n) : ""; var old = el.querySelector(".axQ"); if (!q && old) q = (old.className.match(/q-(\w+)/) || [])[1] || "";
     if (old) old.remove(); if (!q) return;
     var RXQ = /(\s*(\b(4K|UHD|FHD|FULL ?HD|HEVC|H\.?265|X265|HD\+?|SD|1080[PI]?|720P?|2160P?|576P?)\b|ᴴᴰ|ᶠᴴᴰ|ᵁᴴᴰ|ˢᴰ|⁴ᴷ))+\s*$/i;
@@ -9752,7 +9753,7 @@ setAct = function (el) { if (!el.dataset.lite) return _sa135(el); S("lite", !(S(
   function chRow(it) { if (LS()) return lsRow(it);
     var no = numOf(it), ini = esc(initials(nm(it)));
     var tg = window.affTag ? affTag(it) : ""; return '<div class="row2 f tvR' + (/En panne/.test(tg) ? " tvDead" : "") + '" data-u="' + esc(it.u) + '"><div class="tvCh">' + tg + giCh(it, no) +
-      (isFav(it.u) ? '<span class="tvFav">★</span>' : "") + '</div><div class="tvTrack"><div class="tvCell tvNone" style="left:0;width:100%"><b>' + esc(nm(it)) + "</b><small>Programme à venir…</small></div></div></div>";
+      (isFav(it.u) ? '<span class="tvFav">★</span>' : "") + ql295(it, 1) + '</div><div class="tvTrack"><div class="tvCell tvNone" style="left:0;width:100%"><b>' + esc(ql295(it)) + "</b><small>Programme à venir…</small></div></div></div>";
   }
   function head() {
     var t0 = TV.t0, h = "";
@@ -10075,7 +10076,7 @@ var GRP = { v: 0, m: {} };
   var _vi = vitItems; vitItems = function (g) { return dd(_vi(g)); };
   var _gf = gsFind; gsFind = function (q) { var r = _gf(q); r.vod = dd(r.vod); r.series = dd(r.series); return r; };
   /* pastille « 4K · 3 versions » */
-  window.vBadge = function (it) { var L = vers(it); if (L.length < 2) return ""; var q = L.map(fQual).sort(function (a, b) { return RK[b] - RK[a]; })[0]; return q && QL.txt[q] ? '<span class="vVer">' + (q === "fhd" ? "Full HD" : QL.txt[q]) + "</span>" : ""; };
+  window.vBadge = function (it) { var L = vers(it); if (L.length < 2) return ""; var q = L.map(fQual).sort(function (a, b) { return RK[b] - RK[a]; })[0]; return q && QL.txt[q] ? '<span class="vVer vq-' + q + '">' + (q === "fhd" ? "Full HD" : QL.txt[q]) + "</span>" : ""; };
   var _vb = vBadges; vBadges = function (it) { return _vb(it) + (it && it._gid ? vBadge(it) : ""); };
   /* fiche : reprend la version commencée, sinon la meilleure ; toutes les versions en boutons */
   var _of = openFiche, exact = false;
@@ -11940,8 +11941,8 @@ var HBN = { a: { une: [], vod: [], series: [], sport: [] }, i: { une: 0, vod: 0,
 /* ===== 16.0 : Réglages, navigation par lignes. ▲▼ restent dans la colonne, ▶ entre, ◀ ressort toujours vers la même rubrique ===== */
 (function () {
   var P = { cat: '<path d="M4 5h16M4 12h16M4 19h10"/>', nad: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>', tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>', ax: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', vod: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 12h18"/>',
-    play: '<path d="M7 4l13 8-13 8z"/>', theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h7M12 12h9M12 17h7"/>', look: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>', prof: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', rc: '<rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><path d="M12 13v.1M12 17v.1"/>', sys: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/>' };
-  var N = { theme: "Thèmes", ax: "Confort" }, ORD = ["cat", "nad", "tv", "ax", "play", "vod", "look", "theme", "prof", "rc", "sys"], T = 0, LAST = { sec: "", i: 0 };
+    play: '<path d="M7 4l13 8-13 8z"/>', theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h7M12 12h9M12 17h7"/>', look: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>', prof: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', txt: '<path d="M3 19l5.500-14L14 19M5 14.500h7"/><path d="M15.500 19l3-7.500 3 7.500M16.500 16.500h4"/>', rc: '<rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><path d="M12 13v.1M12 17v.1"/>', sys: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/>' };
+  var N = { theme: "Thèmes", ax: "Confort" }, ORD = ["cat", "nad", "tv", "txt", "ax", "play", "vod", "look", "theme", "prof", "rc", "sys"], T = 0, LAST = { sec: "", i: 0 };
   SETS.forEach(function (s) { if (N[s[0]]) s[2] = N[s[0]]; }); SETS.sort(function (a, b) { var x = ORD.indexOf(a[0]), y = ORD.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
   function pane() { return cur === "catalogs" ? document.querySelector("#catalogs .setPane") : null; }
   function side() { return $("setSide"); }
@@ -14654,7 +14655,7 @@ window.hoteCss = function (m) { var s = ""; [].forEach.call(document.querySelect
   function traduit(d, sp) { d = String(d); if (/half/i.test(d)) return "Mi-temps"; return d.replace(/^End of /, "Fin ").replace(/(\d)(st|nd|rd|th)( Quarter)?/i, sp === "rugby" ? "$1re" : "$1e quart-temps").replace("1e ", "1er ").replace(/OT/, "Prolongation").replace(" - ", ", "); }
 
   /* ---- ouverture, chargement, rafraîchissement ---- */
-  function ouvre(u, vers) { var c = chaine(u); if (!vers && !sport(u)) return 0; clearInterval(Z.tm); Z = { on: true, u: u, c: c, p: progDe(u, c), re: replay(u), t: "eq", q: 0, j: 0, g: 0, e: vers || null, vers: !!vers, vu: !spPref().hide, att: true, F: {}, MO: null }; trouve(); Z.tm = setInterval(tic, 5000); pousse(1); return 1; }
+  function ouvre(u, vers) { var c = chaine(u); if (!vers && !sport(u)) return 0; clearInterval(Z.tm); Z = { on: true, u: u, c: c, p: progDe(u, c), re: replay(u), t: "eq", q: 0, j: 0, g: 0, e: vers || null, vers: !!vers, vu: !spPref().hide, att: true, F: {}, MO: null }; if (!Z.re && !vers && creux(Z.p, c)) { var nf = nomF(Z); if (nf) { Z.p = nf; Z.src = "D’après le nom de la chaîne"; Z.nf = 1; } } trouve(); Z.tm = setInterval(tic, 5000); pousse(1); return 1; }
   /* ---- 29.2 : programme trouvé d'après le nom de la chaîne : guide du fournisseur, guide France (affiches), guide du pays, puis nom de la chaîne ---- */
   var GP = { UK: "UK1", GB: "UK1", EN: "UK1", US: "US_SPORTS1", AR: "BEIN1", DE: "DE1", GE: "DE1", ES: "ES1", IT: "IT1", PT: "PT1", PO: "PT1", TR: "TR1", TU: "TR1", NL: "NL1", PL: "PL1", RO: "RO1", BE: "BE2", CH: "CH1" }, GN = { UK1: "Royaume-Uni", US_SPORTS1: "États-Unis", BEIN1: "beIN", DE1: "Allemagne", ES1: "Espagne", IT1: "Italie", PT1: "Portugal", TR1: "Turquie", NL1: "Pays-Bas", PL1: "Pologne", RO1: "Roumanie", BE2: "Belgique", CH1: "Suisse" }, GX = {}, GK = 0;
   function paysG(c) { var n = c.n || nm(c), a = OU.no(n), l = SLC.langue(n, c.g), m = /^\s*\W?(BE|CH)\W/i.exec(n); if (l) return GP[l] || ""; if (m) return GP[m[1].toUpperCase()]; return /\b(?:pickx|eleven|voo ?sport)/.test(a) ? "BE2" : /\bblue ?sport/.test(a) ? "CH1" : /\b(?:sky sports|tnt sports|premier sports)\b/.test(a) ? "UK1" : /\bsport ?tv ?\d/.test(a) ? "PT1" : /\bmovistar|\bvamos\b/.test(a) ? "ES1" : /\bziggo/.test(a) ? "NL1" : /\b(?:polsat|tvp sport)/.test(a) ? "PL1" : /\b(?:digi|prima) ?sport/.test(a) ? "RO1" : ""; }
@@ -14672,14 +14673,16 @@ window.hoteCss = function (m) { var s = ""; [].forEach.call(document.querySelect
     if (m && !/\d(?:st|nd|rd|th)?\b.*(?:day|round|tag|giornata)|\b(?:gara|qualif|super-?g|race|herren|damen|highlights|resum|rezumat|magazine?)\b/i.test(m[2] + " " + m[3])) q.t = (comp(m[1]) || comp(c0.replace(/[^\u0000-\u024f]*[\u0600-\u06ff].*/, function (x) { return LT.some(function (y) { return y[0].test(x); }) ? x : ""; })) || "Match") + " | " + m[2].replace(/^(?:live|mecz|match)\s*:?\s*/i, "").trim() + " / " + m[3].replace(/\.$/, "").trim(); return q; }
   /* « PPV 3: Man Utd vs Forest » : l'affiche est dans le nom de la chaîne. On ne la garde que si le match existe. */
   function nomP(c) { var n = String(c.n || nm(c)).replace(/\b(?:4K|UHD|FHD|HD|SD|HEVC|\d{1,2}[:h]\d{2}|\d{1,2}\/\d{1,2}(?:\/\d+)?)\b/gi, " ").replace(/\s+/g, " "), m = /([^|:\]]{2,38}) (?:vs?\.?|x|contre|-|–|@) ([^|:\[(@]{2,38})/i.exec(n.replace(/^.*[|\]:]\s*(?=\S)/, "")), p, e, t = Date.now(); if (!m) return null; p = { s: t - 6e5, e: t + 2 * H, t: "Match | " + m[1].trim() + " / " + m[2].trim(), d: "", c: "" }; e = MLV.du(p); if (!e) return null; p.t = (e.ln || "Match") + " | " + e.a + " / " + e.b; p.s = e.t; p.e = e.t + 2 * H; return p; }
+  /* « OKTAGON 100: Jotko vs. Muradov 29 Dec. 2026 | DAZN » : pas de guide, le combat est dans le nom de la chaîne */
+  function nomF(z) { var c = z.c, n = c ? String(c.n || nm(c)) : "", t = Date.now(), p, r = null, y; if (!/ (?:vs?\.?|contre|x) /i.test(n)) return null; p = { s: t - 6e5, e: t + 3 * H, t: n.replace(/\s*[|\[(].*$/, function (q) { return / vs?\.? /i.test(q) ? q : ""; }).replace(/\s+\d{1,2}\s+[A-Za-zÀ-ÿ]{3,9}\.?\s+20\d\d.*$/, "").replace(/\s+\d{1,2}[:h]\d\d.*$/, ""), d: "", c: "MMA" }; y = /\b(?:oktagon|ufc|pfl|ksw|bellator|mma|boxe|boxing|fight|hexagone|ares|cage|one championship|bkfc|glory)\b/i.test(n + " " + (c.g || "")); try { r = window.cbHome && trouveC({ c: c, p: p, u: z.u }); } catch (e) {} if (!(r && r.nom) && !y) return null; if (r && r.nom) { p.s = Math.min(t - 6e5, r.e.t); p.e = Math.max(p.e, r.e.t + 5 * H); } if (/\b(?:boxe|boxing)\b/i.test(n)) p.c = "Boxe"; return p; }
   function creux(p, c) { return !p || SLC.vide({ t: p.t }, nm(c)) || /^(?:this is |welcome to |no (?:event|broadcast)|sem emiss|pausa|fara emisie|programmes? (?:coming|to be)|\.\.|next (?:game|match)|off air|sendepause)/.test(OU.no(p.t)) || SLC.cle(p.t) === SLC.cle(nm(c)); }
   function deuxC(p) { return p && SLE.cotes({ t: p.t, c: p.c || "", d: "" }); }
   function progs(z) { var c = z.c, essai = 0; if (!c || z.re || typeof spEpg !== "function") return Promise.resolve(0); z.rech = 1;
-    var garde = function (L, src) { var n = Date.now(), q; L = (L || []).filter(function (x) { return x.e > n && x.e > x.s && x.t; }).sort(function (a, b) { return a.s - b.s; }); q = L.filter(function (x) { return x.s <= n && !creux(x, c); })[0]; if (L.some(function (x) { return !creux(x, c); })) { z.L = L; z.src = src; if (!(infoCache[c.u] && infoCache[c.u].a && infoCache[c.u].a.length)) { infoCache[c.u] = { t: n, a: L }; try { rowNowPaint(c, L); } catch (e) {} } } if (q && (creux(z.p, c) || !deuxC(z.p) && deuxC(q))) { z.p = q; return 1; } return q ? 2 : 0; };
+    var garde = function (L, src) { var n = Date.now(), q; L = (L || []).filter(function (x) { return x.e > n && x.e > x.s && x.t; }).sort(function (a, b) { return a.s - b.s; }); q = L.filter(function (x) { return x.s <= n && !creux(x, c); })[0]; if (L.some(function (x) { return !creux(x, c); })) { z.L = L; z.src = src; if (!(infoCache[c.u] && infoCache[c.u].a && infoCache[c.u].a.length)) { infoCache[c.u] = { t: n, a: L }; try { rowNowPaint(c, L); } catch (e) {} } } if (q && !z.nf && (creux(z.p, c) || !deuxC(z.p) && deuxC(q))) { z.p = q; return 1; } return q ? 2 : 0; };
     var france = function () { return spEpg(c).then(function (L) { if (z !== Z || !z.on) return 2; var r = garde(L, ""); if (r || L.length || paysG(c) || ++essai > 2 || window.OU && OU.G.L && OU.G.L.length && GI.map) return r; return new Promise(function (ok) { setTimeout(ok, 7000); }).then(france); }, function () { return 0; }); };
-    return france().then(function (r) { if (r || z !== Z || !z.on || !creux(z.p, c)) return r; return etranger(c).then(function (L) { return z === Z && z.on ? garde(L, L.length ? "Guide " + GN[paysG(c)] : "") : 0; }); }).then(function (r) { if (z !== Z || !z.on) return 0; if (creux(z.p, c)) { z.p = nomP(c); if (z.p) { z.src = "D’après le nom de la chaîne"; r = 1; } } z.rech = 0; return r; }); }
+    return france().then(function (r) { if (r || z !== Z || !z.on || !creux(z.p, c)) return r; return etranger(c).then(function (L) { return z === Z && z.on ? garde(L, L.length ? "Guide " + GN[paysG(c)] : "") : 0; }); }).then(function (r) { if (z !== Z || !z.on) return 0; if (creux(z.p, c)) { z.p = nomF(z) || nomP(c); if (z.p) { z.src = "D’après le nom de la chaîne"; r = 1; } } z.rech = 0; return r; }); }
   /* l'affiche est déjà connue : fiche tout de suite, la suite du programme arrive derrière. Sinon on cherche d'abord le programme. */
-  function trouve() { var z = Z, fait = 0, va = function () { if (z !== Z || !z.on) return; fait++; trouve0(); }; if (z.e || z.re || z.p && deuxC(z.p)) { va(); progs(z).then(function () { if (z === Z && z.on) pousse(); }); return; }
+  function trouve() { var z = Z, fait = 0, va = function () { if (z !== Z || !z.on) return; fait++; trouve0(); }; if (z.e || z.re || z.nf || z.p && deuxC(z.p)) { va(); progs(z).then(function () { if (z === Z && z.on) pousse(); }); return; }
     z.t = "pr"; z.vide = 1; var t = setTimeout(function () { if (!fait) va(); }, 9000); progs(z).then(function (r) { clearTimeout(t); if (z !== Z || !z.on) return; if (!fait) va(); else if (r === 1 && !z.e && !z.cb && !z.MO) { z.RC = null; va(); } else pousse(); }); }
   function quand(t) { var j = spDayOf(t); return (j > 0 ? j === 1 ? "demain " : new Date(t).toLocaleDateString("fr-FR", { weekday: "short" }) + " " : "") + spHm(t); }
   function ligneP(x) { var y = SLC.titre({ t: x.t, c: x.c || "" }); return "<div><b>" + quand(x.s) + "</b><span>" + E(y.t) + (y.s && y.s !== y.t ? "<small>" + E(y.s) + "</small>" : "") + "</span></div>"; }
@@ -15145,7 +15148,15 @@ window.OKT = (function () {
   function tot(r) { return (String(r || "").match(/\d+/g) || []).reduce(function (a, b) { return a + +b; }, 0); }
   function joint(F, K) { if (!K) return F; if (!F) return K; var o = {}, k; for (k in F) o[k] = F[k]; if (tot(K.rec) > tot(F.rec)) { o.rec = K.rec; o.inc = 1; o.ko = o.sub = 0; } o.L = (F.L || []).slice(); K.L.forEach(function (x) { if (!o.L.some(function (y) { return Math.abs(y.t - x.t) < 2.5 * 864e5; })) o.L.push(x); }); o.L.sort(function (a, b) { return a.sec === b.sec ? b.t - a.t : a.sec < b.sec ? -1 : 1; }); ["nk", "age", "w", "h", "al", "st", "gym", "im", "kg", "fem", "nat"].forEach(function (z) { if (!o[z] && K[z]) o[z] = K[z]; }); return o; }
   if (window.__hx) { var H = __hx.HX, _l = H.load; H.load = function (x) { var er = null; return _l(x).then(null, function (e) { er = e; return null; }).then(function (F) { if (x.sp === "boxe" && F) return F; if (F && F.L && F.L.length && !chez(x.n)) return F; return fiche(x.n).then(function (K) { if (!K && er) throw er; if (K && K.im && window.apPut && !(F && F.im)) apPut(x.n, K.im, K.im, 1); return joint(F, K); }); }); }; }
-  return { fiche: fiche, lire: lire, photo: function (n) { return fiche(n).then(function (F) { return F && F.im ? { c: F.im, u: F.im } : null; }); } };
+  /* la carte complète de la soirée, avec les combats terminés et celui en cours */
+  var SO = {}, HO = { Flyweight: 1 }, PA = { CZ: "cze", SK: "svk", PL: "pol", DE: "ger", FR: "fra", AT: "aut", GB: "gbr", IE: "irl", HU: "hun", UZ: "uzb", BR: "bra", US: "usa", ES: "esp", IT: "ita", HR: "cro", RS: "srb", NL: "ned", BE: "bel", TR: "tur", XK: "kos", BA: "bih", SE: "swe", CH: "sui", UA: "ukr", GE: "geo", AF: "afg", MA: "mar" };
+  function carte(e) { var m = /^oktagon (\d{1,3})\b/.exec(no(e && (e.org || "") + " " + (e.nm || ""))), k, c; if (!m) return Promise.resolve(null); k = m[1]; c = SO[k] = SO[k] || {}; if (c.p && Date.now() - c.at < 45000) return c.p.then(function (F) { return pose(e, F); });
+    c.at = Date.now(); c.p = (c.s ? Promise.resolve(c.s) : get("https://oktagonmma.com/en/").then(function (h) { var x, q = new RegExp("/events/(oktagon-" + k + "-[a-z0-9-]+)", "g"), v = ""; while (x = q.exec(h)) if (!/weigh|time|press|party/.test(x[1])) { v = x[1]; break; } return c.s = v || "oktagon-" + k + "-" + no(e.city || "").replace(/ /g, "-"); })).then(function (s) { return get("https://oktagonmma.com/en/events/" + s + "/"); }).then(function (h) { var x = /__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(h), F = []; JSON.parse(x[1]).props.pageProps.dehydratedState.queries.forEach(function (q) { if (!q.queryKey || q.queryKey[1] !== "fightCard") return; ((q.state || {}).data || []).forEach(function (g) { (g.fights || []).forEach(function (f) { var a = f.fighter1, b = f.fighter2, r = f.result || "", t = f.liveStatus || "", d = r || t === "finished", w = (f.weightClass || {}).title || ""; if (!a || !b || !a.lastName || !b.lastName || /cancel/i.test(t) || f.cancelled) return;
+      F.push({ a: nomC(a), b: nomC(b), w: (W[w.split(" - ")[0]] || w.replace(/Catchweight/, "Poids convenu").replace(/ Rules$/, "")) + (f.titleFight ? ", titre" : "") + (/amateur/i.test(w) ? ", amateur" : ""), x: (f.weightClass || {}).gender === "FEMALE" ? 1 : 0, ca: PA[a.nationality] || "", cb: PA[b.nationality] || "", st: d ? "post" : !t || t === "planned" ? "pre" : "in", wa: r === "FIGHTER_1_WIN" ? 1 : 0, wb: r === "FIGHTER_2_WIN" ? 1 : 0, h: { DEC: "Décision", SUB: "Soumission", TKO: "KO", KO: "KO", DQ: "Disqualification" }[f.resultType] || "", r: d ? +f.numRounds || 0 : 0, ck: f.time || "" }); }); }); }); c.F = F.length ? F : c.F; return c.F || null; }, function () { return c.F || null; });
+    return c.p.then(function (F) { return pose(e, F); }); }
+  function pose(e, F) { if (!F || !F.length) return null; e.f = F.map(function (f) { var o = {}, k; for (k in f) o[k] = f[k]; return o; }); var fini = F.filter(function (f) { return f.st === "post"; }).length; if (fini === F.length) e.st = "post"; else if (fini || F.some(function (f) { return f.st === "in"; })) e.st = "in"; return e; }
+  if (window.cbHome) { var _fr = cbHome.frais; cbHome.frais = function (e) { return /^oktagon \d/.test(no(e && e.org || "")) ? carte(e) : _fr.apply(this, arguments); }; }
+  return { carte: carte, fiche: fiche, lire: lire, photo: function (n) { return fiche(n).then(function (F) { return F && F.im ? { c: F.im, u: F.im } : null; }); } };
 })();
 /* 29.4 : photo officielle UFC (de la tête à la taille, détourée), lue sur la fiche du combattant ; gardée 14 jours */
 window.UFCP = (function () {
@@ -15243,5 +15254,75 @@ window.sportNb = function (k) { try { if (typeof kidOn === "function" && kidOn()
 <script src="demo-player.js"></script>
 <script src="web.js"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<style id="ql295">
+/* ===== 29.5 : badges de qualité en noir et argent. 4K : plaque d'argent gravée, Full HD et HD : laque noire cerclée d'argent. Le reflet ne passe que sur l'élément choisi. ===== */
+body .qlP, body .vVer, body .nxBox { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .3em; box-sizing: border-box; overflow: hidden !important; padding: .3em .55em !important; border: 0; border-radius: .34em; font-family: Inter, Roboto, sans-serif; font-weight: 800; line-height: 1 !important; letter-spacing: .07em; white-space: nowrap; text-shadow: none; color: #eef1f5; background: linear-gradient(180deg, #3a3e45 0%, #17191d 46%, #050607 54%, #1d2025 100%); box-shadow: inset 0 0 0 .08em #aab0b9, inset 0 .12em 0 rgba(255,255,255,.75), 0 0 0 .06em rgba(0,0,0,.6), 0 .16em .5em rgba(0,0,0,.45); }
+body .vVer { position: absolute; }
+body .qlP.ql-4k, body .vVer.vq-4k { color: #0b0c0f; text-shadow: 0 .06em 0 rgba(255,255,255,.75); background: linear-gradient(108deg, #858b94 0%, #f4f6f9 17%, #b3b9c2 33%, #ffffff 49%, #979da7 65%, #eceff3 83%, #7f858e 100%); box-shadow: inset 0 0 0 .08em rgba(255,255,255,.85), inset 0 -.14em .1em rgba(0,0,0,.28), 0 0 0 .07em rgba(0,0,0,.65), 0 .16em .55em rgba(0,0,0,.5); }
+body .qlP.ql-fhd, body .vVer.vq-fhd, body .qlP.ql-hevc, body .qlP.ql-hd, body .vVer.vq-hd { color: #fff; text-shadow: none; background: linear-gradient(180deg, #3a3e45 0%, #17191d 46%, #050607 54%, #1d2025 100%); }
+body .tvQ { position: absolute; right: .55vw; bottom: .7vh; z-index: 3; display: block; line-height: 0; }
+body .tvQ .qlP { margin: 0; font-size: .68vw; }
+body #tvInfo .tvIc .qlP { font-size: .84vw; margin-left: .7vw; vertical-align: middle; }
+body .qlP.ql-hd, body .vVer.vq-hd, body .qlP.ql-hevc { box-shadow: inset 0 0 0 .07em rgba(190,197,207,.75), inset 0 .1em 0 rgba(255,255,255,.35), 0 0 0 .06em rgba(0,0,0,.6); color: #dfe3e9; }
+body .qlP.ql-sd, body .vVer.vq-sd { color: #a3a8b0; background: linear-gradient(180deg, #2a2d32, #15171a); box-shadow: inset 0 0 0 .06em rgba(160,166,175,.4), 0 0 0 .06em rgba(0,0,0,.5); }
+body .qlP em.qs { font-size: .78em !important; font-weight: 800; letter-spacing: .06em; padding: .16em .32em !important; border-radius: .22em; text-shadow: none; }
+body .qlP.ql-4k em.qs { color: #f3f5f8; background: linear-gradient(180deg, #2c3036, #07080a); }
+body .qlP.ql-fhd em.qs { color: #0b0c0f; background: linear-gradient(108deg, #9aa0aa, #fff 45%, #a9afb9 70%, #f1f3f6); }
+/* le reflet et l'éclat */
+body .qlP::after, body .vVer::after { content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 46%; transform: translateX(-190%) skewX(-22deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95) 50%, rgba(255,255,255,0)); pointer-events: none; }
+body .qlP.ql-4k::before, body .vVer.vq-4k::before { content: ""; position: absolute; right: .12em; top: .02em; width: .8em; height: .8em; background: #fff; -webkit-clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); transform: scale(0); pointer-events: none; z-index: 1; }
+.focus .qlP::after, #tvInfo .qlP::after, .lhC .qlP::after, .on > .qlP::after, .focus .vVer::after { animation: ql295 3.6s cubic-bezier(.4,0,.3,1) .25s infinite; }
+.focus .qlP.ql-4k::before, #tvInfo .qlP.ql-4k::before, .lhC .qlP.ql-4k::before, .focus .vVer.vq-4k::before { animation: ql295e 3.6s ease-out .25s infinite; }
+.focus .qlP.ql-sd::after { animation: none; }
+@keyframes ql295 { 0% { transform: translateX(-190%) skewX(-22deg); } 34%, 100% { transform: translateX(340%) skewX(-22deg); } }
+@keyframes ql295e { 0%, 22% { transform: scale(0) rotate(0); } 32% { transform: scale(1.25) rotate(45deg); } 46%, 100% { transform: scale(0) rotate(90deg); } }
+body.lite .qlP::after, body.lite .vVer::after, body.lite .qlP::before, body.lite .vVer::before { animation-iteration-count: 2 !important; }
+</style>
+<style id="tx296s">
+.tx296 { background: rgba(255,255,255,.06); border-radius: 1vw; padding: 1.6vh 1.6vw; margin: 0 0 1.4vh; display: flex; flex-direction: column; gap: .5vh; } .tx296 small { font-size: 1.05vw; opacity: .8; } .tx296 b { font-size: 1.45vw; font-weight: 600; } .tx296 strong { font-size: 2.3vw; font-weight: 700; } .tx296 em { font-style: normal; font-size: 1.05vw; opacity: .6; }
+body.txt296 .gvP { padding-top: .5vh; } body.txt296 .gvP b { line-height: 1.12; } body.txt296 .gvP small { line-height: 1.05; margin-top: 0; } body.txt296 .gtD .f { padding-top: .5vh; } body.txt296g #setKeys { display: none !important; } body.txt296 .rxH h1 { white-space: nowrap; flex: none; } body.txt296 .rxH .bt { min-width: 0; overflow: hidden; } body.txt296 .rxH .bt.dr { flex: none; } body.txt296g #rxV.pl .rxH h1 { font-size: 1.9vw; margin-right: 1vw; } body.txt296g #rxV.pl .rxH .bt div { padding-left: .75vw; padding-right: .75vw; margin-right: .4vw; } body.txt296g .dsS.m .r em, body.txt296g .dsS.m .r strong { line-height: 1; }
+.tx296v { margin-left: auto; font-size: 1.35vw; font-weight: 700; white-space: nowrap; }
+</style>
+<script>
+/* ===== 29.6 : taille des textes. Trois parties réglées séparément (petits textes, textes, titres), ou calculées d'après la taille de l'écran et la distance.
+   Les feuilles de style sont relues une fois et chaque taille est multipliée : aucun travail pendant la navigation. ===== */
+(function () {
+  var PAS = [1, 1.15, 1.3, 1.45, 1.6], PRE = [["normal", "Normal", "Les tailles d'origine", [1, 1, 1]], ["grand", "Grand", "Lisible à 3 mètres sur la plupart des télés", [1.3, 1.15, 1]], ["tgrand", "Très grand", "Pour un grand salon ou une petite télé", [1.45, 1.3, 1.15]], ["max", "Maximum", "Les plus gros textes possibles, moins d'informations à l'écran", [1.6, 1.45, 1.15]]];
+  var PO = [32, 40, 43, 50, 55, 65, 75, 85], DI = [1.5, 2, 2.5, 3, 3.5, 4, 5], R = null, T = S("txt296") || {}, NOM = ["Petits textes", "Textes", "Titres"], EX = ["Heures, descriptions, sous-titres", "Programmes, chaînes, menus", "Noms de films, titres des pages"];
+  if (!T.m) T = { m: "normal", k: [1, 1, 1], p: 65, d: 3 };
+  function auto() { var mm = T.p * 25.4 * .4903 / 720, f = 17 * T.d / 3 / mm, c = function (x, m) { x = Math.max(1, Math.min(m, x)); return PAS.reduce(function (a, b) { return Math.abs(b - x) < Math.abs(a - x) ? b : a; }); }; return [c(f / 12.5, 1.6), c(f * 1.15 / 16.5, 1.45), c(f * 1.6 / 26, 1.15)]; }
+  function cur3() { return T.m === "auto" ? auto() : T.k; }
+  /* mises en page au pixel près : agrandies, mais moins */
+  var CAP = /\.dsS|\.gtD|\.gvP small|\.rxH|#gvT|\.gvT|#(sf|fp|tm|rc|cg|sl|sx|jl|rb|tp)[A-Z]/;
+  function lis() {
+    R = []; var lire = function (L) { for (var i = 0; i < L.length; i++) { var x = L[i]; if (x.style) voit(x); else if (x.cssRules && x.type !== 7) lire(x.cssRules); } };
+    for (var i = 0; i < document.styleSheets.length; i++) try { lire(document.styleSheets[i].cssRules); } catch (e) {}
+  }
+  function voit(x) {
+    var st = x.style, v = st.fontSize, m = /^([\d.]+)(px|vw|vh)$/.exec(v || ""), q, l; if (!m || /\.qlP|\.vVer|\.nxBox|\.tvQ|\bsvg\b|txt296|\.rxH h1/.test(x.selectorText || "")) return;
+    q = +m[1] * (m[2] === "vw" ? 12.8 : m[2] === "vh" ? 7.2 : 1); if (q < 5) return; l = /^([\d.]+)(px|vw|vh)$/.exec(st.lineHeight || "");
+    R.push([st, +m[1], m[2], st.getPropertyPriority("font-size"), q < 16 ? 0 : q < 25 ? 1 : 2, l ? +l[1] : 0, l ? l[2] : "", l ? st.getPropertyPriority("line-height") : "", CAP.test(x.selectorText || "") ? 1.22 : 9]);
+  }
+  /* les petits textes ne dépassent jamais ceux du rang au-dessus */
+  function pose() {
+    var K = cur3(), un = K[0] === 1 && K[1] === 1 && K[2] === 1; if (un && !R) return; if (!R) lis(); document.body.classList.toggle("txt296", !un); document.body.classList.toggle("txt296g", K[0] >= 1.3);
+    R.forEach(function (x) { var k = K[x[4]], u = x[2] === "vw" ? 12.8 : x[2] === "vh" ? 7.2 : 1; if (x[4] < 2) k = Math.min(k, x[8], Math.max(1, (x[4] ? 27 : 17.5) * K[x[4] + 1] / (x[1] * u))); x[0].setProperty("font-size", +(x[1] * k).toFixed(3) + x[2], x[3]); if (x[5]) x[0].setProperty("line-height", +(x[5] * k).toFixed(3) + x[6], x[7]); });
+  }
+  function garde() { S("txt296", T); pose(); }
+  window.txt296 = { etat: function () { return { m: T.m, k: cur3(), p: T.p, d: T.d, pre: PRE.map(function (x) { return [x[0], x[1]]; }), nom: NOM }; }, met: function (o) { if (o.m) { T.m = o.m; PRE.forEach(function (x) { if (x[0] === o.m) T.k = x[3].slice(); }); } if (o.i != null) { T.k = cur3().slice(); T.k[o.i] = PAS.indexOf(o.v) >= 0 ? o.v : 1; T.m = "perso"; } if (PO.indexOf(o.p) >= 0) { T.p = o.p; T.m = "auto"; } if (DI.indexOf(o.d) >= 0) { T.d = o.d; T.m = "auto"; } garde(); if (cur === "catalogs" && SET.sec === "txt" && !SET.row && document.querySelector("#setPane")) { var f = focused && focused.dataset && focused.dataset.txt; renderCatalogs(); if (f) setFocus(document.querySelector('[data-txt="' + f + '"]')); } return window.txt296.etat(); }, relis: function () { if (R) { var a = R; a.forEach(function (x) { x[0].setProperty("font-size", x[1] + x[2], x[3]); if (x[5]) x[0].setProperty("line-height", x[5] + x[6], x[7]); }); R = null; } pose(); } };
+  SETS.push(["txt", "🔠", "Taille des textes", "Lisibles de loin, selon ta télé"]); var O = ["cat", "nad", "tv", "txt", "ax", "play", "vod", "look", "theme", "prof", "rc", "sys"]; SETS.sort(function (a, b) { var x = O.indexOf(a[0]), y = O.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); SET_OF.txt = "txt";
+  function ligne(id, t, s, on, v) { return '<div class="sRow f" data-txt="' + id + '"><i>' + (v ? "" : "") + '</i><div class="tx"><b>' + t + "</b><small>" + s + "</small></div>" + (v ? '<span class="tx296v">' + v + "</span>" : '<span class="ssw' + (on ? " on" : "") + '"></span>') + "</div>"; }
+  var _sb = setBuild; setBuild = function () { _sb.apply(this, arguments); if (SET.sec !== "txt" || SET.row || !$("setPane") || $("setPane").querySelector(".tx296")) return; var K = cur3(), pc = function (k) { return Math.round(k * 100) + " %"; }, n = $("setPane").querySelector(".snone"); if (n) n.remove();
+    $("setPane").insertAdjacentHTML("beforeend", '<div class="tx296"><small>Ce soir à 21:10, encore 45 min</small><b>Le programme de la soirée</b><strong>Un grand titre</strong><em>Recule jusqu\'à ta place habituelle : la première ligne doit se lire sans effort.</em></div>' +
+      '<div class="sgrp">Selon mon écran</div>' + ligne("auto", "Automatique", "Calculé d'après la taille de la télé et la distance", T.m === "auto") + ligne("p", "Taille de ma télé", "OK pour changer", 0, T.p + " pouces") + ligne("d", "Distance du canapé", "OK pour changer", 0, String(T.d).replace(".", ",") + " m") +
+      '<div class="sgrp">Taille générale</div>' + PRE.map(function (x) { return ligne("m" + x[0], x[1], x[2], T.m === x[0]); }).join("") +
+      '<div class="sgrp">Chaque partie séparément</div>' + NOM.map(function (x, i) { return ligne("k" + i, x, EX[i] + ". OK pour agrandir", 0, pc(K[i])); }).join("")); try { dress296(); } catch (e) {} };
+  function dress296() { [].forEach.call($("setPane").querySelectorAll("[data-txt] > i"), function (e) { e.style.display = "none"; }); }
+  var _sa = setAct; setAct = function (el) { var a = el && el.dataset ? el.dataset.txt : ""; if (!a) return _sa.apply(this, arguments); var suiv = function (L, v) { return L[(L.indexOf(v) + 1) % L.length]; }, K = cur3();
+    if (a === "auto") { T.m = "auto"; } else if (a === "p") { T.p = suiv(PO, T.p); T.m = "auto"; } else if (a === "d") { T.d = suiv(DI, T.d); T.m = "auto"; } else if (a.charAt(0) === "m") { T.m = a.slice(1); PRE.forEach(function (x) { if (x[0] === T.m) T.k = x[3].slice(); }); } else { var i = +a.charAt(1); T.k = K.slice(); T.k[i] = suiv(PAS, K[i]); T.m = "perso"; }
+    garde(); renderCatalogs(); setFocus(document.querySelector('[data-txt="' + a + '"]')); return true; };
+  pose();
+})();
+</script>
 </body>
 </html>
