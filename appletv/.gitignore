@@ -1,5 +1,9 @@
-appletv/*.xcodeproj
-appletv/dd
-appletv/ds
-appletv/Info.plist
-appletv/Payload
+*.xcodeproj
+*.xcworkspace
+dd/
+ds/
+Info.plist
+Payload/
+Page/
+Pods/
+Podfile.lock

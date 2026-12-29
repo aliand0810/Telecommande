@@ -1,0 +1,8 @@
+platform :tvos, '16.0'
+use_frameworks!
+target 'ANDTV' do
+  pod 'TVVLCKit', '~> 3.6'
+end
+post_install do |i|
+  i.pods_project.targets.each { |t| t.build_configurations.each { |c| c.build_settings['TVOS_DEPLOYMENT_TARGET'] = '16.0' } }
+end
