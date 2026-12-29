@@ -13,7 +13,7 @@ jobs:
   compile:
     strategy:
       fail-fast: false
-      matrix: { machine: [macos-15, macos-26] }
+      matrix: { machine: [macos-26, macos-15, macos-15-intel, macos-26-intel] }
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 60
     env:
@@ -62,6 +62,5 @@ jobs:
         run: |
           gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --prerelease --target "$GITHUB_SHA" --title "AND TV pour Apple TV" --notes "Application non signée : à installer avec son propre identifiant Apple." || true
           echo "machine ${{ matrix.machine }}, commit $GITHUB_SHA, compilation ${{ job.status }}" >> sortie/journal.txt
-          cd sortie; for f in *; do [ "$f" = ANDTV-AppleTV.ipa ] || mv "$f" "${f%.*}-${{ matrix.machine }}.${f##*.}"; done
-          [ "${{ matrix.machine }}" = macos-26 ] || [ ! -f ANDTV-AppleTV.ipa ] || cp ANDTV-AppleTV.ipa ../garde.ipa; [ "${{ matrix.machine }}" = macos-26 ] && rm -f ANDTV-AppleTV.ipa
+          cd sortie; for f in *; do mv "$f" "${f%.*}-${{ matrix.machine }}.${f##*.}"; done
           gh release upload $TAG * --clobber
