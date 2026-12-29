@@ -193,10 +193,27 @@ enum Interface {
     static var enCours = 0
     static func page() -> Data? { let n = active; if n > livree, let d = try? Data(contentsOf: garde(n)) { return d }; return try? Data(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page/index.html")) }
     /// deux démarrages ratés : retour à la page livrée avec l'application
-    static func commence() { enCours = active; guard enCours > livree else { return }; let e = D.integer(forKey: "uiEssai"); if e >= 2 { D.set(enCours, forKey: "uiMauvaise"); D.removeObject(forKey: "uiN"); D.removeObject(forKey: "uiEssai"); enCours = livree } else { D.set(e + 1, forKey: "uiEssai") } }
+    static func commence() { enCours = active; let a = D.integer(forKey: "atvN") > livreeAtv; guard enCours > livree || a else { return }; let e = D.integer(forKey: "uiEssai"); if e >= 2 { if a { D.set(D.integer(forKey: "atvN"), forKey: "atvMauvaise"); D.removeObject(forKey: "atvN") }; if enCours > livree { D.set(enCours, forKey: "uiMauvaise") }; D.removeObject(forKey: "uiN"); D.removeObject(forKey: "uiEssai"); enCours = livree } else { D.set(e + 1, forKey: "uiEssai") } }
+    /* le script propre à l'Apple TV et la page du téléphone arrivent aussi de GitHub, signés */
+    static let livreeAtv: Int = Int((try? String(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page/atv.txt"), encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "") ?? 0
+    private static var gardeAtv: URL { Pont.dossier.appendingPathComponent("atv.json") }
+    private static func atv() -> [String: Any]? { guard D.integer(forKey: "atvN") > livreeAtv, let d = try? Data(contentsOf: gardeAtv), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], o["n"] as? Int == D.integer(forKey: "atvN") else { return nil }; return o }
+    static func script() -> String? { if let j = atv()?["js"] as? String { return j }; return Bundle.main.url(forResource: "tvos", withExtension: "js").flatMap { try? String(contentsOf: $0, encoding: .utf8) } }
+    static func telephone() -> Data { if let t = atv()?["tel"] as? String { return Data(t.utf8) }; return (try? Data(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page/tel.html"))) ?? Data() }
+    static var nom: String { let n = active; return "\(n / 100).\(n / 10 % 10)" }
+    /// version de l'application annoncée sur GitHub, si elle est plus récente
+    private(set) static var appli: String?
+    private static func chercheAtv() async -> String? {
+        guard let d = try? await Pont.charge(base + "atv.json?t=\(Int(Date().timeIntervalSince1970))"), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] else { return nil }
+        let moi = Int(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") ?? 0; appli = (o["appB"] as? Int ?? 0) > moi ? o["app"] as? String : nil
+        guard let n = o["n"] as? Int, let f = o["file"] as? String, let s = o["sig"] as? String, o["min"] as? Int ?? 0 <= moi, n > max(livreeAtv, D.integer(forKey: "atvN")), n != D.integer(forKey: "atvMauvaise"), f.range(of: "^atv-\\d+\\.json$", options: .regularExpression) != nil,
+              let p = try? await Pont.charge(base + f), Pont.verifie(cle, s, p.base64EncodedString()), let j = (try? JSONSerialization.jsonObject(with: p)) as? [String: Any], j["n"] as? Int == n, (j["js"] as? String ?? "").count > 20_000 else { return nil }
+        do { try p.write(to: gardeAtv, options: .atomic) } catch { return nil }; D.set(n, forKey: "atvN"); return o["name"] as? String ?? "\(n)"
+    }
     static func bonne() { D.removeObject(forKey: "uiEssai") }
     /// rend le nom de la version si elle vient d'être téléchargée
-    static func cherche() async -> String? {
+    static func cherche() async -> String? { let a = await chercheAtv(), b = await cherchePage(); return b ?? a }
+    private static func cherchePage() async -> String? {
         guard let d = try? await Pont.charge(base + "ui.json?t=\(Int(Date().timeIntervalSince1970))"), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let n = o["n"] as? Int, let f = o["file"] as? String, let s = o["sig"] as? String,
               f.range(of: "^ui-\\d+\\.json$", options: .regularExpression) != nil, n > active, n != D.integer(forKey: "uiMauvaise"), let p = try? await Pont.charge(base + f),
               Pont.verifie(cle, s, p.base64EncodedString()), let j = (try? JSONSerialization.jsonObject(with: p)) as? [String: Any], j["n"] as? Int == n, let h = j["h"] as? String, h.count > 100_000 else { return nil }

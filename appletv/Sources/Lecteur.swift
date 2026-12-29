@@ -251,6 +251,12 @@ extension Moteur: VLCMediaPlayerDelegate {
     }
     func arrete() { note(); tic?.invalidate(); tic = nil; cache?.cancel(); saute?.cancel(); moteur.arrete(); UIApplication.shared.isIdleTimerDisabled = false; versPage?("__lecteur('ferme')") }
     func programme(_ u: String, _ L: [[String: Any]]) { guard u == adresse else { return }; prog = L; peint() }
+    /// pour le téléphone
+    var resume: [String: Any] {
+        var o: [String: Any] = ["n": info["n"] as? String ?? "", "logo": info["logo"] as? String ?? "", "dir": direct, "pause": moteur.enPause, "pos": Int(moteur.position), "dur": Int(moteur.duree), "h": Int(moteur.hauteur), "charge": roue.isAnimating, "panne": panne]
+        if let r = moteur.reserve, moteur.direct != nil { o["reserve"] = Int(r) }; if direct { o["pos"] = 0; o["dur"] = 0; o["prog"] = prog.prefix(2).map { ["s": $0["s"] ?? 0, "e": $0["e"] ?? 0, "t": $0["t"] ?? ""] } }; return o
+    }
+    func vaA(_ s: Double) { let t = moteur.duree; guard !direct, t > 0 else { return }; moteur.va(min(t - 5, max(0, s))); montre() }
     func refuse(_ s: String) { alerte.text = "Ce titre n'est pas permis pour ce profil\n\(s)"; alerte.isHidden = false; roue.stopAnimating() }
 
     private func change(_ e: Moteur.Etat) {

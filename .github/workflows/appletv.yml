@@ -55,6 +55,7 @@ jobs:
             xcrun simctl launch "$ID" fr.aliandpro.andtv -suite "$s" | tee -a $J; sleep "$d"
             xcrun simctl io "$ID" screenshot ../sortie/ecran-$n.png 2>&1 | tail -1 | tee -a $J
           done < essais/suites.txt
+          python3 essais/telephone.py "$ID" 2>&1 | tee -a $J
           cat serveur.txt | cut -c1-160 | sort | uniq -c | sort -rn | head -40 >> $J
           APP=$(xcrun simctl get_app_container "$ID" fr.aliandpro.andtv data); ls -laR "$APP/Library/Caches/andtv" | tee -a $J
       - name: Publier
