@@ -10,11 +10,29 @@ def xml():
     for i in range(6):
         for k in range(8): o += '<programme start="%s" stop="%s" channel="C%d.fr"><title>Programme %d &amp; suite</title><desc>Description du programme.</desc><category>Magazine</category></programme>' % (f(t + k * 3600), f(t + k * 3600 + 3600), i, k + 1)
     return o + "</tv>"
+T0 = time.time(); N = {}; TS = open(D + "/direct.ts", "rb").read(); DEBIT = len(TS) / 120
+CLES = [o for o in range(0, len(TS), 188) if TS[o + 1] & 0x5F == 0x41 and TS[o + 2] == 0 and TS[o + 3] & 0x20 and TS[o + 4] and TS[o + 5] & 0x40] + [len(TS)]
+def seg(i): return TS[:564] + TS[CLES[i * 2]:CLES[i * 2 + 2]]
+DB = {}
+def s_debut(p): return DB.setdefault(p, time.time())
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     def log_message(s, *a): print(s.path, s.headers.get("Range"), flush=True)
     def do_GET(s):
         p = s.path.split("?")[0]
+        t = (time.time() - T0) % 90; N[p] = N.get(p, 0) + 1
+        if p == "/live/a/b/2.ts":   # direct continu, coupé toutes les 9 s, une reconnexion sur trois refusée
+            if N[p] % 3 == 2: s.send_response(502); s.send_header("Content-Length", "0"); s.end_headers(); return
+            s.send_response(200); s.send_header("Content-Type", "video/mp2t"); s.send_header("Connection", "close"); s.end_headers(); s.close_connection = True; o = int(t * DEBIT) // 188 * 188; f = time.time(); t0 = time.time()
+            try:
+                while time.time() - f < 9: z = int((t + 6 + time.time() - t0) * DEBIT); s.wfile.write(TS[o:z]); o = z; time.sleep(.1)
+            except Exception: pass
+            return
+        if p == "/live/a/b/2.m3u8": s.send_response(404); s.send_header("Content-Length", "0"); s.end_headers(); return
+        if p == "/live/a/b/3.m3u8":   # liste glissante, panne de 10 s
+            k = int((time.time() - T0) / 4) + 4; pan = 14 < (time.time() - s_debut(p)) < 24; b = b"" if pan else ("#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:%d\n" % (k - 4) + "".join("#EXTINF:4.0,\n/seg/%d.ts\n" % i for i in range(k - 4, k))).encode()
+            s.send_response(503 if pan else 200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
+        if p.startswith("/seg/"): b = seg(int(p[5:-3]) % 30); s.send_response(200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
         if p.startswith("/live/") and p.endswith(".m3u8"): s.send_response(302); s.send_header("Location", HLS); s.send_header("Content-Length", "0"); s.end_headers(); return
         b = M.encode() if p == "/liste.m3u" else xml().encode() if p == "/guide.xml" else open(D + "/film.mkv", "rb").read() if p.endswith(".mkv") else None; c = 200; h = {}
         if b is None: b = b"absent"; c = 404

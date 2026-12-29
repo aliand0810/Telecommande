@@ -162,7 +162,7 @@
   }
   function va(it, dir, sp) {
     var v = String(RP[pf() + it.u] || "").split(","), pos = +v[0] || 0, dur = +v[1] || 0, x = trouve(it.u) || {}; if (dir || it.rs || dur && pos > dur * .95 || pos < 30000) pos = 0; J.it = it; J.pos = -1;
-    dis("joue", { u: it.u, a: it.a || [], n: it.n || J.t || "", no: it.no || 0, logo: x.logo || it.logo || "", dir: dir, pos: pos, nb: J.L.length, i: J.i, rep: !!it.rs || /timeshift|utc=|catchup/i.test(it.u) });
+    dis("joue", { u: it.u, a: it.a || [], n: it.n || J.t || "", no: it.no || 0, logo: x.logo || it.logo || "", dir: dir, av: +(U.liveSec || 60), pos: pos, nb: J.L.length, i: J.i, rep: !!it.rs || /timeshift|utc=|catchup/i.test(it.u) });
     if (sp) tire("epg", { s: sp }).then(function (b) { if (J.it !== it) return; var n = Date.now(), L = JSON.parse(b).filter(function (p) { return p.e > n; }); dis("programme", it.u, L.slice(0, 2)); }).catch(function () {});
   }
   /* le lecteur natif raconte ce qui se passe */
@@ -237,12 +237,12 @@
     kbdWant: vide, toast: function (m) { dis("avis", m); }, alertAt: function (t, q) { var d = q - Date.now(); if (d >= 0 && d < 6048e5) setTimeout(function () { dis("avis", t); }, Math.min(d, 2147483000)); },
     openYoutube: function (id) { dis("youtube", id); }, trailerFind: function (j, id) { setTimeout(function () { window.onTrailerFound && onTrailerFound(id, ""); }, 0); }, trailerShow: vide, trailerMode: vide, trailerCmd: vide, trailerClose: vide, trailerQ: vide,
     pin: function () { return "ok-local"; }, pinMeta: vide, unpin: vide, pins: function () { return "[]"; }, homeApp: function () { return "Apple TV"; }, saveIndex: vide, numDone: vide, forget: vide, learnKey: function () { window.onKeyLearned && onKeyLearned(null, null); dis("avis", "Les touches de la télécommande Apple sont fixes"); }, resetKeys: vide,
-    keyMap: function () { return JSON.stringify({ guide: ["Vert"], menu: ["Lecture/Pause"], audio: [], subs: [], info: ["Rouge"] }); }, installed: faux, launchApp: faux, freshStart: function () { var f = T.neuf; T.neuf = false; return !!f; },
+    keyMap: function () { return JSON.stringify({ guide: ["Vert"], menu: ["Lecture/Pause"], audio: ["Lecture/Pause maintenu"], subs: ["Lecture/Pause maintenu"], info: ["Rouge"] }); }, installed: faux, launchApp: faux, freshStart: function () { var f = T.neuf; T.neuf = false; return !!f; },
     decoders: function () { return '[{"name":"Apple VideoToolbox","type":"video/hevc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true},{"name":"Apple VideoToolbox","type":"video/avc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true}]'; },
     imgOn: vide, imgClear: vide, imgStats: function () { return "{}"; }, crashLog: function () { return T.journal || ""; }, crashClear: function () { T.journal = ""; dis("range", "journal", '""'); }, repairNow: function (q) { dis("repare", q); return "ok"; },
     prefFr: function () { return U.prefFr !== false; }, setPrefFr: function (v) { Android.uiSet("prefFr", v); }, srcStats: function () { return "{}"; }, tvStatus: function () { return '{"configured":false,"count":0,"sync":0,"epg":0,"epgN":0}'; }, tvSync: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); }, tvGuide: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); },
-    updStatus: function () { return JSON.stringify({ state: "ok", cur: T.version, latest: T.version, auto: true, checkedAt: Date.now() }); }, updCheck: function () { dis("avis", "AND TV " + T.version + " pour Apple TV"); }, updInstall: vide, updAuto: vide, updJust: function () { return ""; },
-    remoteAddr: function () { return "Pas encore disponible sur Apple TV"; }, remotePsk: function () { return ""; }, setRemotePsk: vide
+    updStatus: function () { return JSON.stringify({ state: "ok", cur: T.version, latest: T.version, auto: true, checkedAt: Date.now() }); }, updCheck: function () { dis("maj"); }, updInstall: vide, updAuto: vide, updJust: function () { return ""; },
+    remoteAddr: function () { return demande("tel") || "Indisponible sans Wi-Fi"; }, remotePsk: function () { return ""; }, setRemotePsk: vide
   };
 
   /* ---- touches ---- */
@@ -253,6 +253,54 @@
   function champ() { var f = null; try { f = focused; } catch (e) {} var a = document.activeElement, r = [f, a].filter(function (x) { return x && (x.tagName === "TEXTAREA" || x.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit|file|color)$/.test(x.type)) && x.offsetParent; })[0]; return r || null; }
   window.__ok = function () { var c = champ(); if (c) { var l = c.closest && c.closest(".fld"); l = l && l.querySelector("label"); window.__champ = c; return dis("clavier", l && l.textContent || c.placeholder || "Texte", c.value || "", c.type === "password"); } window.onTvOk && onTvOk(); };
   window.__texte = function (t) { var c = window.__champ; if (!c || !document.body.contains(c)) return window.onRemoteText && onRemoteText(t, true); c.focus(); c.value = t; c.dispatchEvent(new Event("input", { bubbles: true })); var e = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }); Object.defineProperty(e, "keyCode", { get: function () { return 13; } }); c.dispatchEvent(e); };
+
+  /* ---- bouton Menu : les options de la page affichée. Rend "" si une fenêtre est ouverte : Menu sert alors de retour. ---- */
+  var OP = [];
+  function racine() { var e = document.elementFromPoint(100, 18); if (!e || !e.closest("#topbar")) return false; try { if (PIN.on || anyOverlay()) return false; } catch (x) {} return true; }
+  function favori(it) { if (isFav(it.u)) favs = favs.filter(function (f) { return f.u !== it.u; }); else favs.push({ n: it.n, u: it.u, logo: it.logo, kind: isLive(it) ? "live" : it.kind || "vod", cat: activeId, sid: it.sid, tid: it.tid }); S(pk("favs"), favs); toast(isFav(it.u) ? "Ajouté aux favoris" : "Retiré des favoris"); refresh(); }
+  var IC = [[/^tous les groupes|^catégories/i, "square.grid.2x2"], [/guide/i, "calendar"], [/favoris|épinglées/i, "star"], [/affichage/i, "rectangle.3.group"], [/^trier/i, "arrow.up.arrow.down"], [/préférences/i, "slider.horizontal.3"], [/combattants/i, "figure.boxing"], [/vus|continuer/i, "clock"], [/ma liste/i, "bookmark"], [/nouve/i, "sparkles"], [/sport|foot|tennis|boxe|mma|ufc/i, "trophy"]];
+  function icone(n) { for (var i = 0; i < IC.length; i++) if (IC[i][0].test(n)) return IC[i][1]; return "circle.grid.2x1"; }
+  window.__options = function () {
+    if (!racine()) return ""; OP = []; var L = [], G = 0, vu = {}, f = null, m = null;
+    function met(n, ic, fait, on) { n = String(n || "").replace(/\s+/g, " ").trim(); if (!n || vu[n]) return; vu[n] = 1; L.push({ n: n, ic: ic, g: G, on: !!on }); OP.push(fait); }
+    var page = cur === "catalogs" && document.getElementById("rxV") ? "replay" : cur, bar = document.querySelector("#topbar .axTab.on"), titre = page === "catalogs" ? "Réglages" : page === "replay" ? "Replay" : bar ? bar.textContent.trim() : "AND TV";
+    /* 1. le titre ou la chaîne sélectionnés */
+    try { f = focused; m = f && f.offsetParent && itemOf(f); } catch (e) {}
+    if (m) { var it = m.it, live = isLive(it); titre += " · " + nm(it); met(live ? "Regarder" : isSerU(it.u) ? "Ouvrir la série" : "Lire", "play.fill", function () { activate(f); }); met(live ? "Programme de la chaîne" : "Fiche", live ? "list.bullet.rectangle" : "info.circle", function () { setFocus(f); onTvAction("info"); }); met(isFav(it.u) ? "Retirer des favoris" : "Mettre en favori", isFav(it.u) ? "star.slash" : "star", function () { favori(it); }); met("Plus d'options", "ellipsis.circle", function () { setFocus(f); openQuick(); }); G++; }
+    /* 2. les choix de la page : outils d'abord, puis filtres */
+    var P = [].filter.call(document.querySelectorAll(page === "catalogs" ? "#setSide .sCat" : page === "replay" ? "#hb2 .h2i, #rxV .rxP, #rxV [data-rpx]" : "#hb2 .h2i"), function (e) { return e.offsetParent; });
+    function pose(e) { var s = e.querySelector(page === "catalogs" ? "div" : "b, span"), n = s && s.firstChild && s.firstChild.nodeType === 3 ? s.firstChild.nodeValue : e.textContent; met(n, page === "catalogs" ? "gearshape" : icone(n), function () { var x = e; if (!document.body.contains(x)) { var k = e.dataset.h2; x = k != null && document.querySelector('#hb2 [data-h2="' + k + '"]'); } if (x) { setFocus(x); activate(x); } }, e.classList.contains("on") || e.classList.contains("sel")); }
+    P.filter(function (e) { return e.classList.contains("cat") || e.closest(".hR"); }).forEach(pose); if (L.length && L[L.length - 1].g === G) G++;
+    P.filter(function (e) { return !(e.classList.contains("cat") || e.closest(".hR")); }).slice(0, 14).forEach(pose); if (L.length && L[L.length - 1].g === G) G++;
+    /* 3. partout */
+    met("Retour", "arrow.uturn.backward", function () { onTvBack(); });
+    met("Rechercher", "magnifyingglass", function () { var e = document.getElementById("ytSearch"); if (e) activate(e); }); met("Guide TV", "calendar", function () { if (cur === "live") return onTvAction("guide"); var e = document.querySelector("#topbar [data-axgo=live]"); if (e) activate(e); else go("live"); setTimeout(function () { onTvAction("guide"); }, 1300); }); met("Profils", "person.crop.circle", function () { openProfiles(false); });
+    if (page !== "catalogs") met("Réglages", "gearshape", function () { go("catalogs"); }); met("Réglages Apple TV", "appletv", function () { __reglages(); }); met("Quitter AND TV", "rectangle.portrait.and.arrow.right", function () { dis("quitte"); });
+    return JSON.stringify({ t: titre, L: L });
+  };
+  /* bouton Menu : le curseur monte sur l'onglet de la page. "1" fait, "2" il y est déjà, "" une fenêtre est ouverte */
+  window.__haut = function () { if (!racine()) return ""; var f = null, t = document.querySelector("#topbar .axTab.on"); try { f = focused; } catch (e) {} if (f && f.closest && f.closest("#topbar")) return "2"; if (!t) t = document.querySelector('#topbar [data-axgo="' + (cur === "catalogs" && document.getElementById("rxV") ? "replay" : "home") + '"]'); if (!t || !t.offsetParent) return "2"; try { stopPv(); } catch (e) {} setFocus(t); return "1"; };
+  window.__option = function (i) { var o = OP[i]; if (o) setTimeout(o, 30); };
+
+  /* ---- télécommande du téléphone : ce que la page peut dire et faire. Réponse immédiate, en JSON. ---- */
+  var EP = {}, LC = { k: "", L: [], O: [] };
+  function chaines() { var s = null; try { s = gsSrc(); } catch (e) {} if (!s) return LC; var k = activeId + "|" + s.live.length + "|" + (typeof nmVer === "undefined" ? 0 : nmVer) + "|" + (typeof PROF !== "undefined" && PROF ? PROF.id : ""); if (LC.k !== k) { LC.k = k; LC.O = s.live; LC.L = s.live.map(function (it) { return [nm(it), typeof gnm === "function" && it.g ? gnm(it.g) : it.g || "", (typeof numOf === "function" ? numOf(it) : it.no) || 0, /^https?:/.test(it.logo || "") ? it.logo : "", isFav(it.u) ? 1 : 0]; }); } return LC; }
+  function epgDe(it) { var u = it.u, n = Date.now(), x = EP[u]; if (!x || n - x.t > 3e5) { x = EP[u] = { t: n, L: x ? x.L : null }; var g = guide(it); if (g) tire("epg", { s: g }).then(function (b) { x.L = JSON.parse(b).filter(function (p) { return p.e > Date.now(); }).slice(0, 12).map(function (p) { return { s: p.s, e: p.e, t: p.t }; }); }, function () { x.L = []; }); else x.L = []; } return x.L; }
+  var TF = {
+    etat: function () { var b = document.querySelector("#topbar .axTab.on"), f = null; try { f = champ(); } catch (e) {} return { page: cur === "catalogs" && document.getElementById("rxV") ? "replay" : cur, prof: typeof PROF !== "undefined" && PROF ? PROF.name : "", champ: f ? f.placeholder || "Texte" : "", pin: !!PIN.on, liste: chaines().k, ui: typeof UI_NAME === "undefined" ? "" : UI_NAME, dir: b ? b.textContent.trim() : "" }; },
+    page: function (a) { var e = document.querySelector('#topbar [data-axgo="' + String(a.p).replace(/[^a-z]/g, "") + '"]'); if (!e || !e.offsetParent && getComputedStyle(e).display === "none") return { err: "Page indisponible pour ce profil" }; activate(e); return { ok: 1 }; },
+    options: function () { var s = __options(); return s ? JSON.parse(s) : { t: "", L: [] }; }, option: function (a) { __option(+a.i); return { ok: 1 }; },
+    reglages: function () { go("catalogs"); return { ok: 1 }; }, retour: function () { onTvBack(); return { ok: 1 }; },
+    chaines: function () { var c = chaines(); c.L.forEach(function (x, i) { x[4] = isFav(c.O[i].u) ? 1 : 0; }); return { k: c.k, L: c.L }; },
+    chaine: function (a) { var c = chaines(), it = c.k === a.k && c.O[+a.i]; if (!it) return { err: "La liste a changé, elle se recharge" }; play(it, c.O); return { ok: 1 }; },
+    favori: function (a) { var c = chaines(), it = c.k === a.k && c.O[+a.i]; if (!it) return { err: "La liste a changé, elle se recharge" }; favori(it); return { ok: 1, on: isFav(it.u) }; },
+    epg: function (a) { var c = chaines(), o = {}; if (c.k === a.k) (a.L || []).slice(0, 40).forEach(function (i) { var it = c.O[+i], x = it && epgDe(it); if (x) o[i] = x; }); return o; },
+    cherche: function (a) { var R = gsFind(String(a.q || "")); TF.R = { vod: (R.vod || []).slice(0, 30), series: (R.series || []).slice(0, 30), live: (R.live || []).slice(0, 20) }; var m = function (it) { return [nm(it), /^https?:/.test(it.logo || "") ? it.logo : ""]; }; return { vod: TF.R.vod.map(m), series: TF.R.series.map(m), live: TF.R.live.map(m) }; },
+    ouvre: function (a) { var it = TF.R && TF.R[a.g] && TF.R[a.g][+a.i]; if (!it) return { err: "Refais la recherche" }; if (a.g === "series") openSeries(it); else play(it, [it]); return { ok: 1 }; },
+    texte: function (a) { var c = null; try { c = champ(); } catch (e) {} if (c) { window.__champ = c; if (a.fin) __texte(String(a.t || "")); else { c.value = String(a.t || ""); c.dispatchEvent(new Event("input", { bubbles: true })); } } else window.onRemoteText && onRemoteText(String(a.t || ""), !!a.fin); return { ok: 1 }; },
+    taille: function (a) { if (!window.txt296) return { err: "Interface trop ancienne" }; return a && Object.keys(a).length ? txt296.met(a) : txt296.etat(); }
+  };
+  window.__tel = function (f, j) { var r; try { r = TF.hasOwnProperty(f) && typeof TF[f] === "function" ? TF[f](j ? JSON.parse(j) : {}) : { err: "Fonction inconnue : mets AND TV à jour" }; } catch (e) { r = { err: String(e && e.message || e) }; } return JSON.stringify(r === undefined ? {} : r); };
 
   /* réglages propres à l'Apple TV : protégés par le code des parents s'il existe */
   window.__reglages = function () { pinAsk("Réglages Apple TV", function (ok) { if (ok) dis("reglages", !!SP.pinH, !!tcle()); }); };
@@ -269,5 +317,6 @@
       return n ? "1" : "Le catalogue actif de la Sony n'est pas de type Xtream : ajoute-le à la main dans Réglages, Mes catalogues";
     } catch (e) { return "Réponse de la Sony illisible"; }
   };
+  document.addEventListener("DOMContentLoaded", function () { if (typeof showPhone === "function") window.showPhone = function () { try { SET.row = null; } catch (e) {} dis("telephone"); }; });
   window.addEventListener("error", function (e) { dis("erreur", String(e.message) + " @" + e.lineno + ":" + e.colno); });
 })();

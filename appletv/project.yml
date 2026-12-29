@@ -19,8 +19,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.aliandpro.andtv
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "5"
         SWIFT_VERSION: "5.0"
         SWIFT_OBJC_BRIDGING_HEADER: Sources/ANDTV-Bridging-Header.h
         CLANG_ENABLE_OBJC_ARC: "YES"
@@ -38,6 +38,6 @@ targets:
         UILaunchScreen: {}
         UIUserInterfaceStyle: Dark
         NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
-        NSLocalNetworkUsageDescription: AND TV cherche ta télé Sony sur le Wi-Fi pour reprendre ton catalogue et tes favoris.
+        NSLocalNetworkUsageDescription: AND TV relie ton iPhone comme télécommande et cherche ta télé Sony sur le Wi-Fi.
         LSApplicationQueriesSchemes: [youtube]
         UIBackgroundModes: [audio]

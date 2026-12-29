@@ -1,16 +1,15 @@
-vide|1|45
 import|12~js:importCats(JSON.stringify([{type:'m3u',name:'Essai',url:'http://127.0.0.1:8991/liste.m3u',fav:true}]))|40
-accueil|1|30
-directs|12~js:go('live')~3~B~B~5|40
-lecture|12~js:go('live')~3~B~B~2~O~10~O|34
-fichematch|12~js:go('live')~3~B~B~B~2~O~9~js:__mi.sport=function(){return 1}~M~1|38
-fiche|12~js:go('live')~3~B~B~B~2~O~9~js:__mi.sport=function(){return 1}~M~1~O~9|48
-film|12~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film',JSON.stringify(data[activeId].vod.map(lite)),0,'')~9~O~1|34
-couleurs|12~M~1|24
-reglages|12~js:__reglages()~1~D~1|26
-sport|12~js:go('sport')~12|42
-menu|12~js:go('live')~3~B~P~2|28
-film2|12~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film',JSON.stringify(data[activeId].vod.map(lite)),0,'')~10~M~1|36
-clavier|12~js:go('catalogs')~2~js:dis_=document.createElement('input');dis_.placeholder='Nom';document.body.appendChild(dis_);dis_.focus();focused=dis_~1~O~2|26
-guide|12~js:go('live')~3~B~B~M~1~D~O~3|30
-profil|1~js:setTimeout(function(){openProfiles(false)},9000)|24
+directs|12~js:go('live')~3~B~B~3~P~1~D~D|34
+menu1|12~js:activate(document.querySelector('[data-axgo=sport]'))~10~B~B~1~R~1|38
+menu2|12~js:activate(document.querySelector('[data-axgo=sport]'))~10~B~B~1~R~1~R~1~D|40
+films|12~js:activate(document.querySelector('[data-axgo=vod]'))~4~P~1~D~D~D|32
+replay|12~js:activate(document.querySelector('[data-axgo=replay]'))~6~R~1|32
+reglages|12~js:go('catalogs')~4~P~1~D|31
+choisit|12~js:go('live')~3~B~P~1~D~D~D~D~D~O~3|37
+lecture|12~js:go('live')~3~B~B~2~O~9~R~1|38
+film|12~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film',JSON.stringify(data[activeId].vod.map(lite)),0,'')~10~R~1~D|38
+bandeau|12~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film',JSON.stringify(data[activeId].vod.map(lite)),0,'')~9~O~1|34
+quitte|12~js:go('live')~3~B~B~2~O~9~R~1~R~2|40
+coupures|12~js:Android.play('http://127.0.0.1:8991/live/a/b/2.m3u8','Direct qui coupe',JSON.stringify([{n:'Direct qui coupe',u:'http://127.0.0.1:8991/live/a/b/2.m3u8'}]),0,'')~30~O~1|52
+panne|12~js:Android.play('http://127.0.0.1:8991/live/a/b/3.m3u8','Direct en panne',JSON.stringify([{n:'Direct en panne',u:'http://127.0.0.1:8991/live/a/b/3.m3u8'}]),0,'')~30~O~1|52
+telephone|14~js:showPhone()|26

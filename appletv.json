@@ -1,0 +1,28 @@
+{
+ "name": "AND TV",
+ "identifier": "fr.aliandpro.source",
+ "subtitle": "AND TV pour Apple TV",
+ "iconURL": "https://aliand0810.github.io/Telecommande/icone-mobile-512.png",
+ "website": "https://aliand0810.github.io/Telecommande/",
+ "apps": [
+  {
+   "name": "AND TV",
+   "bundleIdentifier": "fr.aliandpro.andtv",
+   "developerName": "ALIANDpro",
+   "subtitle": "Directs, films, séries et sport, pour tvOS",
+   "localizedDescription": "AND TV pour Apple TV (tvOS 16 ou plus récent).",
+   "iconURL": "https://aliand0810.github.io/Telecommande/icone-mobile-512.png",
+   "versions": [
+    {
+     "version": "1.2",
+     "buildVersion": "5",
+     "date": "2026-12-29",
+     "minOSVersion": "16.0",
+     "localizedDescription": "Réserve du direct, télécommande iPhone, touches Apple, mises à jour depuis GitHub.",
+     "downloadURL": "https://github.com/aliand0810/Telecommande/releases/download/appletv-essai/ANDTV-AppleTV.ipa",
+     "size": 29062929
+    }
+   ]
+  }
+ ]
+}

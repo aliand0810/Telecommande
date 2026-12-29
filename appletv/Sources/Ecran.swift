@@ -19,7 +19,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         let p = UIPanGestureRecognizer(target: self, action: #selector(glisser)); p.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.indirect.rawValue)]; view.addGestureRecognizer(p)
         NotificationCenter.default.addObserver(self, selector: #selector(dort), name: UIApplication.didEnterBackgroundNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(revient), name: UIApplication.willEnterForegroundNotification, object: nil)
-        demarre()
+        let T = Telephone.commun; T.page = { Interface.telephone() }; T.icone = { (try? Data(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page/tel-icone.png"))) ?? Data() }
+        T.agit = { [weak self] f, a in await self?.telephone(f, a) ?? Data("{}".utf8) }; T.demarre(); demarre()
     }
     override var canBecomeFirstResponder: Bool { true }
     override func viewDidAppear(_ a: Bool) { super.viewDidAppear(a); becomeFirstResponder(); Essais.lance(self) }
@@ -31,7 +32,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         toile?.vue.removeFromSuperview(); toile = nil
         var T: [String: Any] = ["version": Appareil.version, "neuf": neuf, "cats": Pont.caches(), "journal": clef.string(forKey: "journal") ?? ""]; neuf = false
         for k in ["ui", "sens", "reprise", "vu"] { T[k] = lit(k) }; if clef.string(forKey: "miroir") != nil { T["miroir"] = lit("miroir") }
-        guard let f = Bundle.main.url(forResource: "tvos", withExtension: "js"), let js = try? String(contentsOf: f, encoding: .utf8),
+        guard let js = Interface.script(),
               let t = Toile(avecScript: "window.__TVOS=\(enJS(T));\n" + js, zoom: 1, fichiers: { u, r in Pont.sert(u, r) }) else { return echec() }
         toile = t; t.vue.frame = view.bounds; t.vue.alpha = 0.01; view.insertSubview(t.vue, at: 0)
         t.message = { [weak self] m in self?.recoit(m) }; t.question = { [weak self] m in self?.repond(m) ?? "" }
@@ -53,6 +54,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         switch n {
         case "cache": return (try? String(contentsOf: Pont.cache(s(1)), encoding: .utf8)) ?? ""
         case "place": return Pont.place()
+        case "tel": return Sony.ici().map { "http://\($0):\(Telephone.port)" } ?? ""
         case "verifie": return Pont.verifie(s(1), s(2), s(3)) ? "1" : "0"
         default: return "" }
     }
@@ -68,11 +70,14 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "refuse": lecteur?.refuse(s(1))
         case "programme": if a.count > 2, let L = a[2] as? [[String: Any]] { lecteur?.programme(s(1), L) }
         case "ferme": fermeLecteur()
+        case "quitte": sort()
         case "apercu": montreApercu(s(1), CGRect(x: d(2), y: d(3), width: d(4), height: d(5)), d(6))
         case "pousse": if fichePrete { fiche?.js("maj(\(s(1)))") } else { attente.append(s(1)) }
         case "fiche": fermeFiche(dit: false)
         case "clavier": clavier(s(1), s(2), secret: (a[3] as? Bool) ?? false) { [weak self] t in self?.js("__texte(\(enJS(t)))") }
         case "reglages": reglages(code: (a[1] as? Bool) ?? false, tmdb: (a[2] as? Bool) ?? false)
+        case "telephone": montrePanneau()
+        case "maj": majMain()
         case "youtube": if let u = URL(string: "youtube://watch?v=" + s(1)) { UIApplication.shared.open(u) { ok in if !ok { self.dit("L'application YouTube n'est pas installée sur cette Apple TV") } } }
         case "repare": if s(1) != "restart" { Pont.vide(tout: s(1) == "deep") }; demarre()
         case "erreur": NSLog("ANDTV page : %@", s(1)); erreurs.append(s(1)); if erreurs.count < 20 { clef.set(erreurs.suffix(8).joined(separator: "\n"), forKey: "journal") }
@@ -86,14 +91,14 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         let m = Moteur(); apercu = m; m.vue.frame = CGRect(x: r.minX * K, y: r.minY * K, width: r.width * K, height: r.height * K); m.vue.layer.cornerRadius = 12 * K; m.vue.isHidden = true; view.insertSubview(m.vue, belowSubview: avis); if let b = barre { view.bringSubviewToFront(b) }
         m.etat = { [weak self, weak m] e in guard let s = self, let m, s.apercu === m else { return }
             switch e { case .charge: s.js("window.onPreviewState&&onPreviewState('loading')"); case .joue: m.vue.isHidden = false; s.js("window.onPreviewState&&onPreviewState('playing')"); case .rate, .fini: s.montreApercu("", .zero); s.js("window.onPreviewState&&onPreviewState('error')"); case .pause: break } }
-        m.joue([u], depart: 0)
+        m.joue([u], depart: 0, direct: u.contains("/live/"), presse: true)
     }
     private func joue(_ o: [String: Any]) {
-        let avant = apercu != nil; montreApercu("", .zero); if lecteur != nil, let f = fiche, f.vue.superview != nil, (o["u"] as? String) != lecteur?.adresse { fermeFiche(dit: true) }
-        if let l = lecteur { l.joue(o); return }
+        let avant = apercu != nil, garde = apercu?.cede(pour: o["u"] as? String ?? ""); montreApercu("", .zero); if lecteur != nil, let f = fiche, f.vue.superview != nil, (o["u"] as? String) != lecteur?.adresse { fermeFiche(dit: true) }
+        if let l = lecteur { l.joue(o, reserve: garde); return }
         let l = Lecteur(frame: view.bounds); lecteur = l; view.insertSubview(l, belowSubview: avis); js("window.onAppHide&&onAppHide()")
         l.versPage = { [weak self] in self?.js($0) }; l.ferme = { [weak self] in self?.fermeLecteur() }; l.menu = { [weak self] _ in self?.menuLecteur() }
-        DispatchQueue.main.asyncAfter(deadline: .now() + (avant ? 0.8 : 0)) { [weak l] in l?.joue(o) }   // un seul flux à la fois chez beaucoup de fournisseurs
+        DispatchQueue.main.asyncAfter(deadline: .now() + (avant && garde == nil ? 0.8 : 0)) { [weak l] in if let l { l.joue(o, reserve: garde) } else { garde?.arrete() } }   // un seul flux à la fois chez beaucoup de fournisseurs
     }
     private func fermeLecteur() { guard let l = lecteur else { return }; barre?.removeFromSuperview(); barre = nil; fermeFiche(dit: true); l.arrete(); lecteur = nil; UIView.animate(withDuration: 0.2, animations: { l.alpha = 0 }) { _ in l.removeFromSuperview() }; js("window.onTvResume&&onTvResume()") }
 
@@ -110,23 +115,34 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private func fermeFiche(dit: Bool) { guard let f = fiche else { return }; fiche = nil; if dit { js("window.\(ficheVerte ? "__tm" : "__mi")&&\(ficheVerte ? "__tm" : "__mi").ferme()") }; UIView.animate(withDuration: 0.25, animations: { f.vue.alpha = 0; if let l = self.lecteur { l.moteur.vue.frame = l.bounds } }) { _ in f.vue.removeFromSuperview() } }
 
     /* ---- barres de choix ---- */
-    private func choix(_ t: String, _ L: [Choix]) { barre?.removeFromSuperview(); let b = Barre(t, L, largeur: view.bounds.width); b.frame.origin = CGPoint(x: 0, y: view.bounds.height - b.bounds.height); view.addSubview(b); barre = b; b.fini = { [weak self, weak b] in b?.removeFromSuperview(); if self?.barre === b { self?.barre = nil } } }
+    private func choix(_ t: String, _ L: [Choix], menu: String = "Menu fermer", retour: (() -> Void)? = nil) { barre?.removeFromSuperview(); let b = Barre(t, L, largeur: view.bounds.width, menu: menu); b.retour = retour; b.frame.origin = CGPoint(x: 0, y: view.bounds.height - b.bounds.height); view.addSubview(b); barre = b; b.fini = { [weak self, weak b] in b?.removeFromSuperview(); if self?.barre === b { self?.barre = nil } } }
     private static let rouge = UIColor(red: 1, green: 0.23, blue: 0.27, alpha: 1), vert = UIColor(red: 0.2, green: 0.8, blue: 0.4, alpha: 1), jaune = UIColor(red: 1, green: 0.8, blue: 0.1, alpha: 1), bleu = UIColor(red: 0.2, green: 0.55, blue: 1, alpha: 1)
-    private func menuPage() {
+    /// bouton Menu : les options de la page, ou un retour si une fenêtre est ouverte
+    private func options() {
+        toile?.js("__options()") { [weak self] r, _ in guard let s = self, s.lecteur == nil, s.barre == nil else { return }
+            guard let t = r as? String, let o = (try? JSONSerialization.jsonObject(with: Data(t.utf8))) as? [String: Any], let L = o["L"] as? [[String: Any]], !L.isEmpty else { s.toile?.js("window.onTvBack?String(onTvBack()):'true'") { r, _ in if (r as? String) == "false" { s.sort() } }; return }
+            s.choix(o["t"] as? String ?? "", L.enumerated().map { n, x in Choix(x["n"] as? String ?? "", nil, icone: x["ic"] as? String, groupe: x["g"] as? Int ?? 0, choisi: x["on"] as? Bool ?? false) { [weak s] in s?.js("__option(\(n))") } }) }
+    }
+    private func couleurs() {
         let c = { (n: String, k: UIColor, a: String) in Choix(n, k) { [weak self] in self?.js("window.onTvAction&&onTvAction('\(a)')") } }
         choix("Boutons de couleur", [c("Infos", Self.rouge, "info"), c("Guide TV", Self.vert, "guide"), c("Directs", Self.jaune, "chlist"), c("Menu", Self.bleu, "nav"), Choix("Réglages Apple TV", nil) { [weak self] in self?.js("__reglages()") }])
     }
     private func menuLecteur() {
-        guard let l = lecteur else { return }; var L: [Choix] = []; let rep = l.info["rep"] as? Bool ?? false
-        if l.direct || rep { L += [Choix("Fiche du match", Self.rouge) { [weak self] in self?.ouvreFiche(verte: false) }]; if l.direct { L += [Choix("Replays", Self.vert) { [weak self] in self?.ouvreFiche(verte: true) }] } }
-        if !l.direct { L += [Choix("Depuis le début", nil) { [weak l] in l?.moteur.va(0) }] }
-        L += [Choix("Langue", nil) { [weak self] in self?.pistes(false) }, Choix("Sous-titres", nil) { [weak self] in self?.pistes(true) }, Choix(l.moteur.rempli ? "Image entière" : "Remplir l'écran", nil) { [weak l] in l?.moteur.rempli.toggle() }]
-        choix(l.info["n"] as? String ?? "", L)
+        guard let l = lecteur else { return }; let rep = l.info["rep"] as? Bool ?? false, p = l.moteur.enPause, n = l.info["nb"] as? Int ?? 0, i = l.info["i"] as? Int ?? 0
+        var L = [Choix("Fermer la vidéo", nil, icone: "xmark") { [weak self] in self?.fermeLecteur() }, Choix(p ? "Reprendre" : "Pause", nil, icone: p ? "play.fill" : "pause.fill") { [weak l] in l?.moteur.pause(!p) }]
+        if l.direct || rep { L += [Choix("Fiche du match", Self.rouge, groupe: 1) { [weak self] in self?.ouvreFiche(verte: false) }] }
+        if l.direct { L += [Choix("Replays", Self.vert, groupe: 1) { [weak self] in self?.ouvreFiche(verte: true) }] }
+        if l.direct, n > 1 { L += [Choix("Chaîne suivante", nil, icone: "chevron.up", groupe: 1) { [weak self] in self?.js("__lecteur('zap',1)") }, Choix("Chaîne précédente", nil, icone: "chevron.down", groupe: 1) { [weak self] in self?.js("__lecteur('zap',-1)") }] }
+        if !l.direct { L += [Choix("Depuis le début", nil, icone: "backward.end.fill", groupe: 1) { [weak l] in l?.moteur.va(0) }]; if i + 1 < n, rep || l.adresse.contains("/series/") { L += [Choix(rep ? "Programme suivant" : "Épisode suivant", nil, icone: "forward.end.fill", groupe: 1) { [weak self] in self?.js("__lecteur('zap',1)") }] } }
+        L += [Choix("Langue", nil, icone: "waveform", groupe: 2) { [weak self] in self?.pistes(false) }, Choix("Sous-titres", nil, icone: "captions.bubble", groupe: 2) { [weak self] in self?.pistes(true) }, Choix(l.moteur.rempli ? "Image entière" : "Remplir l'écran", nil, icone: "aspectratio", groupe: 2) { [weak l] in l?.moteur.rempli.toggle() }]
+        choix(l.info["n"] as? String ?? "", L, menu: "Menu quitter la vidéo") { [weak self] in self?.fermeLecteur() }
     }
-    private func pistes(_ st: Bool) { guard let l = lecteur else { return }; Task { let P = await l.moteur.pistes(sousTitres: st); guard !P.isEmpty else { return dit(st ? "Pas de sous-titres sur cette source" : "Une seule langue sur cette source") }; choix(st ? "Sous-titres" : "Langue", P.map { p in Choix((p.choisie ? "✓ " : "") + p.nom, nil, p.prend) }) } }
+    private func pistes(_ st: Bool) { guard let l = lecteur else { return }; Task { let P = await l.moteur.pistes(sousTitres: st); guard !P.isEmpty else { return dit(st ? "Pas de sous-titres sur cette source" : "Une seule langue sur cette source") }; choix(st ? "Sous-titres" : "Langue", P.map { p in Choix(p.nom, nil, choisi: p.choisie, p.prend) }) } }
 
     private func reglages(code: Bool, tmdb: Bool) {
         choix("Réglages Apple TV", [
+            Choix("Télécommande iPhone", nil, icone: "iphone") { [weak self] in self?.montrePanneau() },
+            Choix("Mises à jour", nil, icone: "arrow.down.circle") { [weak self] in self?.majMain() },
             Choix("Importer de ma télé Sony", nil) { [weak self] in self?.importe() },
             Choix(code ? "Changer le code des parents" : "Créer le code des parents", nil) { [weak self] in self?.clavier("Nouveau code : 4 à 8 chiffres", "", secret: true, chiffres: true) { t in self?.toile?.js("__tvosCode(\(enJS(t)))") { r, _ in self?.dit((r as? String) == "1" ? "Code enregistré" : "Il faut 4 à 8 chiffres") } } },
             code ? Choix("Retirer le code", nil) { [weak self] in self?.js("__tvosCode('')"); self?.dit("Code retiré") } : nil,
@@ -145,15 +161,62 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     }
     private func clavier(_ t: String, _ v: String, secret: Bool, chiffres: Bool = false, _ fin: @escaping (String) -> Void) {
         let a = UIAlertController(title: t, message: nil, preferredStyle: .alert); a.addTextField { f in f.text = v; f.isSecureTextEntry = secret; f.keyboardType = chiffres ? .numberPad : .default }
-        a.addAction(UIAlertAction(title: "Valider", style: .default) { [weak self, weak a] _ in fin(a?.textFields?.first?.text ?? ""); self?.becomeFirstResponder() }); a.addAction(UIAlertAction(title: "Annuler", style: .cancel) { [weak self] _ in self?.becomeFirstResponder() }); present(a, animated: true)
+        saisie = (a, t, secret, fin)
+        a.addAction(UIAlertAction(title: "Valider", style: .default) { [weak self, weak a] _ in self?.saisie = nil; fin(a?.textFields?.first?.text ?? ""); self?.becomeFirstResponder() }); a.addAction(UIAlertAction(title: "Annuler", style: .cancel) { [weak self] _ in self?.saisie = nil; self?.becomeFirstResponder() }); present(a, animated: true)
     }
     func dit(_ s: String, _ n: Double = 4) {
         guard !s.isEmpty else { return }; avis.text = s; let w = min(1300, view.bounds.width - 300), z = avis.sizeThatFits(CGSize(width: w - 90, height: 700)); avis.frame = CGRect(x: (view.bounds.width - z.width - 90) / 2, y: 70, width: z.width + 90, height: z.height + 44); view.bringSubviewToFront(avis); avis.alpha = 1
         cacheAvis?.cancel(); cacheAvis = Task { try? await Task.sleep(nanoseconds: UInt64(n * 1e9)); if !Task.isCancelled { UIView.animate(withDuration: 0.3) { self.avis.alpha = 0 } } }
     }
 
+    /* ---- mises à jour depuis GitHub : l'interface est remplacée tout de suite, l'application par atvloadly ---- */
+    private func majMain() {
+        dit("Recherche sur GitHub…", 20)
+        Task { let n = await Interface.cherche(); let a = Interface.appli
+            if let n { dit("Interface \(n) installée"); try? await Task.sleep(nanoseconds: 1_200_000_000); if lecteur == nil { demarre() } }
+            else { dit("L'interface est à jour (\(Interface.nom))" + (a.map { "\nApplication \($0) disponible : atvloadly l'installera" } ?? "\nApplication \(Appareil.version) à jour"), 8) } }
+    }
+
+    /* ---- télécommande du téléphone ---- */
+    private var saisie: (UIAlertController, String, Bool, (String) -> Void)?, panneau: UIView?, guetteur: Timer?
+    private func montrePanneau() {
+        fermePanneau(); guard let ip = Sony.ici() else { return dit("Connecte l'Apple TV au Wi-Fi ou à la box") }; let a = "http://\(ip):\(Telephone.port)", c = Telephone.commun.code(true)
+        let p = UIView(frame: view.bounds); p.backgroundColor = UIColor(red: 0.03, green: 0.04, blue: 0.07, alpha: 1); let w = view.bounds.width, h = view.bounds.height, x = w * 0.46
+        let q = UIImageView(frame: CGRect(x: w * 0.12, y: h / 2 - 270, width: 540, height: 540)); q.backgroundColor = .white; q.layer.cornerRadius = 30; q.clipsToBounds = true; q.layer.magnificationFilter = .nearest; q.contentMode = .center
+        if let f = CIFilter(name: "CIQRCodeGenerator") { f.setValue(Data((a + "/#k=" + Telephone.cle).utf8), forKey: "inputMessage"); f.setValue("M", forKey: "inputCorrectionLevel"); if let o = f.outputImage { let k = floor(480 / o.extent.width), t = o.transformed(by: CGAffineTransform(scaleX: k, y: k)); if let g = CIContext().createCGImage(t, from: t.extent) { q.image = UIImage(cgImage: g) } } }; p.addSubview(q)
+        func l(_ s: String, _ y: CGFloat, _ t: CGFloat, _ g: UIFont.Weight, _ al: CGFloat = 1, _ H: CGFloat = 60) { let e = UILabel(frame: CGRect(x: x, y: y, width: w - x - 120, height: H)); e.numberOfLines = 0; e.text = s; e.font = .systemFont(ofSize: t, weight: g); e.textColor = UIColor(white: 1, alpha: al); p.addSubview(e) }
+        l("Télécommande iPhone", h / 2 - 280, 62, .bold, 1, 80); l("1.  Mets l'iPhone sur le même Wi-Fi que l'Apple TV.\n2.  Scanne ce code avec l'appareil photo.\n3.  Dans Safari : Partager, puis « Sur l'écran d'accueil ».", h / 2 - 180, 34, .regular, 0.85, 190)
+        l("Sans appareil photo, ouvre dans Safari", h / 2 + 40, 28, .regular, 0.6, 40); l(a, h / 2 + 82, 44, .semibold); l("et entre le code   " + c.prefix(3) + " " + c.suffix(3), h / 2 + 148, 44, .semibold); l("Une touche de la télécommande ferme cette page", h / 2 + 236, 26, .regular, 0.5, 40)
+        view.addSubview(p); panneau = p; let d = Date(); guetteur = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in Task { @MainActor in if self?.panneau != nil, Telephone.commun.vu > d { self?.fermePanneau(); self?.dit("iPhone relié") } } }
+    }
+    private func fermePanneau() { guard let p = panneau else { return }; p.removeFromSuperview(); panneau = nil; guetteur?.invalidate(); guetteur = nil; _ = Telephone.commun.code(false) }
+    private func page(_ f: String, _ a: [String: Any]) async -> [String: Any] {
+        guard let t = toile, !rideauLa else { return ["err": "AND TV démarre"] }; let j = (try? JSONSerialization.data(withJSONObject: a)).map { String(decoding: $0, as: UTF8.self) } ?? "{}"
+        let s: String = await withCheckedContinuation { c in t.js("window.__tel?__tel(\(enJS(f)),\(enJS(j))):'{}'") { r, _ in c.resume(returning: r as? String ?? "{}") } }
+        return (try? JSONSerialization.jsonObject(with: Data(s.utf8))) as? [String: Any] ?? [:]
+    }
+    func telephone(_ f: String, _ a: [String: Any]) async -> Data {
+        var r: [String: Any] = ["ok": 1]; let i = (a["i"] as? NSNumber)?.intValue ?? -1
+        switch f {
+        case "touche":
+            let T: [String: Touche] = ["H": .haut, "B": .bas, "G": .gauche, "D": .droite, "O": .ok, "L": .okLong, "R": .retour, "P": .lecture, "M": .lectureLongue]
+            if saisie != nil { if a["k"] as? String == "R" { annuleSaisie() } } else if let t = T[a["k"] as? String ?? ""] { touche(t, rep: a["rep"] as? Bool ?? false) }
+        case "action": let n = a["n"] as? String ?? ""; if lecteur == nil, ["info", "guide", "chlist", "nav"].contains(n) { js("window.onTvAction&&onTvAction('\(n)')") } else if lecteur != nil, n == "info" || n == "guide" { if fiche == nil { ouvreFiche(verte: n == "guide") } else { fermeFiche(dit: true) } }
+        case "options": if let b = barre { b.touche(.bas) } else if lecteur != nil { menuLecteur() } else { options() }
+        case "choix": barre?.prend(i)
+        case "texte": let t = String((a["t"] as? String ?? "").prefix(4000)); if let s = saisie { s.0.textFields?.first?.text = t; if a["fin"] as? Bool == true { saisie = nil; s.0.dismiss(animated: true) { [weak self] in s.3(t); self?.becomeFirstResponder() } } } else { r = await page("texte", a) }
+        case "video": if let l = lecteur { switch a["op"] as? String { case "pause": l.moteur.pause(!l.moteur.enPause); case "ferme": fermeLecteur(); case "va": l.vaA((a["s"] as? NSNumber)?.doubleValue ?? 0); case "zap": js("__lecteur('zap',\(i == 1 ? 1 : -1))"); default: break } }
+        case "maj": if a["op"] as? String == "cherche" { let n = await Interface.cherche(); r["neuve"] = n ?? ""; if n != nil, lecteur == nil { demarre() } }; r["ui"] = Interface.nom; r["app"] = Appareil.version; r["appNeuve"] = Interface.appli ?? ""
+        case "etat":
+            r = await page("etat", [:]); r["app"] = Appareil.version; if let l = lecteur { r["video"] = l.resume }; if let b = barre { r["barre"] = ["t": b.titre, "L": b.noms, "i": b.rangActif] }; if let s = saisie { r["saisie"] = ["t": s.1, "secret": s.2, "v": s.2 ? "" : s.0.textFields?.first?.text ?? ""] }
+        default: r = await page(f, a) }
+        return (try? JSONSerialization.data(withJSONObject: r)) ?? Data("{}".utf8)
+    }
+    private func annuleSaisie() { guard let s = saisie else { return }; saisie = nil; s.0.dismiss(animated: true) { [weak self] in self?.becomeFirstResponder() } }
+
     /* ---- touches ---- */
     func touche(_ t: Touche, rep: Bool = false) {
+        if panneau != nil { if !rep { fermePanneau() }; return }
         if let b = barre { b.touche(t); return }
         if let l = lecteur {
             if fiche != nil { let M = ficheVerte ? "__tm" : "__mi", c: [Touche: String] = [.haut: "U", .bas: "D", .gauche: "L", .droite: "R", .ok: "O"]
@@ -163,8 +226,9 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         guard !rideauLa else { if t == .retour { sort() }; return }
         switch t {
         case .haut: js("__touche('ArrowUp',\(rep))"); case .bas: js("__touche('ArrowDown',\(rep))"); case .gauche: js("__touche('ArrowLeft',\(rep))"); case .droite: js("__touche('ArrowRight',\(rep))")
-        case .ok: js("__ok()"); case .okLong: js("window.onTvLong&&onTvLong()"); case .lecture: js("window.onTvAction&&onTvAction('menu')"); case .lectureLongue: menuPage()
-        case .retour: toile?.js("window.onTvBack?String(onTvBack()):'false'") { [weak self] r, _ in if (r as? String) != "true" { self?.sort() } }
+        case .ok: js("__ok()"); case .okLong: js("window.onTvLong&&onTvLong()"); case .lectureLongue: couleurs()
+        case .lecture: options()
+        case .retour: toile?.js("__haut()") { [weak self] r, _ in if (r as? String) != "1" { self?.options() } }
         }
     }
     /// retour à l'écran d'accueil de l'Apple TV
@@ -194,28 +258,49 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         if abs(dx) > abs(dy) { if abs(dx) > c { glisse = t; touche(dx > 0 ? .droite : .gauche) } } else if abs(dy) > c, lecteur == nil || fiche != nil || barre != nil { glisse = t; touche(dy > 0 ? .bas : .haut) }
     }
 
-    @objc private func dort() { montreApercu("", .zero); if let l = lecteur, !l.moteur.enPause { l.direct ? fermeLecteur() : l.moteur.pause(true) }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
-    @objc private func revient() { if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; becomeFirstResponder() }
+    @objc private func dort() { Telephone.commun.arrete(); fermePanneau(); montreApercu("", .zero); if let l = lecteur { if l.direct { fermeLecteur() } else if !l.moteur.enPause { l.moteur.pause(true) } }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
+    @objc private func revient() { Telephone.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; becomeFirstResponder() }
 }
 
-struct Choix { let nom: String, couleur: UIColor?, fait: () -> Void; init(_ n: String, _ c: UIColor?, _ f: @escaping () -> Void) { nom = n; couleur = c; fait = f } }
+struct Choix {
+    let nom: String, couleur: UIColor?, icone: String?, groupe: Int, choisi: Bool, fait: () -> Void
+    init(_ n: String, _ c: UIColor?, icone i: String? = nil, groupe g: Int = 0, choisi k: Bool = false, _ f: @escaping () -> Void) { nom = n; couleur = c; icone = i; groupe = g; choisi = k; fait = f }
+}
 
-/// Une rangée de choix en bas de l'écran.
+/// Une rangée d'options en bas de l'écran : gauche et droite pour choisir, OK pour valider, Menu ou bas pour fermer.
 @MainActor final class Barre: UIView {
-    var fini: (() -> Void)?; private let L: [Choix], pile = UIStackView(), defile = UIScrollView(); private var i = 0
-    init(_ t: String, _ L: [Choix], largeur w: CGFloat) {
-        self.L = L; super.init(frame: CGRect(x: 0, y: 0, width: w, height: 270)); let f = UIVisualEffectView(effect: UIBlurEffect(style: .dark)); f.frame = bounds; addSubview(f)
-        let l = UILabel(frame: CGRect(x: 90, y: 34, width: w - 180, height: 44)); l.text = t; l.font = .systemFont(ofSize: 32, weight: .semibold); l.textColor = UIColor(white: 1, alpha: 0.75); addSubview(l)
-        defile.frame = CGRect(x: 0, y: 100, width: w, height: 110); defile.clipsToBounds = false; addSubview(defile); pile.spacing = 22; defile.addSubview(pile)
-        for c in L { let b = UILabel(); let s = NSMutableAttributedString(string: "    "); if let k = c.couleur { s.append(NSAttributedString(string: "●  ", attributes: [.foregroundColor: k])) }; s.append(NSAttributedString(string: c.nom + "    ")); b.attributedText = s; b.font = .systemFont(ofSize: 32, weight: .medium); b.layer.cornerRadius = 40; b.clipsToBounds = true; b.heightAnchor.constraint(equalToConstant: 80).isActive = true; pile.addArrangedSubview(b) }
-        let z = pile.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize); pile.frame = CGRect(x: 90, y: 12, width: z.width, height: 80); pile.layoutIfNeeded(); defile.contentSize = CGSize(width: z.width + 180, height: 110); peint()
+    var fini: (() -> Void)?, retour: (() -> Void)?; private let L: [Choix], defile = UIScrollView(), rang = UILabel(); private var i = 0, vues: [Pastille] = []
+    init(_ t: String, _ L: [Choix], largeur w: CGFloat, menu: String) {
+        self.L = L; super.init(frame: CGRect(x: 0, y: 0, width: w, height: 300)); titre = t; let f = UIVisualEffectView(effect: UIBlurEffect(style: .dark)); f.frame = bounds; addSubview(f); let v = UIView(frame: bounds); v.backgroundColor = UIColor(red: 0.03, green: 0.04, blue: 0.07, alpha: 0.72); addSubview(v)
+        let l = UILabel(frame: CGRect(x: 90, y: 30, width: w - 420, height: 44)); l.text = t; l.font = .systemFont(ofSize: 32, weight: .semibold); l.textColor = .white; addSubview(l)
+        rang.frame = CGRect(x: w - 310, y: 30, width: 220, height: 44); rang.textAlignment = .right; rang.font = .monospacedDigitSystemFont(ofSize: 27, weight: .medium); rang.textColor = UIColor(white: 1, alpha: 0.6); addSubview(rang)
+        defile.frame = CGRect(x: 0, y: 90, width: w, height: 124); defile.clipsToBounds = false; addSubview(defile); var x: CGFloat = 90, g = L.first?.groupe ?? 0
+        for c in L { if c.groupe != g { g = c.groupe; let s = UIView(frame: CGRect(x: x + 6, y: 36, width: 2, height: 52)); s.backgroundColor = UIColor(white: 1, alpha: 0.28); defile.addSubview(s); x += 32 }; let p = Pastille(c); p.frame.origin = CGPoint(x: x, y: 20); defile.addSubview(p); vues.append(p); x += p.bounds.width + 20 }
+        defile.contentSize = CGSize(width: x + 70, height: 124)
+        let a = UILabel(frame: CGRect(x: 90, y: 230, width: w - 180, height: 36)); a.text = "◀ ▶ choisir      OK valider      ▼ fermer      \(menu)"; a.font = .systemFont(ofSize: 25); a.textColor = UIColor(white: 1, alpha: 0.6); addSubview(a); peint(false)
     }
     required init?(coder: NSCoder) { nil }
-    private func peint() {
-        for (n, v) in pile.arrangedSubviews.enumerated() { guard let b = v as? UILabel else { continue }; let s = n == i; b.backgroundColor = s ? .white : UIColor(white: 1, alpha: 0.14); let a = NSMutableAttributedString(attributedString: b.attributedText ?? NSAttributedString()); let c = L[n].couleur != nil ? 7 : 0; a.addAttribute(.foregroundColor, value: s ? UIColor.black : UIColor.white, range: NSRange(location: c, length: a.length - c)); b.attributedText = a; b.transform = s ? CGAffineTransform(scaleX: 1.05, y: 1.05) : .identity }
-        if let v = pile.arrangedSubviews[safe: i] { let x = max(0, min(defile.contentSize.width - defile.bounds.width, pile.frame.minX + v.frame.midX - defile.bounds.width / 2)); defile.setContentOffset(CGPoint(x: x, y: 0), animated: window != nil) }
+    private func peint(_ anime: Bool = true) {
+        rang.text = "\(i + 1) / \(L.count)"; let v = vues[safe: i]
+        UIView.animate(withDuration: anime ? 0.16 : 0) { for (n, p) in self.vues.enumerated() { p.focus(n == self.i) } }
+        if let v { let m = max(0, defile.contentSize.width - defile.bounds.width); defile.setContentOffset(CGPoint(x: max(0, min(m, v.center.x - defile.bounds.width / 2)), y: 0), animated: anime) }
     }
-    func touche(_ t: Touche) { switch t { case .gauche: i = max(0, i - 1); peint(); case .droite: i = min(L.count - 1, i + 1); peint(); case .ok: let c = L[safe: i]; fini?(); c?.fait(); case .retour, .lecture: fini?(); default: break } }
+    var titre = ""
+    var noms: [String] { L.map { $0.nom } }
+    var rangActif: Int { i }
+    func prend(_ n: Int) { guard L.indices.contains(n) else { return }; i = n; touche(.ok) }
+    func touche(_ t: Touche) { switch t { case .gauche: if i > 0 { i -= 1; peint() }; case .droite: if i < L.count - 1 { i += 1; peint() }; case .ok: let c = L[safe: i]; fini?(); c?.fait(); case .retour: let r = retour; fini?(); r?(); case .lecture, .bas: fini?(); default: break } }
+}
+@MainActor private final class Pastille: UIView {
+    private let t = UILabel(), im = UIImageView(), c: Choix
+    init(_ c: Choix) {
+        self.c = c; super.init(frame: .zero); t.text = c.nom; t.font = .systemFont(ofSize: 31, weight: .medium); t.sizeToFit(); var x: CGFloat = 32
+        let n = c.choisi ? "checkmark" : c.couleur != nil ? "circle.fill" : c.icone
+        if let n, let s = UIImage(systemName: n) { im.image = s; im.contentMode = .scaleAspectFit; let d: CGFloat = c.couleur != nil && !c.choisi ? 24 : 34; im.frame = CGRect(x: x, y: 42 - d / 2, width: d, height: d); addSubview(im); x += d + 14 }
+        t.frame = CGRect(x: x, y: 0, width: ceil(t.bounds.width), height: 84); addSubview(t); frame = CGRect(x: 0, y: 0, width: x + t.bounds.width + 32, height: 84); layer.cornerRadius = 42; focus(false)
+    }
+    required init?(coder: NSCoder) { nil }
+    func focus(_ b: Bool) { backgroundColor = b ? .white : UIColor(white: 1, alpha: 0.13); t.textColor = b ? .black : .white; im.tintColor = c.choisi ? (b ? .black : UIColor(red: 0.31, green: 0.76, blue: 1, alpha: 1)) : c.couleur ?? (b ? .black : UIColor(white: 1, alpha: 0.85)); transform = b ? CGAffineTransform(scaleX: 1.06, y: 1.06) : .identity }
 }
 extension Array { subscript(safe i: Int) -> Element? { indices.contains(i) ? self[i] : nil } }
 
