@@ -8,7 +8,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private var toile: Toile?, fiche: Toile?, ficheVerte = false, fichePrete = false, attente: [String] = []
     private var lecteur: Lecteur?, apercu: Moteur?, barre: Barre?
     private let avis = UILabel(), rideau = UIImageView(), clef = UserDefaults.standard
-    private var K: CGFloat { view.bounds.width / 1280 }, dormi = Date()
+    private var K: CGFloat { view.bounds.width / 1280 }
+    private var dormi = Date()
     private var neuf = true, erreurs: [String] = [], minuteur: Timer?, long: Timer?, longFait = false, cacheAvis: Task<Void, Never>?, glisse = CGPoint.zero, rideauLa = true
 
     override func viewDidLoad() {
