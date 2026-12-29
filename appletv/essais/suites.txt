@@ -1,3 +1,3 @@
-temoin|12~js:Android.play('http://127.0.0.1:8991/live/a/b/8.m3u8','temoin',JSON.stringify([{n:'temoin',u:'http://127.0.0.1:8991/live/a/b/8.m3u8'}]),0,'')~18~O~1|34
-autre|12~js:Android.play('http://127.0.0.1:8991/live/a/b/9.m3u8','autre',JSON.stringify([{n:'autre',u:'http://127.0.0.1:8991/live/a/b/9.m3u8'}]),0,'')~18~O~1|34
-coupures|12~js:Android.play('http://127.0.0.1:8991/live/a/b/2.m3u8','coupures',JSON.stringify([{n:'coupures',u:'http://127.0.0.1:8991/live/a/b/2.m3u8'}]),0,'')~18~O~1|34
+coupures|12~js:Android.play('http://127.0.0.1:8991/live/a/b/2.m3u8','Direct qui coupe',JSON.stringify([{n:'Direct qui coupe',u:'http://127.0.0.1:8991/live/a/b/2.m3u8'}]),0,'')~30~O~1|52
+panne|12~js:Android.play('http://127.0.0.1:8991/live/a/b/3.m3u8','Direct en panne',JSON.stringify([{n:'Direct en panne',u:'http://127.0.0.1:8991/live/a/b/3.m3u8'}]),0,'')~30~O~1|52
+lecture|12~js:go('live')~3~B~B~2~O~9~R~1|38
