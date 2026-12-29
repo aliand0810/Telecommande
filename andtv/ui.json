@@ -1,9 +1,9 @@
 {
- "n": 2900,
- "name": "29.0",
+ "n": 2910,
+ "name": "29.1",
  "min": 161,
- "file": "ui-2900.json",
- "size": 2664747,
- "notes": "Sport : matchs et combats à revoir, UFC et boxe en direct avec leur chaîne. Bouton rouge : le bon combat en direct, combat estimé en rediffusion, fiches plus rapides et combattants à ajouter en favoris.",
- "sig": "sS/X1hObKyjC6FDBDMbx1XHzYBAqWAqjuI4LUMpr8f4Haskg0phLUFOF4L3QRdEvTZ/d/U6DLhfa3BqwpPU77/g6PjvHWzXQ3cZ6e12u1gj2EyamvZlKO/ptWz99CI7aBIooHwvHupIYFzd6+2ulJqFiOBejDBC/g4LOrrim/WuDnQFEB00N+6TiDHqbNgaDK7GJaUYp1DXgakqEiGFWH3px8hdLBCsl3OacLJGNPmL6qf1vpD+4UChNLQ5XH5wO+7ZxmIK6nuXpl28eoR15a/3Nzy1HG/KkqLZ3a1oqo4WR5BswZsnTKaj+f1msOhJILQCjF9G9lxy9oji1HIyTWWAJJI6cHc95bJ5uVbch3/XC4Fcvmij8EDqvdyrdhl6d29NoPhErSRN73MjcJPtX5r4xKqiqqAUj7tUXQ0tecuHHaqsc2bKM97rWQX8a6JzvbcSv9vvgAA1kGj9/zV6HCfvYLyKv0TeEMbyiHaWMDEe7dpVbsStEqHx0t5l2VF5K"
+ "file": "ui-2910.json",
+ "size": 2692605,
+ "notes": "Bouton rouge : un match de foot n'est plus affiché comme un combat, les rediffusions sont mieux reconnues, et un onglet Favoris pour les équipes. Mes combattants : fiche complète avec les prochains combats et les combats précédents.",
+ "sig": "uFXcpjc67y1KAydzMSvu8NTZ9NXmiQG1IoUO6RF6rIaOnhyQPAkyOHzWWXRsDk+XPZvs83fDlo+uXGvlDarx5huIN7oUI27eyZq059AIqdZFaE8jkQZE5dKPkcON/FM5wSce8QydFv8pp1UIl25fKn6M5WqVh/ZGIiou/Avt7dUUBSc5Q26/y+8cmR/1b5MUfoqYez3JbffGpFO+kaP5f7JPoHA9M/m8e0Q3PKeMA5mtMegzR12Yx+tRGpUbWsRTJU4Gs32ngnxG4pSwjaVc0/hXiSWjhPcUj0GYTic+YPgwBe0ecSoDT0JNzljnJyZFMsnoLCzI00Ud+at55uVE68v4VG+n69gQKBPc9OZoWo0u3mCHAnBpWS7NpiOcNDSZy0Mg/5kROFPYBiU0b+pXnvJGg253Bq0EBh+QHz+gfZ7/rRqeX83I3qjW4wl7of5iYDEa5BMSPILnzAYp3XfVMc5KJ+SbI8MDThQUHCqi2HKHQ0mivQTzigDMHVrhGp8g"
 }
