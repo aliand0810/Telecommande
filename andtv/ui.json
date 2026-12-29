@@ -1,9 +1,9 @@
 {
- "n": 2910,
- "name": "29.1",
+ "n": 2920,
+ "name": "29.2",
  "min": 161,
- "file": "ui-2910.json",
- "size": 2692605,
- "notes": "Bouton rouge : un match de foot n'est plus affiché comme un combat, les rediffusions sont mieux reconnues, et un onglet Favoris pour les équipes. Mes combattants : fiche complète avec les prochains combats et les combats précédents.",
- "sig": "uFXcpjc67y1KAydzMSvu8NTZ9NXmiQG1IoUO6RF6rIaOnhyQPAkyOHzWWXRsDk+XPZvs83fDlo+uXGvlDarx5huIN7oUI27eyZq059AIqdZFaE8jkQZE5dKPkcON/FM5wSce8QydFv8pp1UIl25fKn6M5WqVh/ZGIiou/Avt7dUUBSc5Q26/y+8cmR/1b5MUfoqYez3JbffGpFO+kaP5f7JPoHA9M/m8e0Q3PKeMA5mtMegzR12Yx+tRGpUbWsRTJU4Gs32ngnxG4pSwjaVc0/hXiSWjhPcUj0GYTic+YPgwBe0ecSoDT0JNzljnJyZFMsnoLCzI00Ud+at55uVE68v4VG+n69gQKBPc9OZoWo0u3mCHAnBpWS7NpiOcNDSZy0Mg/5kROFPYBiU0b+pXnvJGg253Bq0EBh+QHz+gfZ7/rRqeX83I3qjW4wl7of5iYDEa5BMSPILnzAYp3XfVMc5KJ+SbI8MDThQUHCqi2HKHQ0mivQTzigDMHVrhGp8g"
+ "file": "ui-2920.json",
+ "size": 2710549,
+ "notes": "Bouton rouge : le programme des chaînes sport est retrouvé par leur nom (guide France pour toutes les qualités, guides étrangers), avec un onglet Programme. Joueurs : deux colonnes, une par équipe, avec les joueurs sur le terrain, le banc et les sortis.",
+ "sig": "rU/kRp/54gM8YcWqvAxadOo8hh1leGgi+0eCwQArvW6RQ/Oqe8FzJv1kU1uHwJ88tgwV/GEcJ0OodB8CrPZpY57e+zdp44LAs1RvfgyYDZcauW6z/vaTN5SnF6XuYD1encnAS4YZnNcVFR6PXl92PYVSb6WUZ13KRkqSaVIR8yUPM7ia7+5IqQsgs3WS2xRykOnDx/XQdhMqmtBz0ECgCappRRNehI6R7KCTZn6FLy2xVfvG5HUrW1tTW9v01BZ4+qi+e+2gQ+T0gRUOtQIIdFW9Cd4r0y5zAZBj2Q51cWQCnsJiPsVrtUCYZgHMwDl9S8xK1fV+19U6VKP6+uHy7CJ+XouZGIgERc0z/5ZA/rN0aLNmDsb6yA7jK51uD/J3d8BHFnj9ay5K9qlX4gJruds++9ibhAX0SizDWHfd4MCibviFOzYJ/PF7O1f08MxXDstMTdEXhH5f1wfY3VKyWRKj0f2l1CQ+XvcWHhZEI6MAx/k5N04328nW243klyCx"
 }
