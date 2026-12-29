@@ -69,7 +69,7 @@ static Class WK(NSString *n) {
 - (UIView *)vue { return (UIView *)_w; }
 - (void)ouvre:(NSString *)a { [_w loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:a]]]; }
 - (void)page:(NSString *)h { [_w loadHTMLString:h baseURL:[NSURL URLWithString:@"andtv://app/"]]; }
-- (void)js:(NSString *)c { [self js:c retour:^(id r, NSError *e) { if (e) NSLog(@"ANDTV js : %@ | %@", e.userInfo[@"WKJavaScriptExceptionMessage"] ?: e.localizedDescription, [c substringToIndex:MIN(c.length, 120)]); }]; }
+- (void)js:(NSString *)c { [self js:[c stringByAppendingString:@"\n;0"] retour:^(id r, NSError *e) { if (e) NSLog(@"ANDTV js : %@ | %@", e.userInfo[@"WKJavaScriptExceptionMessage"] ?: e.localizedDescription, [c substringToIndex:MIN(c.length, 120)]); }]; }
 - (void)js:(NSString *)c retour:(void (^)(id, NSError *))b {
     if (!NSThread.isMainThread) { dispatch_async(dispatch_get_main_queue(), ^{ [self js:c retour:b]; }); return; }
     [_w evaluateJavaScript:c completionHandler:b];

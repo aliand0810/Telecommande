@@ -13,7 +13,7 @@ jobs:
   compile:
     strategy:
       fail-fast: false
-      matrix: { machine: [macos-15, macos-26] }
+      matrix: { machine: [macos-15, macos-26, macos-15-intel] }
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 60
     env:
@@ -35,15 +35,16 @@ jobs:
           python3 page.py | tee -a $J
           brew install xcodegen >/dev/null; which pod || brew install cocoapods >/dev/null
           xcodegen generate | tee -a $J; pod install 2>&1 | tail -8 | tee -a $J
-          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -destination 'generic/platform=tvOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee complet.txt | grep -E "error|BUILD" | sort -u | head -60 | tee -a $J
+          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -destination 'generic/platform=tvOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee complet.txt | grep -E " error:|BUILD (SUCC|FAIL)|warning: unre" | sort -u | head -60 | tee -a $J
           mkdir -p Payload; cp -R dd/Build/Products/Release-appletvos/ANDTV.app Payload/; zip -qry ../sortie/ANDTV-AppleTV.ipa Payload
           plutil -p Payload/ANDTV.app/Info.plist | grep -E "Version|Identifier|Icon|DisplayName" | tee -a $J; lipo -info Payload/ANDTV.app/ANDTV | tee -a $J; ls -la Payload/ANDTV.app Payload/ANDTV.app/Frameworks | tee -a $J; du -sh Payload ../sortie/*.ipa | tee -a $J
       - name: Essayer dans le simulateur
+        if: github.ref_name != 'main'
         continue-on-error: true
         timeout-minutes: 30
         run: |
           cd appletv; J=../sortie/journal.txt
-          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|BUILD" | sort -u | head -30 | tee -a $J
+          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E " error:|BUILD (SUCC|FAIL)|warning: unre" | sort -u | head -30 | tee -a $J
           ID=$(xcrun simctl list devices available | grep -E "Apple TV 4K" | tail -1 | grep -oE "[0-9A-F-]{36}"); echo "simulateur $ID" | tee -a $J
           xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -1 | tee -a $J
           (cd essais; nohup python3 serveur.py >../serveur.txt 2>&1 &) ; sleep 1
@@ -62,6 +63,10 @@ jobs:
         run: |
           gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --prerelease --target "$GITHUB_SHA" --title "AND TV pour Apple TV" --notes "Application non signée : à installer avec son propre identifiant Apple." || true
           echo "machine ${{ matrix.machine }}, commit $GITHUB_SHA, compilation ${{ job.status }}" >> sortie/journal.txt
-          cd sortie; for f in *; do [ "$f" = ANDTV-AppleTV.ipa ] || mv "$f" "${f%.*}-${{ matrix.machine }}.${f##*.}"; done
-          [ "${{ matrix.machine }}" = macos-26 ] || [ ! -f ANDTV-AppleTV.ipa ] || cp ANDTV-AppleTV.ipa ../garde.ipa; [ "${{ matrix.machine }}" = macos-26 ] && rm -f ANDTV-AppleTV.ipa
-          gh release upload $TAG * --clobber
+          if [ "$TAG" = appletv-essai ] && [ "${{ matrix.machine }}" = macos-15 ] && [ -f sortie/ANDTV-AppleTV.ipa ]; then
+            for i in 1 2 3 4; do gh release upload $TAG sortie/ANDTV-AppleTV.ipa --clobber && break || sleep 8; done
+            gh release edit $TAG --title "AND TV 1.0 pour Apple TV" --notes "Application complète, non signée : à installer avec son propre identifiant Apple (atvloadly). tvOS 16 ou plus récent."
+            for t in appletv-essai appletv-dev; do gh release view $t --json assets -q '.assets[].name' | grep '^ecran-' | while read -r f; do gh release delete-asset $t "$f" -y; done; done
+          fi
+          cd sortie; for f in *; do mv "$f" "${f%.*}-${{ matrix.machine }}.${f##*.}"; done
+          [ "$TAG" = appletv-essai ] && rm -f *.png; for f in *.ipa *.txt *.png; do [ -f "$f" ] && for i in 1 2 3 4; do gh release upload $TAG "$f" --clobber && break || sleep 8; done; done; true
