@@ -1,54 +1,67 @@
 name: Apple TV
 on:
   push:
-    branches: [main]
+    branches: [main, appletv-dev]
     paths: ["appletv/**", ".github/workflows/appletv.yml"]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: appletv
+  group: appletv-${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   compile:
     strategy:
       fail-fast: false
-      matrix: { machine: [macos-15, macos-26, macos-15-intel] }
+      matrix: { machine: [macos-15, macos-26] }
     runs-on: ${{ matrix.machine }}
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      TAG: ${{ github.ref_name == 'main' && 'appletv-essai' || 'appletv-dev' }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             appletv
+            essai
             .github
+            /andtv/ui.json
+            /andtv/ui-*.json
+          sparse-checkout-cone-mode: false
       - name: Compiler
         run: |
-          set -o pipefail; mkdir -p sortie; cd appletv
-          { xcodebuild -version; xcodebuild -showsdks | grep -i tv; xcrun simctl list runtimes; } | tee ../sortie/journal.txt
-          brew install xcodegen >/dev/null; xcodegen generate | tee -a ../sortie/journal.txt
-          xcodebuild -project ANDTV.xcodeproj -scheme ANDTV -configuration Release -destination 'generic/platform=tvOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee complet.txt | grep -E "error|warning:|BUILD" | tail -60 | tee -a ../sortie/journal.txt
+          set -o pipefail; mkdir -p sortie; cd appletv; J=../sortie/journal.txt
+          { xcodebuild -version; xcodebuild -showsdks | grep -i tv; xcrun simctl list runtimes; } | tee $J
+          python3 page.py | tee -a $J
+          brew install xcodegen >/dev/null; which pod || brew install cocoapods >/dev/null
+          xcodegen generate | tee -a $J; pod install 2>&1 | tail -8 | tee -a $J
+          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -destination 'generic/platform=tvOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee complet.txt | grep -E "error|BUILD" | sort -u | head -60 | tee -a $J
           mkdir -p Payload; cp -R dd/Build/Products/Release-appletvos/ANDTV.app Payload/; zip -qry ../sortie/ANDTV-AppleTV.ipa Payload
-          plutil -p Payload/ANDTV.app/Info.plist | tee -a ../sortie/journal.txt; lipo -info Payload/ANDTV.app/ANDTV | tee -a ../sortie/journal.txt
+          plutil -p Payload/ANDTV.app/Info.plist | grep -E "Version|Identifier|Icon|DisplayName" | tee -a $J; lipo -info Payload/ANDTV.app/ANDTV | tee -a $J; ls -la Payload/ANDTV.app Payload/ANDTV.app/Frameworks | tee -a $J; du -sh Payload ../sortie/*.ipa | tee -a $J
       - name: Essayer dans le simulateur
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 30
         run: |
           cd appletv; J=../sortie/journal.txt
-          xcodebuild -project ANDTV.xcodeproj -scheme ANDTV -configuration Release -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|BUILD" | tee -a $J
+          xcodebuild -workspace ANDTV.xcworkspace -scheme ANDTV -configuration Release -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|BUILD" | sort -u | head -30 | tee -a $J
           ID=$(xcrun simctl list devices available | grep -E "Apple TV 4K" | tail -1 | grep -oE "[0-9A-F-]{36}"); echo "simulateur $ID" | tee -a $J
           xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -1 | tee -a $J
+          (cd essais; nohup python3 serveur.py >../serveur.txt 2>&1 &) ; sleep 1
           xcrun simctl install "$ID" ds/Build/Products/Release-appletvsimulator/ANDTV.app
-          for e in accueil fichier flux touches; do
+          xcrun simctl spawn "$ID" log stream --style compact --predicate 'eventMessage CONTAINS "ANDTV"' > ../sortie/appli.txt 2>&1 &
+          while IFS='|' read -r n s d; do [ -z "$n" ] && continue
             xcrun simctl terminate "$ID" fr.aliandpro.andtv 2>/dev/null || true
-            xcrun simctl launch "$ID" fr.aliandpro.andtv -$e | tee -a $J; sleep 22
-            xcrun simctl io "$ID" screenshot ../sortie/ecran-$e.png 2>&1 | tail -1 | tee -a $J
-          done
+            xcrun simctl launch "$ID" fr.aliandpro.andtv -suite "$s" | tee -a $J; sleep "$d"
+            xcrun simctl io "$ID" screenshot ../sortie/ecran-$n.png 2>&1 | tail -1 | tee -a $J
+          done < essais/suites.txt
+          cat serveur.txt | cut -c1-160 | sort | uniq -c | sort -rn | head -40 >> $J
+          APP=$(xcrun simctl get_app_container "$ID" fr.aliandpro.andtv data); ls -laR "$APP/Library/Caches/andtv" | tee -a $J
       - name: Publier
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release view appletv-essai >/dev/null 2>&1 || gh release create appletv-essai --prerelease --target "$GITHUB_SHA" --title "AND TV pour Apple TV (essai)" --notes "Application d'essai, non signée : à installer avec son propre identifiant Apple."
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --prerelease --target "$GITHUB_SHA" --title "AND TV pour Apple TV" --notes "Application non signée : à installer avec son propre identifiant Apple." || true
           echo "machine ${{ matrix.machine }}, commit $GITHUB_SHA, compilation ${{ job.status }}" >> sortie/journal.txt
-          cp sortie/journal.txt "sortie/journal-${{ matrix.machine }}.txt"
-          gh release upload appletv-essai sortie/* --clobber
+          cd sortie; for f in *; do [ "$f" = ANDTV-AppleTV.ipa ] || mv "$f" "${f%.*}-${{ matrix.machine }}.${f##*.}"; done
+          [ "${{ matrix.machine }}" = macos-26 ] || [ ! -f ANDTV-AppleTV.ipa ] || cp ANDTV-AppleTV.ipa ../garde.ipa; [ "${{ matrix.machine }}" = macos-26 ] && rm -f ANDTV-AppleTV.ipa
+          gh release upload $TAG * --clobber

@@ -1,0 +1,26 @@
+"""Faux fournisseur pour les essais dans le simulateur : catalogue, guide et vidéo de mire."""
+import http.server, os, time
+D = os.path.dirname(os.path.abspath(__file__)); HLS = "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8"
+G = [("FR| TNT", "Chaine Une HD"), ("FR| TNT", "Chaine Deux HD"), ("FR| SPORT", "Sport Un"), ("FR| SPORT", "Sport Deux"), ("FR| INFO", "Info Direct"), ("FR| ENFANTS", "Dessins")]
+B = "http://127.0.0.1:8991"
+M = '#EXTM3U url-tvg="%s/guide.xml"\n' % B + "".join('#EXTINF:-1 tvg-id="C%d.fr" group-title="%s",%s\n%s/live/a/b/%d.m3u8\n' % (i, g, n, B, i) for i, (g, n) in enumerate(G)) + '#EXTINF:-1 group-title="FILMS",Film de mire (2021)\n%s/movie/a/b/77.mkv\n#EXTINF:-1 group-title="FILMS",Documentaire (2020)\n%s/movie/a/b/78.mkv\n' % (B, B)
+def xml():
+    t = time.time() - 5400; f = lambda x: time.strftime("%Y%m%d%H%M%S +0000", time.gmtime(x)); o = '<?xml version="1.0"?><tv>'
+    for i in range(6): o += '<channel id="C%d.fr"><display-name>C%d</display-name></channel>' % (i, i)
+    for i in range(6):
+        for k in range(8): o += '<programme start="%s" stop="%s" channel="C%d.fr"><title>Programme %d &amp; suite</title><desc>Description du programme.</desc><category>Magazine</category></programme>' % (f(t + k * 3600), f(t + k * 3600 + 3600), i, k + 1)
+    return o + "</tv>"
+class H(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    def log_message(s, *a): print(s.path, s.headers.get("Range"), flush=True)
+    def do_GET(s):
+        p = s.path.split("?")[0]
+        if p.startswith("/live/") and p.endswith(".m3u8"): s.send_response(302); s.send_header("Location", HLS); s.send_header("Content-Length", "0"); s.end_headers(); return
+        b = M.encode() if p == "/liste.m3u" else xml().encode() if p == "/guide.xml" else open(D + "/film.mkv", "rb").read() if p.endswith(".mkv") else None; c = 200; h = {}
+        if b is None: b = b"absent"; c = 404
+        r = s.headers.get("Range")
+        if r and c == 200: a, z = r[6:].split("-"); n = len(b); a = int(a or 0); z = min(int(z or n - 1), n - 1); h["Content-Range"] = "bytes %d-%d/%d" % (a, z, n); b = b[a:z + 1]; c = 206
+        s.send_response(c); s.send_header("Accept-Ranges", "bytes"); [s.send_header(k, v) for k, v in h.items()]; s.send_header("Content-Length", str(len(b))); s.end_headers()
+        try: s.wfile.write(b)
+        except Exception: pass
+http.server.ThreadingHTTPServer(("127.0.0.1", 8991), H).serve_forever()

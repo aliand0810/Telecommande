@@ -1,0 +1,269 @@
+/* AND TV pour Apple TV : tout ce que la page demande à l'application Android, rendu ici.
+   Chargé avant la page. Le natif (Pont.swift) n'est appelé que pour le réseau, les fichiers, le guide et la vidéo. */
+(function () {
+  "use strict";
+  if (window.Android) return;
+  var T = window.__TVOS || {}, U = T.ui || {}, SP = T.sens || {}, RP = T.reprise || {}, VU = T.vu || {}, CA = T.cats || {}, tw = {};
+  function dis(n) { try { webkit.messageHandlers.andtv.postMessage(JSON.stringify([].slice.call(arguments))); } catch (e) {} }
+  function demande(n) { try { return prompt(JSON.stringify([].slice.call(arguments))) || ""; } catch (e) { return ""; } }
+  function garde(k, o, ms) { clearTimeout(tw[k]); tw[k] = setTimeout(function () { dis("range", k, JSON.stringify(o)); }, ms || 400); }
+  function tire(p, q) {   // appel au natif par une adresse andtv://app/__…
+    return new Promise(function (ok, ko) {
+      var x = new XMLHttpRequest(), s = "/__" + p, d = "?"; for (var k in q || {}) { s += d + k + "=" + encodeURIComponent(q[k]); d = "&"; }
+      x.open("GET", s); x.onload = function () { x.status === 200 ? ok(x.responseText) : ko(new Error(x.responseText || "HTTP " + x.status)); };
+      x.onerror = function () { ko(new Error("réseau")); }; x.send();
+    });
+  }
+  function rend(id, p) { p.then(function (b) { window.__cb(id, { ok: true, body: b }); }, function (e) { window.__cb(id, { ok: false, error: String(e && e.message || e) }); }); }
+  function net(u) { return tire("net", { u: u }); }
+  function json(u) { return net(u).then(JSON.parse); }
+
+  /* ---- sauvegarde : tvOS peut vider le stockage de la page, l'essentiel est gardé aussi par l'application ---- */
+  (function () {
+    var L = window.localStorage, P = "onda_", t = 0;
+    try { if (T.miroir && !L.getItem("onda_cats")) for (var k in T.miroir) if (L.getItem(k) == null) L.setItem(k, T.miroir[k]); } catch (e) {}
+    function copie() {
+      var A = [], o = {}, n = 0, i, k, v, prem = /^onda_(cats|favs|prof|names|nums|myList|pinned|epgMap|sources|uiTheme|active|act)/;
+      try { for (i = 0; i < L.length; i++) { k = L.key(i); if (k.indexOf(P)) continue; v = L.getItem(k); if (v.length < 120000) A.push([prem.test(k) ? 0 : 1, v.length, k, v]); } } catch (e) { return; }
+      A.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (x) { if (n + x[1] < 300000) { n += x[1]; o[x[2]] = x[3]; } });
+      if (o.onda_cats) dis("range", "miroir", JSON.stringify(o));
+    }
+    var _s = Storage.prototype.setItem; Storage.prototype.setItem = function (k) { var r = _s.apply(this, arguments); if (this === L && String(k).indexOf(P) === 0) { clearTimeout(t); t = setTimeout(copie, 4000); } return r; };
+    setTimeout(copie, 20000);
+  })();
+
+  /* ---- empreintes et signature : absentes d'une page qui n'est pas en https ---- */
+  function sha(b) {
+    var K = sha.K, H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], n = b.length, m = new Uint8Array(((n + 72) >> 6) << 6), w = new Int32Array(64), i, j, v = new DataView(m.buffer);
+    if (!K) { K = sha.K = []; for (i = 2; K.length < 64; i++) { for (j = 2; j * j <= i && i % j; j++); if (j * j > i) { var c = Math.cbrt(i); K.push(Math.floor((c - Math.floor(c)) * 4294967296) | 0); } } }
+    m.set(b); m[n] = 128; v.setUint32(m.length - 8, Math.floor(n / 536870912)); v.setUint32(m.length - 4, n << 3);
+    function r(x, k) { return x >>> k | x << 32 - k; }
+    for (j = 0; j < m.length; j += 64) {
+      for (i = 0; i < 16; i++) w[i] = v.getInt32(j + i * 4);
+      for (; i < 64; i++) w[i] = (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ w[i - 2] >>> 10) + w[i - 7] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ w[i - 15] >>> 3) + w[i - 16] | 0;
+      var h = H.slice(); for (i = 0; i < 64; i++) { var a = h[7] + (r(h[4], 6) ^ r(h[4], 11) ^ r(h[4], 25)) + (h[4] & h[5] ^ ~h[4] & h[6]) + K[i] + w[i] | 0, e = (r(h[0], 2) ^ r(h[0], 13) ^ r(h[0], 22)) + (h[0] & h[1] ^ h[0] & h[2] ^ h[1] & h[2]) | 0; h = [a + e | 0, h[0], h[1], h[2], h[3] + a | 0, h[4], h[5], h[6]]; }
+      for (i = 0; i < 8; i++) H[i] = H[i] + h[i] | 0;
+    }
+    var o = new Uint8Array(32), z = new DataView(o.buffer); for (i = 0; i < 8; i++) z.setInt32(i * 4, H[i]); return o;
+  }
+  function hexa(b) { return [].map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function octets(s) { return new TextEncoder().encode(s); }
+  function b64(b) { var s = "", i; for (i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); }
+  function u8(x) { return x instanceof ArrayBuffer ? new Uint8Array(x) : new Uint8Array(x.buffer, x.byteOffset, x.byteLength); }
+  if (window.crypto && !crypto.subtle) try { Object.defineProperty(crypto, "subtle", { configurable: true, value: {
+    digest: function (a, d) { return Promise.resolve(sha(u8(d)).buffer); },
+    importKey: function (f, d) { return Promise.resolve({ k: b64(u8(d)) }); },
+    verify: function (a, k, s, d) { return Promise.resolve(demande("verifie", k.k, b64(u8(s)), b64(u8(d))) === "1"); } } }); } catch (e) {}
+
+  /* ---- contrôle des contenus : mêmes règles que sur la Sony ---- */
+  var TXT = [[["xxx", "porn*", "hentai", "x rated", "erotiqu*", "erotic*", "erotism*", "softcore", "playboy", "penthouse", "brazzers", "dorcel", "hustler", "redlight", "private tv", "18+", "+18", "for adults", "adults only", "film adulte", "films adultes", "contenu adulte", "contenus adultes", "reserve aux adultes", "chaine adulte", "chaines adultes", "pour adultes", "sexe explicite", "explicit sex", "kamasutra", "film x", "films x"], ["sexe", "sex", "sexy", "sexuel*", "sexual*", "nudite", "nudity", "nue", "nues", "naked", "seduct*", "amant", "amants", "amante", "maitresse", "desir", "desirs", "sensuel*", "sensual*", "prostitu*", "escort*", "strip*", "lingerie", "infidel*", "adulter*", "50 nuances", "cinquante nuances", "fifty shades", "orgie*", "fantasme*", "charnel*", "viol", "viols", "violee", "violees", "rape", "harcel*", "libertin*", "hardcore"]], [["gore", "slasher", "massacre*", "tortur*", "sanglant*", "carnage", "cannibal*", "serial killer", "tueur en serie", "tueurs en serie", "boucherie", "decapit*", "demembr*", "snuff", "splatter", "ultra violent*"], ["guerre", "war", "crime", "crimes", "criminel*", "meurtr*", "murder*", "tueur", "tueurs", "tueuse", "killer*", "tuer", "kill", "assassin*", "zombie*", "vengeanc*", "revenge", "gang", "gangs", "gangster*", "cartel*", "mafia*", "terroris*", "otage", "otages", "fusillade*", "violent*", "violence*", "brutal*", "psychopath*", "survival", "sniper", "baston", "arts martiaux", "martial arts"]], [["trash", "vulgair*", "grossier*", "grossieret*", "crude", "raunchy", "obscen*", "injure*", "insulte*", "juron*", "profanity"], ["stand up", "standup", "one man show", "humour noir", "dark comedy", "deluree", "potache*", "parodie*", "spoof", "gangsta", "rap", "banlieue*", "racaille*", "teen comedy", "comedie adolescente", "american pie", "jackass"]], [["epouvante", "possession", "exorcis*", "paranormal*", "terrifi*", "found footage"], ["fantome*", "ghost*", "hante*", "haunted", "demon", "demons", "demoniaque*", "sorciere*", "witch*", "cauchemar*", "nightmare*", "terreur", "effroi", "surnaturel*", "supernatural", "monstre*", "monster*", "creepy", "angoiss*"]], [["cocaine", "heroine", "heroin", "crack", "overdose", "toxicoman*", "drug addict*", "meth", "methamphetamine*", "junkie*"], ["drogue*", "drug", "drugs", "dealer*", "trafic de drogue", "trafiquant*", "narco*", "cannabis", "marijuana", "weed", "addiction", "alcooli*", "alcoholi*", "ivre", "drunk", "stupefiant*"]]];
+  var KW = [[["sex scene", "explicit sex", "erotica", "erotic movie", "softcore", "pornography", "orgy", "sexual content", "sex film", "erotic thriller"], ["nudity", "female nudity", "male nudity", "sex", "sexuality", "prostitution", "prostitute", "stripper", "striptease", "seduction", "adultery", "rape", "sexual abuse", "sexual assault", "brothel", "escort", "sex worker"]], [["gore", "graphic violence", "torture", "splatter", "slasher", "massacre", "decapitation", "dismemberment", "extreme violence", "brutality", "cannibalism", "snuff", "body horror", "violent death", "mutilation"], ["violence", "murder", "serial killer", "blood", "shootout", "gunfight", "war", "fight", "revenge", "assassin", "hitman", "gun violence", "stabbing", "zombie", "martial arts", "gang", "killing", "shooting", "assassination", "execution", "kidnapping", "hostage", "terrorism", "police brutality", "combat", "battle"]], [["profanity", "swearing", "foul language", "obscenity", "vulgarity", "crude humor", "toilet humor", "gross-out comedy", "raunchy comedy", "f word"], ["stand-up comedy", "dark comedy", "black comedy", "adult humor", "insult", "teen comedy", "sex comedy"]], [["supernatural horror", "psychological horror", "jump scare", "demonic possession", "found footage", "possession", "exorcism", "haunting", "folk horror", "creature feature"], ["ghost", "demon", "haunted house", "monster", "evil spirit", "paranormal", "supernatural", "witch", "nightmare", "creepy", "curse", "occult", "suspense", "survival horror", "killer doll"]], [["drug use", "drug addiction", "cocaine", "heroin", "overdose", "crack cocaine", "methamphetamine", "drug abuse", "junkie", "injecting drugs"], ["drugs", "drug dealer", "drug dealing", "marijuana", "cannabis", "alcoholism", "drunkenness", "drug trafficking", "drug cartel", "addiction", "alcohol", "lsd", "ecstasy"]]];
+  var FAM = ["sex", "vio", "vul", "peur", "drog"], NOM = ["Sexe / nudité", "Violence", "Langage grossier", "Peur / angoisse", "Drogue / alcool"], MEM = {}, FM = {};
+  var KID = ["enfant*", "kids", "kid", "jeunesse", "junior", "dessin*", "cartoon*", "famil*", "animation", "anime"];
+  function norm(s) { return " " + String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9+]+/g, " ") + " "; }
+  function hit(t, L) { for (var i = 0; i < L.length; i++) { var m = L[i]; if (m === "18+" || m === "+18") { if (t.indexOf(m) >= 0) return m; continue; } var e = m.slice(-1) === "*", r = e ? m.slice(0, -1) : m, q = norm(r).trim(); if (t.indexOf(e ? " " + q : " " + q + " ") >= 0) return r; } return null; }
+  function titre(s) { return String(s || "").replace(/^\s*(\|[^|]{1,8}\||\[[^\]]{1,10}\]|[A-Z]{2,4}\s*[-:|]\s+)/, "").replace(/\b(4k|uhd|fhd|hd|sd|hdr|multi|vostfr|vff|vf|vo|truefrench|french|1080p|720p|2160p|x264|x265|hevc)\b/gi, "").replace(/\(\s*(19|20)\d\d\s*\)/g, "").replace(/\bS\d+\s*E\d+.*$/, "").replace(/[\[\]|]/g, " ").replace(/\s+/g, " ").trim(); }
+  function ageFr(s) { s = String(s == null ? "" : s).trim().toUpperCase().replace(/-|\+|ANS/g, "").trim(); if (!s || s === "NR") return -1; if (/^(U|TP|T|0|ALL|TOUS.*)$/.test(s)) return 0; s = s.replace(/[^0-9]/g, ""); return /^(10|12|16|18)$/.test(s) ? +s : -1; }
+  function ageAu(s) { s = String(s == null ? "" : s).trim().toUpperCase(); if (!s || /^(0|N\/A|NR|NOT RATED|UNRATED)$/.test(s)) return -1; if (/NC-?17|XXX/.test(s) || s === "X") return 18; if (/TV-MA/.test(s) || /^(R|R .*|R-RATED|RATED R)$/.test(s)) return 17; if (/PG-?13/.test(s)) return 13; if (/TV-14/.test(s)) return 14; if (s === "PG" || /TV-PG/.test(s)) return 10; if (s === "G" || /TV-G|TV-Y/.test(s)) return 0; var m = s.match(/\d{1,2}/); return m && +m[0] <= 21 ? +m[0] : -1; }
+  function Res() { return { lv: [0, 0, 0, 0, 0], age: -1, ageTxt: "", ageLbl: "", ageSrc: "", genres: "", why: [], src: [], off: false, est: false, kid: false, info: false }; }
+  function up(r, i, n, t) { if (n > r.lv[i]) r.lv[i] = n; if (t && r.why.indexOf(t) < 0 && r.why.length < 8) r.why.push(t); }
+  function src(r, s) { if (r.src.indexOf(s) < 0) r.src.push(s); }
+  function age(r, a, t, s, n) { if (a < 0) return; var c = r.age < 0 ? 0 : r.off ? /^-|^TP$/.test(r.ageLbl) ? 3 : 2 : 1; if (n < c || n === c && a <= r.age) return; r.age = a; r.ageTxt = t; r.ageSrc = s; r.off = n >= 2; r.ageLbl = n === 3 ? a <= 0 ? "TP" : "-" + a : t; }
+  function sortie(r) { return { fam: FAM.map(function (k, i) { return { k: k, n: NOM[i], lv: r.lv[i] }; }), age: r.age, ageTxt: r.ageTxt, ageLbl: r.ageLbl, ageSrc: r.ageSrc, off: r.off, est: r.est, kid: r.kid, ver: 3, genres: r.genres, info: r.info, why: r.why, src: r.src }; }
+  function estime(r, t, g, live) {
+    var a = -1, m = "";
+    if (r.lv[0] === 2) { a = 18; m = "contenu adulte"; }
+    else if (hit(t, ["horreur", "horror", "epouvante", "gore", "slasher"]) || r.lv[1] === 2) { a = 16; m = "horreur / violence"; }
+    else if (r.lv[0] === 1 || r.lv[4] || r.lv[3] || r.lv[2] === 2 || hit(t, ["thriller", "crime", "policier", "guerre", "war", "gangster*", "mafia*", "psychologique"])) { a = 12; m = "genre ou thème"; }
+    else if (hit(t, ["animation", "anime", "dessin anime", "dessins animes", "famille", "family", "familial", "enfant*", "kids", "jeunesse", "junior", "cartoon*", "disney", "pixar", "dreamworks", "gulli", "tiji", "piwi", "nickelodeon", "boomerang"]) || hit(g, ["enfant*", "kids", "jeunesse", "junior", "dessin*", "cartoon*"])) { a = 0; m = "programme familial"; }
+    else if (r.lv[1] === 1 || hit(t, ["action", "aventure", "adventure", "science fiction", "fantastique", "fantasy", "western", "super heros", "superhero*"])) { a = 10; m = "action / aventure"; }
+    else if (hit(t, ["comedie", "comedy", "documentaire", "documentary", "romance", "musique", "music", "sport*", "cuisine", "voyage*", "nature", "animalier", "jeu", "jeux", "meteo", "journal", "info", "infos", "news", "magazine", "telerealite"]) || live && hit(g, ["info*", "news", "sport*", "docu*", "music*", "musique", "generaliste*"])) { a = 0; m = "genre tous publics"; }
+    if (a < 0) return; r.age = a; r.est = true; r.off = false; r.ageLbl = r.ageTxt = a ? "-" + a : "TP"; r.ageSrc = "estimation (" + m + ")"; r.why.push("Âge estimé " + r.ageLbl + " (" + m + ") — pas de classification officielle trouvée");
+  }
+  function cle(it) { return it.sr || it.u || ""; }
+  function encache(it) { var m = MEM[cle(it)]; return m && Date.now() - m.t < (/\/live\//.test(it.u) ? 6e5 : 864e5) ? m.r : null; }
+  function tcle() { return String(SP.tmdb || "").trim(); }
+  function tget(p) { var k = tcle(); return json("https://api.themoviedb.org/3" + p + (p.indexOf("?") < 0 ? "?" : "&") + "api_key=" + encodeURIComponent(k)); }
+  function tid(t, y, tv, tm) {
+    tm = String(tm || "").replace(/[^0-9]/g, ""); if (tm) return Promise.resolve(tm); t = titre(t); if (!t) return Promise.resolve("");
+    var b = "/search/" + (tv ? "tv" : "movie") + "?language=fr-FR&include_adult=false&query=" + encodeURIComponent(t), a = String(y || "").length === 4 ? b + (tv ? "&first_air_date_year=" : "&year=") + y : b, p = function (o) { return (o.results || [])[0]; };
+    return tget(a).then(p).then(function (x) { return x || a === b ? x : tget(b).then(p); }).then(function (x) { return x ? String(x.id) : ""; });
+  }
+  function tmdb(r, tv, id, t, y) {
+    return tid(t, y, tv, id).then(function (i) {
+      if (!i) return; return tget("/" + (tv ? "tv" : "movie") + "/" + i + "?language=fr-FR&append_to_response=" + (tv ? "content_ratings" : "release_dates") + ",keywords").then(function (o) {
+        src(r, "TMDB"); r.info = true; if (o.adult) up(r, 0, 2, "Classé « adulte » sur TMDB"); if ((o.genres || []).length) r.genres = o.genres.map(function (g) { return g.name; }).join(", ");
+        var C = {}; (((tv ? o.content_ratings : o.release_dates) || {}).results || []).forEach(function (x) { if (tv) C[x.iso_3166_1] = x.rating || ""; else { var D = (x.release_dates || []).filter(function (d) { return String(d.certification || "").trim(); }), d = D.filter(function (d) { return d.type === 3; })[0] || D[D.length - 1]; C[x.iso_3166_1] = d ? d.certification.trim() : ""; } });
+        age(r, ageFr(C.FR), C.FR, "France (" + (tv ? "CSA/Arcom" : "CNC") + "), via TMDB", 3); if (ageAu(C.US) >= 0) { age(r, ageAu(C.US), C.US + " (US)", "États-Unis (MPA), via TMDB", 2); r.why.push("États-Unis : " + C.US); } age(r, ageAu(C.DE), "FSK " + C.DE, "Allemagne (FSK), via TMDB", 2);
+        var M = {}; ((o.keywords || {})[tv ? "results" : "keywords"] || []).forEach(function (k) { M[String(k.name).toLowerCase()] = 1; });
+        KW.forEach(function (F, i) { F.forEach(function (L, n) { var m = L.filter(function (k) { return M[k]; })[0]; if (m) up(r, i, 2 - n, "Mot-clé TMDB : « " + m + " »"); }); });
+      });
+    });
+  }
+  function analyse(it, epg) {
+    var c = encache(it); if (c) return Promise.resolve(c);
+    var r = Res(), u = String(it.u || ""), live = /\/live\//.test(u) || !!epg && !/\/(movie|series)\//.test(u), serie = !!it.sr || u.indexOf("xseries:") === 0, txt = [it.n, it.p, it.sn].join(" "), g = String(it.g || ""), ge = String(it.ge || ""), an = String(it.y || ""), tm = "", m = u.match(/^(https?:\/\/[^/]+)\/(movie|series)\/([^/]+)\/([^/]+)\/(\d+)\./), api = it.xapi || (m ? m[1] + "/player_api.php?username=" + m[3] + "&password=" + m[4] + "&action=" : ""), sid = u.indexOf("xseries:") === 0 ? u.slice(u.lastIndexOf(":") + 1) : String(it.sr || "").indexOf("xseries:") === 0 ? it.sr.slice(it.sr.lastIndexOf(":") + 1) : "", vid = m && m[2] === "movie" ? m[5] : it.vid || "";
+    var f = api && sid ? json(api + "get_series_info&series_id=" + sid).then(function (o) { return o.info; }) : api && vid ? json(api + "get_vod_info&vod_id=" + vid).then(function (o) { var i = o.info; if (i && !i.tmdb_id && o.movie_data) i.tmdb_id = o.movie_data.tmdb_id; return i; }) : Promise.resolve(null);
+    return f.catch(function () { return null; }).then(function (i) {
+      if (!i || Array.isArray(i)) return; r.info = true; src(r, "Fiche du fournisseur"); if (i.genre) ge = String(i.genre); txt += " " + [i.plot || i.description || "", i.name || "", i.o_name || ""].join(" "); tm = String(i.tmdb_id || i.tmdb || "").replace(/[^0-9]/g, ""); if (!an) an = String(i.releasedate || i.releaseDate || i.year || "").slice(0, 4);
+      ["age", "mpaa_rating", "certification", "rating_mpaa", "parental_rating", "content_rating", "classification"].forEach(function (k) { var v = String(i[k] || "").trim(), a = ageAu(v); if (a < 0) a = ageFr(v); if (v) age(r, a, v, "fiche du fournisseur", 1); });
+      if (i.adult === true || i.adult === "true" || i.adult === "1") up(r, 0, 2, "Marqué « adulte » par le fournisseur");
+    }).then(function () { return live || !tcle() ? null : tmdb(r, serie, tm, !serie && it.sn ? it.sn : it.n || "", an).catch(function () {}); })
+      .then(function () { return live && epg ? tire("epg", { s: epg }).then(JSON.parse).then(function (L) { var n = Date.now(), p = L.filter(function (p) { return p.s <= n && p.e > n; })[0]; if (!p) return; if (!ge) ge = p.c || ""; txt += " " + [p.t, p.d, p.c].join(" "); src(r, "Guide TV (programme en cours)"); r.why.push("En ce moment : " + p.t); if (p.ra) { if (ageFr(p.ra) >= 0) age(r, ageFr(p.ra), p.ra, "signalétique CSA/Arcom (guide TV)", 3); else age(r, ageAu(p.ra), p.ra, "guide TV", 2); } }).catch(function () {}) : null; })
+      .then(function () {
+        if (!r.genres) r.genres = ge; var t = norm(txt + " " + ge), G = norm(g), E = norm(ge + " " + r.genres), i, h;
+        if (hit(G, TXT[0][0]) || hit(G, ["adult", "adults", "adulte", "adultes", "xxx"])) up(r, 0, 2, "Catégorie « " + g + " »");
+        r.kid = !!(hit(G, KID) || hit(E, ["animation", "familial", "famille", "family", "enfant*", "kids", "jeunesse"]));
+        if (hit(E, ["horreur", "horror", "epouvante"])) { up(r, 3, 2, "Genre : horreur"); up(r, 1, 1); } if (hit(E, ["thriller"])) up(r, 3, 1); if (hit(E, ["guerre", "war", "crime", "action", "western"])) up(r, 1, 1, "Genre : " + (r.genres || ge));
+        for (i = 0; i < 5; i++) { if (r.kid && i === 0) continue; if (r.lv[i] < 2 && (h = hit(t, TXT[i][0]))) up(r, i, i === 0 || i === 4 || i === 2 ? 2 : 1, "Titre / résumé : « " + h + " »"); else if (r.lv[i] < 1 && (h = hit(t, TXT[i][1]))) up(r, i, 1, "Titre / résumé : « " + h + " »"); }
+        if (r.lv[1] < 2 && r.age >= 16 && hit(t, TXT[1][0])) up(r, 1, 2); if (r.age >= 18) { up(r, 0, 1); up(r, 1, 1); } else if (r.age >= 16) up(r, 1, 1);
+        if (r.age >= 0) r.why.unshift((r.off ? "Classification officielle " : "Âge indiqué ") + (r.ageLbl || r.ageTxt) + " — " + r.ageSrc);
+        if (r.lv[0] === 2 && r.age < 18 && !r.off) { r.age = 18; r.ageLbl = "-18"; r.ageTxt = "adulte"; r.ageSrc = "contenu adulte repéré"; }
+        if (live && r.src.indexOf("Guide TV (programme en cours)") < 0) r.why.push("Chaîne sans guide : analyse du nom et du groupe seulement"); if (r.age < 0) estime(r, t + " " + E, G, live); src(r, "Mots repérés");
+        var k = Object.keys(MEM); if (k.length > 400) k.slice(0, 200).forEach(function (x) { delete MEM[x]; }); MEM[cle(it)] = { t: Date.now(), r: r }; return r;
+      });
+  }
+  /* profil enfant ou ado : ce qu'il a le droit de regarder. Rend "" si c'est permis, sinon la raison. */
+  function refus(r) { var m = parseInt(U.profMax == null ? "18" : U.profMax, 10); if (isNaN(m)) m = 18; if (m >= 18) return ""; if (!r) return "contenu impossible à vérifier"; if (r.age > m) return "réservé aux plus de " + (r.age >= 18 ? 18 : r.age) + " ans"; if (r.lv[0] >= 2) return "contenu sexuel repéré"; if (r.age < 0 && m <= 10 && !r.kid) return "âge inconnu"; return ""; }
+  function restreint() { var m = parseInt(U.profMax, 10); return !isNaN(m) && m < 18; }
+  function permis(it, epg) { if (!restreint()) return Promise.resolve(""); var f = 0; return Promise.race([analyse(it, epg).then(refus), new Promise(function (ok) { setTimeout(function () { ok("contenu impossible à vérifier"); }, 15000); })]).catch(function () { return "contenu impossible à vérifier"; }); }
+
+  /* ---- code des parents ---- */
+  function hach(s, v) { return hexa(sha(octets(s + ":" + v))); }
+  window.__tvosCode = function (v) { if (!v) { delete SP.pinH; delete SP.pinS; } else if (!/^\d{4,8}$/.test(v)) return "0"; else { SP.pinS = hexa(crypto.getRandomValues(new Uint8Array(8))); SP.pinH = hach(SP.pinS, v); SP.pinLen = v.length; } delete SP.pinFail; delete SP.pinLock; garde("sens", SP, 1); return "1"; };
+  window.__tvosTmdb = function (v) { SP.tmdb = String(v || "").trim(); garde("sens", SP, 1); MEM = {}; FM = {}; if (!SP.tmdb) { dis("avis", "Clé TMDB retirée"); return window.onTmdbKey && onTmdbKey(0); } tget("/configuration").then(function () { dis("avis", "Clé TMDB acceptée"); window.onTmdbKey && onTmdbKey(1); }, function () { dis("avis", "Clé TMDB refusée"); window.onTmdbKey && onTmdbKey(-1); }); };
+  window.__tvosEtat = function () { return JSON.stringify({ pin: !!SP.pinH, tmdb: !!tcle(), restreint: restreint() }); };
+
+  /* ---- reprise ---- */
+  function pf() { return U.profId ? "P:" + U.profId + "|" : ""; }
+  function ami(k) { var p = pf(); return p ? k.indexOf(p) === 0 ? k.slice(p.length) : null : k.indexOf("P:") === 0 ? null : k; }
+  function taille(o, n) { var k = Object.keys(o); if (k.length > n) k.slice(0, k.length - n).forEach(function (x) { delete o[x]; }); }
+
+  /* ---- lecture : la page choisit, le natif lit ---- */
+  var J = { L: [], i: 0, e: null, pos: -1, base: "" };
+  function trouve(u) { try { var f = findLive(u); return f ? f.it : null; } catch (e) { return null; } }
+  function guide(it) { if (it.e) return it.e; try { var x = trouve(it.u); if (x) return epgSpec(x) || ""; } catch (e) {} return ""; }
+  function estDirect(it) { var u = it.u || ""; return !it.rs && !/timeshift|utc=|catchup/i.test(u) && (/\/live\//.test(u) || !!trouve(u) || !/\/(movie|series)\/|\.(mp4|mkv|avi|m4v|mov|webm)(\?|$)/i.test(u) && !!J.e); }
+  function lance(i, sens) {
+    var it = J.L[i]; if (!it) return; J.i = i; var n = ++J.n || (J.n = 1), dir = estDirect(it), sp = dir ? guide(it) : "";
+    permis(it, sp).then(function (non) {
+      if (n !== J.n) return;
+      if (non) {
+        if (sens && J.L.length > 1 && (J.saut = (J.saut || 0) + 1) < 25) return lance((i + sens + J.L.length) % J.L.length, sens);
+        J.saut = 0; dis("refuse", non); if (sens) return; var h = Android.pinCheck(""); if (h === 2) return dis("avis", "Ce profil ne peut pas regarder ce titre : " + non);
+        return pinAsk("Regarder « " + (it.n || "") + " » : " + non, function (ok) { if (ok) va(it, dir, sp); });
+      }
+      J.saut = 0; va(it, dir, sp);
+    });
+  }
+  function va(it, dir, sp) {
+    var v = String(RP[pf() + it.u] || "").split(","), pos = +v[0] || 0, dur = +v[1] || 0, x = trouve(it.u) || {}; if (dir || it.rs || dur && pos > dur * .95 || pos < 30000) pos = 0; J.it = it; J.pos = -1;
+    dis("joue", { u: it.u, a: it.a || [], n: it.n || J.t || "", no: it.no || 0, logo: x.logo || it.logo || "", dir: dir, pos: pos, nb: J.L.length, i: J.i, rep: !!it.rs || /timeshift|utc=|catchup/i.test(it.u) });
+    if (sp) tire("epg", { s: sp }).then(function (b) { if (J.it !== it) return; var n = Date.now(), L = JSON.parse(b).filter(function (p) { return p.e > n; }); dis("programme", it.u, L.slice(0, 2)); }).catch(function () {});
+  }
+  /* le lecteur natif raconte ce qui se passe */
+  window.__lecteur = function (q, a, b) {
+    var it = J.it; if (q === "zap") return lance((J.i + a + J.L.length) % J.L.length, a);
+    if (q === "pos") { J.pos = a; if (it && !estDirect(it) && b > 60000 && a > 0) { var k = pf() + it.u; if (a > b * .95) { delete RP[k]; VU[k] = Date.now(); taille(VU, 1500); garde("vu", VU, 1500); } else { delete RP[k]; RP[k] = Math.round(a) + "," + Math.round(b); taille(RP, 400); } garde("reprise", RP, 1500); } return; }
+    if (q === "fin") { if (it && J.i + 1 < J.L.length && (it.rs || /\/series\//.test(it.u) || it.sn)) return lance(J.i + 1, 0); return dis("ferme"); }
+    if (q === "sources") return;
+    if (q === "ferme") { J.it = null; J.pos = -1; J.n++; return; }
+  };
+  var IM = { pousse: function (j) { dis("pousse", j); }, position: function () { return Math.round(J.pos); }, ferme: function () { dis("fiche", ""); },
+    joue: function (u, t, l) { try { J.L = JSON.parse(l); } catch (e) { J.L = [{ n: t, u: u }]; } J.t = t; lance(0, 0); },
+    direct: function (c) { var i = -1, z = trouve(c); if (z) { J.L = [lite(z)]; J.e = J.e || {}; i = 0; } else J.L.forEach(function (x, n) { if (x.u === c) i = n; }); if (i >= 0) lance(i, 0); } };
+  window.INFOM = IM;
+  /* bouton rouge ou vert dans le lecteur : la page de la fiche, ou rien si la chaîne n'est pas concernée */
+  window.__fiche = function (vert) { var M = vert ? window.__tm : window.__mi, u = J.it && J.it.u; if (!M || !u) return ""; try { if (!vert && String(M.sport(u)) !== "1") return ""; return M.page() || ""; } catch (e) { return ""; } };
+  window.__ficheOuvre = function (vert) { var M = vert ? window.__tm : window.__mi; try { return String(vert ? M.loge(J.it.u) : M.ouvre(J.it.u)); } catch (e) { return "0"; } };
+
+  /* ---- fiches de films et d'acteurs ---- */
+  function fd(id, p) { p.then(function (o) { window.onFicheData && onFicheData(id, o); }, function () { window.onFicheData && onFicheData(id, { err: true }); }); }
+  function an4(o) { return String(o.release_date || o.first_air_date || "").slice(0, 4); }
+  function wiki(q) { return json("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q)).then(function (o) { return o.results.bindings; }); }
+  function memo(k, f) { return FM[k] ? Promise.resolve(FM[k]) : f().then(function (o) { return FM[k] = o; }); }
+  function fiche(q) {
+    if (!tcle()) return Promise.resolve({ nokey: true }); var tv = !!q.s;
+    return memo("f|" + JSON.stringify(q), function () { return tid(q.t, q.y, tv, q.tm).then(function (id) {
+      if (!id) return { none: true };
+      return tget("/" + (tv ? "tv" : "movie") + "/" + id + "?language=fr-FR&append_to_response=" + (tv ? "aggregate_credits" : "credits") + ",recommendations,similar").then(function (o) {
+        var C = (tv ? o.aggregate_credits : o.credits) || {}, d = (C.crew || []).filter(function (x) { return x.job === "Director"; })[0], R = [];
+        ["recommendations", "similar"].forEach(function (k) { ((o[k] || {}).results || []).forEach(function (x) { R.push({ t: x[tv ? "name" : "title"] || "", o: x[tv ? "original_name" : "original_title"] || "", y: an4(x), k: k === "similar" ? "s" : "r" }); }); });
+        var f = { id: id, tv: tv, bd: o.backdrop_path || "", po: o.poster_path || "", ov: o.overview || "", tg: o.tagline || "", cast: (C.cast || []).slice(0, 16).map(function (x) { return { n: x.name, c: tv && (x.roles || [])[0] ? x.roles[0].character : x.character || "", p: x.profile_path || "", id: x.id }; }), dir: tv && (o.created_by || [])[0] ? o.created_by[0].name : d ? d.name : "", rec: R }, b = o.belongs_to_collection;
+        return !b ? f : tget("/collection/" + b.id + "?language=fr-FR").then(function (c) { f.saga = (c.parts || []).filter(function (x) { return String(x.id) !== id; }).map(function (x) { return { t: x.title, o: x.original_title, y: an4(x) }; }); f.sagaN = b.name; return f; }, function () { return f; });
+      }); }); });
+  }
+  function personne(id) {
+    if (!tcle()) return Promise.resolve({ nokey: true }); id = String(id).replace(/[^0-9]/g, "");
+    return memo("p|" + id, function () { return tget("/person/" + id + "?language=fr-FR&append_to_response=combined_credits").then(function (o) { return o.biography ? o : tget("/person/" + id + "?language=en-US").then(function (e) { o.biography = e.biography; return o; }, function () { return o; }); }).then(function (o) {
+      var c = o.combined_credits || {}, b = o.biography || "", f = function (r) { return function (x) { var tv = x.media_type === "tv"; return { t: x[tv ? "name" : "title"] || "", o: x[tv ? "original_name" : "original_title"] || "", y: an4(x), ch: r || x.character || "", tv: tv }; }; };
+      return { n: o.name, bio: b.length > 600 ? b.slice(0, 600).replace(/\s+\S*$/, "") + "…" : b, b: o.birthday || "", d: o.deathday || "", pl: o.place_of_birth || "", dep: o.known_for_department || "", p: o.profile_path || "", g: o.gender || 0, cr: (c.cast || []).map(f("")).concat((c.crew || []).filter(function (x) { return x.job === "Director"; }).map(f("Réalisation"))) }; }); });
+  }
+  function acteur(n) {
+    n = String(n || "").trim(); if (n.length < 3) return Promise.resolve({});
+    return memo("a|" + n.toLowerCase(), function () {
+      if (tcle()) return tget("/search/person?language=fr-FR&include_adult=false&query=" + encodeURIComponent(n)).then(function (o) { var L = o.results || [], x = L.filter(function (y) { return y.known_for_department === "Acting"; })[0] || L[0]; return x ? personne(x.id).then(function (p) { p = JSON.parse(JSON.stringify(p)); p.src = "TMDB"; p.id = x.id; return p; }) : {}; });
+      return wiki('SELECT ?p ?ord ?pl ?img ?fl ?fe ?d ?tv WHERE { SERVICE wikibase:mwapi { bd:serviceParam wikibase:api "EntitySearch"; wikibase:endpoint "www.wikidata.org"; mwapi:search "' + n.replace(/[\\"]/g, " ") + '"; mwapi:language "fr"; mwapi:limit "5". ?p wikibase:apiOutputItem mwapi:item. ?ord wikibase:apiOrdinal true. } ?p wdt:P31 wd:Q5 . ?f wdt:P161 ?p . OPTIONAL { ?f rdfs:label ?fl FILTER(lang(?fl)="fr") } OPTIONAL { ?f rdfs:label ?fe FILTER(lang(?fe)="en") } OPTIONAL { ?f wdt:P577 ?d } OPTIONAL { ?p wdt:P18 ?img } OPTIONAL { ?p rdfs:label ?pl FILTER(lang(?pl)="fr") } BIND(EXISTS { ?f wdt:P31/wdt:P279* wd:Q5398426 } AS ?tv) } ORDER BY ?ord LIMIT 800').then(function (B) {
+        if (!B.length) return {}; var v = function (x, k) { return x[k] ? x[k].value : ""; }, id = v(B[0], "p"), vu = {}, C = [];
+        B.forEach(function (x) { if (v(x, "p") !== id) return; var a = v(x, "fl"), b = v(x, "fe"); if (!(a + b) || vu[a + "|" + b]) return; vu[a + "|" + b] = 1; C.push({ t: a || b, o: b, y: v(x, "d").slice(0, 4), tv: v(x, "tv") === "true" }); });
+        return { n: v(B[0], "pl") || n, img: v(B[0], "img") ? v(B[0], "img").replace("http://", "https://") + "?width=240" : "", cr: C, src: "Wikidata" }; });
+    });
+  }
+  function photos(L) {
+    var o = {}, q = []; L.slice(0, 20).forEach(function (n) { n = String(n).trim(); if (!n) return; var m = FM["ph|" + n]; if (m === undefined) q.push(n); else if (m) o[n] = m; }); if (!q.length) return Promise.resolve(o);
+    return wiki("SELECT ?l ?img WHERE { VALUES ?l {" + q.map(function (n) { n = n.replace(/[\\"]/g, ""); return ' "' + n + '"@fr "' + n + '"@en'; }).join("") + " } ?p rdfs:label ?l ; wdt:P31 wd:Q5 ; wdt:P18 ?img . ?p wdt:P106 ?o . VALUES ?o { wd:Q33999 wd:Q10800557 wd:Q2405480 wd:Q10798782 wd:Q2259451 wd:Q2526255 wd:Q3282637 wd:Q28389 wd:Q245068 wd:Q177220 } }").then(function (B) {
+      B.forEach(function (x) { var n = x.l.value; if (!o[n]) FM["ph|" + n] = o[n] = x.img.value.replace("http://", "https://") + "?width=240"; }); q.forEach(function (n) { if (!o[n]) FM["ph|" + n] = ""; }); return o; });
+  }
+
+  function vide() {} function faux() { return false; }
+  window.Android = {
+    fetch: function (u, id) { rend(id, net(u)); }, probe: function (u, id) { tire("sonde", { u: u }).then(JSON.parse).catch(function () { return { ok: false, why: "pas de réponse" }; }).then(function (r) { window.__cb(id, r); }); },
+    epg: function (s, id) { rend(id, tire("epg", { s: s })); }, epgChannels: function (u, id) { rend(id, tire("chaines", { u: u })); },
+    giChannels: function (id) { rend(id, tire("gi", { q: "ch" })); }, giProgs: function (j, id) { rend(id, tire("gi", { q: "prog", ids: j })); }, giPast: function (j, id) { rend(id, tire("gi", { q: j.indexOf("#sport") >= 0 ? "sport" : "passe", ids: j })); }, giTones: function (j, id) { rend(id, tire("tons", { l: j })); },
+    tint: function (u, id) { tire("teinte", { u: u }).catch(function () { return ""; }).then(function (c) { window.onTint && onTint(id, c); }); },
+    cacheSave: function (k, j) { CA[k] = Date.now(); dis("cache", k, j); }, cacheLoad: function (k) { return CA[k] ? demande("cache", k) : ""; }, cacheAge: function (k) { return CA[k] ? Date.now() - CA[k] : -1; }, cacheDrop: function (k) { delete CA[k]; dis("oublie", k); }, cacheInfo: function () { return demande("place") || "{}"; },
+    uiPref: function (k) { return typeof U[k] === "boolean" ? U[k] ? "1" : "0" : ""; }, uiSet: function (k, v) { U[k] = !!v; garde("ui", U); }, uiSetS: function (k, v) { U[k] = String(v); garde("ui", U); }, uiStr: function (k) { return typeof U[k] === "string" ? U[k] : ""; },
+    resumeAll: function () { var o = {}; for (var k in RP) { var a = ami(k), v = RP[k].split(","); if (a != null && +v[1] > 0) o[a] = Math.round(v[0] * 100 / v[1]); } return JSON.stringify(o); }, resumeClear: function (u) { delete RP[pf() + u]; garde("reprise", RP); }, doneAll: function () { var o = {}; for (var k in VU) { var a = ami(k); if (a != null) o[a] = 1; } return JSON.stringify(o); },
+    sens: function (j, id) { var it = JSON.parse(j); analyse(it, it.e).then(sortie).catch(function () { return null; }).then(function (r) { window.onSens && onSens(id, r); }); }, sensCached: function (j) { try { var r = encache(JSON.parse(j)); return r ? JSON.stringify(sortie(r)) : ""; } catch (e) { return ""; } },
+    pinLen: function () { return SP.pinLen || 4; },
+    pinCheck: function (v) { if (!SP.pinH) return 2; if (!v) return 0; var n = Date.now(); if (SP.pinLock > n) return -Math.max(1, Math.floor((SP.pinLock - n) / 1000)); if (hach(SP.pinS, v) === SP.pinH) { delete SP.pinFail; garde("sens", SP); return 1; } SP.pinFail = (SP.pinFail || 0) + 1; var b = SP.pinFail >= 5; if (b) { SP.pinLock = n + 60000; SP.pinFail = 0; } garde("sens", SP, 1); return b ? -60 : 0; },
+    tmdbFiche: function (j, id) { fd(id, fiche(JSON.parse(j))); }, tmdbPerson: function (p, id) { fd(id, personne(p)); }, actorSearch: function (n, id) { fd(id, acteur(n)); }, castPhotos: function (j, id) { fd(id, photos(JSON.parse(j)).catch(function () { return {}; })); },
+    play: function (u, t, l, i, e) { var n = Date.now(); if (u === J.du && n - J.dt < 1500) return; J.du = u; J.dt = n; try { J.L = JSON.parse(l); } catch (x) { J.L = []; } if (!J.L.length) J.L = [{ n: t, u: u }]; if (!J.L[i]) i = 0; try { J.e = e ? JSON.parse(e) : null; } catch (x) { J.e = null; } J.t = t; lance(i, 0); },
+    playExternal: function (u) { Android.play(u, "Lecture", "[]", 0, ""); }, preview: function (u, x, y, w, h) { if (U.pvAuto === false) return window.onPreviewState && onPreviewState("off"); dis("apercu", u, x, y, w, h); }, stopPreview: function () { dis("apercu", ""); },
+    kbdWant: vide, toast: function (m) { dis("avis", m); }, alertAt: function (t, q) { var d = q - Date.now(); if (d >= 0 && d < 6048e5) setTimeout(function () { dis("avis", t); }, Math.min(d, 2147483000)); },
+    openYoutube: function (id) { dis("youtube", id); }, trailerFind: function (j, id) { setTimeout(function () { window.onTrailerFound && onTrailerFound(id, ""); }, 0); }, trailerShow: vide, trailerMode: vide, trailerCmd: vide, trailerClose: vide, trailerQ: vide,
+    pin: function () { return "ok-local"; }, pinMeta: vide, unpin: vide, pins: function () { return "[]"; }, homeApp: function () { return "Apple TV"; }, saveIndex: vide, numDone: vide, forget: vide, learnKey: function () { window.onKeyLearned && onKeyLearned(null, null); dis("avis", "Les touches de la télécommande Apple sont fixes"); }, resetKeys: vide,
+    keyMap: function () { return JSON.stringify({ guide: ["Vert"], menu: ["Lecture/Pause"], audio: [], subs: [], info: ["Rouge"] }); }, installed: faux, launchApp: faux, freshStart: function () { var f = T.neuf; T.neuf = false; return !!f; },
+    decoders: function () { return '[{"name":"Apple VideoToolbox","type":"video/hevc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true},{"name":"Apple VideoToolbox","type":"video/avc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true}]'; },
+    imgOn: vide, imgClear: vide, imgStats: function () { return "{}"; }, crashLog: function () { return T.journal || ""; }, crashClear: function () { T.journal = ""; dis("range", "journal", '""'); }, repairNow: function (q) { dis("repare", q); return "ok"; },
+    prefFr: function () { return U.prefFr !== false; }, setPrefFr: function (v) { Android.uiSet("prefFr", v); }, srcStats: function () { return "{}"; }, tvStatus: function () { return '{"configured":false,"count":0,"sync":0,"epg":0,"epgN":0}'; }, tvSync: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); }, tvGuide: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); },
+    updStatus: function () { return JSON.stringify({ state: "ok", current: T.version, latest: T.version, auto: false }); }, updCheck: function () { dis("avis", "AND TV " + T.version + " pour Apple TV"); }, updInstall: vide, updAuto: vide, updJust: function () { return ""; },
+    remoteAddr: function () { return "Pas encore disponible sur Apple TV"; }, remotePsk: function () { return ""; }, setRemotePsk: vide
+  };
+
+  /* ---- touches ---- */
+  var KC = { ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
+  window.__touche = function (k, rep) {
+    ["keydown", "keyup"].forEach(function (t) { if (t === "keyup" && rep) return; var e = new KeyboardEvent(t, { key: k, code: k, bubbles: true, cancelable: true, repeat: !!rep }); ["keyCode", "which"].forEach(function (p) { try { Object.defineProperty(e, p, { get: function () { return KC[k]; } }); } catch (x) {} }); (document.activeElement || document.body).dispatchEvent(e); });
+  };
+  function champ() { var f = null; try { f = focused; } catch (e) {} var a = document.activeElement, r = [f, a].filter(function (x) { return x && (x.tagName === "TEXTAREA" || x.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit|file|color)$/.test(x.type)) && x.offsetParent; })[0]; return r || null; }
+  window.__ok = function () { var c = champ(); if (c) { var l = c.closest && c.closest(".fld"); l = l && l.querySelector("label"); window.__champ = c; return dis("clavier", l && l.textContent || c.placeholder || "Texte", c.value || "", c.type === "password"); } window.onTvOk && onTvOk(); };
+  window.__texte = function (t) { var c = window.__champ; if (!c || !document.body.contains(c)) return window.onRemoteText && onRemoteText(t, true); c.focus(); c.value = t; c.dispatchEvent(new Event("input", { bubbles: true })); var e = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }); Object.defineProperty(e, "keyCode", { get: function () { return 13; } }); c.dispatchEvent(e); };
+
+  /* réglages propres à l'Apple TV : protégés par le code des parents s'il existe */
+  window.__reglages = function () { pinAsk("Réglages Apple TV", function (ok) { if (ok) dis("reglages", !!SP.pinH, !!tcle()); }); };
+
+  /* ---- import depuis la télé Sony : son catalogue et les listes du profil, sur le réseau de la maison ---- */
+  window.__importe = function (cat, vu) {
+    try {
+      var c = JSON.parse(cat), o = vu ? JSON.parse(vu).apercu || {} : {}, n = 0;
+      if (c.type === "xtream" && c.xb && c.xu) { importCats(JSON.stringify([{ type: "xtream", name: c.name || "Ma Sony", server: c.xb, user: c.xu, pass: c.xp, fav: true }])); n = 1; }
+      var k = function (x) { return typeof profKey === "function" ? profKey(x) : x; };
+      var ici = cats.length ? cats[cats.length - 1].id : activeId, mets = function (L) { return L.map(function (x) { if (x && x.cat) x.cat = ici; return x; }); };
+      if (n) cats.forEach(function (x) { if (x.server === c.xb && x.user === c.xu) ici = x.id; });
+      [["favs", "favs"], ["recent", "recent"], ["myList", "myList"]].forEach(function (x) { if (Array.isArray(o[x[0]]) && o[x[0]].length) S(x[0] === "favs" ? pk("favs") : k(x[1]), mets(o[x[0]])); });
+      return n ? "1" : "Le catalogue actif de la Sony n'est pas de type Xtream : ajoute-le à la main dans Réglages, Mes catalogues";
+    } catch (e) { return "Réponse de la Sony illisible"; }
+  };
+  window.addEventListener("error", function (e) { dis("erreur", String(e.message) + " @" + e.lineno + ":" + e.colno); });
+})();
