@@ -1,12 +1,12 @@
 """Vérifie la télécommande servie par l'application dans le simulateur : page, refus sans clé, état, touche, options."""
 import json, subprocess, sys, time, urllib.request as u, urllib.error
-ID = sys.argv[1]; K = ""; B = "http://127.0.0.1:8899"; o = u.build_opener(u.ProxyHandler({}))
+ID = sys.argv[1]; K = I = ""; B = "http://127.0.0.1:8899"; o = u.build_opener(u.ProxyHandler({}))
 def post(c, f, a=None):
     try: return json.load(o.open(u.Request(B + "/api", json.dumps({"f": f, "a": a or {}}).encode(), {"X-Cle": c}), timeout=20))
     except urllib.error.HTTPError as e: return "HTTP %d" % e.code
 try:
     print("tel page", len(o.open(B + "/", timeout=10).read())); print("tel sans clé", post("x", "etat"))
     c = "0123456789abcdef" * 2; subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c]); time.sleep(16)
-    for f, a in [("etat", 0), ("touche", {"k": "B"}), ("etat", 0), ("page", {"p": "live"}), ("options", 0), ("etat", 0), ("options", 0), ("chaines", 0), ("cherche", {"q": "film"}), ("page", {"p": "vod"}), ("chaine", "C"), ("etat", 0), ("options", 0), ("etat", 0), ("maj", 0), ("taille", 0)]:
-        a = {"k": K, "i": 2} if a == "C" else a; t = time.time(); r = post(c, f, a); K = r.get("k", K) if isinstance(r, dict) else K; print("tel", f, "%.2f s" % (time.time() - t), json.dumps(r, ensure_ascii=False)[:260]); time.sleep(14 if f == "chaine" else 1.5)
+    for f, a in [("etat", 0), ("touche", {"k": "B"}), ("etat", 0), ("page", {"p": "live"}), ("options", 0), ("etat", 0), ("options", 0), ("chaines", 0), ("cherche", {"q": "film"}), ("page", {"p": "vod"}), ("chaine", "C"), ("etat", 0), ("options", 0), ("etat", 0), ("maj", 0), ("taille", 0), ("direct", 0), ("direct", {"k": "av", "v": "30"}), ("source", 0), ("etat", 0), ("video", {"op": "ferme"}), ("accueil", {"g": "vod"}), ("medias", {"g": "vod", "t": "az"}), ("fiche", "F"), ("fiche", "F"), ("joue", "F"), ("etat", 0), ("etat", 0)]:
+        a = {"k": K, "i": 2} if a == "C" else {"id": I} if a == "F" else a; t = time.time(); r = post(c, f, a); K = r.get("k", K) if isinstance(r, dict) else K; I = r["L"][0]["id"] if f == "medias" and isinstance(r, dict) and r.get("L") else I; print("tel", f, "%.2f s" % (time.time() - t), json.dumps(r, ensure_ascii=False)[:260]); time.sleep(14 if f in ("chaine", "joue", "source") else 1.5)
 except Exception as e: print("tel échec", repr(e))
