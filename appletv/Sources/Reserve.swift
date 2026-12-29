@@ -79,7 +79,7 @@ final class Reserve: NSObject, URLSessionDataDelegate {
             guard ouverte else { return }; let gagne = total > avant + 1
             if gagne { rates = 0; lu { _reprises += 1 } } else { rates += 1 }
             if total == 0, rates >= S.count + 1 { lu { _erreur = mot }; return }
-            if !gagne { i += 1; if S.count > 1 { derniere = nil } }; await dors(gagne ? 0.2 : min(5, 0.4 * Double(rates)))
+            let connue = total > 0; if !gagne, !connue || rates % 4 == 0 { i += 1; if S.count > 1 { derniere = nil } }; await dors(gagne ? 0.2 : connue ? min(rates > 20 ? 5 : 1, 0.3 * Double(rates)) : min(5, 0.4 * Double(rates)))
         }
     }
 
@@ -160,7 +160,7 @@ final class Reserve: NSObject, URLSessionDataDelegate {
                 lent = -h.timeIntervalSinceNow > p.d * 0.9 ? lent + 1 : 0; if lent >= 3, choix + 1 < V.count { choix += 1; lent = 0; source = V[choix].0; saut = true; break } }
             if -neuf.timeIntervalSinceNow > max(15, x.cible * 3) { return "Le serveur n'envoie plus rien" }
             await dors(max(1, L.isEmpty ? x.cible / 3 : x.cible / 2)); guard ouverte else { return nil }
-            if let r = await prend(source), r.0.starts(with: Array("#EXTM3U".utf8)) { t = String(decoding: r.0, as: UTF8.self); u = r.1; rates = 0 } else { rates += 1; if rates > 2 { return "Le serveur ne répond pas" } }
+            if let r = await prend(source), r.0.starts(with: Array("#EXTM3U".utf8)) { t = String(decoding: r.0, as: UTF8.self); u = r.1; rates = 0 } else { rates += 1; if rates > 1 { return "Le serveur ne répond pas" } }
         }
         return nil
     }
