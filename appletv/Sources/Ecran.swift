@@ -111,7 +111,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private func fermeFiche(dit: Bool) { guard let f = fiche else { return }; fiche = nil; if dit { js("window.\(ficheVerte ? "__tm" : "__mi")&&\(ficheVerte ? "__tm" : "__mi").ferme()") }; UIView.animate(withDuration: 0.25, animations: { f.vue.alpha = 0; if let l = self.lecteur { l.moteur.vue.frame = l.bounds } }) { _ in f.vue.removeFromSuperview() } }
 
     /* ---- barres de choix ---- */
-    private func choix(_ t: String, _ L: [Choix]) { barre?.removeFromSuperview(); let b = Barre(t, L, largeur: view.bounds.width); b.frame.origin = CGPoint(x: 0, y: view.bounds.height - b.bounds.height); view.addSubview(b); barre = b; b.fini = { [weak self, weak b] in b?.removeFromSuperview(); if self?.barre === b { self?.barre = nil } } }
+    private func choix(_ t: String, _ L: [Choix], menu: String = "Menu fermer", retour: (() -> Void)? = nil) { barre?.removeFromSuperview(); let b = Barre(t, L, largeur: view.bounds.width, menu: menu); b.retour = retour; b.frame.origin = CGPoint(x: 0, y: view.bounds.height - b.bounds.height); view.addSubview(b); barre = b; b.fini = { [weak self, weak b] in b?.removeFromSuperview(); if self?.barre === b { self?.barre = nil } } }
     private static let rouge = UIColor(red: 1, green: 0.23, blue: 0.27, alpha: 1), vert = UIColor(red: 0.2, green: 0.8, blue: 0.4, alpha: 1), jaune = UIColor(red: 1, green: 0.8, blue: 0.1, alpha: 1), bleu = UIColor(red: 0.2, green: 0.55, blue: 1, alpha: 1)
     /// bouton Menu : les options de la page, ou un retour si une fenêtre est ouverte
     private func options() {
@@ -131,7 +131,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         if l.direct, n > 1 { L += [Choix("Chaîne suivante", nil, icone: "chevron.up", groupe: 1) { [weak self] in self?.js("__lecteur('zap',1)") }, Choix("Chaîne précédente", nil, icone: "chevron.down", groupe: 1) { [weak self] in self?.js("__lecteur('zap',-1)") }] }
         if !l.direct { L += [Choix("Depuis le début", nil, icone: "backward.end.fill", groupe: 1) { [weak l] in l?.moteur.va(0) }]; if i + 1 < n, rep || l.adresse.contains("/series/") { L += [Choix(rep ? "Programme suivant" : "Épisode suivant", nil, icone: "forward.end.fill", groupe: 1) { [weak self] in self?.js("__lecteur('zap',1)") }] } }
         L += [Choix("Langue", nil, icone: "waveform", groupe: 2) { [weak self] in self?.pistes(false) }, Choix("Sous-titres", nil, icone: "captions.bubble", groupe: 2) { [weak self] in self?.pistes(true) }, Choix(l.moteur.rempli ? "Image entière" : "Remplir l'écran", nil, icone: "aspectratio", groupe: 2) { [weak l] in l?.moteur.rempli.toggle() }]
-        choix(l.info["n"] as? String ?? "", L)
+        choix(l.info["n"] as? String ?? "", L, menu: "Menu quitter la vidéo") { [weak self] in self?.fermeLecteur() }
     }
     private func pistes(_ st: Bool) { guard let l = lecteur else { return }; Task { let P = await l.moteur.pistes(sousTitres: st); guard !P.isEmpty else { return dit(st ? "Pas de sous-titres sur cette source" : "Une seule langue sur cette source") }; choix(st ? "Sous-titres" : "Langue", P.map { p in Choix(p.nom, nil, choisi: p.choisie, p.prend) }) } }
 
@@ -174,8 +174,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         switch t {
         case .haut: js("__touche('ArrowUp',\(rep))"); case .bas: js("__touche('ArrowDown',\(rep))"); case .gauche: js("__touche('ArrowLeft',\(rep))"); case .droite: js("__touche('ArrowRight',\(rep))")
         case .ok: js("__ok()"); case .okLong: js("window.onTvLong&&onTvLong()"); case .lectureLongue: couleurs()
-        case .lecture: toile?.js("__lit()") { [weak self] r, _ in if (r as? String) != "1" { self?.options() } }
-        case .retour: options()
+        case .lecture: options()
+        case .retour: toile?.js("__haut()") { [weak self] r, _ in if (r as? String) != "1" { self?.options() } }
         }
     }
     /// retour à l'écran d'accueil de l'Apple TV
@@ -216,15 +216,15 @@ struct Choix {
 
 /// Une rangée d'options en bas de l'écran : gauche et droite pour choisir, OK pour valider, Menu ou bas pour fermer.
 @MainActor final class Barre: UIView {
-    var fini: (() -> Void)?; private let L: [Choix], defile = UIScrollView(), rang = UILabel(); private var i = 0, vues: [Pastille] = []
-    init(_ t: String, _ L: [Choix], largeur w: CGFloat) {
+    var fini: (() -> Void)?, retour: (() -> Void)?; private let L: [Choix], defile = UIScrollView(), rang = UILabel(); private var i = 0, vues: [Pastille] = []
+    init(_ t: String, _ L: [Choix], largeur w: CGFloat, menu: String) {
         self.L = L; super.init(frame: CGRect(x: 0, y: 0, width: w, height: 300)); let f = UIVisualEffectView(effect: UIBlurEffect(style: .dark)); f.frame = bounds; addSubview(f); let v = UIView(frame: bounds); v.backgroundColor = UIColor(red: 0.03, green: 0.04, blue: 0.07, alpha: 0.72); addSubview(v)
         let l = UILabel(frame: CGRect(x: 90, y: 30, width: w - 420, height: 44)); l.text = t; l.font = .systemFont(ofSize: 32, weight: .semibold); l.textColor = .white; addSubview(l)
         rang.frame = CGRect(x: w - 310, y: 30, width: 220, height: 44); rang.textAlignment = .right; rang.font = .monospacedDigitSystemFont(ofSize: 27, weight: .medium); rang.textColor = UIColor(white: 1, alpha: 0.6); addSubview(rang)
         defile.frame = CGRect(x: 0, y: 90, width: w, height: 124); defile.clipsToBounds = false; addSubview(defile); var x: CGFloat = 90, g = L.first?.groupe ?? 0
         for c in L { if c.groupe != g { g = c.groupe; let s = UIView(frame: CGRect(x: x + 6, y: 36, width: 2, height: 52)); s.backgroundColor = UIColor(white: 1, alpha: 0.28); defile.addSubview(s); x += 32 }; let p = Pastille(c); p.frame.origin = CGPoint(x: x, y: 20); defile.addSubview(p); vues.append(p); x += p.bounds.width + 20 }
         defile.contentSize = CGSize(width: x + 70, height: 124)
-        let a = UILabel(frame: CGRect(x: 90, y: 230, width: w - 180, height: 36)); a.text = "◀ ▶ choisir      OK valider      Menu fermer"; a.font = .systemFont(ofSize: 25); a.textColor = UIColor(white: 1, alpha: 0.6); addSubview(a); peint(false)
+        let a = UILabel(frame: CGRect(x: 90, y: 230, width: w - 180, height: 36)); a.text = "◀ ▶ choisir      OK valider      ▼ fermer      \(menu)"; a.font = .systemFont(ofSize: 25); a.textColor = UIColor(white: 1, alpha: 0.6); addSubview(a); peint(false)
     }
     required init?(coder: NSCoder) { nil }
     private func peint(_ anime: Bool = true) {
@@ -232,7 +232,7 @@ struct Choix {
         UIView.animate(withDuration: anime ? 0.16 : 0) { for (n, p) in self.vues.enumerated() { p.focus(n == self.i) } }
         if let v { let m = max(0, defile.contentSize.width - defile.bounds.width); defile.setContentOffset(CGPoint(x: max(0, min(m, v.center.x - defile.bounds.width / 2)), y: 0), animated: anime) }
     }
-    func touche(_ t: Touche) { switch t { case .gauche: if i > 0 { i -= 1; peint() }; case .droite: if i < L.count - 1 { i += 1; peint() }; case .ok: let c = L[safe: i]; fini?(); c?.fait(); case .retour, .lecture, .bas: fini?(); default: break } }
+    func touche(_ t: Touche) { switch t { case .gauche: if i > 0 { i -= 1; peint() }; case .droite: if i < L.count - 1 { i += 1; peint() }; case .ok: let c = L[safe: i]; fini?(); c?.fait(); case .retour: let r = retour; fini?(); r?(); case .lecture, .bas: fini?(); default: break } }
 }
 @MainActor private final class Pastille: UIView {
     private let t = UILabel(), im = UIImageView(), c: Choix

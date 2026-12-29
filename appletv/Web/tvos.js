@@ -237,7 +237,7 @@
     kbdWant: vide, toast: function (m) { dis("avis", m); }, alertAt: function (t, q) { var d = q - Date.now(); if (d >= 0 && d < 6048e5) setTimeout(function () { dis("avis", t); }, Math.min(d, 2147483000)); },
     openYoutube: function (id) { dis("youtube", id); }, trailerFind: function (j, id) { setTimeout(function () { window.onTrailerFound && onTrailerFound(id, ""); }, 0); }, trailerShow: vide, trailerMode: vide, trailerCmd: vide, trailerClose: vide, trailerQ: vide,
     pin: function () { return "ok-local"; }, pinMeta: vide, unpin: vide, pins: function () { return "[]"; }, homeApp: function () { return "Apple TV"; }, saveIndex: vide, numDone: vide, forget: vide, learnKey: function () { window.onKeyLearned && onKeyLearned(null, null); dis("avis", "Les touches de la télécommande Apple sont fixes"); }, resetKeys: vide,
-    keyMap: function () { return JSON.stringify({ guide: ["Vert"], menu: ["Menu"], audio: ["Menu"], subs: ["Menu"], info: ["Rouge"] }); }, installed: faux, launchApp: faux, freshStart: function () { var f = T.neuf; T.neuf = false; return !!f; },
+    keyMap: function () { return JSON.stringify({ guide: ["Vert"], menu: ["Lecture/Pause"], audio: ["Lecture/Pause maintenu"], subs: ["Lecture/Pause maintenu"], info: ["Rouge"] }); }, installed: faux, launchApp: faux, freshStart: function () { var f = T.neuf; T.neuf = false; return !!f; },
     decoders: function () { return '[{"name":"Apple VideoToolbox","type":"video/hevc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true},{"name":"Apple VideoToolbox","type":"video/avc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true}]'; },
     imgOn: vide, imgClear: vide, imgStats: function () { return "{}"; }, crashLog: function () { return T.journal || ""; }, crashClear: function () { T.journal = ""; dis("range", "journal", '""'); }, repairNow: function (q) { dis("repare", q); return "ok"; },
     prefFr: function () { return U.prefFr !== false; }, setPrefFr: function (v) { Android.uiSet("prefFr", v); }, srcStats: function () { return "{}"; }, tvStatus: function () { return '{"configured":false,"count":0,"sync":0,"epg":0,"epgN":0}'; }, tvSync: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); }, tvGuide: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); },
@@ -278,9 +278,9 @@
     if (page !== "catalogs") met("Réglages", "gearshape", function () { go("catalogs"); }); met("Réglages Apple TV", "appletv", function () { __reglages(); }); met("Quitter AND TV", "rectangle.portrait.and.arrow.right", function () { dis("quitte"); });
     return JSON.stringify({ t: titre, L: L });
   };
+  /* bouton Menu : le curseur monte sur l'onglet de la page. "1" fait, "2" il y est déjà, "" une fenêtre est ouverte */
+  window.__haut = function () { if (!racine()) return ""; var f = null, t = document.querySelector("#topbar .axTab.on"); try { f = focused; } catch (e) {} if (f && f.closest && f.closest("#topbar")) return "2"; if (!t) t = document.querySelector('#topbar [data-axgo="' + (cur === "catalogs" && document.getElementById("rxV") ? "replay" : "home") + '"]'); if (!t || !t.offsetParent) return "2"; try { stopPv(); } catch (e) {} setFocus(t); return "1"; };
   window.__option = function (i) { var o = OP[i]; if (o) setTimeout(o, 30); };
-  /* Lecture/Pause sur une page : lance ce qui est sélectionné */
-  window.__lit = function () { var m = null; try { if (!racine()) return "0"; m = focused && focused.offsetParent && itemOf(focused); } catch (e) {} if (!m) return "0"; activate(focused); return "1"; };
 
   /* réglages propres à l'Apple TV : protégés par le code des parents s'il existe */
   window.__reglages = function () { pinAsk("Réglages Apple TV", function (ok) { if (ok) dis("reglages", !!SP.pinH, !!tcle()); }); };
