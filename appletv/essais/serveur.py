@@ -11,7 +11,8 @@ def xml():
         for k in range(8): o += '<programme start="%s" stop="%s" channel="C%d.fr"><title>Programme %d &amp; suite</title><desc>Description du programme.</desc><category>Magazine</category></programme>' % (f(t + k * 3600), f(t + k * 3600 + 3600), i, k + 1)
     return o + "</tv>"
 T0 = time.time(); N = {}; TS = open(D + "/direct.ts", "rb").read(); DEBIT = len(TS) / 120
-def seg(i): return TS[int(i * 4 * DEBIT) // 188 * 188:int((i + 1) * 4 * DEBIT) // 188 * 188]
+CLES = [o for o in range(0, len(TS), 188) if TS[o + 1] & 0x5F == 0x41 and TS[o + 2] == 0 and TS[o + 3] & 0x20 and TS[o + 4] and TS[o + 5] & 0x40] + [len(TS)]
+def seg(i): return TS[:564] + TS[CLES[i * 2]:CLES[i * 2 + 2]]
 DB = {}
 def s_debut(p): return DB.setdefault(p, time.time())
 class H(http.server.BaseHTTPRequestHandler):
