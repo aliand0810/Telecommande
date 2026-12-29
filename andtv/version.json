@@ -1,8 +1,8 @@
 {
- "code": 197,
- "name": "29.0",
+ "code": 198,
+ "name": "29.3",
  "apk": "ANDTV.apk",
- "size": 76472446,
- "notes": "Bouton rouge disponible aussi pendant un replay : la fiche du combat suit la lecture. Sport à revoir, UFC et boxe en direct avec leur chaîne, combattants en favoris.",
- "date": "2026-12-28"
+ "size": 76501118,
+ "notes": "Barre de lecture redessinée pour supprimer les triangles colorés en replay. Fiche combattant avec vue 3D, photos corrigées, statistiques de la Coupe du monde et classement de Ligue 2.",
+ "date": "2026-12-29"
 }
