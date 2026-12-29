@@ -92,6 +92,13 @@ struct Piste { let nom: String; let choisie: Bool; let prend: () -> Void }
         #endif
         let t = player?.currentItem?.duration.seconds ?? 0; return t.isFinite ? t : 0
     }
+    /// hauteur réelle de l'image, 0 si inconnue
+    var hauteur: CGFloat {
+        #if canImport(TVVLCKit)
+        if parVLC { return vlc?.videoSize.height ?? 0 }
+        #endif
+        return player?.currentItem?.presentationSize.height ?? 0
+    }
     /// secondes d'image déjà en réserve (lecteur d'Apple seulement)
     var reserve: Double? { guard !parVLC, let i = player?.currentItem, let r = i.loadedTimeRanges.last?.timeRangeValue else { return nil }; return max(0, r.end.seconds - position) }
     func pause(_ b: Bool) {
@@ -139,7 +146,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     let moteur = Moteur()
     var versPage: ((String) -> Void)?, ferme: (() -> Void)?, menu: ((Bool) -> Void)?
     private(set) var info: [String: Any] = [:]
-    private let bas = Fondu(), titre = UILabel(), sous = UILabel(), heure = UILabel(), trait = UIView(), part = UIView(), g = UILabel(), d = UILabel(), icone = UIImageView(), logo = UIImageView(), roue = UIActivityIndicatorView(style: .large), alerte = UILabel()
+    private let bas = Fondu(), titre = UILabel(), sous = UILabel(), heure = UILabel(), trait = UIView(), part = UIView(), g = UILabel(), d = UILabel(), icone = UIImageView(), logo = UIImageView(), roue = UIActivityIndicatorView(style: .large), alerte = UILabel(), qualite = Plaque()
     private var cache: Task<Void, Never>?, tic: Timer?, prog: [[String: Any]] = [], vise: Double?, saute: Task<Void, Never>?, pas = 0, compte = 0, panne = false
     var direct: Bool { info["dir"] as? Bool ?? false }
     var adresse: String { info["u"] as? String ?? "" }
@@ -147,7 +154,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     override init(frame: CGRect) {
         super.init(frame: frame); backgroundColor = .black
         moteur.vue.frame = bounds; addSubview(moteur.vue); addSubview(bas)
-        for v in [titre, sous, heure, trait, g, d, icone, logo] { bas.addSubview(v) }; trait.addSubview(part); addSubview(roue); addSubview(alerte)
+        for v in [titre, sous, heure, trait, g, d, icone, logo, qualite] { bas.addSubview(v) }; trait.addSubview(part); addSubview(roue); addSubview(alerte)
         titre.font = .systemFont(ofSize: 46, weight: .bold); sous.font = .systemFont(ofSize: 29); sous.textColor = UIColor(white: 1, alpha: 0.75); heure.font = .monospacedDigitSystemFont(ofSize: 32, weight: .medium); heure.textAlignment = .right
         for l in [g, d] { l.font = .monospacedDigitSystemFont(ofSize: 26, weight: .medium); l.textColor = UIColor(white: 1, alpha: 0.8) }; d.textAlignment = .right
         for l in [titre, heure] { l.textColor = .white }; trait.backgroundColor = UIColor(white: 1, alpha: 0.25); part.backgroundColor = UIColor(red: 1, green: 0.21, blue: 0.34, alpha: 1); trait.layer.cornerRadius = 5; trait.clipsToBounds = true
@@ -160,7 +167,7 @@ extension Moteur: VLCMediaPlayerDelegate {
         super.layoutSubviews(); let w = bounds.width, h = bounds.height
         bas.frame = CGRect(x: 0, y: h - 340, width: w, height: 340); let x = logo.image == nil ? 90.0 : 250.0
         logo.frame = CGRect(x: 90, y: 130, width: 136, height: 92); titre.frame = CGRect(x: x, y: 122, width: w - x - 330, height: 58); sous.frame = CGRect(x: x, y: 182, width: w - x - 330, height: 40); heure.frame = CGRect(x: w - 330, y: 130, width: 240, height: 44)
-        icone.frame = CGRect(x: 90, y: 247, width: 34, height: 34); trait.frame = CGRect(x: 240, y: 259, width: w - 480, height: 10); g.frame = CGRect(x: 134, y: 247, width: 100, height: 34); d.frame = CGRect(x: w - 230, y: 247, width: 140, height: 34)
+        qualite.frame.origin = CGPoint(x: x, y: 74); icone.frame = CGRect(x: 90, y: 247, width: 34, height: 34); trait.frame = CGRect(x: 240, y: 259, width: w - 480, height: 10); g.frame = CGRect(x: 134, y: 247, width: 100, height: 34); d.frame = CGRect(x: w - 230, y: 247, width: 140, height: 34)
         roue.center = CGPoint(x: w / 2, y: h / 2); alerte.frame = CGRect(x: w / 2 - 460, y: h / 2 - 130, width: 920, height: 260)
     }
 
@@ -197,9 +204,9 @@ extension Moteur: VLCMediaPlayerDelegate {
             if let p = prog.first, let s = (p["s"] as? NSNumber)?.doubleValue, let e = (p["e"] as? NSNumber)?.doubleValue, s <= n.timeIntervalSince1970 * 1000, e > s { k = (n.timeIntervalSince1970 * 1000 - s) / (e - s); g.text = h(p["s"]); d.text = h(p["e"]); sous.text = (p["t"] as? String ?? "") + (prog.count > 1 ? "    Ensuite à \(h(prog[1]["s"])) : \(prog[1]["t"] as? String ?? "")" : "") }
             else { g.text = "Direct"; d.text = "" }
         } else { let t = moteur.duree, p = vise ?? moteur.position; k = t > 0 ? p / t : 0; g.text = temps(p); d.text = t > 0 ? "-" + temps(t - p) : "" }
-        part.frame = CGRect(x: 0, y: 0, width: trait.bounds.width * min(1, max(0, k)), height: 10)
+        qualite.montre(moteur.hauteur); part.frame = CGRect(x: 0, y: 0, width: trait.bounds.width * min(1, max(0, k)), height: 10)
     }
-    private func montre() { bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3) { self.bas.alpha = 0 } } }
+    private func montre() { if bas.alpha == 0 { qualite.brille() }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3) { self.bas.alpha = 0 } } }
     func cacheBandeau() { cache?.cancel(); bas.alpha = 0 }
 
     func touche(_ t: Touche, rep: Bool) {
@@ -209,7 +216,7 @@ extension Moteur: VLCMediaPlayerDelegate {
         case .okLong, .lectureLongue: menu?(false)
         case .haut, .bas: if direct, (info["nb"] as? Int ?? 0) > 1 { versPage?("__lecteur('zap',\(t == .haut ? 1 : -1))") } else { montre() }
         case .gauche, .droite: if direct { montre() } else { avance(t == .droite ? 1 : -1, rep) }
-        case .retour: if bas.alpha > 0, !panne, !moteur.enPause, !direct { cacheBandeau() } else { ferme?() }
+        case .retour: if panne { ferme?() } else { cacheBandeau(); menu?(false) }
         }
     }
     private func avance(_ s: Double, _ rep: Bool) {
@@ -223,4 +230,20 @@ private final class Fondu: UIView {
     override class var layerClass: AnyClass { CAGradientLayer.self }
     override init(frame: CGRect) { super.init(frame: frame); (layer as! CAGradientLayer).colors = [UIColor.clear.cgColor, UIColor(white: 0, alpha: 0.88).cgColor] }
     required init?(coder: NSCoder) { nil }
+}
+
+/// Badge de qualité : plaque d'argent pour la 4K, laque noire cerclée d'argent pour le reste, avec un reflet au passage.
+private final class Plaque: UIView {
+    private let fond = CAGradientLayer(), reflet = CAGradientLayer(), t = UILabel(); private var nom = ""
+    override init(frame: CGRect) {
+        super.init(frame: frame); layer.cornerRadius = 9; layer.borderWidth = 2; clipsToBounds = true; layer.addSublayer(fond); addSubview(t); layer.addSublayer(reflet); t.font = .systemFont(ofSize: 22, weight: .heavy); isHidden = true
+        reflet.colors = [UIColor(white: 1, alpha: 0).cgColor, UIColor(white: 1, alpha: 0.9).cgColor, UIColor(white: 1, alpha: 0).cgColor]; reflet.startPoint = CGPoint(x: 0, y: 0.35); reflet.endPoint = CGPoint(x: 1, y: 0.65); reflet.frame = CGRect(x: -90, y: 0, width: 70, height: 38)
+    }
+    required init?(coder: NSCoder) { nil }
+    func montre(_ h: CGFloat) {
+        let n = h >= 1600 ? "4K UHD" : h >= 1000 ? "FULL HD" : h >= 700 ? "HD" : h > 0 ? "SD" : ""; isHidden = n.isEmpty; guard n != nom else { return }; nom = n; let k = n == "4K UHD", c = { (x: CGFloat) in UIColor(white: x, alpha: 1).cgColor }
+        t.attributedText = NSAttributedString(string: n, attributes: [.kern: 1.6, .foregroundColor: k ? UIColor(white: 0.05, alpha: 1) : n == "SD" ? UIColor(white: 0.65, alpha: 1) : UIColor.white]); t.sizeToFit(); bounds.size = CGSize(width: t.bounds.width + 26, height: 38); t.frame.origin = CGPoint(x: 13, y: (38 - t.bounds.height) / 2); fond.frame = bounds; superview?.superview?.setNeedsLayout()
+        fond.colors = k ? [c(0.54), c(0.96), c(0.72), c(1), c(0.61), c(0.93), c(0.52)] : [c(0.24), c(0.1), c(0.02), c(0.12)]; fond.locations = k ? nil : [0, 0.46, 0.54, 1]; fond.startPoint = k ? CGPoint(x: 0, y: 0.4) : CGPoint(x: 0.5, y: 0); fond.endPoint = k ? CGPoint(x: 1, y: 0.6) : CGPoint(x: 0.5, y: 1); layer.borderColor = c(k ? 0.95 : n == "SD" ? 0.4 : 0.72); brille()
+    }
+    func brille() { let a = CABasicAnimation(keyPath: "transform.translation.x"); a.fromValue = 0; a.toValue = bounds.width + 180; a.duration = 0.9; a.beginTime = CACurrentMediaTime() + 0.25; a.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut); reflet.add(a, forKey: "reflet") }
 }

@@ -237,7 +237,7 @@
     kbdWant: vide, toast: function (m) { dis("avis", m); }, alertAt: function (t, q) { var d = q - Date.now(); if (d >= 0 && d < 6048e5) setTimeout(function () { dis("avis", t); }, Math.min(d, 2147483000)); },
     openYoutube: function (id) { dis("youtube", id); }, trailerFind: function (j, id) { setTimeout(function () { window.onTrailerFound && onTrailerFound(id, ""); }, 0); }, trailerShow: vide, trailerMode: vide, trailerCmd: vide, trailerClose: vide, trailerQ: vide,
     pin: function () { return "ok-local"; }, pinMeta: vide, unpin: vide, pins: function () { return "[]"; }, homeApp: function () { return "Apple TV"; }, saveIndex: vide, numDone: vide, forget: vide, learnKey: function () { window.onKeyLearned && onKeyLearned(null, null); dis("avis", "Les touches de la télécommande Apple sont fixes"); }, resetKeys: vide,
-    keyMap: function () { return JSON.stringify({ guide: ["Vert"], menu: ["Lecture/Pause"], audio: [], subs: [], info: ["Rouge"] }); }, installed: faux, launchApp: faux, freshStart: function () { var f = T.neuf; T.neuf = false; return !!f; },
+    keyMap: function () { return JSON.stringify({ guide: ["Vert"], menu: ["Menu"], audio: ["Menu"], subs: ["Menu"], info: ["Rouge"] }); }, installed: faux, launchApp: faux, freshStart: function () { var f = T.neuf; T.neuf = false; return !!f; },
     decoders: function () { return '[{"name":"Apple VideoToolbox","type":"video/hevc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true},{"name":"Apple VideoToolbox","type":"video/avc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true}]'; },
     imgOn: vide, imgClear: vide, imgStats: function () { return "{}"; }, crashLog: function () { return T.journal || ""; }, crashClear: function () { T.journal = ""; dis("range", "journal", '""'); }, repairNow: function (q) { dis("repare", q); return "ok"; },
     prefFr: function () { return U.prefFr !== false; }, setPrefFr: function (v) { Android.uiSet("prefFr", v); }, srcStats: function () { return "{}"; }, tvStatus: function () { return '{"configured":false,"count":0,"sync":0,"epg":0,"epgN":0}'; }, tvSync: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); }, tvGuide: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); },
@@ -253,6 +253,34 @@
   function champ() { var f = null; try { f = focused; } catch (e) {} var a = document.activeElement, r = [f, a].filter(function (x) { return x && (x.tagName === "TEXTAREA" || x.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit|file|color)$/.test(x.type)) && x.offsetParent; })[0]; return r || null; }
   window.__ok = function () { var c = champ(); if (c) { var l = c.closest && c.closest(".fld"); l = l && l.querySelector("label"); window.__champ = c; return dis("clavier", l && l.textContent || c.placeholder || "Texte", c.value || "", c.type === "password"); } window.onTvOk && onTvOk(); };
   window.__texte = function (t) { var c = window.__champ; if (!c || !document.body.contains(c)) return window.onRemoteText && onRemoteText(t, true); c.focus(); c.value = t; c.dispatchEvent(new Event("input", { bubbles: true })); var e = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }); Object.defineProperty(e, "keyCode", { get: function () { return 13; } }); c.dispatchEvent(e); };
+
+  /* ---- bouton Menu : les options de la page affichée. Rend "" si une fenêtre est ouverte : Menu sert alors de retour. ---- */
+  var OP = [];
+  function racine() { var e = document.elementFromPoint(100, 18); if (!e || !e.closest("#topbar")) return false; try { if (PIN.on || anyOverlay()) return false; } catch (x) {} return true; }
+  function favori(it) { if (isFav(it.u)) favs = favs.filter(function (f) { return f.u !== it.u; }); else favs.push({ n: it.n, u: it.u, logo: it.logo, kind: isLive(it) ? "live" : it.kind || "vod", cat: activeId, sid: it.sid, tid: it.tid }); S(pk("favs"), favs); toast(isFav(it.u) ? "Ajouté aux favoris" : "Retiré des favoris"); refresh(); }
+  var IC = [[/^tous les groupes|^catégories/i, "square.grid.2x2"], [/guide/i, "calendar"], [/favoris|épinglées/i, "star"], [/affichage/i, "rectangle.3.group"], [/^trier/i, "arrow.up.arrow.down"], [/préférences/i, "slider.horizontal.3"], [/combattants/i, "figure.boxing"], [/vus|continuer/i, "clock"], [/ma liste/i, "bookmark"], [/nouve/i, "sparkles"], [/sport|foot|tennis|boxe|mma|ufc/i, "trophy"]];
+  function icone(n) { for (var i = 0; i < IC.length; i++) if (IC[i][0].test(n)) return IC[i][1]; return "circle.grid.2x1"; }
+  window.__options = function () {
+    if (!racine()) return ""; OP = []; var L = [], G = 0, vu = {}, f = null, m = null;
+    function met(n, ic, fait, on) { n = String(n || "").replace(/\s+/g, " ").trim(); if (!n || vu[n]) return; vu[n] = 1; L.push({ n: n, ic: ic, g: G, on: !!on }); OP.push(fait); }
+    var page = cur === "catalogs" && document.getElementById("rxV") ? "replay" : cur, bar = document.querySelector("#topbar .axTab.on"), titre = page === "catalogs" ? "Réglages" : page === "replay" ? "Replay" : bar ? bar.textContent.trim() : "AND TV";
+    /* 1. le titre ou la chaîne sélectionnés */
+    try { f = focused; m = f && f.offsetParent && itemOf(f); } catch (e) {}
+    if (m) { var it = m.it, live = isLive(it); titre += " · " + nm(it); met(live ? "Regarder" : isSerU(it.u) ? "Ouvrir la série" : "Lire", "play.fill", function () { activate(f); }); met(live ? "Programme de la chaîne" : "Fiche", live ? "list.bullet.rectangle" : "info.circle", function () { setFocus(f); onTvAction("info"); }); met(isFav(it.u) ? "Retirer des favoris" : "Mettre en favori", isFav(it.u) ? "star.slash" : "star", function () { favori(it); }); met("Plus d'options", "ellipsis.circle", function () { setFocus(f); openQuick(); }); G++; }
+    /* 2. les choix de la page : outils d'abord, puis filtres */
+    var P = [].filter.call(document.querySelectorAll(page === "catalogs" ? "#setSide .sCat" : page === "replay" ? "#hb2 .h2i, #rxV .rxP, #rxV [data-rpx]" : "#hb2 .h2i"), function (e) { return e.offsetParent; });
+    function pose(e) { var s = e.querySelector(page === "catalogs" ? "div" : "b, span"), n = s && s.firstChild && s.firstChild.nodeType === 3 ? s.firstChild.nodeValue : e.textContent; met(n, page === "catalogs" ? "gearshape" : icone(n), function () { var x = e; if (!document.body.contains(x)) { var k = e.dataset.h2; x = k != null && document.querySelector('#hb2 [data-h2="' + k + '"]'); } if (x) { setFocus(x); activate(x); } }, e.classList.contains("on") || e.classList.contains("sel")); }
+    P.filter(function (e) { return e.classList.contains("cat") || e.closest(".hR"); }).forEach(pose); if (L.length && L[L.length - 1].g === G) G++;
+    P.filter(function (e) { return !(e.classList.contains("cat") || e.closest(".hR")); }).slice(0, 14).forEach(pose); if (L.length && L[L.length - 1].g === G) G++;
+    /* 3. partout */
+    met("Retour", "arrow.uturn.backward", function () { onTvBack(); });
+    met("Rechercher", "magnifyingglass", function () { var e = document.getElementById("ytSearch"); if (e) activate(e); }); met("Guide TV", "calendar", function () { if (cur === "live") return onTvAction("guide"); var e = document.querySelector("#topbar [data-axgo=live]"); if (e) activate(e); else go("live"); setTimeout(function () { onTvAction("guide"); }, 1300); }); met("Profils", "person.crop.circle", function () { openProfiles(false); });
+    if (page !== "catalogs") met("Réglages", "gearshape", function () { go("catalogs"); }); met("Réglages Apple TV", "appletv", function () { __reglages(); }); met("Quitter AND TV", "rectangle.portrait.and.arrow.right", function () { dis("quitte"); });
+    return JSON.stringify({ t: titre, L: L });
+  };
+  window.__option = function (i) { var o = OP[i]; if (o) setTimeout(o, 30); };
+  /* Lecture/Pause sur une page : lance ce qui est sélectionné */
+  window.__lit = function () { var m = null; try { if (!racine()) return "0"; m = focused && focused.offsetParent && itemOf(focused); } catch (e) {} if (!m) return "0"; activate(focused); return "1"; };
 
   /* réglages propres à l'Apple TV : protégés par le code des parents s'il existe */
   window.__reglages = function () { pinAsk("Réglages Apple TV", function (ok) { if (ok) dis("reglages", !!SP.pinH, !!tcle()); }); };
