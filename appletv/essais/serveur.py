@@ -38,6 +38,9 @@ class H(http.server.BaseHTTPRequestHandler):
                     z = int((t + 12 + time.time() - t0) * DEBIT); s.wfile.write(TS[o:z]); o = z; time.sleep(.1)
             except Exception: pass
             return
+        if p.endswith("/62.m3u8"):
+            b = ("#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:0\n" + "".join("#EXTINF:4.0,\n/chrono/%d.ts\n" % i for i in range(16)) + "#EXT-X-ENDLIST\n").encode(); s.send_response(200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
+        if p.startswith("/chrono/"): b = open(D + p, "rb").read(); s.send_response(200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
         if p.startswith("/timeshift/"):   # enregistrement coupé par le serveur au bout de 68 s, à partir de n'importe quelle minute
             if not p.endswith(".m3u8"): s.send_response(404); s.send_header("Content-Length", "0"); s.end_headers(); return
             k = int(p.split("/")[5][-2:]) * 15; b = ("#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:0\n" + "".join("#EXT-X-DISCONTINUITY\n#EXTINF:4.0,\n/seg/%d.ts\n" % (i % 30) for i in range(k, k + 17)) + "#EXT-X-ENDLIST\n").encode()
@@ -47,7 +50,7 @@ class H(http.server.BaseHTTPRequestHandler):
             s.send_response(503 if pan else 200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
         if p.startswith("/seg/"): b = seg(int(p[5:-3]) % 30); s.send_response(200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
         if p.startswith("/live/") and p.endswith(".m3u8"): s.send_response(302); s.send_header("Location", HLS); s.send_header("Content-Length", "0"); s.end_headers(); return
-        b = M.encode() if p == "/liste.m3u" else xml().encode() if p == "/guide.xml" else open(D + "/film.mkv", "rb").read() if p.endswith(".mkv") else None; c = 200; h = {}
+        b = M.encode() if p == "/liste.m3u" else xml().encode() if p == "/guide.xml" else open(D + ("/chrono/c.mkv" if p.endswith("62.mkv") else "/film.mkv"), "rb").read() if p.endswith(".mkv") else None; c = 200; h = {}
         if b is None: b = b"absent"; c = 404
         r = s.headers.get("Range")
         if r and c == 200: a, z = r[6:].split("-"); n = len(b); a = int(a or 0); z = min(int(z or n - 1), n - 1); h["Content-Range"] = "bytes %d-%d/%d" % (a, z, n); b = b[a:z + 1]; c = 206

@@ -10,3 +10,11 @@ try:
     for f, a in [("etat", 0), ("touche", {"k": "B"}), ("etat", 0), ("page", {"p": "live"}), ("options", 0), ("etat", 0), ("options", 0), ("chaines", 0), ("cherche", {"q": "film"}), ("page", {"p": "vod"}), ("mesure", 0), ("chaine", "C"), ("etat", 0), ("mesure", {"ecran": True}), ("mesure", 0), ("mesure", {"ecran": False}), ("options", 0), ("etat", 0), ("maj", 0), ("taille", 0), ("cles", 0), ("cles", {"k": "tmdb", "v": "xx"}), ("regl", {"q": "apercu"}), ("reglOuvre", {"sec": "api", "i": 0}), ("chaines", 0), ("epg", "E"), ("prog", "E"), ("prog", {"cur": 1}), ("direct", 0), ("direct", {"k": "av", "v": "30"}), ("source", 0), ("etat", 0), ("video", {"op": "ferme"}), ("accueil", {"g": "vod"}), ("medias", {"g": "vod", "t": "az"}), ("fiche", "F"), ("fiche", "F"), ("joue", "F"), ("etat", 0), ("etat", 0)]:
         a = {"k": K, "i": 2} if a == "C" else {"k": K, "i": 1, "L": [0, 1, 2]} if a == "E" else {"id": I} if a == "F" else a; t = time.time(); r = post(c, f, a); K = r.get("k", K) if isinstance(r, dict) else K; I = r["L"][0]["id"] if f == "medias" and isinstance(r, dict) and r.get("L") else I; print("tel", f, "%.2f s" % (time.time() - t), json.dumps(r, ensure_ascii=False)[:260]); time.sleep(14 if f in ("chaine", "joue", "source") else 1.5)
 except Exception as e: print("tel échec", repr(e))
+
+try:
+    subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c, "-suite", open("essais/chrono/suite.txt").read()]); time.sleep(36)
+    for op, x in [("", 0), ("resultat", 0), ("resultat", 0), ("decale", 1), ("chrono", 0)]:
+        if op: post(c, "video", {"op": op, "s": x}); time.sleep(1.5)
+        v = post(c, "etat").get("video", {}); print("tel match", op, v.get("match"), json.dumps(v.get("film"), ensure_ascii=False), v.get("pos"))
+        if op == "resultat" and v.get("film", {}).get("tout"): subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-chronoresultat.png"])
+except Exception as e: print("tel échec match", repr(e))

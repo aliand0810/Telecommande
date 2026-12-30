@@ -98,7 +98,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         let avant = apercu != nil, garde = apercu?.cede(pour: o["u"] as? String ?? ""); montreApercu("", .zero); if lecteur != nil, let f = fiche, f.vue.superview != nil, (o["u"] as? String) != lecteur?.adresse { fermeFiche(dit: true) }
         if let l = lecteur { l.joue(o, reserve: garde); return }
         let l = Lecteur(frame: view.bounds); lecteur = l; view.insertSubview(l, belowSubview: avis); js("window.onAppHide&&onAppHide()")
-        l.versPage = { [weak self] in self?.js($0) }; l.ferme = { [weak self] in self?.fermeLecteur() }; l.menu = { [weak self] _ in self?.menuLecteur() }
+        l.versPage = { [weak self] in self?.js($0) }; l.dire = { [weak self] in self?.dit($0) }; l.ferme = { [weak self] in self?.fermeLecteur() }; l.menu = { [weak self] _ in self?.menuLecteur() }
         DispatchQueue.main.asyncAfter(deadline: .now() + (avant && garde == nil ? 0.8 : 0)) { [weak l] in if let l { l.joue(o, reserve: garde) } else { garde?.arrete() } }   // un seul flux à la fois chez beaucoup de fournisseurs
     }
     private func fermeLecteur() { guard let l = lecteur else { return }; barre?.removeFromSuperview(); barre = nil; fermeFiche(dit: true); l.arrete(); lecteur = nil; UIView.animate(withDuration: 0.2, animations: { l.alpha = 0 }) { _ in l.removeFromSuperview() }; js("window.onTvResume&&onTvResume()") }
@@ -131,6 +131,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private func menuLecteur() {
         guard let l = lecteur else { return }; let rep = l.info["rep"] as? Bool ?? false, p = l.moteur.enPause, n = l.info["nb"] as? Int ?? 0, i = l.info["i"] as? Int ?? 0
         var L = [Choix("Fermer la vidéo", nil, icone: "xmark") { [weak self] in self?.fermeLecteur() }, Choix(p ? "Reprendre" : "Pause", nil, icone: p ? "play.fill" : "pause.fill") { [weak l] in l?.moteur.pause(!p) }, Choix(l.mesuresLa ? "Masquer les mesures" : "Mesures en direct", nil, icone: "waveform.path.ecg") { [weak l] in l?.montreMesures(!(l?.mesuresLa ?? true)) }]
+        if l.surMatch { L += [Choix(l.tout ? "Suivre le score avec l'image" : "Voir le résultat du match", nil, icone: l.tout ? "play.rectangle" : "trophy", groupe: 1) { [weak l] in l?.montreResultat(!(l?.tout ?? true)) }] }
+        if l.filmLa { L += [Choix("Régler le score sur le chrono", nil, icone: "timer", groupe: 1) { [weak l] in l?.chercheChrono() }, Choix("Score en avance", nil, icone: "gobackward.15", groupe: 1) { [weak l] in l?.decale(15) }, Choix("Score en retard", nil, icone: "goforward.15", groupe: 1) { [weak l] in l?.decale(-15) }] }
         if l.direct || rep { L += [Choix("Fiche du match", Self.rouge, groupe: 1) { [weak self] in self?.ouvreFiche(verte: false) }] }
         if l.direct { L += [Choix("Replays", Self.vert, groupe: 1) { [weak self] in self?.ouvreFiche(verte: true) }] }
         if l.direct, n > 1 { L += [Choix("Chaîne suivante", nil, icone: "chevron.up", groupe: 1) { [weak self] in self?.js("__lecteur('zap',1)") }, Choix("Chaîne précédente", nil, icone: "chevron.down", groupe: 1) { [weak self] in self?.js("__lecteur('zap',-1)") }] }
@@ -206,7 +208,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "options": if let b = barre { b.touche(.bas) } else if lecteur != nil { menuLecteur() } else { options() }
         case "choix": barre?.prend(i)
         case "texte": let t = String((a["t"] as? String ?? "").prefix(4000)); if let s = saisie { s.0.textFields?.first?.text = t; if a["fin"] as? Bool == true { saisie = nil; s.0.dismiss(animated: true) { [weak self] in s.3(t); self?.becomeFirstResponder() } } } else { r = await page("texte", a) }
-        case "video": if let l = lecteur { switch a["op"] as? String { case "pause": l.moteur.pause(!l.moteur.enPause); case "ferme": fermeLecteur(); case "va": l.vaA((a["s"] as? NSNumber)?.doubleValue ?? 0); case "zap": js("__lecteur('zap',\(i == 1 ? 1 : -1))"); default: break } }
+        case "video": if let l = lecteur { switch a["op"] as? String { case "pause": l.moteur.pause(!l.moteur.enPause); case "ferme": fermeLecteur(); case "va": l.vaA((a["s"] as? NSNumber)?.doubleValue ?? 0); case "zap": js("__lecteur('zap',\(i == 1 ? 1 : -1))"); case "resultat": l.montreResultat(!l.tout); case "chrono": l.chercheChrono(); case "decale": l.decale((a["s"] as? NSNumber)?.doubleValue ?? 0 > 0 ? 15 : -15); default: break } }
         case "mesure": if let l = lecteur { if let b = a["ecran"] as? Bool { l.montreMesures(b) }; r = l.moteur.mesure.json; r["n"] = l.info["n"] as? String ?? ""; r["ecran"] = l.mesuresLa } else { r = ["rien": 1] }
         case "maj": if a["op"] as? String == "cherche" { let n = await Interface.cherche(); r["neuve"] = n ?? ""; if n != nil, lecteur == nil { demarre() } }; r["ui"] = Interface.nom; r["app"] = Appareil.version; r["appNeuve"] = Interface.appli ?? ""
         case "etat":

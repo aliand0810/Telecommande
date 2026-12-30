@@ -157,6 +157,7 @@ struct Piste { let nom: String; let choisie: Bool; let prend: () -> Void }
     }
     private func coupe() { veille?.cancel(); veille = nil; direct?.arrete(); direct = nil; coupeLecteurs() }
     private func coupeLecteurs() {
+        finImage()
         garde?.cancel(); obs = []; if let f = fin { NotificationCenter.default.removeObserver(f); fin = nil }
         player?.pause(); player?.replaceCurrentItem(with: nil); player = nil; av.couche.player = nil
         #if canImport(TVVLCKit)
@@ -212,6 +213,26 @@ struct Piste { let nom: String; let choisie: Bool; let prend: () -> Void }
         #endif
         return player?.currentItem?.presentationSize.height ?? 0
     }
+    /* ---- une image de la vidéo, pour y lire le chrono du match ---- */
+    private var sortie: AVPlayerItemVideoOutput?, sortieDe: AVPlayerItem?
+    #if canImport(TVVLCKit)
+    private var photo: (URL, Bool, ([Int]?) -> Void)?
+    #endif
+    func finImage() { if let o = sortie { sortieDe?.remove(o) }; sortie = nil; sortieDe = nil }
+    /// rend les chronos lus, [] s'il n'y en a pas, nil si l'image n'est pas accessible
+    func lisImage(bas: Bool, _ fin: @escaping @MainActor ([Int]?) -> Void) {
+        #if canImport(TVVLCKit)
+        if parVLC { guard let v = vlc, photo == nil else { return fin(nil) }; let u = FileManager.default.temporaryDirectory.appendingPathComponent("chrono-\(Int(Date().timeIntervalSince1970 * 1000)).png"); photo = (u, bas, fin); v.saveVideoSnapshot(at: u.path, withWidth: 1920, andHeight: 1080)
+            Task { [weak self] in try? await Task.sleep(nanoseconds: 3_000_000_000); if let s = self, let p = s.photo, p.0 == u { s.photo = nil; try? FileManager.default.removeItem(at: u); p.2(nil) } }; return }
+        #endif
+        guard let i = player?.currentItem else { return fin(nil) }
+        if sortieDe !== i { finImage(); let o = AVPlayerItemVideoOutput(pixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange, kCVPixelBufferWidthKey as String: 1920, kCVPixelBufferHeightKey as String: 1080]); i.add(o); sortie = o; sortieDe = i; return fin([]) }
+        guard let b = sortie?.copyPixelBuffer(forItemTime: i.currentTime(), itemTimeForDisplay: nil) else { return fin(nil) }
+        DispatchQueue.global(qos: .utility).async { let L = Bande.lis(b, bas: bas); Task { @MainActor in fin(L) } }
+    }
+    #if canImport(TVVLCKit)
+    fileprivate func photoPrise() { guard let (u, bas, fin) = photo else { return }; photo = nil; DispatchQueue.global(qos: .utility).async { let i = UIImage(contentsOfFile: u.path); try? FileManager.default.removeItem(at: u); let L = i.flatMap { Bande.lis($0, bas: bas) }; Task { @MainActor in fin(L) } } }
+    #endif
     /// secondes d'image déjà en réserve
     var reserve: Double? { if let r = direct { return max(0, r.total - (phase == .remplit ? r.debut : position)) }; guard !parVLC, let i = player?.currentItem, let r = i.loadedTimeRanges.last?.timeRangeValue else { return nil }; return max(0, r.end.seconds - position) }
     func pause(_ b: Bool) {
@@ -250,6 +271,7 @@ extension Moteur: VLCMediaPlayerDelegate {
             case .ended, .stopped: if let r = self.direct { if self.phase == .joue { self.refait(r, self.position) } } else if self.parti { self.etat?(.fini) } else { self.suivant() }
             default: break } }
     }
+    nonisolated func mediaPlayerSnapshot(_ n: Notification) { Task { @MainActor in self.photoPrise() } }
     nonisolated func mediaPlayerTimeChanged(_ n: Notification) { Task { @MainActor in guard let v = self.vlc, (n.object as? VLCMediaPlayer) === v, v.time.intValue > 0, self.direct == nil else { return }; self.commence() } }
 }
 #endif
@@ -257,7 +279,7 @@ extension Moteur: VLCMediaPlayerDelegate {
 /// Le lecteur plein écran, avec son bandeau.
 @MainActor final class Lecteur: UIView {
     private(set) var moteur = Moteur()
-    var versPage: ((String) -> Void)?, ferme: (() -> Void)?, menu: ((Bool) -> Void)?
+    var versPage: ((String) -> Void)?, dire: ((String) -> Void)?, ferme: (() -> Void)?, menu: ((Bool) -> Void)?
     private(set) var info: [String: Any] = [:]
     private let bas = Fondu(), titre = UILabel(), sous = UILabel(), heure = UILabel(), trait = UIView(), part = UIView(), g = UILabel(), d = UILabel(), icone = UIImageView(), logo = UIImageView(), roue = UIActivityIndicatorView(style: .large), alerte = UILabel(), qualite = Plaque(), attente = UILabel(), gardeL = UILabel()
     private var cache: Task<Void, Never>?, tic: Timer?, prog: [[String: Any]] = [], vise: Double?, saute: Task<Void, Never>?, pas = 0, compte = 0, panne = false
@@ -274,22 +296,25 @@ extension Moteur: VLCMediaPlayerDelegate {
         for l in [titre, heure] { l.textColor = .white }; trait.backgroundColor = UIColor(white: 1, alpha: 0.25); part.backgroundColor = UIColor(red: 1, green: 0.21, blue: 0.34, alpha: 1); trait.layer.cornerRadius = 5; trait.clipsToBounds = true
         icone.tintColor = .white; icone.contentMode = .scaleAspectFit; logo.contentMode = .scaleAspectFit; roue.color = .white
         alerte.numberOfLines = 0; alerte.textAlignment = .center; alerte.textColor = .white; alerte.font = .systemFont(ofSize: 34, weight: .medium); alerte.backgroundColor = UIColor(white: 0, alpha: 0.75); alerte.layer.cornerRadius = 28; alerte.clipsToBounds = true; alerte.isHidden = true
-        moteur.etat = { [weak self] e in self?.change(e) }; bas.addSubview(plaque); plaque.isHidden = true
+        moteur.etat = { [weak self] e in self?.change(e) }; bas.insertSubview(tableau, at: 0); tableau.isHidden = true; tableau.contentScaleFactor = min(UIScreen.main.scale, 1.5)
+        calage.cale = { [weak self] d, s, dem in self?.cale(d, s, dem) ?? false }; calage.rate = { [weak self] in guard let s = self else { return }; s.dire?(s.calage.pannes > 8 ? "Impossible de lire l'image de cette vidéo : règle le score à la main dans le menu" : "Aucun chrono lisible à l'image pour l'instant") }
     }
     required init?(coder: NSCoder) { nil }
     override func layoutSubviews() {
         super.layoutSubviews(); let w = bounds.width, h = bounds.height
         bas.frame = CGRect(x: 0, y: h - 340, width: w, height: 340); let x = logo.image == nil ? 90.0 : 250.0
         logo.frame = CGRect(x: 90, y: 130, width: 136, height: 92); titre.frame = CGRect(x: x, y: 122, width: w - x - 330, height: 58); sous.frame = CGRect(x: x, y: 182, width: w - x - 460, height: 40); heure.frame = CGRect(x: w - 330, y: 130, width: 240, height: 44)
-        plaque.frame = CGRect(x: 90, y: -24, width: w - 180, height: 130)
         qualite.frame.origin = CGPoint(x: x, y: 74); icone.frame = CGRect(x: 90, y: 247, width: 34, height: 34); trait.frame = CGRect(x: 240, y: 259, width: w - 480, height: 10); g.frame = CGRect(x: 134, y: 247, width: 100, height: 34); d.frame = CGRect(x: w - 230, y: 247, width: 140, height: 34)
         roue.center = CGPoint(x: w / 2, y: h / 2); attente.frame = CGRect(x: w / 2 - 250, y: h / 2 + 60, width: 500, height: 36); gardeL.frame = CGRect(x: w - 430, y: 182, width: 340, height: 40); alerte.frame = CGRect(x: w / 2 - 460, y: h / 2 - 130, width: 920, height: 260)
+        /* un match : le titre monte, le tableau prend tout le bas */
+        let m = surMatch; tableau.isHidden = !m; for z in [trait, g, d, icone, logo, gardeL] as [UIView] { z.isHidden = m }; bas.match(m); guard m else { return }; bas.frame = bounds
+        titre.frame = CGRect(x: 96, y: 60, width: w - 560, height: 58); sous.frame = CGRect(x: 96, y: 120, width: w - 560, height: 40); heure.frame = CGRect(x: w - 336, y: 66, width: 240, height: 44); qualite.frame.origin = CGPoint(x: 96, y: 172); tableau.frame = CGRect(x: 0, y: h - Tableau.H, width: w, height: Tableau.H)
     }
 
     func joue(_ o: [String: Any], reserve r: Reserve? = nil) {
         info = o; prog = []; attente.text = nil; gardeL.text = nil; vise = nil; panne = false; alerte.isHidden = true; titre.text = (o["no"] as? Int).flatMap { $0 > 0 ? "\($0)   " : nil }.map { $0 + (o["n"] as? String ?? "") } ?? o["n"] as? String; sous.text = nil; logo.image = nil; setNeedsLayout()
         if let s = o["logo"] as? String, let u = Pont.adresse(s) { let a = adresse; Task { if let (x, _) = try? await Pont.images.data(from: u), self.adresse == a { self.logo.image = UIImage(data: x); self.setNeedsLayout() } } }
-        suite?.arrete(); suite?.vue.removeFromSuperview(); suite = nil; decal = 0; rates = 0; rateA = -99; filmT = 0; film = nil; plaque.film = nil; dernierF = -1; fixe = (0, Date()); marques.forEach { $0.removeFromSuperview() }; marques = []
+        suite?.arrete(); suite?.vue.removeFromSuperview(); suite = nil; decal = 0; rates = 0; rateA = -99; filmT = 0; film = nil; film0 = nil; tableau.film = nil; dec = []; tout = false; calage.neuf(); dernierF = -1; fixe = (0, Date()); 
         let p = (o["pos"] as? NSNumber)?.doubleValue ?? 0
         if rediff, p / 1000 > 60, relance(p / 1000) { sous.text = "Reprise à \(temps(place))" } else { lance(o, p / 1000, r) }
         montre(); tic?.invalidate(); tic = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in Task { @MainActor in self?.seconde() } }
@@ -328,22 +353,40 @@ extension Moteur: VLCMediaPlayerDelegate {
     }
 
     /* ---- le score suit l'image ---- */
-    private let plaque = PlaqueScore(); private var film: FilmMatch?, filmT = 0, dernierF = -1.0, marques: [UIView] = []
+    private let tableau = Tableau(), calage = Calage(); private var film: FilmMatch?, film0: FilmMatch?, dec: [Double?] = [], filmT = 0, dernierF = -1.0
+    private(set) var tout = false
+    /// un film de match est là : en direct il n'apparaît qu'une fois réglé sur l'image
+    var surMatch: Bool { film != nil && !direct }
+    var filmLa: Bool { film != nil }
+    private var regle: Bool { dec.contains { $0 != nil } }
+    /// place de l'image dans le film ; en direct, l'heure qu'il est
+    private var placeF: Double { direct ? Date().timeIntervalSince1970 : place }
     func film(_ j: String) {
-        guard let f = FilmMatch(j) else { if j.contains("\"fin\":1") { filmT = 99999 }; return }; guard f.cle == adresse else { return }; film = f; plaque.film = f; dernierF = -1; peint()
-        for u in [f.a.logo, f.b.logo] where !u.isEmpty && plaque.logos[u] == nil { if let x = Pont.adresse(u) { Task { if let (d, _) = try? await Pont.images.data(from: x), let i = UIImage(data: d) { self.plaque.logos[u] = i; self.peint() } } } }
+        guard let f = FilmMatch(j) else { if j.contains("\"fin\":1") { filmT = 99999 }; return }; guard f.cle == adresse, f.vif == direct else { return }; let neuf = film0 == nil; film0 = f; if dec.count != f.periodes.count { dec = (0..<f.periodes.count).map { $0 < dec.count ? dec[$0] : nil } }; pose(); if neuf { dernierF = -1; dis(); setNeedsLayout(); layoutIfNeeded(); if bas.alpha > 0 { tableau.ouvre() }; peint() }
+        for u in [f.a.logo, f.b.logo] where !u.isEmpty && tableau.logos[u] == nil { if let x = Pont.adresse(u) { Task { if let (d, _) = try? await Pont.images.data(from: x), let i = UIImage(data: d) { self.tableau.logos[u] = i; self.peint() } } } }
     }
+    private func pose() { film = film0?.applique(dec); tableau.film = film }
+    /// la fiche du match suit les mêmes réglages
+    private func dis() { let d = dec.map { $0.map { String(Int($0 * 1000)) } ?? "null" }.joined(separator: ","); versPage?("window.__filmCale&&__filmCale(\(enJS(adresse)),[\(d)],\(tout ? 1 : 0))") }
+    private func cale(_ d: Double, _ sec: Int, _ demande: Bool) -> Bool {
+        guard let f0 = film0, let f = film, let r = f0.trouve(d, sec, regle: f), r.i < dec.count else { return false }; dec[r.i] = r.d; pose(); dernierF = -1; dis(); let s = Int(abs(r.saut)); trace("chrono lu \(sec / 60):\(String(format: "%02d", sec % 60)), score recalé de \(s) s")
+        if demande || s >= 5 { dire?("Chrono de l'image : \(sec / 60):\(String(format: "%02d", sec % 60))" + (s < 2 ? ", déjà bien réglé" : ". Score recalé de " + (s >= 60 ? "\(s / 60) min \(s % 60) s" : "\(s) s"))) }; peint(); return true
+    }
+    func chercheChrono() { guard film != nil else { return }; dire?("Lecture du chrono à l'image…"); calage.force() }
+    /// réglage à la main : + le score arrive plus tard
+    func decale(_ s: Double) { guard film0 != nil else { return }; var der = dec.compactMap { $0 }.first ?? 0; for i in dec.indices { if let x = dec[i] { der = x }; dec[i] = der + s }; pose(); dernierF = -1; dis(); peint(); dire?("Score \(s > 0 ? "retardé" : "avancé") de \(Int(abs(s))) s") }
+    func montreResultat(_ b: Bool) { guard surMatch else { return }; tout = b; dis(); montre(); dire?(b ? "Résultat affiché" : "Le score suit l'image") }
     private func suisFilm() {
-        guard rediff else { return }; guard let f = film else { if filmT % 20 == 2, filmT < 130 { versPage?("window.__filmTv&&__filmTv()") }; filmT += 1; return }
-        let x = place; if dernierF >= 0, x > dernierF, x - dernierF < 4, let q = f.faits.last(where: { $0.t > dernierF && $0.t <= x && ["but", "ro", "per"].contains($0.genre) }), moteur.vue.frame.width > bounds.width * 0.9 { subviews.filter { $0 is CarteBut }.forEach { $0.removeFromSuperview() }; addSubview(CarteBut(f, q, plaque.logos, large: bounds.width, y: bas.alpha > 0.1 ? 60 : bounds.height - 270)) }; dernierF = x
-        let B = f.faits.filter { $0.genre == "but" && $0.t <= x }; if B.count != marques.count, trait.bounds.width > 0, total > 0 { marques.forEach { $0.removeFromSuperview() }; let L = trait.frame, D = CGFloat(total); marques = B.map { q in let px: CGFloat = L.minX + L.width * CGFloat(q.t) / D, v = UIView(frame: CGRect(x: px - 11, y: L.midY - 11, width: 22, height: 22)); v.backgroundColor = .white; v.layer.cornerRadius = 11; v.layer.borderWidth = 6; v.layer.borderColor = (q.cote == 0 ? f.a : f.b).couleur.cgColor; bas.addSubview(v); return v } }
+        guard rediff || direct else { return }; if direct { if filmT % 25 == 6 { versPage?("window.__filmTv&&__filmTv()") }; filmT += filmT < 90000 ? 1 : 0 } else if film == nil { if filmT % 20 == 2, filmT < 130 { versPage?("window.__filmTv&&__filmTv()") }; filmT += 1 }; guard let f = film else { return }
+        let x = placeF; if dernierF >= 0, abs(x - dernierF) > 8 { calage.saut() }; if !roue.isAnimating, !panne { calage.regarde(moteur) { [weak self] in self?.placeF ?? 0 } }
+        if !tout, !direct || regle, dernierF >= 0, x > dernierF, x - dernierF < 4, let q = f.faits.last(where: { $0.t > dernierF && $0.t <= x && ["but", "ro", "per"].contains($0.genre) }), moteur.vue.frame.width > bounds.width * 0.9 { subviews.filter { $0 is CarteBut }.forEach { $0.removeFromSuperview() }; addSubview(CarteBut(f, q, tableau.logos, large: bounds.width, y: bas.alpha > 0.1 ? 210 : bounds.height - 270)) }; dernierF = x
     }
     func arrete() { note(); tic?.invalidate(); tic = nil; cache?.cancel(); saute?.cancel(); suite?.arrete(); moteur.arrete(); UIApplication.shared.isIdleTimerDisabled = false; versPage?("__lecteur('ferme')") }
     func programme(_ u: String, _ L: [[String: Any]]) { guard u == adresse else { return }; prog = L; peint() }
     /// pour le téléphone
     var resume: [String: Any] {
         var o: [String: Any] = ["n": info["n"] as? String ?? "", "logo": info["logo"] as? String ?? "", "dir": direct, "pause": moteur.enPause, "pos": Int(place), "dur": Int(total), "h": Int(moteur.hauteur), "charge": roue.isAnimating, "panne": panne]
-        if let f = film { let s = f.a(place); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", ")] }
+        if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil
         if let r = moteur.reserve, moteur.direct != nil { o["reserve"] = Int(r) }; if direct { o["pos"] = 0; o["dur"] = 0; o["prog"] = prog.prefix(2).map { ["s": $0["s"] ?? 0, "e": $0["e"] ?? 0, "t": $0["t"] ?? ""] } }; return o
     }
     func vaA(_ s: Double) {
@@ -383,11 +426,11 @@ extension Moteur: VLCMediaPlayerDelegate {
             if let p = prog.first, let s = (p["s"] as? NSNumber)?.doubleValue, let e = (p["e"] as? NSNumber)?.doubleValue, s <= n.timeIntervalSince1970 * 1000, e > s { k = (n.timeIntervalSince1970 * 1000 - s) / (e - s); g.text = h(p["s"]); d.text = h(p["e"]); sous.text = (p["t"] as? String ?? "") + (prog.count > 1 ? "    Ensuite à \(h(prog[1]["s"])) : \(prog[1]["t"] as? String ?? "")" : "") }
             else { g.text = "Direct"; d.text = "" }
             attente.text = moteur.reserve.map { roue.isAnimating ? "Réserve \(Int($0)) s" : "" }; gardeL.text = moteur.direct != nil ? moteur.reserve.map { "Réserve \(Int($0)) s" } : nil
-        } else { let t = total, p = vise ?? place; plaque.maj(place); k = t > 0 ? p / t : 0; g.text = temps(p); d.text = t > 0 ? "-" + temps(t - p) : "" }
+        } else { let t = total, p = vise ?? place; if surMatch { var n = [String](); if let r = moteur.reserve { n.append(r >= 60 ? "Réserve \(Int(r) / 60) min" : "Réserve \(Int(r)) s") }; tableau.maj(.init(x: place, dur: t, vise: vise, tout: tout, pause: moteur.enPause, charge: roue.isAnimating, tech: n.joined(), logos: tableau.logos.count)) }; k = t > 0 ? p / t : 0; g.text = temps(p); d.text = t > 0 ? "-" + temps(t - p) : "" }
         qualite.montre(moteur.hauteur); part.frame = CGRect(x: 0, y: 0, width: trait.bounds.width * min(1, max(0, k)), height: 10)
     }
-    private func montre() { if bas.alpha == 0 { qualite.brille() }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3) { self.bas.alpha = 0 } } }
-    func cacheBandeau() { cache?.cancel(); bas.alpha = 0 }
+    private func montre() { if bas.alpha == 0 { qualite.brille(); if surMatch { tableau.ouvre() } }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3, animations: { self.bas.alpha = 0 }) { _ in if self.bas.alpha == 0 { self.tableau.dort() } } } }
+    func cacheBandeau() { cache?.cancel(); bas.alpha = 0; tableau.dort() }
 
     func touche(_ t: Touche, rep: Bool) {
         switch t {
@@ -409,6 +452,8 @@ extension Moteur: VLCMediaPlayerDelegate {
 private final class Fondu: UIView {
     override class var layerClass: AnyClass { CAGradientLayer.self }
     override init(frame: CGRect) { super.init(frame: frame); (layer as! CAGradientLayer).colors = [UIColor.clear.cgColor, UIColor(white: 0, alpha: 0.88).cgColor] }
+    /// pendant un match, l'ombre n'est que sous le titre
+    func match(_ b: Bool) { let l = layer as! CAGradientLayer, n = { (a: CGFloat) in UIColor(white: 0, alpha: a).cgColor }; l.colors = b ? [n(0.8), n(0), n(0)] : [n(0), n(0.88)]; l.locations = b ? [0, 0.24, 1] : nil }
     required init?(coder: NSCoder) { nil }
 }
 
