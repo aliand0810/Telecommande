@@ -15064,7 +15064,7 @@ window.hoteCss = function (m) { var s = ""; [].forEach.call(document.querySelect
   var _ok = window.onTvOk; window.onTvOk = function () { if (window.stIntro && stIntro.la()) { stIntro.ferme(); return true; } if (local()) return touche("O"); return _ok.apply(this, arguments); };
   var _go = go; go = function () { if (local()) ferme(); return _go.apply(this, arguments); };
   var _rs = window.onTvResume; window.onTvResume = function () { if (Z.on && !$("miX")) { Z.on = false; clearInterval(Z.tm); } return _rs && _rs.apply(this, arguments); };
-  window.__mi = { Z: function () { return Z; }, sport: sport, ouvre: ouvre, touche: touche, ferme: ferme, lis: lis, calc: calc, pousse: pousse, page: function () { return hotePage(css(), "<div class=mi id=M>" + COQ + "</div>", "M", "function maj(o){for(var k in o){var e=document.querySelector('.m-'+k);if(e)e.innerHTML=o[k]}}") } };
+  window.__mi = { Z: function () { return Z; }, sport: sport, ouvre: function (u) { muet = 0; return ouvre(u); }, touche: touche, ferme: ferme, lis: lis, calc: calc, pousse: pousse, page: function () { return hotePage(css(), "<div class=mi id=M>" + COQ + "</div>", "M", "function maj(o){for(var k in o){var e=document.querySelector('.m-'+k);if(e)e.innerHTML=o[k]}}") } };
 })();
 /* ===== 26.1 : Mes combattants. Une page à leur image : le prochain combat en grand, les combattants suivis en portraits, et ceux qui montent bientôt dans la cage ou sur le ring. ===== */
 (function () {
