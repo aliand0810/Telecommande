@@ -13,9 +13,9 @@ except Exception as e: print("tel échec", repr(e))
 
 try:
     subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c, "-suite", open("essais/chrono/suite.txt").read()]); time.sleep(36)
-    for op, x in [("", 0), ("resultat", 0), ("resultat", 0), ("decale", 1), ("chrono", 0)]:
+    for op, x in [("", 0), ("resultat", 0), ("resultat", 0), ("decale", 1), ("decale", -30), ("periode", 1), ("periode", -1), ("chrono", 0)]:
         if op: post(c, "video", {"op": op, "s": x}); time.sleep(1.5)
-        v = post(c, "etat").get("video", {}); print("tel match", op, v.get("match"), json.dumps(v.get("film"), ensure_ascii=False), v.get("pos"))
+        v = post(c, "etat").get("video", {}); print("tel match", op, v.get("match"), json.dumps(v.get("film"), ensure_ascii=False), v.get("pos"), v.get("chrono"), v.get("lu"), v.get("cale"))
         if op == "resultat" and v.get("film", {}).get("tout"): subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-chronoresultat.png"])
 except Exception as e: print("tel échec match", repr(e))
 

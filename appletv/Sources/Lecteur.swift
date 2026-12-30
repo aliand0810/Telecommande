@@ -314,7 +314,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     func joue(_ o: [String: Any], reserve r: Reserve? = nil) {
         info = o; prog = []; attente.text = nil; gardeL.text = nil; vise = nil; panne = false; alerte.isHidden = true; titre.text = (o["no"] as? Int).flatMap { $0 > 0 ? "\($0)   " : nil }.map { $0 + (o["n"] as? String ?? "") } ?? o["n"] as? String; sous.text = nil; logo.image = nil; setNeedsLayout()
         if let s = o["logo"] as? String, let u = Pont.adresse(s) { let a = adresse; Task { if let (x, _) = try? await Pont.images.data(from: u), self.adresse == a { self.logo.image = UIImage(data: x); self.setNeedsLayout() } } }
-        suite?.arrete(); suite?.vue.removeFromSuperview(); suite = nil; decal = 0; rates = 0; rateA = -99; filmT = 0; film = nil; film0 = nil; tableau.film = nil; dec = []; tout = false; calage.neuf(); dernierF = -1; fixe = (0, Date()); 
+        suite?.arrete(); suite?.vue.removeFromSuperview(); suite = nil; decal = 0; rates = 0; rateA = -99; filmT = 0; ruban?.removeFromSuperview(); ruban = nil; film = nil; film0 = nil; tableau.film = nil; dec = []; tout = false; calage.neuf(); dernierF = -1; fixe = (0, Date()); 
         let p = (o["pos"] as? NSNumber)?.doubleValue ?? 0
         if rediff, p / 1000 > 60, relance(p / 1000) { sous.text = "Reprise à \(temps(place))" } else { lance(o, p / 1000, r) }
         montre(); tic?.invalidate(); tic = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in Task { @MainActor in self?.seconde() } }
@@ -369,12 +369,30 @@ extension Moteur: VLCMediaPlayerDelegate {
     /// la fiche du match suit les mêmes réglages
     private func dis() { let d = dec.map { $0.map { String(Int($0 * 1000)) } ?? "null" }.joined(separator: ","); versPage?("window.__filmCale&&__filmCale(\(enJS(adresse)),[\(d)],\(tout ? 1 : 0))") }
     private func cale(_ d: Double, _ sec: Int, _ demande: Bool) -> Bool {
-        guard let f0 = film0, let f = film, let r = f0.trouve(d, sec, regle: f), r.i < dec.count else { return false }; dec[r.i] = r.d; pose(); dernierF = -1; dis(); let s = Int(abs(r.saut)); trace("chrono lu \(sec / 60):\(String(format: "%02d", sec % 60)), score recalé de \(s) s")
+        guard let f0 = film0, let f = film, let r = f0.trouve(d, sec, regle: f), r.i < dec.count else { return false }; let demande = demande || ruban != nil; ruban?.removeFromSuperview(); ruban = nil; dec[r.i] = r.d; pose(); dernierF = -1; dis(); let s = Int(abs(r.saut)); trace("chrono lu \(sec / 60):\(String(format: "%02d", sec % 60)), score recalé de \(s) s")
         if demande || s >= 5 { dire?("Chrono de l'image : \(sec / 60):\(String(format: "%02d", sec % 60))" + (s < 2 ? ", déjà bien réglé" : ". Score recalé de " + (s >= 60 ? "\(s / 60) min \(s % 60) s" : "\(s) s"))) }; peint(); return true
     }
     func chercheChrono() { guard film != nil else { return }; dire?("Lecture du chrono à l'image…"); calage.force() }
-    /// réglage à la main : + le score arrive plus tard
-    func decale(_ s: Double) { guard film0 != nil else { return }; var der = dec.compactMap { $0 }.first ?? 0; for i in dec.indices { if let x = dec[i] { der = x }; dec[i] = der + s }; pose(); dernierF = -1; dis(); peint(); dire?("Score \(s > 0 ? "retardé" : "avancé") de \(Int(abs(s))) s") }
+    /* ---- la bande à faire glisser ---- */
+    private var ruban: Ruban?, rubanI = 0, avantR: [Double?] = [], crans = 0
+    var rubanLa: Bool { ruban != nil }
+    private var periodeR: Int { guard let f = film else { return 0 }; let L = f.periodes.indices.filter { f.periodes[$0].m0 != -2 }; return L.last { f.periodes[$0].t <= placeF } ?? L.first ?? 0 }
+    /// ce que devrait indiquer le chrono de l'image, en secondes
+    var chrono: Double? { guard let f = film, !f.periodes.isEmpty else { return nil }; let p = f.periodes[ruban == nil ? periodeR : rubanI]; return p.m0 >= 0 ? Double(p.m0 * 60) + placeF - p.t : nil }
+    func ouvreRuban() {
+        guard let f = film, !f.periodes.isEmpty, ruban == nil else { return }; rubanI = periodeR; avantR = dec; crans = 0; calage.force(demande: false); cache?.cancel(); bas.alpha = 0; tableau.dort(); let r = Ruban(.init(x: placeF, film: f, i: rubanI), large: bounds.width, y: bounds.height - Ruban.H); addSubview(r); ruban = r; r.alpha = 0; UIView.animate(withDuration: 0.25) { r.alpha = 1 }
+        Task { [weak self, weak r] in while let s = self, let r, s.ruban === r { s.peintRuban(); try? await Task.sleep(nanoseconds: 200_000_000) } }
+    }
+    private func peintRuban() { guard let r = ruban, let f = film, rubanI < f.periodes.count, rubanI < dec.count else { return }; r.vue = .init(x: placeF, film: f, i: rubanI, deca: -(dec[rubanI] ?? 0), lu: calage.vu, tout: tout) }
+    func fermeRuban(garde: Bool) { guard let r = ruban else { return }; ruban = nil; r.removeFromSuperview(); if !garde { dec = avantR; pose() }; dernierF = -1; dis(); peint(); dire?(garde && regle ? "Score calé sur l'image" : "Réglage annulé") }
+    /// s > 0 : le chrono avance. La période en cours et les suivantes bougent ensemble.
+    func glisse(_ s: Double) {
+        guard film0 != nil, !dec.isEmpty else { return }; let i = min(ruban == nil ? periodeR : rubanI, dec.count - 1); var der = dec.compactMap { $0 }.first ?? 0, un = dec.contains { $0 != nil }; let plein = dec.map { x -> Double in if let x { der = x }; return der }
+        for k in dec.indices { if k >= i || !un { dec[k] = plein[k] - s } }; un = true; pose(); dernierF = -1; ruban?.bouge(s > 0 ? 1 : -1); peintRuban(); if ruban == nil { dis(); peint() }
+    }
+    func changePeriode(_ s: Int) {
+        guard let f0 = film0, let f = film else { return }; let i = ruban == nil ? periodeR : rubanI; var k = i + s; while k >= 0, k < f0.periodes.count { if f0.periodes[k].m0 != -2 { let e = max(0, min(placeF - f.periodes[i].t, 3600)), n = placeF - e - f0.periodes[k].t; for q in k..<dec.count { dec[q] = n }; rubanI = k; pose(); dernierF = -1; peintRuban(); if ruban == nil { dis(); peint() }; return }; k += s }
+    }
     func montreResultat(_ b: Bool) { guard surMatch else { return }; tout = b; dis(); montre(); dire?(b ? "Résultat affiché" : "Le score suit l'image") }
     private func suisFilm() {
         guard rediff || direct else { return }; if direct { if filmT % 25 == 6 { versPage?("window.__filmTv&&__filmTv()") }; filmT += filmT < 90000 ? 1 : 0 } else if film == nil { if filmT % 20 == 2, filmT < 130 { versPage?("window.__filmTv&&__filmTv()") }; filmT += 1 }; guard let f = film else { return }
@@ -386,7 +404,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     /// pour le téléphone
     var resume: [String: Any] {
         var o: [String: Any] = ["n": info["n"] as? String ?? "", "logo": info["logo"] as? String ?? "", "dir": direct, "pause": moteur.enPause, "pos": Int(place), "dur": Int(total), "h": Int(moteur.hauteur), "charge": roue.isAnimating, "panne": panne]
-        if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil
+        if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil; if let c = chrono { o["chrono"] = Int(c) }; if let v = calage.vu { o["lu"] = v }; o["cale"] = regle
         if let r = moteur.reserve, moteur.direct != nil { o["reserve"] = Int(r) }; if direct { o["pos"] = 0; o["dur"] = 0; o["prog"] = prog.prefix(2).map { ["s": $0["s"] ?? 0, "e": $0["e"] ?? 0, "t": $0["t"] ?? ""] } }; return o
     }
     func vaA(_ s: Double) {
@@ -429,10 +447,18 @@ extension Moteur: VLCMediaPlayerDelegate {
         } else { let t = total, p = vise ?? place; if surMatch { var n = [String](); if let r = moteur.reserve { n.append(r >= 60 ? "Réserve \(Int(r) / 60) min" : "Réserve \(Int(r)) s") }; tableau.maj(.init(x: place, dur: t, vise: vise, tout: tout, pause: moteur.enPause, charge: roue.isAnimating, tech: n.joined(), logos: tableau.logos.count)) }; k = t > 0 ? p / t : 0; g.text = temps(p); d.text = t > 0 ? "-" + temps(t - p) : "" }
         qualite.montre(moteur.hauteur); part.frame = CGRect(x: 0, y: 0, width: trait.bounds.width * min(1, max(0, k)), height: 10)
     }
-    private func montre() { if bas.alpha == 0 { qualite.brille(); if surMatch { tableau.ouvre() } }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3, animations: { self.bas.alpha = 0 }) { _ in if self.bas.alpha == 0 { self.tableau.dort() } } } }
+    private func montre() { guard ruban == nil else { return }; if bas.alpha == 0 { qualite.brille(); if surMatch { tableau.ouvre() } }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3, animations: { self.bas.alpha = 0 }) { _ in if self.bas.alpha == 0 { self.tableau.dort() } } } }
     func cacheBandeau() { cache?.cancel(); bas.alpha = 0; tableau.dort() }
 
     func touche(_ t: Touche, rep: Bool) {
+        if ruban != nil { switch t {
+            case .gauche, .droite: crans = rep ? crans + 1 : 0; let q: Double = crans > 60 ? 30 : crans > 30 ? 10 : crans > 8 ? 4 : 1; glisse(t == .droite ? q : -q)
+            case .haut: changePeriode(1)
+            case .bas: changePeriode(-1)
+            case .ok: fermeRuban(garde: true)
+            case .retour: fermeRuban(garde: false)
+            case .lecture: moteur.pause(!moteur.enPause)
+            default: break }; return }
         switch t {
         case .ok: if panne { joue(info) } else if direct { bas.alpha > 0 ? cacheBandeau() : montre() } else { moteur.pause(!moteur.enPause) }
         case .lecture: if !panne { moteur.pause(!moteur.enPause) }
