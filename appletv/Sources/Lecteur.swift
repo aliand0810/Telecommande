@@ -29,6 +29,12 @@ struct Piste { let nom: String; let choisie: Bool; let prend: () -> Void }
         vlc?.audio?.isMuted = muet
         #endif
     } }
+    /// son de la vidéo seule, en pour cent : tvOS ne laisse pas une application régler celui du téléviseur
+    var volume = 100 { didSet { volume = max(0, min(100, volume)); player?.volume = Float(volume) / 100
+        #if canImport(TVVLCKit)
+        vlc?.audio?.volume = Int32(volume)
+        #endif
+    } }
     var rempli = false { didSet { av.couche.videoGravity = rempli ? .resizeAspectFill : .resizeAspect } }
 
     override init() {
@@ -136,11 +142,15 @@ struct Piste { let nom: String; let choisie: Bool; let prend: () -> Void }
         if v { lanceVLC(u) } else { lanceAV(u) }
         garde = Task { [weak self] in try? await Task.sleep(nanoseconds: v ? 25_000_000_000 : 14_000_000_000); guard let s = self, !Task.isCancelled, s.tour == t, !s.parti else { return }; s.raison = "La source met trop de temps à répondre"; s.suivant() }
     }
-    private func commence() { guard !parti else { return }; parti = true; garde?.cancel(); etat?(.joue) }
+    private func commence() { guard !parti else { return }; parti = true; garde?.cancel(); etat?(.joue)
+        #if canImport(TVVLCKit)
+        if parVLC, volume < 100 { vlc?.audio?.volume = Int32(volume) }
+        #endif
+    }
 
     private func lanceAV(_ u: URL) {
         let a = AVURLAsset(url: u, options: ["AVURLAssetHTTPHeaderFieldsKey": ["User-Agent": "VLC/3.0.20 LibVLC/3.0.20"]]), i = AVPlayerItem(asset: a), p = AVPlayer(playerItem: i), t = tour
-        p.isMuted = muet; player = p; av.couche.player = p; if direct != nil { i.preferredForwardBufferDuration = 15; i.automaticallyPreservesTimeOffsetFromLive = false } else if depart > 1 { i.seek(to: CMTime(seconds: depart, preferredTimescale: 600), completionHandler: nil) }
+        p.isMuted = muet; p.volume = Float(volume) / 100; player = p; av.couche.player = p; if direct != nil { i.preferredForwardBufferDuration = 15; i.automaticallyPreservesTimeOffsetFromLive = false } else if depart > 1 { i.seek(to: CMTime(seconds: depart, preferredTimescale: 600), completionHandler: nil) }
         obs = [i.observe(\.status) { [weak self] i, _ in let f = i.status == .failed, e = i.error?.localizedDescription ?? ""; Task { @MainActor in guard let s = self, s.tour == t, f, s.player === p else { return }; s.raison = e; trace("lecteur Apple : \(e)"); if let r = s.direct { s.refait(r, max(s.base, s.dernier)) } else { s.suivant() } } },
                p.observe(\.timeControlStatus) { [weak self] p, _ in let c = p.timeControlStatus; Task { @MainActor in guard let s = self, s.tour == t else { return }; if s.direct != nil { if c == .playing, s.player === p, s.parti { s.etat?(.joue) } } else if c == .playing { s.commence(); s.etat?(.joue) } else if c == .waitingToPlayAtSpecifiedRate, !s.enPause { s.etat?(.charge) } } }]
         fin = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: i, queue: .main) { [weak self] _ in Task { @MainActor in self?.etat?(.fini) } }
@@ -345,7 +355,7 @@ extension Moteur: VLCMediaPlayerDelegate {
         guard rediff, !moteur.enPause else { return }; let t = moteur.duree, p = moteur.position
         if let q = suite { if suitePrete, t > 0, t - p < 0.6 { bascule(q) }; return }
         guard t > 60, t - p < 25, t - p > 4, manque(decal + t), let u = Rediff.decale(adresse, Int((decal + t) / 60)) else { return }
-        let q = Moteur(), r = (decal + t).truncatingRemainder(dividingBy: 60); suite = q; suiteDecal = decal + t - r; suitePrete = false; q.muet = true; q.vue.frame = moteur.vue.frame; insertSubview(q.vue, at: 0)
+        let q = Moteur(), r = (decal + t).truncatingRemainder(dividingBy: 60); suite = q; suiteDecal = decal + t - r; suitePrete = false; q.volume = moteur.volume; q.muet = true; q.vue.frame = moteur.vue.frame; insertSubview(q.vue, at: 0)
         q.etat = { [weak self, weak q] e in guard let s = self, let q, s.suite === q else { return }; switch e { case .joue: if !s.suitePrete { s.suitePrete = true; q.pause(true) }; case .rate, .fini: q.arrete(); q.vue.removeFromSuperview(); s.suite = nil; default: break } }; q.joue([u], depart: r > 1 ? r : 0)
     }
     private func bascule(_ q: Moteur) {
