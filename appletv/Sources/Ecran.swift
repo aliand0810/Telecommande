@@ -30,7 +30,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private func demarre() {
         Interface.commence()
         toile?.vue.removeFromSuperview(); toile = nil
-        var T: [String: Any] = ["version": Appareil.version, "neuf": neuf, "cats": Pont.caches(), "journal": clef.string(forKey: "journal") ?? ""]; neuf = false
+        var T: [String: Any] = ["version": Appareil.version, "neuf": neuf, "cats": Pont.caches(), "journal": clef.string(forKey: "journal") ?? "", "syn": Sony.synchro]; neuf = false
         for k in ["ui", "sens", "reprise", "vu"] { T[k] = lit(k) }; if clef.string(forKey: "miroir") != nil { T["miroir"] = lit("miroir") }
         guard let js = Interface.script(),
               let t = Toile(avecScript: "window.__TVOS=\(enJS(T));\n" + js, zoom: 1, fichiers: { u, r in Pont.sert(u, r) }) else { return echec() }
@@ -72,6 +72,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "ferme": fermeLecteur()
         case "film": lecteur?.film(s(1))
         case "quitte": sort()
+        case "synchro": let main = d(2) == 1; if main || Sony.synchro { let j = s(1); Task { await synchronise(j, main) } }
         case "apercu": montreApercu(s(1), CGRect(x: d(2), y: d(3), width: d(4), height: d(5)), d(6))
         case "pousse": if fichePrete { fiche?.js("maj(\(s(1)))") } else { attente.append(s(1)) }
         case "fiche": fermeFiche(dit: false)
@@ -148,9 +149,24 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
             Choix("Mises à jour", nil, icone: "arrow.down.circle") { [weak self] in self?.majMain() },
             Choix("Importer de ma télé Sony", nil) { [weak self] in self?.importe() },
             Choix(code ? "Changer le code des parents" : "Créer le code des parents", nil) { [weak self] in self?.clavier("Nouveau code : 4 à 8 chiffres", "", secret: true, chiffres: true) { t in self?.toile?.js("__tvosCode(\(enJS(t)))") { r, _ in self?.dit((r as? String) == "1" ? "Code enregistré" : "Il faut 4 à 8 chiffres") } } },
+            Choix("Même historique que ma Sony", nil, icone: "arrow.triangle.2.circlepath", choisi: Sony.synchro) { [weak self] in self?.menuSynchro() },
             code ? Choix("Retirer le code", nil) { [weak self] in self?.js("__tvosCode('')"); self?.dit("Code retiré") } : nil,
             Choix(tmdb ? "Changer la clé TMDB" : "Ajouter la clé TMDB", nil) { [weak self] in self?.clavier("Clé TMDB", "", secret: false) { t in self?.js("__tvosTmdb(\(enJS(t)))") } },
             Choix("Diagnostic", nil) { [weak self] in self?.dit("AND TV \(Appareil.version), interface \(Interface.enCours)\n\(Appareil.modele), tvOS \(UIDevice.current.systemVersion)\nAdresse \(Sony.ici() ?? "inconnue")\n" + (self?.erreurs.last ?? "Aucune erreur relevée"), 14) }].compactMap { $0 })
+    }
+    /* ---- même historique que la Sony ---- */
+    private func menuSynchro() {
+        if !Sony.synchro { return lanceSynchro() }; let f = RelativeDateTimeFormatter(); f.locale = Locale(identifier: "fr_FR")
+        choix(Sony.derniere.map { "Synchronisé avec la Sony " + f.localizedString(for: $0, relativeTo: Date()) } ?? "En attente de la Sony", [Choix("Synchroniser maintenant", nil, icone: "arrow.triangle.2.circlepath") { [weak self] in self?.lanceSynchro() }, Choix("Arrêter", nil, icone: "xmark") { [weak self] in self?.arreteSynchro() }])
+    }
+    private func lanceSynchro() { Sony.synchro = true; dit("Recherche de la Sony sur le Wi-Fi…", 20); js("window.__synOn&&(__synOn(1),__synchro(1))") }
+    private func arreteSynchro() { Sony.synchro = false; js("window.__synOn&&__synOn(0)"); dit("Synchronisation arrêtée. Rien n'est effacé.") }
+    private func synchronise(_ j: String, _ main: Bool) async {
+        switch await Sony.echange(j, main: main) {
+        case .fait(let r): NSLog("ANDTV synchro faite, %d octets", r.utf8.count); js("window.__synRetour&&__synRetour(\(r),\(main ? 1 : 0))")
+        case .absente: if main { dit("Sony introuvable pour l'instant : allume-la, ouvre AND TV dessus et vérifie qu'elle est sur le même réseau. La synchronisation se fera toute seule dès qu'elle répondra.", 9) }
+        case .vieille: if main { dit("La Sony a besoin de la version 31.0 d'AND TV pour synchroniser", 8) }
+        }
     }
     private func importe() {
         dit("Recherche de la télé Sony sur le Wi-Fi…", 20)
@@ -159,7 +175,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private func recupere(_ ip: String) async {
         guard ip.range(of: "^\\d{1,3}(\\.\\d{1,3}){3}$", options: .regularExpression) != nil else { return dit("Adresse incorrecte") }
         dit("Télé trouvée (\(ip)), lecture du catalogue…", 20)
-        do { let (c, v) = try await Sony.lit(ip); toile?.js("__importe(\(enJS(c)),\(enJS(v)))") { [weak self] r, _ in if (r as? String) == "1" { self?.dit("Catalogue et favoris repris de la Sony", 6); DispatchQueue.main.asyncAfter(deadline: .now() + 5) { self?.demarre() } } else { self?.dit(r as? String ?? "Import impossible", 9) } } }
+        Sony.retient(ip); do { let (c, v) = try await Sony.lit(ip); toile?.js("__importe(\(enJS(c)),\(enJS(v)))") { [weak self] r, _ in if (r as? String) == "1" { self?.dit("Catalogue et favoris repris de la Sony", 6); DispatchQueue.main.asyncAfter(deadline: .now() + 5) { self?.demarre() } } else { self?.dit(r as? String ?? "Import impossible", 9) } } }
         catch { dit("La télé ne répond pas : \(error.localizedDescription)", 9) }
     }
     private func clavier(_ t: String, _ v: String, secret: Bool, chiffres: Bool = false, _ fin: @escaping (String) -> Void) {
@@ -210,6 +226,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "texte": let t = String((a["t"] as? String ?? "").prefix(4000)); if let s = saisie { s.0.textFields?.first?.text = t; if a["fin"] as? Bool == true { saisie = nil; s.0.dismiss(animated: true) { [weak self] in s.3(t); self?.becomeFirstResponder() } } } else { r = await page("texte", a) }
         case "video": if let l = lecteur { switch a["op"] as? String { case "pause": l.moteur.pause(!l.moteur.enPause); case "ferme": fermeLecteur(); case "va": l.vaA((a["s"] as? NSNumber)?.doubleValue ?? 0); case "zap": js("__lecteur('zap',\(i == 1 ? 1 : -1))"); case "resultat": l.montreResultat(!l.tout); case "chrono": l.chercheChrono(); case "decale": l.decale((a["s"] as? NSNumber)?.doubleValue ?? 0 > 0 ? 15 : -15); default: break } }
         case "mesure": if let l = lecteur { if let b = a["ecran"] as? Bool { l.montreMesures(b) }; r = l.moteur.mesure.json; r["n"] = l.info["n"] as? String ?? ""; r["ecran"] = l.mesuresLa } else { r = ["rien": 1] }
+        case "synchro": switch a["op"] as? String { case "lance": lanceSynchro(); try? await Task.sleep(nanoseconds: 2_500_000_000); case "stop": arreteSynchro(); default: break }; r["on"] = Sony.synchro; if let t = Sony.derniere { r["il"] = Int(-t.timeIntervalSinceNow) }
         case "maj": if a["op"] as? String == "cherche" { let n = await Interface.cherche(); r["neuve"] = n ?? ""; if n != nil, lecteur == nil { demarre() } }; r["ui"] = Interface.nom; r["app"] = Appareil.version; r["appNeuve"] = Interface.appli ?? ""
         case "etat":
             r = await page("etat", [:]); r["app"] = Appareil.version; if let l = lecteur { r["video"] = l.resume }; if let b = barre { r["barre"] = ["t": b.titre, "L": b.noms, "i": b.rangActif] }; if let s = saisie { r["saisie"] = ["t": s.1, "secret": s.2, "v": s.2 ? "" : s.0.textFields?.first?.text ?? ""] }
@@ -264,7 +281,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     }
 
     @objc private func dort() { Telephone.commun.arrete(); fermePanneau(); montreApercu("", .zero); if let l = lecteur { if l.direct { fermeLecteur() } else if !l.moteur.enPause { l.moteur.pause(true) } }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
-    @objc private func revient() { Telephone.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; becomeFirstResponder() }
+    @objc private func revient() { Telephone.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; js("window.__synchro&&__synchro()"); becomeFirstResponder() }
 }
 
 struct Choix {

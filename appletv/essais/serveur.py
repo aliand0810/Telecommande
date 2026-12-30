@@ -18,6 +18,10 @@ def s_debut(p): return DB.setdefault(p, time.time())
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     def log_message(s, *a): print(s.path, s.headers.get("Range"), flush=True)
+    def do_POST(s):   # une fausse Sony : garde la moitié d'un film de plus
+        import json; n = int(s.headers.get("Content-Length") or 0); o = json.loads(s.rfile.read(n)); P = o["P"]; print("synchro", s.path, n, list(P), {k: [len(v[x]) for x in "rlfpv"] for k, v in P.items()}, flush=True)
+        for k in P: P[k]["p"]["http://127.0.0.1:8991/movie/a/b/77.mkv"] = [int(time.time() * 1000), "600000,6000000"]
+        b = json.dumps({"ok": 1, "P": P, "nb": 0}).encode(); s.send_response(200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
     def do_GET(s):
         p = s.path.split("?")[0]
         t = (time.time() - T0) % 90; N[p] = N.get(p, 0) + 1

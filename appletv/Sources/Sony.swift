@@ -25,6 +25,23 @@ enum Sony {
             return nil
         }
     }
+    /* ---- même historique sur les deux télés : l'Apple TV envoie son relevé, la Sony rend les deux réunis ---- */
+    enum Echange { case fait(String), absente, vieille }
+    static var synchro: Bool { get { UserDefaults.standard.bool(forKey: "syn") } set { UserDefaults.standard.set(newValue, forKey: "syn") } }
+    static var derniere: Date? { get { UserDefaults.standard.object(forKey: "synT") as? Date } set { UserDefaults.standard.set(newValue, forKey: "synT") } }
+    private static var cherchee = Date.distantPast, enCours = false
+    static func retient(_ ip: String) { UserDefaults.standard.set(ip, forKey: "synIp") }
+    @MainActor static func echange(_ j: String, main: Bool) async -> Echange {
+        guard !enCours else { return .absente }; enCours = true; defer { enCours = false }
+        func envoie(_ ip: String) async -> Echange? {
+            var q = URLRequest(url: URL(string: "http://\(ip.contains(":") ? ip : ip + ":8899")/api/synchro")!); q.httpMethod = "POST"; q.httpBody = Data(j.utf8); q.timeoutInterval = 7; q.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            guard let (d, r) = try? await session.data(for: q), let h = r as? HTTPURLResponse else { return nil }
+            guard h.statusCode == 200, let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], o["P"] is [String: Any] else { return .vieille }
+            derniere = Date(); return .fait(String(decoding: d, as: UTF8.self))
+        }
+        if let ip = UserDefaults.standard.string(forKey: "synIp"), let r = await envoie(ip) { return r }
+        guard main || -cherchee.timeIntervalSinceNow > 900 else { return .absente }; cherchee = Date(); guard let ip = await cherche() else { return .absente }; retient(ip); return await envoie(ip) ?? .absente
+    }
     static func lit(_ ip: String) async throws -> (String, String) {
         let b = "http://\(ip):8899"; let (d, _) = try await session.data(from: URL(string: b + "/api/cat")!)
         var q = URLRequest(url: URL(string: b + "/api/cats")!); q.httpMethod = "POST"; q.httpBody = Data("{\"apercu\":1}".utf8); q.setValue("text/plain; charset=utf-8", forHTTPHeaderField: "Content-Type")

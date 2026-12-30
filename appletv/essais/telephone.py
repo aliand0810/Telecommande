@@ -18,3 +18,8 @@ try:
         v = post(c, "etat").get("video", {}); print("tel match", op, v.get("match"), json.dumps(v.get("film"), ensure_ascii=False), v.get("pos"))
         if op == "resultat" and v.get("film", {}).get("tout"): subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-chronoresultat.png"])
 except Exception as e: print("tel échec match", repr(e))
+
+try:
+    subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c, "-syn", "YES", "-synIp", "127.0.0.1:8991"]); time.sleep(26); print("tel synchro", post(c, "synchro"))
+    r = post(c, "synchro", {"op": "lance"}); print("tel synchro lance", r); subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-synchro.png"]); print("tel synchro stop", post(c, "synchro", {"op": "stop"}))
+except Exception as e: print("tel échec synchro", repr(e))
