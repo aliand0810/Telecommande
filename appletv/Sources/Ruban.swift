@@ -3,7 +3,7 @@ import UIKit
 /// La bande du match : on la fait glisser jusqu'à ce que son chrono soit celui de l'image, ou jusqu'à poser un but sous l'aiguille.
 @MainActor final class Ruban: UIView {
     static let H: CGFloat = 640
-    struct Vue { var x = 0.0, film: FilmMatch, i = 0, deca = 0.0, lu: Int?, tout = false }
+    struct Vue { var x = 0.0, film: FilmMatch, i = 0, deca = 0.0, lu: Int? = nil, tout = false }
     var vue: Vue { didSet { setNeedsDisplay() } }
     private var sens = 0, but = Date.distantPast
     init(_ v: Vue, large w: CGFloat, y: CGFloat) { vue = v; super.init(frame: CGRect(x: 0, y: y, width: w, height: Self.H)); isOpaque = false; backgroundColor = .clear; isUserInteractionEnabled = false; contentScaleFactor = min(UIScreen.main.scale, 1.5) }
