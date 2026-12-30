@@ -449,7 +449,7 @@ extension Moteur: VLCMediaPlayerDelegate {
         } else { let t = total, p = vise ?? place; if surMatch { var n = [String](); if let r = moteur.reserve { n.append(r >= 60 ? "Réserve \(Int(r) / 60) min" : "Réserve \(Int(r)) s") }; tableau.maj(.init(x: place, dur: t, vise: vise, tout: tout, pause: moteur.enPause, charge: roue.isAnimating, tech: n.joined(), logos: tableau.logos.count)) }; k = t > 0 ? p / t : 0; g.text = temps(p); d.text = t > 0 ? "-" + temps(t - p) : "" }
         qualite.montre(moteur.hauteur); part.frame = CGRect(x: 0, y: 0, width: trait.bounds.width * min(1, max(0, k)), height: 10)
     }
-    private func montre() { guard ruban == nil else { return }; if bas.alpha == 0 { qualite.brille(); if surMatch { tableau.ouvre() } }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3, animations: { self.bas.alpha = 0 }) { _ in if self.bas.alpha == 0 { self.tableau.dort() } } } }
+    private func montre() { guard ruban == nil, moteur.vue.frame.width >= bounds.width * 0.9 else { return }; if bas.alpha == 0 { qualite.brille(); if surMatch { tableau.ouvre() } }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3, animations: { self.bas.alpha = 0 }) { _ in if self.bas.alpha == 0 { self.tableau.dort() } } } }
     func cacheBandeau() { cache?.cancel(); bas.alpha = 0; tableau.dort() }
 
     func touche(_ t: Touche, rep: Bool) {

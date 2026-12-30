@@ -25,7 +25,7 @@ try:
 except Exception as e: print("tel échec synchro", repr(e))
 
 try:
-    subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c, "-suite", open("essais/chrono/fiche.txt").read()]); time.sleep(56)
+    subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c, "-suite", open("essais/chrono/fiche.txt").read()]); time.sleep(50)
     def vue(n): subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-fiche%s.png" % n]); v = post(c, "etat").get("video", {}); print("tel fiche", n, v.get("match"), json.dumps(v.get("film"), ensure_ascii=False), v.get("pos"), flush=True)
     def k(x, n=1):
         for _ in range(n): post(c, "touche", {"k": x}); time.sleep(.4)
