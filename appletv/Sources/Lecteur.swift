@@ -358,6 +358,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     /// un film de match est là : en direct il n'apparaît qu'une fois réglé sur l'image
     var surMatch: Bool { film != nil && !direct }
     var filmLa: Bool { film != nil }
+    var filmJson: [String: Any]? { film?.json }
     private var regle: Bool { dec.contains { $0 != nil } }
     /// place de l'image dans le film ; en direct, l'heure qu'il est
     private var placeF: Double { direct ? Date().timeIntervalSince1970 : place }
@@ -404,7 +405,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     /// pour le téléphone
     var resume: [String: Any] {
         var o: [String: Any] = ["n": info["n"] as? String ?? "", "logo": info["logo"] as? String ?? "", "dir": direct, "pause": moteur.enPause, "pos": Int(place), "dur": Int(total), "h": Int(moteur.hauteur), "charge": roue.isAnimating, "panne": panne]
-        if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil; if let c = chrono { o["chrono"] = Int(c) }; if let v = calage.vu { o["lu"] = v }; o["cale"] = regle
+        if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil; if let f = film { o["fv"] = f.marque; o["x"] = Int(placeF * 1000) }; if let c = chrono { o["chrono"] = Int(c) }; if let v = calage.vu { o["lu"] = v }; o["cale"] = regle
         if let r = moteur.reserve, moteur.direct != nil { o["reserve"] = Int(r) }; if direct { o["pos"] = 0; o["dur"] = 0; o["prog"] = prog.prefix(2).map { ["s": $0["s"] ?? 0, "e": $0["e"] ?? 0, "t": $0["t"] ?? ""] } }; return o
     }
     /// depuis la fiche du match : le saut se fait sans ramener la barre par-dessus

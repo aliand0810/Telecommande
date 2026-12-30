@@ -30,4 +30,5 @@ try:
     def k(x, n=1):
         for _ in range(n): post(c, "touche", {"k": x}); time.sleep(.4)
     vue(0); post(c, "action", {"n": "info"}); time.sleep(7); vue(1); k("O"); time.sleep(4); vue(2); k("H", 6); k("O"); time.sleep(1); vue(3); k("O"); k("B"); k("O"); time.sleep(1.5); vue(4); k("O"); time.sleep(1); vue(5)
+    k("R"); time.sleep(1); F = post(c, "film").get("film", {}); print("tel film", {q: (len(F[q]) if isinstance(F[q], list) else F[q]) for q in F}, flush=True); v = post(c, "etat")["video"]; print("tel avant", v.get("x"), v.get("fv"), v.get("pos")); t = [q[0] for q in F["K"] if q[1] == "but"][0]; post(c, "video", {"op": "moment", "s": (t - 15000) / 1000}); time.sleep(4); v = post(c, "etat")["video"]; print("tel apres", t, v.get("x"), v.get("pos"), v["film"]["s"], flush=True)
 except Exception as e: print("tel échec fiche", repr(e))
