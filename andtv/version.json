@@ -1,8 +1,8 @@
 {
- "code": 202,
- "name": "31.1",
+ "code": 203,
+ "name": "31.2",
  "apk": "ANDTV.apk",
- "size": 76583038,
- "notes": "Score et minute calés sur le chrono de l'image, lu directement dans le flux. Nouvelle bande à faire glisser pour les régler à la main.",
+ "size": 76587134,
+ "notes": "Le score du match et le réglage du chrono sont aussi sur la télécommande du téléphone.",
  "date": "2026-12-30"
 }
