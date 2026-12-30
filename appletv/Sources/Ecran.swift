@@ -255,7 +255,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     }
     private func objet(_ s: String) -> [String: Any] { (try? JSONSerialization.jsonObject(with: Data(s.utf8))) as? [String: Any] ?? [:] }
     func sony(_ u: String, _ b: String) async -> (Int, String, Data) {
-        let js = "application/json; charset=utf-8", c = URLComponents(string: u), p = String((c?.path ?? "").dropFirst(5)); var q: [String: String] = [:]; for x in c?.queryItems ?? [] { q[x.name] = x.value ?? "" }
+        let ty = "application/json; charset=utf-8", c = URLComponents(string: u), p = String((c?.path ?? "").dropFirst(5)); var q: [String: String] = [:]; for x in c?.queryItems ?? [] { q[x.name] = x.value ?? "" }
         let v = Double(q["v"] ?? "") ?? 0; var r: [String: Any] = ["ok": true]
         switch p {
         case "status": r = objet(await pageSony("/api/status")); r["ok"] = true; r["plate"] = "atv"; if r["ver"] == nil { r["ver"] = "31.4"; r["adb"] = "ok" }; r["model"] = Appareil.modele; r["app"] = Appareil.version; r["ui"] = Interface.nom; r["ip"] = Sony.ici() ?? ""
@@ -276,9 +276,9 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
             switch q["a"] ?? "" { case "film": r["film"] = l.filmJson; case "va": if l.surMatch { l.vaA(v / 1000) }; case "resultat": l.montreResultat(!l.tout); case "chrono": l.chercheChrono(); case "decale": l.glisse(max(-600, min(600, v))); case "periode": l.changePeriode(v > 0 ? 1 : -1); default: break }
             let e = l.resume; for k in ["match", "dir", "cale", "chrono", "lu", "x", "fv"] { r[k] = e[k] }; if let f = e["film"] as? [String: Any] { for (k, x) in f { r[k] = x } } else { r["match"] = false }; r["joue"] = !l.moteur.enPause; r["rep"] = l.rediff || l.surMatch; r["cherche"] = l.rediff && !l.surMatch
         case "kbd": if let s = saisie { r = ["on": true, "seq": seqSaisie, "label": s.1, "pw": s.2, "val": s.2 ? "" : s.0.textFields?.first?.text ?? ""] } else { r = ["on": false, "seq": seqSaisie] }
-        case "text": if saisie != nil { _ = await telephone("texte", ["t": b, "fin": q["enter"] == "1"]); r["via"] = "atv" } else { return (200, js, Data(await pageSony(u, b).utf8)) }
-        default: return (200, js, Data(await pageSony(u, b).utf8)) }
-        return (200, js, (try? JSONSerialization.data(withJSONObject: r)) ?? Data("{}".utf8))
+        case "text": if saisie != nil { _ = await telephone("texte", ["t": b, "fin": q["enter"] == "1"]); r["via"] = "atv" } else { return (200, ty, Data(await pageSony(u, b).utf8)) }
+        default: return (200, ty, Data(await pageSony(u, b).utf8)) }
+        return (200, ty, (try? JSONSerialization.data(withJSONObject: r)) ?? Data("{}".utf8))
     }
     private func toucheSony(_ k: String, long: Bool) async {
         let T: [String: Touche] = ["Up": .haut, "Down": .bas, "Left": .gauche, "Right": .droite, "Confirm": long ? .okLong : .ok, "Return": .retour, "Play": .lecture, "Pause": .lecture]
