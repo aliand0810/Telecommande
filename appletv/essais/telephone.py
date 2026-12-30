@@ -23,3 +23,11 @@ try:
     subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c, "-syn", "YES", "-synIp", "127.0.0.1:8991"]); time.sleep(26); print("tel synchro", post(c, "synchro"))
     r = post(c, "synchro", {"op": "lance"}); print("tel synchro lance", r); subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-synchro.png"]); print("tel synchro stop", post(c, "synchro", {"op": "stop"}))
 except Exception as e: print("tel échec synchro", repr(e))
+
+try:
+    subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c, "-suite", open("essais/chrono/fiche.txt").read()]); time.sleep(56)
+    def vue(n): subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-fiche%s.png" % n]); v = post(c, "etat").get("video", {}); print("tel fiche", n, v.get("match"), json.dumps(v.get("film"), ensure_ascii=False), v.get("pos"), flush=True)
+    def k(x, n=1):
+        for _ in range(n): post(c, "touche", {"k": x}); time.sleep(.4)
+    vue(0); post(c, "action", {"n": "info"}); time.sleep(7); vue(1); k("O"); time.sleep(4); vue(2); k("H", 6); k("O"); time.sleep(1); vue(3); k("O"); k("B"); k("O"); time.sleep(1.5); vue(4); k("O"); time.sleep(1); vue(5)
+except Exception as e: print("tel échec fiche", repr(e))

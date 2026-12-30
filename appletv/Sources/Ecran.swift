@@ -30,7 +30,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private func demarre() {
         Interface.commence()
         toile?.vue.removeFromSuperview(); toile = nil
-        var T: [String: Any] = ["version": Appareil.version, "neuf": neuf, "cats": Pont.caches(), "journal": clef.string(forKey: "journal") ?? "", "syn": Sony.synchro]; neuf = false
+        var T: [String: Any] = ["version": Appareil.version, "neuf": neuf, "cats": Pont.caches(), "journal": clef.string(forKey: "journal") ?? "", "syn": Sony.synchro, "bt": Int(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") ?? 0]; neuf = false
         for k in ["ui", "sens", "reprise", "vu"] { T[k] = lit(k) }; if clef.string(forKey: "miroir") != nil { T["miroir"] = lit("miroir") }
         guard let js = Interface.script(),
               let t = Toile(avecScript: "window.__TVOS=\(enJS(T));\n" + js, zoom: 1, fichiers: { u, r in Pont.sert(u, r) }) else { return echec() }
@@ -76,6 +76,9 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "apercu": montreApercu(s(1), CGRect(x: d(2), y: d(3), width: d(4), height: d(5)), d(6))
         case "pousse": if fichePrete { fiche?.js("maj(\(s(1)))") } else { attente.append(s(1)) }
         case "fiche": fermeFiche(dit: false)
+        case "moment": lecteur?.moment(d(1) / 1000)
+        case "resultat": if let l = lecteur { l.montreResultat(!l.tout, barre: fiche == nil) }
+        case "ruban": if let l = lecteur { if l.filmLa { fermeFiche(dit: true); l.ouvreRuban() } else { dit("Le film du match n'est pas encore prêt. Nouvel essai dans quelques secondes.") } }
         case "clavier": clavier(s(1), s(2), secret: (a[3] as? Bool) ?? false) { [weak self] t in self?.js("__texte(\(enJS(t)))") }
         case "reglages": reglages(code: (a[1] as? Bool) ?? false, tmdb: (a[2] as? Bool) ?? false)
         case "telephone": montrePanneau()

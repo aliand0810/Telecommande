@@ -177,6 +177,8 @@
     joue: function (u, t, l) { try { J.L = JSON.parse(l); } catch (e) { J.L = [{ n: t, u: u }]; } J.t = t; lance(0, 0); },
     direct: function (c) { var i = -1, z = trouve(c); if (z) { J.L = [lite(z)]; J.e = J.e || {}; i = 0; } else J.L.forEach(function (x, n) { if (x.u === c) i = n; }); if (i >= 0) lance(i, 0); } };
   IM.film = function (j) { dis("film", j); };
+  /* application 1.6 : l'onglet Film de la fiche agit sur la lecture */
+  if (T.bt >= 9) { IM.va = function (ms) { dis("moment", ms); }; IM.resultat = function () { dis("resultat"); }; IM.ruban = function () { dis("ruban"); }; }
   window.INFOM = IM;
   /* le film du match d'une rediffusion ; rediffusion reprise plus loin : la place dans le programme reste juste */
   window.__filmTv = function () { return !J.it || !window.__film ? 0 : J.it.rs ? __film(J.it) : estDirect(J.it) && window.__filmCale ? __film({ u: J.it.u, vif: 1 }) : 0; };
@@ -348,7 +350,7 @@
   function ep1(it, se, ep, t, u, logo, du, p) { t = cleanName(t || "").replace(/^.*?(?:S\d+\s*E\d+|\d+x\d+)\s*[-:·]?\s*/i, ""); if (t.toLowerCase() === nm(it).toLowerCase()) t = ""; return { n: "S" + se + " E" + ep + (t ? " · " + t : ""), t: t, logo: logo || it.logo, g: "Saison " + se, se: se, ep: ep, sr: it.u, sn: nm(it), u: u, du: du, p: p || "" }; }
   function sourcesDe(it) { if (it.src0) return it.src0; var A = [it.u].concat(it.a || []), v = {}, N = {}; try { (sources[it.u] || []).forEach(function (q) { N[q.u] = q.n || ""; }); } catch (e) {} return A.filter(function (u) { return u && !v[u] && (v[u] = 1); }).map(function (u) { return [u, N[u]]; }); }
   var TF = {
-    etat: function () { var b = document.querySelector("#topbar .axTab.on"), f = null; try { f = champ(); } catch (e) {} var pr = null, L = J.it && estDirect(J.it) ? progsDe(J.it) : null; if (L && L[0]) pr = progP(L[0]); return { atv: 1250, prog: pr, aff: J.it && !estDirect(J.it) && /^https?:/.test(J.it.logo || "") ? J.it.logo : "", page: cur === "catalogs" && document.getElementById("rxV") ? "replay" : cur, prof: typeof PROF !== "undefined" && PROF ? PROF.name : "", champ: f ? f.placeholder || "Texte" : "", pin: !!PIN.on, liste: chaines().k, ui: typeof UI_NAME === "undefined" ? "" : UI_NAME, dir: b ? b.textContent.trim() : "" }; },
+    etat: function () { var b = document.querySelector("#topbar .axTab.on"), f = null; try { f = champ(); } catch (e) {} var pr = null, L = J.it && estDirect(J.it) ? progsDe(J.it) : null; if (L && L[0]) pr = progP(L[0]); return { atv: 1260, rep: J.it && J.it.rs ? 1 : 0, prog: pr, aff: J.it && !estDirect(J.it) && /^https?:/.test(J.it.logo || "") ? J.it.logo : "", page: cur === "catalogs" && document.getElementById("rxV") ? "replay" : cur, prof: typeof PROF !== "undefined" && PROF ? PROF.name : "", champ: f ? f.placeholder || "Texte" : "", pin: !!PIN.on, liste: chaines().k, ui: typeof UI_NAME === "undefined" ? "" : UI_NAME, dir: b ? b.textContent.trim() : "" }; },
     page: function (a) { var e = document.querySelector('#topbar [data-axgo="' + String(a.p).replace(/[^a-z]/g, "") + '"]'); if (!e || !e.offsetParent && getComputedStyle(e).display === "none") return { err: "Page indisponible pour ce profil" }; activate(e); return { ok: 1 }; },
     options: function () { var s = __options(); return s ? JSON.parse(s) : { t: "", L: [] }; }, option: function (a) { __option(+a.i); return { ok: 1 }; },
     reglages: function () { go("catalogs"); return { ok: 1 }; }, retour: function () { onTvBack(); return { ok: 1 }; },

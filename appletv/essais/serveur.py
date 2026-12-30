@@ -42,6 +42,7 @@ class H(http.server.BaseHTTPRequestHandler):
                     z = int((t + 12 + time.time() - t0) * DEBIT); s.wfile.write(TS[o:z]); o = z; time.sleep(.1)
             except Exception: pass
             return
+        if p == "/j.js": b = open(D + p, "rb").read(); s.send_response(200); s.send_header("Content-Type", "text/javascript"); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
         if p.endswith("/62.m3u8"):
             b = ("#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:0\n" + "".join("#EXTINF:4.0,\n/chrono/%d.ts\n" % i for i in range(16)) + "#EXT-X-ENDLIST\n").encode(); s.send_response(200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
         if p.startswith("/chrono/"): b = open(D + p, "rb").read(); s.send_response(200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return

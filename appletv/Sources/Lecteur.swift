@@ -393,7 +393,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     func changePeriode(_ s: Int) {
         guard let f0 = film0, let f = film else { return }; let i = ruban == nil ? periodeR : rubanI; var k = i + s; while k >= 0, k < f0.periodes.count { if f0.periodes[k].m0 != -2 { let e = max(0, min(placeF - f.periodes[i].t, 3600)), n = placeF - e - f0.periodes[k].t; for q in k..<dec.count { dec[q] = n }; rubanI = k; pose(); dernierF = -1; peintRuban(); if ruban == nil { dis(); peint() }; return }; k += s }
     }
-    func montreResultat(_ b: Bool) { guard surMatch else { return }; tout = b; dis(); montre(); dire?(b ? "Résultat affiché" : "Le score suit l'image") }
+    func montreResultat(_ b: Bool, barre: Bool = true) { guard surMatch else { return }; tout = b; dis(); if barre { montre() }; dire?(b ? "Résultat affiché" : "Le score suit l'image") }
     private func suisFilm() {
         guard rediff || direct else { return }; if direct { if filmT % 25 == 6 { versPage?("window.__filmTv&&__filmTv()") }; filmT += filmT < 90000 ? 1 : 0 } else if film == nil { if filmT % 20 == 2, filmT < 130 { versPage?("window.__filmTv&&__filmTv()") }; filmT += 1 }; guard let f = film else { return }
         let x = placeF; if dernierF >= 0, abs(x - dernierF) > 8 { calage.saut() }; if !roue.isAnimating, !panne { calage.regarde(moteur) { [weak self] in self?.placeF ?? 0 } }
@@ -407,6 +407,8 @@ extension Moteur: VLCMediaPlayerDelegate {
         if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil; if let c = chrono { o["chrono"] = Int(c) }; if let v = calage.vu { o["lu"] = v }; o["cale"] = regle
         if let r = moteur.reserve, moteur.direct != nil { o["reserve"] = Int(r) }; if direct { o["pos"] = 0; o["dur"] = 0; o["prog"] = prog.prefix(2).map { ["s": $0["s"] ?? 0, "e": $0["e"] ?? 0, "t": $0["t"] ?? ""] } }; return o
     }
+    /// depuis la fiche du match : le saut se fait sans ramener la barre par-dessus
+    func moment(_ s: Double) { vaA(s); cache?.cancel(); bas.alpha = 0; tableau.dort() }
     func vaA(_ s: Double) {
         guard !direct, total > 0 else { return }; let x = min(total - 5, max(0, s)); dernierF = -1
         if rediff { let l = x - nb("ro") / 1000 - decal, d = moteur.duree; if l < 0 || d <= 0 || l > d - 3 || moteur.parVLC { rates = 0; if relance(x - nb("ro") / 1000) { montre(); return } }; moteur.va(max(0, l)) } else { moteur.va(x) }; montre()
