@@ -1,9 +1,9 @@
 {
- "n": 2960,
- "name": "29.6",
+ "n": 3000,
+ "name": "30.0",
  "min": 161,
- "file": "ui-2960.json",
- "size": 2780961,
- "notes": "Taille des textes réglable, badges de qualité argent, fiche combat complète.",
- "sig": "drOhpRKU9xooI/blcgLo6igLjQaKlbRuUWwdBzu3w19VGl00O8+0j2x5pU7s0BY965Jdfnu0yGBO6Zn8vI/c3mP6EZTsnoJne9gHMAXfc1Q/hgVrviDxLhT4j/U09Tez8LNwuKYI3Tx+mbyZoBmya61zy8AGKPrBQm9NJdUsVJJE05VvZYAj8OSY79HRk00sJclii9X+QzVdFm7/svKeQXysIIxQ97xCQrpqhASP/5luQuxzpukLxITdZSrdT/6CPGIpCaIOumrPd1408TjpEzuOJ+0m8QroaXzOJKgu6Go8GQzwVS8hO3VPBjSv9V0RJEZV+JBXczQgvkz2D0LaoIQVRJ38OdViwEyL7bpnWzVyFBnTSiBJObX3kcI/xXBqt8X7/qW8Szql5N0HgQwoYiVv+fTbc5+AL0SeUUTDIboibBWvMC3sFGdSHnFWkWPpCv7Pbh3tjNxTwI6pR2FWp2HXY20ZKFeuyAsAuDRdZcJ3FSSnp9v/t9DAJ9XW+E7m"
+ "file": "ui-3000.json",
+ "size": 2791919,
+ "notes": "Le score suit l’image pendant une rediffusion, fiche du match minute par minute.",
+ "sig": "YeOwEj4uF9SILR+vJ4dkgsf8aIUIYpIgyCdG6c1zrKeUCdbHHSBffTZV6tDBjrlzvvgVbYIG0a+AyYu2Fr0DYo3JMCKIDBfgsY2CCe7+ycFk12srj5Z4OfDx+4A3DTY1F5yVBMCeYl8YFB6Spm899WustN/5E6OdwLZDSDbqytST1U4chlNR2NtA7JeXILB59W36X/PRlxOeJxl88UIXlwi3+9/n/uSoLTNu7XQhp4d3v+M51wb37gwNQnOpiR1POflALIXQOfSW2IHG7hNd9ENnzcwlZS8zRwTNMF+5LJM6bmbmS0Ei0TQOzk7LxbpSbi4OqskiL7+RSiV4wialZbFlPXmPgrUXrgpP8/BMgB03gs06lxALmOc5KWmf6vO9YQnVqFyBIk48Qp8qBfgudhtQFhKYu/J7/+jUer1EYQKuQa4Ge8rcHYLeZjWsBnLelUlt20hqxiVsBim0JmWQVvgYSHhLAkqcauM+tpnYTBWkcDIbR+5nUSVlbVYpYKyX"
 }
