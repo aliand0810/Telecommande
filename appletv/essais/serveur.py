@@ -29,6 +29,19 @@ class H(http.server.BaseHTTPRequestHandler):
             except Exception: pass
             return
         if p == "/live/a/b/2.m3u8": s.send_response(404); s.send_header("Content-Length", "0"); s.end_headers(); return
+        if p in ("/live/a/b/7.m3u8", "/live/a/b/8.m3u8"): s.send_response(404); s.send_header("Content-Length", "0"); s.end_headers(); return
+        if p in ("/live/a/b/7.ts", "/live/a/b/8.ts"):   # 7 se tait au bout de 14 s, 8 marche toujours
+            s.send_response(200); s.send_header("Content-Type", "video/mp2t"); s.send_header("Connection", "close"); s.end_headers(); s.close_connection = True; d0 = s_debut("7"); o = int((time.time() - d0) % 60 * DEBIT) // 188 * 188; t = o / DEBIT; t0 = time.time()
+            try:
+                while time.time() - t0 < 45:
+                    if p.endswith("7.ts") and time.time() - d0 > 14: time.sleep(.5); continue
+                    z = int((t + 12 + time.time() - t0) * DEBIT); s.wfile.write(TS[o:z]); o = z; time.sleep(.1)
+            except Exception: pass
+            return
+        if p.startswith("/timeshift/"):   # enregistrement coupé par le serveur au bout de 68 s, à partir de n'importe quelle minute
+            if not p.endswith(".m3u8"): s.send_response(404); s.send_header("Content-Length", "0"); s.end_headers(); return
+            k = int(p.split("/")[5][-2:]) * 15; b = ("#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:0\n" + "".join("#EXT-X-DISCONTINUITY\n#EXTINF:4.0,\n/seg/%d.ts\n" % (i % 30) for i in range(k, k + 17)) + "#EXT-X-ENDLIST\n").encode()
+            s.send_response(200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return
         if p == "/live/a/b/3.m3u8":   # liste glissante, panne de 10 s
             k = int((time.time() - T0) / 4) + 4; pan = 14 < (time.time() - s_debut(p)) < 24; b = b"" if pan else ("#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:%d\n" % (k - 4) + "".join("#EXTINF:4.0,\n/seg/%d.ts\n" % i for i in range(k - 4, k))).encode()
             s.send_response(503 if pan else 200); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b); return

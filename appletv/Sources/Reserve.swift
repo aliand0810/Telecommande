@@ -57,31 +57,71 @@ final class Reserve: NSObject, URLSessionDataDelegate {
         v.lock(); if fini { v.unlock(); return }; fini = true; let p = prise; prise = -1; v.unlock()
         if p >= 0 { shutdown(p, Int32(SHUT_RDWR)); close(p) }; session.invalidateAndCancel(); let d = dossier; DispatchQueue.global().asyncAfter(deadline: .now() + 1) { try? FileManager.default.removeItem(at: d) }
     }
+    /* ---- mesures ---- */
+    private var _recus = 0, pris: URLSessionDataTask?, _garde = 0
+    /// octets reçus du fournisseur, morceau en cours compris
+    var recus: Double { lu { Double(_recus) + Double(pris?.countOfBytesReceived ?? 0) } }
+    /// débit moyen du flux, en bits par seconde
+    var debit: Double { lu { cumul > 0 ? Double(_garde) * 8 / cumul : 0 } }
+    var garde: Int { lu { octets } }
+    /// durée du dernier morceau
+    var pas: Double { lu { M.last?.duree ?? 3 } }
     private var ouverte: Bool { lu { !fini } }
+
+    /* ---- secours : la source est rechargée ou changée pendant que la réserve joue ---- */
+    /// une rupture : à partir de ce morceau, l'image ou le son ont un autre format, le lecteur doit repartir de là
+    struct Rupture { let id: Int, video: Int, son: Int }
+    private var R: [Rupture] = [], voulu: Voulu?, ailleurs: [URL] = [], ou = -1, neuve = false, mises: [URL: Date] = [:], retard0 = -1e9, _recharges = 0, _changes = 0
+    private enum Voulu { case recharge, change }
+    /// les autres sources de la même chaîne
+    func secours(_ L: [URL]) { lu { ailleurs = L.filter { $0 != adresse } } }
+    var recharges: Int { lu { _recharges } }
+    var changes: Int { lu { _changes } }
+    /// première rupture après le morceau k
+    func rupture(apres k: Int) -> Int? { lu { R.first { $0.id > k }?.id } }
+    func types(_ k: Int) -> (Int, Int) { lu { R.last { $0.id <= k }.map { ($0.video, $0.son) } ?? (_video, _son) } }
+    var source: URL { lu { ou >= 0 && ou < ailleurs.count ? ailleurs[ou] : adresse } }
+    private var presse: Bool { lu { voulu != nil } }
+    /// lâche la connexion tout de suite ; faux s'il n'y a pas d'autre source
+    @discardableResult func bouge(change c: Bool) -> Bool {
+        v.lock(); if c, ailleurs.isEmpty || fini { v.unlock(); return false }; voulu = c ? .change : .recharge; if c { _changes += 1 } else { _recharges += 1 }; let t = tache, p = pris; v.unlock(); t?.cancel(); p?.cancel(); return true
+    }
+    /// secondes perdues sur le direct : ce qu'il faut redemander au serveur pour garder la suite
+    private var retard: Double { lu { min(60, max(0, retard0 - (cumul - ProcessInfo.processInfo.systemUptime))) } }
 
     private func range(_ d: Data, _ duree: Double, saut: Bool, carte: Int? = nil, ext: String = "ts") {
         guard ouverte, duree > 0 else { return }; let k = lu { suite }; do { try d.write(to: dossier.appendingPathComponent("\(k).\(ext)")) } catch { return }
-        if k == 0 || saut, ext == "ts" { var a: Int32 = 0, b: Int32 = 0; d.withUnsafeBytes { decoupe_types($0.bindMemory(to: UInt8.self).baseAddress, d.count, &a, &b) }; lu { if a > 0 { _video = Int(a) }; if b > 0 { _son = Int(b) } } }
-        v.lock(); M.append(Morceau(id: k, debut: cumul, duree: duree, saut: saut && k > 0, carte: carte, ext: ext, taille: d.count)); suite += 1; cumul += duree; octets += d.count; cible = max(cible, Int(duree.rounded(.up))); arrive = Date(); v.unlock(); jette { _ in false }
+        if k == 0 || saut, ext == "ts" { var a: Int32 = 0, b: Int32 = 0; d.withUnsafeBytes { decoupe_types($0.bindMemory(to: UInt8.self).baseAddress, d.count, &a, &b) }; lu { if neuve || k == 0, a > 0 || b > 0 { let q = R.last; if q == nil || q!.video != Int(a) || q!.son != Int(b) { R.append(Rupture(id: k, video: Int(a), son: Int(b))) }; neuve = false }; if a > 0 { _video = Int(a) }; if b > 0 { _son = Int(b) } } }
+        v.lock(); M.append(Morceau(id: k, debut: cumul, duree: duree, saut: saut && k > 0, carte: carte, ext: ext, taille: d.count)); suite += 1; cumul += duree; octets += d.count; _garde += d.count; cible = max(cible, Int(duree.rounded(.up))); arrive = Date(); retard0 = max(retard0, cumul - ProcessInfo.processInfo.systemUptime); v.unlock(); jette { _ in false }
     }
 
     /* ---- suivre le fournisseur, sans jamais lâcher ---- */
     private var sources: [URL] {
-        let s = adresse.absoluteString, n = s.components(separatedBy: "?")[0]; guard n.contains("/live/") else { return [adresse] }
+        let adresse = source, s = adresse.absoluteString, n = s.components(separatedBy: "?")[0]; guard n.contains("/live/") else { return [adresse] }
         let b = n.replacingOccurrences(of: "\\.(m3u8|ts)$", with: "", options: .regularExpression); return [b + ".m3u8", b + ".ts"].compactMap { URL(string: $0) }
     }
-    private func dors(_ s: Double) async { try? await Task.sleep(nanoseconds: UInt64(s * 1e9)) }
+    private func dors(_ s: Double) async { let f = Date().addingTimeInterval(s); while !presse, ouverte { let r = f.timeIntervalSinceNow; if r <= 0 { return }; try? await Task.sleep(nanoseconds: UInt64(min(r, 0.2) * 1e9)) } }
     private func suit() async {
-        let S = sources; var i = 0, rates = 0, mot = ""
+        var S = sources, i = 0, marche = 0, change = false, rates = 0, mot = ""
         while ouverte {
             let avant = total; let r = await ouvre(S[i % S.count]); guard ouverte else { return }
             switch r { case .liste(let t, let u): if let m = await suisListe(t, u) { mot = m }; case .flux: mot = "Le serveur coupe la vidéo"; case .rate(let m): mot = m }
-            guard ouverte else { return }; let gagne = total > avant + 1
-            if gagne { rates = 0; lu { _reprises += 1 } } else { rates += 1 }
+            guard ouverte else { return }
+            /* le lecteur a demandé du secours : on repart tout de suite */
+            if let w = lu({ let w = voulu; voulu = nil; return w }) { rates = 0; if w == .change { ailleur(); S = sources; i = marche; change = true; derniere = nil } else if S.count > 1, total == avant { i += 1; derniere = nil }; continue }
+            let gagne = total > avant + 1
+            if gagne { rates = 0; marche = i % S.count; change = false; lu { _reprises += 1 } } else { rates += 1 }
+            if total > 0, rates >= (change ? S.count : 4), lu({ !ailleurs.isEmpty }) { trace2("source muette"); lu { _changes += 1 }; ailleur(); S = sources; i = marche; change = true; rates = 0; derniere = nil; continue }
             if total == 0, rates >= S.count + 1 { lu { _erreur = mot }; return }
-            let connue = total > 0; if !gagne, !connue || rates % 4 == 0 { i += 1; if S.count > 1 { derniere = nil } }; await dors(gagne ? 0.2 : connue ? min(rates > 20 ? 5 : 1, 0.3 * Double(rates)) : min(5, 0.4 * Double(rates)))
+            let connue = total > 0; if !gagne, !connue || change || rates % 4 == 0 { i += 1; if S.count > 1 { derniere = nil } }; await dors(gagne ? 0.2 : connue ? min(rates > 20 ? 5 : 1, 0.3 * Double(rates)) : min(5, 0.4 * Double(rates)))
         }
     }
+
+    /// la source suivante, en gardant pour la fin celles qui viennent de lâcher
+    private func ailleur() {
+        lu { let L = [adresse] + ailleurs, i = ou + 1; mises[L[i]] = Date(); let o = (1...L.count).map { (i + $0) % L.count }; ou = (o.first { mises[L[$0]].map { $0.timeIntervalSinceNow < -90 } ?? true } ?? o[0]) - 1; neuve = true }
+    }
+    private func trace2(_ s: String) { NSLog("%@", "ANDTV réserve : " + s) }
 
     private func ouvre(_ u: URL) async -> Issue {
         await withCheckedContinuation { c in
@@ -95,7 +135,7 @@ final class Reserve: NSObject, URLSessionDataDelegate {
         refus = c == 401 || c == 403 ? "Le serveur refuse cette chaîne (\(c)). Ton abonnement est peut-être déjà utilisé sur un autre écran." : c == 404 || c == 410 ? "Cette chaîne n'existe plus chez ton fournisseur (\(c))." : c == 429 || c == 458 || c == 509 ? "Trop de connexions en même temps pour ton abonnement (\(c))." : "Le serveur répond par une erreur (\(c))."; f(.cancel)
     }
     func urlSession(_ s: URLSession, dataTask t: URLSessionDataTask, didReceive d: Data) {
-        guard t === tache else { return }; recu += d.count
+        guard t === tache else { return }; recu += d.count; lu { _recus += d.count }
         if genre == .flux { donne(d); return }; tampon.append(d); guard genre == .inconnu, tampon.count >= 600 else { return }
         reconnait(); if genre == .flux { ouvreDecoupe(); donne(tampon); tampon = Data() } else if genre == .inconnu, tampon.count > 4096 { refus = "Format non reconnu"; t.cancel() }
     }
@@ -138,7 +178,12 @@ final class Reserve: NSObject, URLSessionDataDelegate {
         }
         return (L, c, fin, non)
     }
-    private func prend(_ u: URL) async -> (Data, URL)? { guard ouverte, let (d, r) = try? await session.data(from: u), ((r as? HTTPURLResponse)?.statusCode ?? 200) < 400, !d.isEmpty else { return nil }; return (d, r.url ?? u) }
+    private func prend(_ u: URL) async -> (Data, URL)? { guard ouverte else { return nil }
+        let x: (Data?, URLResponse?) = await withCheckedContinuation { c in
+            let t = session.dataTask(with: u) { [weak self] d, r, _ in self?.lu { self?._recus += d?.count ?? 0; self?.pris = nil }; c.resume(returning: (d, r)) }
+            lu { pris = t }; t.resume()
+        }
+        guard let d = x.0, let r = x.1, ((r as? HTTPURLResponse)?.statusCode ?? 200) < 400, !d.isEmpty else { return nil }; return (d, r.url ?? u) }
 
     /// rend le motif de l'arrêt
     private func suisListe(_ t0: String, _ u0: URL) async -> String? {
@@ -147,13 +192,13 @@ final class Reserve: NSObject, URLSessionDataDelegate {
         var der = derniere, rates = 0, neuf = Date(), lent = 0, cles: [URL: Data] = [:], cartes: [URL: Int] = [:], source = V.first?.0 ?? u0, saut = total > 0
         defer { derniere = der }
         while ouverte {
-            let x = lis(t, u); if x.non || x.fin && total == 0 { lu { if cumul == 0 { _erreur = "non" } }; return "Format non reconnu" }
+            if presse { return nil }; let x = lis(t, u); if x.non || x.fin && total == 0 { lu { if cumul == 0 { _erreur = "non" } }; return "Format non reconnu" }
             var L = x.L
             if let d = der { if let m = L.last?.n, m < d - 1 { saut = true } else { L = L.filter { $0.n > d }; if let f = L.first { saut = f.n != d + 1 } } }
-            else if saut { /* reprise : la suite, sans remontrer ce qui est déjà gardé */ let trou = min(silence, 60); var s = 0.0, k = L.count; while k > 0, s < trou { k -= 1; s += L[k].d }; L = Array(L[min(k, max(0, L.count - 1))...]) }
+            else if saut { /* reprise : la suite, sans remontrer ce qui est déjà gardé */ let trou = min(max(silence, retard), 60); var s = 0.0, k = L.count; while k > 0, s < trou { k -= 1; s += L[k].d }; L = Array(L[min(k, max(0, L.count - 1))...]) }
             else { var s = 0.0, k = L.count; while k > 0, s < max(12, avance) { k -= 1; s += L[k].d }; L = Array(L[k...]) }
             for p in L { guard ouverte else { return nil }; let h = Date()
-                guard var (d, _) = await prend(p.u) else { rates += 1; saut = true; if rates > 3 { return "Le serveur ne répond pas" }; der = p.n; continue }; rates = 0
+                guard var (d, _) = await prend(p.u) else { if presse { return nil }; rates += 1; saut = true; if rates > 3 { return "Le serveur ne répond pas" }; der = p.n; continue }; rates = 0
                 if let c = p.cle { if cles[c] == nil { cles[c] = await prend(c)?.0 }; guard let k = cles[c], let y = Reserve.ouvre(d, k, p.iv, p.n) else { lu { if cumul == 0 { _erreur = "non" } }; return "Chaîne protégée" }; d = y }
                 var m: Int?; if let c = p.carte { if cartes[c] == nil, let y = await prend(c)?.0 { let k = lu { suite } * 1000 + cartes.count; try? y.write(to: dossier.appendingPathComponent("c\(k).mp4")); cartes[c] = k }; m = cartes[c]; if m == nil { saut = true; continue } }
                 let e = p.u.pathExtension.lowercased(); range(d, p.d, saut: saut || p.saut, carte: m, ext: m != nil ? "m4s" : e == "aac" ? "aac" : "ts"); saut = false; der = p.n; neuf = Date()
@@ -216,7 +261,7 @@ final class Reserve: NSObject, URLSessionDataDelegate {
     }
     private static let iso: DateFormatter = { let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.timeZone = TimeZone(identifier: "UTC"); f.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"; return f }()
     func texte(_ k: Int) -> String {
-        v.lock(); defer { v.unlock() }; let L = M.filter { $0.id >= k }; var carte: Int?, avant = sauts; for m in M where m.id < k && m.saut { avant += 1 }
+        v.lock(); defer { v.unlock() }; let bout = R.first { $0.id > k }?.id ?? Int.max, L = M.filter { $0.id >= k && $0.id < bout }; var carte: Int?, avant = sauts; for m in M where m.id < k && m.saut { avant += 1 }
         var o = "#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-TARGETDURATION:\(cible)\n#EXT-X-MEDIA-SEQUENCE:\(L.first?.id ?? suite)\n#EXT-X-DISCONTINUITY-SEQUENCE:\(avant)\n#EXT-X-START:TIME-OFFSET=0,PRECISE=YES\n"
         for m in L { if m.saut { o += "#EXT-X-DISCONTINUITY\n" }; if m.carte != carte { carte = m.carte; if let c = carte { o += "#EXT-X-MAP:URI=\"c\(c).mp4\"\n" } }; o += "#EXT-X-PROGRAM-DATE-TIME:\(Reserve.iso.string(from: Reserve.base.addingTimeInterval(m.debut)))\n#EXTINF:\(String(format: "%.3f", m.duree)),\n\(m.id).\(m.ext)\n" }
         return o
@@ -224,6 +269,6 @@ final class Reserve: NSObject, URLSessionDataDelegate {
     /// pour VLC : les morceaux bout à bout, sans fin
     private func coule(_ c: Int32, _ k0: Int) {
         guard envoie(c, Data("HTTP/1.1 200 OK\r\nContent-Type: video/mp2t\r\nConnection: close\r\n\r\n".utf8)) else { return }; var k = k0
-        while ouverte { let m = lu { M.first { $0.id >= k } }; guard let m else { usleep(200_000); continue }; k = m.id + 1; if let d = try? Data(contentsOf: dossier.appendingPathComponent("\(m.id).\(m.ext)"), options: .mappedIfSafe), !envoie(c, d) { return } }
+        while ouverte { let m = lu { M.first { $0.id >= k } }; guard let m, rupture(apres: k0).map({ m.id < $0 }) ?? true else { usleep(200_000); continue }; k = m.id + 1; if let d = try? Data(contentsOf: dossier.appendingPathComponent("\(m.id).\(m.ext)"), options: .mappedIfSafe), !envoie(c, d) { return } }
     }
 }

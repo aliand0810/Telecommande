@@ -14,13 +14,13 @@
    "iconURL": "https://aliand0810.github.io/Telecommande/icone-mobile-512.png",
    "versions": [
     {
-     "version": "1.2",
-     "buildVersion": "5",
-     "date": "2026-12-29",
+     "version": "1.3",
+     "buildVersion": "6",
+     "date": "2026-12-30",
      "minOSVersion": "16.0",
-     "localizedDescription": "Réserve du direct, télécommande iPhone, touches Apple, mises à jour depuis GitHub.",
+     "localizedDescription": "Mesures en direct, coupures évitées, rediffusions complètes avec le score qui suit l'image.",
      "downloadURL": "https://github.com/aliand0810/Telecommande/releases/download/appletv-essai/ANDTV-AppleTV.ipa",
-     "size": 29062929
+     "size": 29162911
     }
    ]
   }
