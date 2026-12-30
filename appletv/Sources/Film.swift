@@ -6,12 +6,12 @@ struct FilmMatch {
     struct Fait { var t: Double, genre: String, cote: Int, a: Int, b: Int, nom: String, minute: String, detail: String, points: Int, mot: String }
     struct Periode { var t: Double, nom: String, m0: Int, max: Int }
     struct Compte { let nom: String; var faits: [(t: Double, cote: Int, n: Int)] }
-    let a: Cote, b: Cote, cle: String, chances: Bool, vif: Bool
+    let a: Cote, b: Cote, cle: String, chances: Bool, pauvre: Bool, vif: Bool
     var faits: [Fait], periodes: [Periode], estime: Bool, onde: [(t: Double, a: Double, b: Double)], comptes: [Compte]
     static func couleur(_ s: String, _ d: UInt32) -> UIColor { let v = UInt32(s.replacingOccurrences(of: "#", with: ""), radix: 16) ?? d; return UIColor(red: CGFloat(v >> 16 & 255) / 255, green: CGFloat(v >> 8 & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1) }
     init?(_ s: String) {
         guard let o = (try? JSONSerialization.jsonObject(with: Data(s.utf8))) as? [String: Any], (o["ok"] as? Int) == 1, let x = o["a"] as? [String: Any], let y = o["b"] as? [String: Any] else { return nil }
-        let c = { (z: [String: Any], d: UInt32) in Cote(nom: z["n"] as? String ?? "", logo: z["l"] as? String ?? "", couleur: FilmMatch.couleur(z["c"] as? String ?? "", d)) }; a = c(x, 0x6FC3FF); b = c(y, 0xFFB35C); estime = (o["est"] as? Int) == 1; cle = o["u"] as? String ?? ""; chances = o["mm"] as? String == "w"; vif = (o["vif"] as? Int) == 1
+        let c = { (z: [String: Any], d: UInt32) in Cote(nom: z["n"] as? String ?? "", logo: z["l"] as? String ?? "", couleur: FilmMatch.couleur(z["c"] as? String ?? "", d)) }; a = c(x, 0x6FC3FF); b = c(y, 0xFFB35C); estime = (o["est"] as? Int) == 1; cle = o["u"] as? String ?? ""; chances = o["mm"] as? String == "w"; pauvre = o["mm"] as? String == "p"; vif = (o["vif"] as? Int) == 1
         let n = { (q: [Any], i: Int) in i < q.count ? (q[i] as? NSNumber)?.doubleValue ?? 0 : 0 }, t = { (q: [Any], i: Int) in i < q.count ? q[i] as? String ?? "" : "" }
         faits = (o["K"] as? [[Any]] ?? []).map { q in Fait(t: n(q, 0) / 1000, genre: t(q, 1), cote: Int(n(q, 2)), a: Int(n(q, 3)), b: Int(n(q, 4)), nom: t(q, 5), minute: t(q, 6), detail: t(q, 7), points: max(1, Int(n(q, 8))), mot: t(q, 9).isEmpty ? "BUT" : t(q, 9)) }
         onde = (o["M"] as? [[Any]] ?? []).map { q in (t: n(q, 0) / 1000, a: n(q, 1), b: n(q, 2)) }
