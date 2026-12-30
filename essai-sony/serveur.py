@@ -18,6 +18,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 while o < len(B): z = int((time.time() - t0 + 15) * BPS) // 188 * 188; s.wfile.write(B[o:z]); o = z; time.sleep(.2)
             except Exception: pass
             return
+        if p.startswith("/espn/"): b = open(D + "/match.json", "rb").read() if "summary" in p else b'{"events":[]}'
         if p.startswith("/seg/"): f = D + "/s" + p[5:]; b = open(f, "rb").read() if os.path.exists(f) else None
         s.send_response(200 if b else 404); s.send_header("Content-Length", str(len(b or b""))); s.end_headers(); s.wfile.write(b or b"")
 http.server.ThreadingHTTPServer(("0.0.0.0", 8991), H).serve_forever()
