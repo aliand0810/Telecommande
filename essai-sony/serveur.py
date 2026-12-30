@@ -12,6 +12,12 @@ class H(http.server.BaseHTTPRequestHandler):
             except Exception: pass
             return
         if m and m[4] == "m3u8" and m[3] == "8": n = int(m[2]) * 10; b = ("#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:7\n#EXT-X-MEDIA-SEQUENCE:0\n" + "".join("#EXTINF:6.0,\n/seg/%03d.ts\n" % i for i in range(n, 148)) + "#EXT-X-ENDLIST\n").encode()
+        if p == "/live/u/p/5.ts":
+            import time; s.send_response(200); s.send_header("Content-Type", "video/mp2t"); s.send_header("Connection", "close"); s.end_headers(); s.close_connection = True; t0 = time.time(); o = 0
+            try:
+                while o < len(B): z = int((time.time() - t0 + 15) * BPS) // 188 * 188; s.wfile.write(B[o:z]); o = z; time.sleep(.2)
+            except Exception: pass
+            return
         if p.startswith("/seg/"): f = D + "/s" + p[5:]; b = open(f, "rb").read() if os.path.exists(f) else None
         s.send_response(200 if b else 404); s.send_header("Content-Length", str(len(b or b""))); s.end_headers(); s.wfile.write(b or b"")
 http.server.ThreadingHTTPServer(("0.0.0.0", 8991), H).serve_forever()
