@@ -14,13 +14,13 @@
    "iconURL": "https://aliand0810.github.io/Telecommande/icone-mobile-512.png",
    "versions": [
     {
-     "version": "1.4",
-     "buildVersion": "7",
+     "version": "1.5",
+     "buildVersion": "8",
      "date": "2026-12-30",
      "minOSVersion": "16.0",
-     "localizedDescription": "Même historique que la Sony, barre du match vivante, résultat ou suivi, score réglé sur le chrono de l'image.",
+     "localizedDescription": "Bande à faire glisser pour caler la minute et le score sur l'image, aussi depuis l'iPhone.",
      "downloadURL": "https://github.com/aliand0810/Telecommande/releases/download/appletv-essai/ANDTV-AppleTV.ipa",
-     "size": 29247908
+     "size": 29266603
     }
    ]
   }

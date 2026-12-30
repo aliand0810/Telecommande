@@ -4,10 +4,12 @@ import UIKit
 /// Le film du match se règle sur le chronomètre visible à l'image : une image par seconde tant qu'on cherche, puis un contrôle toutes les deux minutes.
 @MainActor final class Calage {
     private var L: [(t: Double, c: Int)] = [], suiv = Date.distantPast, occupe = false, bas = false, essais = 0, vides = 0, tour = 0
-    private(set) var demande = false, pannes = 0
+    private(set) var demande = false, pannes = 0, lu: (Int, Date)?
+    /// chrono vu il y a peu
+    var vu: Int? { lu.flatMap { $0.1.timeIntervalSinceNow > -20 ? $0.0 : nil } }
     var cale: ((Double, Int, Bool) -> Bool)?, rate: (() -> Void)?
-    func neuf() { tour += 1; L = []; suiv = .distantPast; occupe = false; bas = false; essais = 0; vides = 0; pannes = 0; demande = false }
-    func force() { L = []; suiv = .distantPast; essais = 0; vides = 0; pannes = 0; demande = true }
+    func neuf() { tour += 1; L = []; suiv = .distantPast; occupe = false; bas = false; essais = 0; vides = 0; pannes = 0; demande = false; lu = nil }
+    func force(demande dem: Bool = true) { L = []; suiv = .distantPast; essais = 0; vides = 0; pannes = 0; demande = dem }
     func saut() { L = []; suiv = min(suiv, Date().addingTimeInterval(2.5)); essais = 0 }
     /// place : instant de l'image dans le programme, en secondes
     func regarde(_ m: Moteur, place: @escaping () -> Double) {
@@ -17,8 +19,8 @@ import UIKit
     }
     private func recu(_ p: Double, _ v: [Int]?, _ m: Moteur) {
         guard let v else { pannes += 1; return }; pannes = 0; essais += 1
-        if v.isEmpty { vides += 1; if vides % 4 == 0, L.isEmpty { bas.toggle() } } else { vides = 0; L += v.map { (p, $0) } }
-        L.removeAll { p - $0.t > 40 || p < $0.t }; if L.count > 80 { L.removeFirst(L.count - 80) }
+        if v.isEmpty { vides += 1; if vides % 4 == 0, L.isEmpty { bas.toggle() } } else { vides = 0; if v.count == 1 { lu = (v[0], Date()) }; L += v.map { (p, $0) } }
+        L.removeAll { p - $0.t > 60 || p < $0.t }; if L.count > 80 { L.removeFirst(L.count - 80) }
         if let d = Chrono.accord(L) { L = []; if cale?(d, Int(p - d), demande) == true { demande = false; essais = 0; suiv = Date().addingTimeInterval(120); m.finImage(); return } }
         if essais >= 25 { if demande { demande = false; rate?() }; essais = 0; suiv = Date().addingTimeInterval(vides > 10 ? 20 : 6); m.finImage() }
     }
@@ -35,7 +37,7 @@ extension FilmMatch {
     /// quelle période correspond à ce chrono ? La plus proche de ce qui était prévu.
     func trouve(_ ec: Double, _ sec: Int, regle: FilmMatch) -> (i: Int, d: Double, saut: Double)? {
         var m: (i: Int, d: Double, saut: Double)?; for (i, q) in regle.periodes.enumerated() where q.m0 >= 0 && sec >= q.m0 * 60 - 5 && sec <= (q.max + 16) * 60 { let T = ec + Double(q.m0 * 60), e = T - q.t; if m == nil || abs(e) < abs(m!.saut) { m = (i, T - periodes[i].t, e) } }
-        guard let m, abs(m.saut) <= (estime ? 3600 : 540) else { return nil }; return m
+        guard let m, abs(m.saut) <= (estime ? 5400 : vif ? 1200 : 2700) else { return nil }; return m
     }
 }
 

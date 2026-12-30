@@ -1,8 +1,8 @@
 {
- "code": 201,
- "name": "31.0",
+ "code": 202,
+ "name": "31.1",
  "apk": "ANDTV.apk",
- "size": 76574846,
- "notes": "Barre du match vivante avec résultat ou suivi, score réglé sur le chrono de l'image, options de lecture sur une roue, stades des équipes, même historique que l'Apple TV.",
+ "size": 76583038,
+ "notes": "Score et minute calés sur le chrono de l'image, lu directement dans le flux. Nouvelle bande à faire glisser pour les régler à la main.",
  "date": "2026-12-30"
 }
