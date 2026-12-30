@@ -168,10 +168,10 @@
   /* le lecteur natif raconte ce qui se passe */
   window.__lecteur = function (q, a, b) {
     var it = J.it; if (q === "zap") return lance((J.i + a + J.L.length) % J.L.length, a);
-    if (q === "pos") { J.pos = a; if (it && !estDirect(it) && b > 60000 && a > 0) { var k = pf() + it.u; if (a > b * .95) { delete RP[k]; VU[k] = Date.now(); taille(VU, 1500); garde("vu", VU, 1500); } else { delete RP[k]; RP[k] = Math.round(a) + "," + Math.round(b); taille(RP, 400); } garde("reprise", RP, 1500); } return; }
+    if (q === "pos") { J.pos = a; if (it && !estDirect(it) && b > 60000 && a > 0) { var k = pf() + it.u; if (a > b * .95) { delete RP[k]; VU[k] = Date.now(); taille(VU, 1500); garde("vu", VU, 1500); } else { delete RP[k]; RP[k] = Math.round(a) + "," + Math.round(b) + "," + Date.now(); taille(RP, 400); } garde("reprise", RP, 1500); } return; }
     if (q === "fin") { if (it && J.i + 1 < J.L.length && (it.rs || /\/series\//.test(it.u) || it.sn)) return lance(J.i + 1, 0); return dis("ferme"); }
     if (q === "sources") return;
-    if (q === "ferme") { J.it = null; J.pos = -1; J.n++; return; }
+    if (q === "ferme") { J.it = null; J.pos = -1; J.n++; setTimeout(synchro, 1200); return; }
   };
   var IM = { pousse: function (j) { dis("pousse", j); }, position: function () { return Math.round(J.pos); }, ferme: function () { dis("fiche", ""); },
     joue: function (u, t, l) { try { J.L = JSON.parse(l); } catch (e) { J.L = [{ n: t, u: u }]; } J.t = t; lance(0, 0); },
@@ -179,7 +179,7 @@
   IM.film = function (j) { dis("film", j); };
   window.INFOM = IM;
   /* le film du match d'une rediffusion ; rediffusion reprise plus loin : la place dans le programme reste juste */
-  window.__filmTv = function () { return J.it && J.it.rs && window.__film ? __film(J.it) : 0; };
+  window.__filmTv = function () { return !J.it || !window.__film ? 0 : J.it.rs ? __film(J.it) : estDirect(J.it) && window.__filmCale ? __film({ u: J.it.u, vif: 1 }) : 0; };
   /* bouton rouge ou vert dans le lecteur : la page de la fiche, ou rien si la chaîne n'est pas concernée */
   window.__fiche = function (vert) { var M = vert ? window.__tm : window.__mi, u = J.it && J.it.u; if (!M || !u) return ""; try { if (!vert && String(M.sport(u)) !== "1") return ""; return M.page() || ""; } catch (e) { return ""; } };
   window.__ficheOuvre = function (vert) { var M = vert ? window.__tm : window.__mi; try { return String(vert ? M.loge(J.it.u) : M.ouvre(J.it.u)); } catch (e) { return "0"; } };
@@ -230,7 +230,7 @@
     tint: function (u, id) { tire("teinte", { u: u }).catch(function () { return ""; }).then(function (c) { window.onTint && onTint(id, c); }); },
     cacheSave: function (k, j) { CA[k] = Date.now(); dis("cache", k, j); }, cacheLoad: function (k) { return CA[k] ? demande("cache", k) : ""; }, cacheAge: function (k) { return CA[k] ? Date.now() - CA[k] : -1; }, cacheDrop: function (k) { delete CA[k]; dis("oublie", k); }, cacheInfo: function () { return demande("place") || "{}"; },
     uiPref: function (k) { return typeof U[k] === "boolean" ? U[k] ? "1" : "0" : ""; }, uiSet: function (k, v) { U[k] = !!v; garde("ui", U); }, uiSetS: function (k, v) { U[k] = String(v); garde("ui", U); }, uiStr: function (k) { return typeof U[k] === "string" ? U[k] : ""; },
-    resumeAll: function () { var o = {}; for (var k in RP) { var a = ami(k), v = RP[k].split(","); if (a != null && +v[1] > 0) o[a] = Math.round(v[0] * 100 / v[1]); } return JSON.stringify(o); }, resumeClear: function (u) { delete RP[pf() + u]; garde("reprise", RP); }, doneAll: function () { var o = {}; for (var k in VU) { var a = ami(k); if (a != null) o[a] = 1; } return JSON.stringify(o); },
+    resumeAll: function () { var o = {}; for (var k in RP) { var a = ami(k), v = RP[k].split(","); if (a != null && +v[1] > 0) o[a] = Math.round(v[0] * 100 / v[1]); } return JSON.stringify(o); }, resumeClear: function (u) { delete RP[pf() + u]; synOte("p", pf() + u); garde("reprise", RP); }, doneAll: function () { var o = {}; for (var k in VU) { var a = ami(k); if (a != null) o[a] = 1; } return JSON.stringify(o); },
     sens: function (j, id) { var it = JSON.parse(j); analyse(it, it.e).then(sortie).catch(function () { return null; }).then(function (r) { window.onSens && onSens(id, r); }); }, sensCached: function (j) { try { var r = encache(JSON.parse(j)); return r ? JSON.stringify(sortie(r)) : ""; } catch (e) { return ""; } },
     pinLen: function () { return SP.pinLen || 4; },
     pinCheck: function (v) { if (!SP.pinH) return 2; if (!v) return 0; var n = Date.now(); if (SP.pinLock > n) return -Math.max(1, Math.floor((SP.pinLock - n) / 1000)); if (hach(SP.pinS, v) === SP.pinH) { delete SP.pinFail; garde("sens", SP); return 1; } SP.pinFail = (SP.pinFail || 0) + 1; var b = SP.pinFail >= 5; if (b) { SP.pinLock = n + 60000; SP.pinFail = 0; } garde("sens", SP, 1); return b ? -60 : 0; },
@@ -348,7 +348,7 @@
   function ep1(it, se, ep, t, u, logo, du, p) { t = cleanName(t || "").replace(/^.*?(?:S\d+\s*E\d+|\d+x\d+)\s*[-:·]?\s*/i, ""); if (t.toLowerCase() === nm(it).toLowerCase()) t = ""; return { n: "S" + se + " E" + ep + (t ? " · " + t : ""), t: t, logo: logo || it.logo, g: "Saison " + se, se: se, ep: ep, sr: it.u, sn: nm(it), u: u, du: du, p: p || "" }; }
   function sourcesDe(it) { if (it.src0) return it.src0; var A = [it.u].concat(it.a || []), v = {}, N = {}; try { (sources[it.u] || []).forEach(function (q) { N[q.u] = q.n || ""; }); } catch (e) {} return A.filter(function (u) { return u && !v[u] && (v[u] = 1); }).map(function (u) { return [u, N[u]]; }); }
   var TF = {
-    etat: function () { var b = document.querySelector("#topbar .axTab.on"), f = null; try { f = champ(); } catch (e) {} var pr = null, L = J.it && estDirect(J.it) ? progsDe(J.it) : null; if (L && L[0]) pr = progP(L[0]); return { atv: 1230, prog: pr, aff: J.it && !estDirect(J.it) && /^https?:/.test(J.it.logo || "") ? J.it.logo : "", page: cur === "catalogs" && document.getElementById("rxV") ? "replay" : cur, prof: typeof PROF !== "undefined" && PROF ? PROF.name : "", champ: f ? f.placeholder || "Texte" : "", pin: !!PIN.on, liste: chaines().k, ui: typeof UI_NAME === "undefined" ? "" : UI_NAME, dir: b ? b.textContent.trim() : "" }; },
+    etat: function () { var b = document.querySelector("#topbar .axTab.on"), f = null; try { f = champ(); } catch (e) {} var pr = null, L = J.it && estDirect(J.it) ? progsDe(J.it) : null; if (L && L[0]) pr = progP(L[0]); return { atv: 1240, prog: pr, aff: J.it && !estDirect(J.it) && /^https?:/.test(J.it.logo || "") ? J.it.logo : "", page: cur === "catalogs" && document.getElementById("rxV") ? "replay" : cur, prof: typeof PROF !== "undefined" && PROF ? PROF.name : "", champ: f ? f.placeholder || "Texte" : "", pin: !!PIN.on, liste: chaines().k, ui: typeof UI_NAME === "undefined" ? "" : UI_NAME, dir: b ? b.textContent.trim() : "" }; },
     page: function (a) { var e = document.querySelector('#topbar [data-axgo="' + String(a.p).replace(/[^a-z]/g, "") + '"]'); if (!e || !e.offsetParent && getComputedStyle(e).display === "none") return { err: "Page indisponible pour ce profil" }; activate(e); return { ok: 1 }; },
     options: function () { var s = __options(); return s ? JSON.parse(s) : { t: "", L: [] }; }, option: function (a) { __option(+a.i); return { ok: 1 }; },
     reglages: function () { go("catalogs"); return { ok: 1 }; }, retour: function () { onTvBack(); return { ok: 1 }; },
@@ -358,7 +358,7 @@
     epg: function (a) { var c = chaines(), o = {}; if (c.k === a.k) { giVeut((a.L || []).slice(0, 40).map(function (i) { var it = c.O[+i]; if (it) epgDe(it); return it; }).filter(Boolean)); (a.L || []).slice(0, 40).forEach(function (i) { var it = c.O[+i], x = it && progsDe(it); if (x) o[i] = x.slice(0, 2).map(function (p, n) { return n ? { s: p.s, e: p.e, t: p.t } : progP(p); }); }); } return o; },
     prog: function (a) { var c = chaines(), it = a.cur ? J.it : c.k === a.k && c.O[+a.i], L; if (!it) return PERDU; L = progsDe(it); return { n: nm(it), im: /^https?:/.test(it.logo || "") ? it.logo : "", attend: L && !L.some(function (p, i) { return i < 6 && visuel(p) === null; }) ? 0 : 1, L: (L || []).slice(0, 10).map(function (p, i) { return i < 6 ? progP(p, 1) : { s: p.s, e: p.e, t: p.t, d: p.d, c: p.c }; }) }; },
     cles: function (a) { if (a.k) cleMet(a.k, a.v); return { tmdb: { la: tcle() ? 1 : 0, st: CK.tmdb }, omdb: { la: okey() ? 1 : 0, st: CK.omdb } }; },
-    mesure: function () { return { vieux: 1 }; },
+    mesure: function () { return { vieux: 1 }; }, synchro: function () { return { vieux: 1 }; },
     regl: function (a) { return { L: reglCherche(a.q || "") }; }, reglOuvre: function (a) { reglOuvre(String(a.sec), +a.i); return { ok: 1 }; },
     cherche: function (a) { var R = gsFind(String(a.q || "")); TF.R = { vod: (R.vod || []).slice(0, 30), series: (R.series || []).slice(0, 30), live: (R.live || []).slice(0, 20) }; var m = function (it) { return [nm(it), /^https?:/.test(it.logo || "") ? it.logo : ""]; }; return { vod: TF.R.vod.map(m), series: TF.R.series.map(m), live: TF.R.live.map(m), vi: TF.R.vod.map(numero), si: TF.R.series.map(numero) }; },
     ouvre: function (a) { var it = TF.R && TF.R[a.g] && TF.R[a.g][+a.i]; if (!it) return { err: "Refais la recherche" }; if (a.g === "series") openSeries(it); else play(it, [it]); return { ok: 1 }; },
@@ -373,7 +373,7 @@
       if (o.ser) { var s = tache("s|" + it.u, function () { return episodes(it); }); if (!s.fini) o.attend = 1; else { var E = s.r || [], der = -1, enc = -1; o.E = E.map(function (e, i) { var c = carte(e), v = avance(e.u); if (v.v) der = i; else if (v.p) enc = i; return [c.id, e.se, e.ep, e.t, e.du || "", c.pct || 0, c.vu || 0, e.logo && e.logo !== it.logo ? e.logo : "", e.p || ""]; }); o.next = enc >= 0 ? enc : der + 1 < E.length ? der + 1 : 0; o.reste = E.length - o.E.filter(function (e) { return e[6]; }).length; if (!E.length) o.err2 = "Épisodes introuvables chez ton fournisseur"; } } return o; },
     joue: function (a) { var it = RG[a.id], L; if (!it) return PERDU; if (isSerU(it.u)) { openSeries(it); return { ok: 1 }; } if (a.debut) { delete RP[pf() + it.u]; garde("reprise", RP); } L = it.sr && JB["s|" + it.sr]; J.du = ""; play(it, L && L.r && L.r.indexOf(it) >= 0 ? L.r : [it]); return { ok: 1 }; },
     montre: function (a) { var it = RG[a.id]; if (!it) return PERDU; if (isSerU(it.u)) openSeries(it); else openFiche(it, [it]); return { ok: 1 }; },
-    vu: function (a) { var it = RG[a.id], k; if (!it) return PERDU; (a.tout && JB["s|" + it.sr] ? JB["s|" + it.sr].r.filter(function (e) { return e.se < it.se || e.se === it.se && e.ep <= it.ep; }) : [it]).forEach(function (e) { k = pf() + e.u; delete RP[k]; if (a.on) VU[k] = Date.now(); else delete VU[k]; }); garde("vu", VU); garde("reprise", RP); try { loadDone(); loadRes(); } catch (e) {} return { ok: 1 }; },
+    vu: function (a) { var it = RG[a.id], k; if (!it) return PERDU; (a.tout && JB["s|" + it.sr] ? JB["s|" + it.sr].r.filter(function (e) { return e.se < it.se || e.se === it.se && e.ep <= it.ep; }) : [it]).forEach(function (e) { k = pf() + e.u; delete RP[k]; if (a.on) VU[k] = Date.now(); else { delete VU[k]; synOte("v", k); } }); garde("vu", VU); garde("reprise", RP); try { loadDone(); loadRes(); } catch (e) {} return { ok: 1 }; },
     liste: function (a) { var it = RG[a.id]; if (!it) return PERDU; listToggle(fullItem(it)); return { ok: 1, on: inList(it.u) ? 1 : 0 }; },
     /* ---- réglages du direct ---- */
     direct: function (a) { var v = a.v, R = function () { try { browse.live.lim = 0; if (cur === "live") showLive(data[activeId].live); } catch (e) {} };
@@ -387,6 +387,21 @@
 
   /* réglages propres à l'Apple TV : protégés par le code des parents s'il existe */
   window.__reglages = function () { pinAsk("Réglages Apple TV", function (ok) { if (ok) dis("reglages", !!SP.pinH, !!tcle()); }); };
+
+  /* ---- 1.4 : même historique que sur la télé Sony ---- */
+  var TB = {}; try { TB = JSON.parse(localStorage.getItem("onda_synT") || "{}"); } catch (e) {}
+  function synOte(n, k) { TB[n + "|" + k] = Date.now(); taille(TB, 400); try { localStorage.setItem("onda_synT", JSON.stringify(TB)); } catch (e) {} }
+  function synCle(id, k) { var p = id ? "P:" + id + "|" : ""; return p ? k.indexOf(p) === 0 ? k.slice(p.length) : null : k.indexOf("P:") === 0 ? null : k; }
+  /* reprises et « déjà vu » : [heure, valeur], ou [-heure] pour ce qui a été retiré */
+  function synLecteur(id, n) { var o = {}, k, u, v; for (k in (n === "p" ? RP : VU)) { u = synCle(id, k); if (u == null) continue; if (n === "v") o[u] = [Math.max(1, +VU[k] || 1), 1]; else { v = RP[k].split(","); o[u] = [Math.max(1, +v[2] || 1), v[0] + "," + v[1]]; } } for (k in TB) if (k.charAt(0) === n) { u = synCle(id, k.slice(2)); if (u != null && !o[u]) o[u] = [-TB[k]]; } return o; }
+  function synchro(main) { if (!window.__syn || !T.syn && !main) return; try { var D = __syn.releve(); for (var q in D.P) { D.P[q].p = synLecteur(D.ids[q], "p"); D.P[q].v = synLecteur(D.ids[q], "v"); } dis("synchro", JSON.stringify({ v: 1, P: D.P }), main ? 1 : 0); } catch (e) { dis("erreur", "synchro : " + e.message); } }
+  window.__synchro = synchro; window.__synOn = function (b) { T.syn = !!b; };
+  window.__synRetour = function (R, main) { try {
+    var nb = 0, com = 0, D = __syn.releve(), H = Date.now() + 864e5; for (var q in R.P) { if (!(q in D.ids)) continue; com++; ["v", "p"].forEach(function (n) { var X = R.P[q][n] || {}, L = synLecteur(D.ids[q], n), px = D.ids[q] ? "P:" + D.ids[q] + "|" : "", M = n === "p" ? RP : VU; for (var u in X) { var t = X[u][0], k = px + u; if (!t || Math.abs(t) > H || L[u] && Math.abs(L[u][0]) >= Math.abs(t)) continue; if (t > 0) { if (n === "p" && !/^\d{1,12},\d{1,12}$/.test(X[u][1])) continue; delete M[k]; M[k] = n === "p" ? X[u][1] + "," + t : t; delete TB[n + "|" + k]; nb++; } else { if (k in M) { delete M[k]; nb++; } TB[n + "|" + k] = -t; } } }); }
+    for (var k in VU) if (RP[k] && +(RP[k].split(",")[2] || 1) < VU[k]) delete RP[k]; taille(RP, 400); taille(VU, 1500); taille(TB, 400); garde("reprise", RP); garde("vu", VU); try { localStorage.setItem("onda_synT", JSON.stringify(TB)); } catch (e) {}
+    nb += __syn.applique(R); if (nb) __syn.montre(); var tot = nb + (R.nb || 0); if (main) dis("avis", !com ? "Sony trouvée, mais aucun profil commun : donne le même nom et le même type aux profils des deux télés" : tot ? "Historique synchronisé : " + tot + " changement" + (tot > 1 ? "s" : "") : "Les deux télés ont déjà le même historique"); return nb;
+  } catch (e) { dis("erreur", "synchro : " + e.message); } };
+  window.__synChange = function () { synchro(); }; setTimeout(synchro, 9000); setInterval(synchro, 90000);
 
   /* ---- import depuis la télé Sony : son catalogue et les listes du profil, sur le réseau de la maison ---- */
   window.__importe = function (cat, vu) {

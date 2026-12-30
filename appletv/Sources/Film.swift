@@ -3,15 +3,19 @@ import UIKit
 /// Le film d'un match enregistré : chaque fait à sa place dans l'enregistrement, donné par la page. Rien n'est montré avant que l'image n'y soit.
 struct FilmMatch {
     struct Cote { let nom: String, logo: String, couleur: UIColor }
-    struct Fait { let t: Double, genre: String, cote: Int, a: Int, b: Int, nom: String, minute: String, detail: String, points: Int, mot: String }
-    struct Periode { let t: Double, nom: String, m0: Int, max: Int }
-    let a: Cote, b: Cote, faits: [Fait], periodes: [Periode], estime: Bool, cle: String
+    struct Fait { var t: Double, genre: String, cote: Int, a: Int, b: Int, nom: String, minute: String, detail: String, points: Int, mot: String }
+    struct Periode { var t: Double, nom: String, m0: Int, max: Int }
+    struct Compte { let nom: String; var faits: [(t: Double, cote: Int, n: Int)] }
+    let a: Cote, b: Cote, cle: String, chances: Bool, vif: Bool
+    var faits: [Fait], periodes: [Periode], estime: Bool, onde: [(t: Double, a: Double, b: Double)], comptes: [Compte]
     static func couleur(_ s: String, _ d: UInt32) -> UIColor { let v = UInt32(s.replacingOccurrences(of: "#", with: ""), radix: 16) ?? d; return UIColor(red: CGFloat(v >> 16 & 255) / 255, green: CGFloat(v >> 8 & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1) }
     init?(_ s: String) {
         guard let o = (try? JSONSerialization.jsonObject(with: Data(s.utf8))) as? [String: Any], (o["ok"] as? Int) == 1, let x = o["a"] as? [String: Any], let y = o["b"] as? [String: Any] else { return nil }
-        let c = { (z: [String: Any], d: UInt32) in Cote(nom: z["n"] as? String ?? "", logo: z["l"] as? String ?? "", couleur: FilmMatch.couleur(z["c"] as? String ?? "", d)) }; a = c(x, 0x6FC3FF); b = c(y, 0xFFB35C); estime = (o["est"] as? Int) == 1; cle = o["u"] as? String ?? ""
+        let c = { (z: [String: Any], d: UInt32) in Cote(nom: z["n"] as? String ?? "", logo: z["l"] as? String ?? "", couleur: FilmMatch.couleur(z["c"] as? String ?? "", d)) }; a = c(x, 0x6FC3FF); b = c(y, 0xFFB35C); estime = (o["est"] as? Int) == 1; cle = o["u"] as? String ?? ""; chances = o["mm"] as? String == "w"; vif = (o["vif"] as? Int) == 1
         let n = { (q: [Any], i: Int) in i < q.count ? (q[i] as? NSNumber)?.doubleValue ?? 0 : 0 }, t = { (q: [Any], i: Int) in i < q.count ? q[i] as? String ?? "" : "" }
         faits = (o["K"] as? [[Any]] ?? []).map { q in Fait(t: n(q, 0) / 1000, genre: t(q, 1), cote: Int(n(q, 2)), a: Int(n(q, 3)), b: Int(n(q, 4)), nom: t(q, 5), minute: t(q, 6), detail: t(q, 7), points: max(1, Int(n(q, 8))), mot: t(q, 9).isEmpty ? "BUT" : t(q, 9)) }
+        onde = (o["M"] as? [[Any]] ?? []).map { q in (t: n(q, 0) / 1000, a: n(q, 1), b: n(q, 2)) }
+        comptes = (o["C"] as? [[Any]] ?? []).map { c in Compte(nom: t(c, 0), faits: (c.count > 1 ? c[1] as? [[Any]] ?? [] : []).map { q in (t: n(q, 0) / 1000, cote: Int(n(q, 1)), n: q.count > 2 ? Int(n(q, 2)) : 1) }) }
         periodes = (o["P"] as? [[Any]] ?? []).map { q in Periode(t: n(q, 0) / 1000, nom: t(q, 1), m0: Int(n(q, 2)), max: Int(n(q, 3))) }
     }
     /// score, minute et période à cet instant de l'enregistrement
@@ -21,36 +25,25 @@ struct FilmMatch {
     }
 }
 
-private let ACC = UIColor(red: 0.56, green: 0.89, blue: 1, alpha: 1), NUIT = UIColor(red: 0.03, green: 0.045, blue: 0.07, alpha: 0.95), GRIS = UIColor(red: 0.79, green: 0.81, blue: 0.85, alpha: 1)
-private extension UIColor {
+let ACC = UIColor(red: 0.56, green: 0.89, blue: 1, alpha: 1)
+private let NUIT = UIColor(red: 0.03, green: 0.045, blue: 0.07, alpha: 0.95), GRIS = UIColor(red: 0.79, green: 0.81, blue: 0.85, alpha: 1)
+extension UIColor {
     var rvb: (CGFloat, CGFloat, CGFloat) { var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0; getRed(&r, green: &g, blue: &b, alpha: &a); return (r, g, b) }
     func fonce(_ k: CGFloat) -> UIColor { let c = rvb; return UIColor(red: c.0 * k, green: c.1 * k, blue: c.2 * k, alpha: 1) }
     var claire: Bool { let c = rvb; return c.0 * 0.3 + c.1 * 0.6 + c.2 * 0.1 > 0.65 }
+    func eclaire(_ k: CGFloat) -> UIColor { let c = rvb; return UIColor(red: c.0 + (1 - c.0) * k, green: c.1 + (1 - c.1) * k, blue: c.2 + (1 - c.2) * k, alpha: 1) }
     var vive: UIColor { let c = rvb, k: CGFloat = 0.45; return UIColor(red: c.0 + (1 - c.0) * k, green: c.1 + (1 - c.1) * k, blue: c.2 + (1 - c.2) * k, alpha: 1) }
 }
-private func police(_ t: CGFloat, _ g: UIFont.Weight) -> UIFont { .monospacedDigitSystemFont(ofSize: t, weight: g) }
-private func large(_ s: String, _ f: UIFont) -> CGFloat { (s as NSString).size(withAttributes: [.font: f]).width }
+func police(_ t: CGFloat, _ g: UIFont.Weight) -> UIFont { .monospacedDigitSystemFont(ofSize: t, weight: g) }
+func large(_ s: String, _ f: UIFont) -> CGFloat { (s as NSString).size(withAttributes: [.font: f]).width }
 /// al : 0 à gauche, 1 au centre, 2 à droite ; y est la ligne de base
-private func ecrit(_ s: String, _ x: CGFloat, _ y: CGFloat, _ f: UIFont, _ c: UIColor, _ al: Int = 0) { let w = large(s, f); (s as NSString).draw(at: CGPoint(x: al == 0 ? x : al == 1 ? x - w / 2 : x - w, y: y - f.ascender), withAttributes: [.font: f, .foregroundColor: c]) }
-private func court(_ s: String, _ f: UIFont, _ m: CGFloat) -> String { var t = s; while t.count > 1, large(t == s ? t : t + "…", f) > m { t.removeLast() }; return t == s ? s : t.trimmingCharacters(in: .whitespaces) + "…" }
-private func logo(_ i: UIImage?, _ x: CGFloat, _ y: CGFloat, _ q: CGFloat) { guard let i, i.size.width > 0 else { return }; let k = q / max(i.size.width, i.size.height), w = i.size.width * k, h = i.size.height * k; i.draw(in: CGRect(x: x - w / 2, y: y - h / 2, width: w, height: h)) }
-private func degrade(_ g: CGContext, _ c: [UIColor], _ l: [CGFloat], _ a: CGPoint, _ b: CGPoint) { if let d = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: c.map(\.cgColor) as CFArray, locations: l) { g.drawLinearGradient(d, start: a, end: b, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]) } }
+func ecrit(_ s: String, _ x: CGFloat, _ y: CGFloat, _ f: UIFont, _ c: UIColor, _ al: Int = 0) { let w = large(s, f); (s as NSString).draw(at: CGPoint(x: al == 0 ? x : al == 1 ? x - w / 2 : x - w, y: y - f.ascender), withAttributes: [.font: f, .foregroundColor: c]) }
+func court(_ s: String, _ f: UIFont, _ m: CGFloat) -> String { var t = s; while t.count > 1, large(t == s ? t : t + "…", f) > m { t.removeLast() }; return t == s ? s : t.trimmingCharacters(in: .whitespaces) + "…" }
+func logo(_ i: UIImage?, _ x: CGFloat, _ y: CGFloat, _ q: CGFloat) { guard let i, i.size.width > 0 else { return }; let k = q / max(i.size.width, i.size.height), w = i.size.width * k, h = i.size.height * k; i.draw(in: CGRect(x: x - w / 2, y: y - h / 2, width: w, height: h)) }
+func degrade(_ g: CGContext, _ c: [UIColor], _ l: [CGFloat], _ a: CGPoint, _ b: CGPoint) { if let d = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: c.map(\.cgColor) as CFArray, locations: l) { g.drawLinearGradient(d, start: a, end: b, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]) } }
 
-/// La plaque du score dans le bandeau du lecteur.
-@MainActor final class PlaqueScore: UIView {
-    var film: FilmMatch?, logos: [String: UIImage] = [:]; private var vu = ""; private var x = 0.0
-    override init(frame: CGRect) { super.init(frame: frame); isOpaque = false; backgroundColor = .clear; isUserInteractionEnabled = false; contentMode = .redraw }
-    required init?(coder: NSCoder) { nil }
-    func maj(_ t: Double) { isHidden = film == nil; guard let f = film else { return }; x = t; let s = f.a(t), k = "\(f.cle)\(s)\(logos.count)"; if k != vu { vu = k; setNeedsDisplay() } }
-    override func draw(_ r: CGRect) {
-        guard let f = film, let g = UIGraphicsGetCurrentContext() else { return }; let s = f.a(x), av = s.periode == "Avant-match", sc = av ? "–" : "\(s.a) – \(s.b)", F = police(34, .semibold), S = police(58, .bold), M = police(25, .medium), na = court(f.a.nom, F, 330), nb = court(f.b.nom, F, 330), m = [s.minute, s.periode + (f.estime ? ", à peu près" : "")].filter { !$0.isEmpty }.joined(separator: "   ")
-        let ws = max(150, large(sc, S) + 56), lo = max(large(na, F), large(nb, F)) + 118, h: CGFloat = 84, cx = bounds.midX, x0 = cx - ws / 2 - lo, x1 = cx + ws / 2 + lo, q = CGRect(x: x0, y: 0, width: x1 - x0, height: h), ca = f.a.couleur, cb = f.b.couleur
-        g.saveGState(); UIBezierPath(roundedRect: q, cornerRadius: 20).addClip(); degrade(g, [ca.fonce(0.62), ca.fonce(0.3), NUIT, NUIT, cb.fonce(0.3), cb.fonce(0.62)], [0, 0.34, 0.42, 0.58, 0.66, 1], CGPoint(x: x0, y: 0), CGPoint(x: x1, y: 0)); g.restoreGState()
-        ca.setFill(); UIBezierPath(roundedRect: CGRect(x: x0, y: 14, width: 8, height: h - 28), cornerRadius: 4).fill(); cb.setFill(); UIBezierPath(roundedRect: CGRect(x: x1 - 8, y: 14, width: 8, height: h - 28), cornerRadius: 4).fill()
-        logo(logos[f.a.logo], x0 + 54, h / 2, 58); logo(logos[f.b.logo], x1 - 54, h / 2, 58); ecrit(na, cx - ws / 2 - 12, 54, F, .white, 2); ecrit(nb, cx + ws / 2 + 12, 54, F, .white); ecrit(sc, cx, 62, S, .white, 1)
-        let wm = large(m, M) + 40; NUIT.setFill(); UIBezierPath(roundedRect: CGRect(x: cx - wm / 2, y: h - 2, width: wm, height: 38), cornerRadius: 12).fill(); ecrit(m, cx, h + 26, M, s.jeu ? ACC : GRIS, 1)
-    }
-}
+func degrade(_ g: CGContext, _ c: [UIColor], _ l: [CGFloat], _ a: CGPoint, _ b: CGPoint, _ q: CGRect) { g.saveGState(); g.clip(to: q); degrade(g, c, l, a, b); g.restoreGState() }
+func degradeR(_ g: CGContext, _ p: CGPoint, _ q: CGFloat, _ c: UIColor, _ a: CGFloat) { if let d = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [c.withAlphaComponent(a).cgColor, c.withAlphaComponent(a * 0.35).cgColor, c.withAlphaComponent(0).cgColor] as CFArray, locations: [0, 0.4, 1]) { g.drawRadialGradient(d, startCenter: p, startRadius: 0, endCenter: p, endRadius: q, options: []) } }
 
 /// L'annonce d'un but, au moment où l'image y est : le bandeau s'ouvre à la couleur de l'équipe, le chiffre bascule.
 @MainActor final class CarteBut: UIView {
@@ -79,7 +72,7 @@ private func degrade(_ g: CGContext, _ c: [UIColor], _ l: [CGFloat], _ a: CGPoin
 /// Une rediffusion redemandée à partir d'une autre minute.
 enum Rediff {
     private static func heure(_ s: String, _ m: Int) -> String? {
-        guard let r = s.range(of: "\\d{4}-\\d\\d-\\d\\d([:_ ]|%3A)\\d\\d([-:]|%3A)\\d\\d", options: .regularExpression) else { return nil }; let x = String(s[r]), j = String(x.prefix(10)), mm = String(x.suffix(2)), reste = String(x.dropFirst(10).dropLast(2)), s1 = reste.hasPrefix("%3A") ? "%3A" : String(reste.prefix(1)), hh = String(reste.dropFirst(s1.count).prefix(2)), s2 = String(reste.dropFirst(s1.count + 2))
+        guard let r = s.range(of: "\\d{4}-\\d\\d-\\d\\d([_: ]|%3A)\\d\\d([-:]|%3A)\\d\\d", options: .regularExpression) else { return nil }; let x = String(s[r]), j = String(x.prefix(10)), mm = String(x.suffix(2)), reste = String(x.dropFirst(10).dropLast(2)), s1 = reste.hasPrefix("%3A") ? "%3A" : String(reste.prefix(1)), hh = String(reste.dropFirst(s1.count).prefix(2)), s2 = String(reste.dropFirst(s1.count + 2))
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.timeZone = TimeZone(identifier: "UTC"); f.dateFormat = "yyyy-MM-dd HH mm"; guard let d = f.date(from: "\(j) \(hh) \(mm)") else { return nil }; let q = f.string(from: d.addingTimeInterval(Double(m) * 60)).split(separator: " "); return s.replacingCharacters(in: r, with: q[0] + s1 + q[1] + s2 + q[2])
     }
     static func decale(_ u: String, _ m: Int) -> String? {
