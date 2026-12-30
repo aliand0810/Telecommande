@@ -1,8 +1,8 @@
 {
- "code": 200,
- "name": "30.1",
+ "code": 201,
+ "name": "31.0",
  "apk": "ANDTV.apk",
- "size": 76529790,
- "notes": "Correctif : avancer dans une rediffusion ne fait plus redémarrer l'application.",
+ "size": 76574846,
+ "notes": "Barre du match vivante avec résultat ou suivi, score réglé sur le chrono de l'image, options de lecture sur une roue, stades des équipes, même historique que l'Apple TV.",
  "date": "2026-12-30"
 }
