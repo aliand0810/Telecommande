@@ -1,7 +1,7 @@
 #!/bin/bash
 # lance la vraie application dans l'émulateur et avance dans une rediffusion
 cd "$(dirname "$0")"; S=../sortie; mkdir -p $S; P=fr.aliandpro.ondatv
-adb root; sleep 4; adb wait-for-device; adb install -r -g ../andtv/ANDTV.apk 2>&1 | tail -2
+adb root; sleep 4; adb wait-for-device; adb install -r -g ../t.apk 2>&1 | tail -2 | tee -a $S/journal.txt
 adb shell settings put global window_animation_scale 0; adb logcat -c; (adb logcat -v time > $S/logcat.txt &) 
 adb shell am start -n $P/.MainActivity; sleep 45; adb exec-out screencap -p > $S/00-accueil.png
 joue() { # nom id ext rl
@@ -15,4 +15,4 @@ joue() { # nom id ext rl
 }
 joue ts 9 ts; joue hls 8 m3u8
 [ -f suite.sh ] && . ./suite.sh
-grep -E "FATAL|AndroidRuntime|Force finishing|has died|am_crash|ANR in|F DEBUG" -A25 $S/logcat.txt | head -400 > $S/plantages.txt; wc -l $S/plantages.txt | tee -a $S/journal.txt; true
+grep -E "Process: fr.aliandpro|Force finishing activity fr.aliandpro|fr.aliandpro.ondatv .*has died|ANR in fr.aliandpro|>>> fr.aliandpro|Low on memory|lowmemorykiller.*aliandpro" -B3 -A45 $S/logcat.txt | head -600 > $S/plantages.txt; wc -l $S/plantages.txt | tee -a $S/journal.txt; true
