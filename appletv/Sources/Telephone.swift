@@ -37,6 +37,20 @@ final class Telephone {
         Thread.detachNewThread { [weak self] in while true { let c = accept(s, nil, nil); if c < 0 { if errno == EINTR || errno == ECONNABORTED { continue }; return }; guard let m = self, m.lu({ m.prise == s }) else { close(c); return }; Thread.detachNewThread { m.sert(c) } } }
     }
     func arrete() { veut = false; rate = 0; coupe() }
+    /// toutes les 8 secondes, l'application frappe à sa propre porte : si personne n'ouvre alors qu'elle devrait répondre, le service repart
+    func veille() {
+        guard veut, rate == 0 || rate >= 20 else { return }
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            #if canImport(Glibc)
+            let s = socket(AF_INET, Int32(SOCK_STREAM.rawValue), 0)
+            #else
+            let s = socket(AF_INET, SOCK_STREAM, 0)
+            #endif
+            guard s >= 0 else { return }; defer { close(s) }; var a = sockaddr_in(); a.sin_family = sa_family_t(AF_INET); a.sin_port = Self.port.bigEndian; a.sin_addr.s_addr = inet_addr("127.0.0.1"); let n = socklen_t(MemoryLayout<sockaddr_in>.size)
+            let r = withUnsafePointer(to: &a) { p in p.withMemoryRebound(to: sockaddr.self, capacity: 1) { connect(s, $0, n) } }; guard r != 0, errno == ECONNREFUSED else { return }
+            DispatchQueue.main.async { [weak self] in guard let m = self, m.veut else { return }; NSLog("ANDTV télécommande locale relancée"); m.rate = 0; m.demarre() }
+        }
+    }
     private func coupe() { let s: Int32 = lu { let p = prise; prise = -1; return p }; if s >= 0 { shutdown(s, Int32(SHUT_RDWR)); close(s) } }
 
     private func envoie(_ c: Int32, _ r: Reponse) -> Bool {

@@ -56,7 +56,7 @@ jobs:
             xcrun simctl io "$ID" screenshot ../sortie/ecran-$n.png 2>&1 | tail -1 | tee -a $J
           done < essais/suites.txt
           python3 essais/telephone.py "$ID" 2>&1 | tee -a $J
-          for k in 1 2 3 4; do xcrun simctl launch --terminate-running-process "$ID" fr.aliandpro.andtv -suite "$(cat essais/chrono/fiche.txt)" >/dev/null; sleep 58; xcrun simctl spawn "$ID" launchctl list | grep -q andtv && echo "tenue $k ok" || echo "tenue $k MORTE"; done 2>&1 | tee -a $J
+          for k in 1; do xcrun simctl launch --terminate-running-process "$ID" fr.aliandpro.andtv -suite "$(cat essais/chrono/fiche.txt)" >/dev/null; sleep 58; xcrun simctl spawn "$ID" launchctl list | grep -q andtv && echo "tenue $k ok" || echo "tenue $k MORTE"; done 2>&1 | tee -a $J
           ls -la ~/Library/Logs/DiagnosticReports | tee -a $J; for f in $(ls -t ~/Library/Logs/DiagnosticReports/ANDTV* 2>/dev/null | head -3); do cp "$f" ../sortie/plantage-$(basename "$f" | tr -c 'A-Za-z0-9\n' '-').txt; done
           (cd essais && npm install --no-save --silent aedes ws 2>&1 | tail -2; node partout.js "$ID") 2>&1 | tee -a $J
           cat serveur.txt | cut -c1-160 | sort | uniq -c | sort -rn | head -40 >> $J

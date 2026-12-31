@@ -21,7 +21,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         NotificationCenter.default.addObserver(self, selector: #selector(revient), name: UIApplication.willEnterForegroundNotification, object: nil)
         let T = Telephone.commun; T.page = { Interface.telephone() }; T.icone = { (try? Data(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page/tel-icone.png"))) ?? Data() }
         T.agit = { [weak self] f, a in await self?.telephone(f, a) ?? Data("{}".utf8) }; T.demarre()
-        Partout.commun.repond = { [weak self] m, u, b in await self?.sony(u, b) ?? (502, "application/json", Data("{}".utf8)) }; Partout.commun.demarre(); demarre()
+        Partout.commun.repond = { [weak self] m, u, b in await self?.sony(u, b) ?? (502, "application/json", Data("{}".utf8)) }; Partout.commun.demarre(); demarre(); Timer.scheduledTimer(withTimeInterval: 8, repeats: true) { _ in Telephone.commun.veille() }
     }
     override var canBecomeFirstResponder: Bool { true }
     override func viewDidAppear(_ a: Bool) { super.viewDidAppear(a); becomeFirstResponder(); Essais.lance(self) }
@@ -342,8 +342,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         if abs(dx) > abs(dy) { if abs(dx) > c { glisse = t; touche(dx > 0 ? .droite : .gauche) } } else if abs(dy) > c, lecteur == nil || fiche != nil || barre != nil { glisse = t; touche(dy > 0 ? .bas : .haut) }
     }
 
-    @objc private func dort() { Telephone.commun.arrete(); Partout.commun.arrete(); fermePanneau(); montreApercu("", .zero); if let l = lecteur { if l.direct { fermeLecteur() } else if !l.moteur.enPause { l.moteur.pause(true) } }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
-    @objc private func revient() { Telephone.commun.demarre(); Partout.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; js("window.__synchro&&__synchro()"); becomeFirstResponder() }
+    @objc private func dort() { NSLog("ANDTV en pause"); Telephone.commun.arrete(); Partout.commun.arrete(); fermePanneau(); montreApercu("", .zero); if let l = lecteur { if l.direct { fermeLecteur() } else if !l.moteur.enPause { l.moteur.pause(true) } }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
+    @objc private func revient() { NSLog("ANDTV de retour"); Telephone.commun.demarre(); Partout.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; js("window.__synchro&&__synchro()"); becomeFirstResponder() }
 }
 
 struct Choix {
