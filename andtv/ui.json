@@ -1,9 +1,9 @@
 {
- "n": 3250,
- "name": "32.5",
+ "n": 3260,
+ "name": "32.6",
  "min": 161,
- "file": "ui-3250.json",
- "size": 2939380,
- "notes": "Le profil « Tous ensemble » réunit ses trois personnages en un vrai groupe, sur la carte comme sur l’écran d’accueil.",
- "sig": "Jc/ykjqrGatJKF+gCy29oYBLqk9w1+2Bf4elZv+YxltogBM7JMHS88nhaWA1158hHNp2M1TdHXZjARglrcICXfE4/tBwOr6KBXVmrHQSd4zBPSvOkbFpQVs3mYrvF/3AiIaqCAmk3Ko3B6f6Dt42KQnDEbgh/W9HYBucAPXXCE5diq7k5uYybKpB7YqyucvsNIhGFDNDF1Z6IfTLbhWghNsQet0gHN6C8ubOzFMnoKOh97OQ9vkpAZIcly+Idv7mk8ydSd88dxMuJIhaEu0C2AHzRFoidjlJubSZkTQpzMsxreWzfMftbL6tVapzuJe2qg1xKGqYv52y+cPccVCzNvGmAd98l7DHd9hXFnzuX1vAwbaRk17KTiJzxuZAi3yBs6j6Ram6vzcH5lC0kPfyS+lPQKO3P00zZmx2Dpdd5UNTgEqtyKjXpa2aKaJZXbwbEKqvQ/FQmL89lO7nWYboUzF1A+M9kck++tqUWjDVEWf/oeXSpGvpeTi3f7EhGXak"
+ "file": "ui-3260.json",
+ "size": 2968759,
+ "notes": "Nouveau grand menu en éventail : tout est visible, chaque rubrique montre ce qu’elle contient. Sport : les chaînes d’un match en direct sont testées, et seules celles qui répondent sont proposées.",
+ "sig": "EpJYieMa6x3hpmDOjRR5/lsd1KRKSaKiiLy8+OxLKJ/REZrQu5ZRByJLEIdDB9LPQ63IwrBTzfom/0W6S1+dUcTkvW+JTl1RnT/j9r5WMcBEd2fytsQGHN7m6gUeSAN8b2jmPMq4/Tsm4TOAieE/prDmAR2S7FBjyLV2WIYxyCIoX0ffwAZFm6SezOrZe9648sQFilXAX4zJXHbUA7HP8Aw1zpEPoWsRD1IsZ2F53y2L6ATDRsiRGM/8TKGaIbyP5vp+RfqFvmf4Q7XFV/gQYrIM+nsc96sYNdUmSnf0old1dynLvbx5HGtN8dzLgMTpEXgYFTsX0G7AcUmH3Soa8SHlTJFmqg25lBS1supcI6EbSJsgruqlq8gsEmaz31YiL4a662vdhnVUx9oG6ODIAsiftVWKEOlDs/LspPeX6XU/k8badXPfWONDtcFCDZnYigHM0AedBuljqUDcgDz40xCx37LrUJhq7jylCYqkUiy3c+8X3IVQfMOnT15FlFeO"
 }
