@@ -155,7 +155,7 @@
       if (non) {
         if (sens && J.L.length > 1 && (J.saut = (J.saut || 0) + 1) < 25) return lance((i + sens + J.L.length) % J.L.length, sens);
         J.saut = 0; dis("refuse", non); if (sens) return; var h = Android.pinCheck(""); if (h === 2) return dis("avis", "Ce profil ne peut pas regarder ce titre : " + non);
-        return pinAsk("Regarder « " + (it.n || "") + " » : " + non, function (ok) { if (ok) va(it, dir, sp); });
+        if (window.pinImage) pinImage(it, /18|16|sexuel/.test(non)); return pinAsk("Regarder « " + (it.n || "") + " » : " + non, function (ok) { if (ok) va(it, dir, sp); });
       }
       J.saut = 0; va(it, dir, sp);
     });

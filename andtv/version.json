@@ -1,8 +1,8 @@
 {
- "code": 206,
- "name": "31.5",
+ "code": 207,
+ "name": "31.6",
  "apk": "ANDTV.apk",
- "size": 76619902,
- "notes": "L'écran du code parental tient toujours en entier : les cases ne sortent plus de l'écran quand l'affichage du lecteur est agrandi.",
+ "size": 76628094,
+ "notes": "La pochette du titre bloqué s'affiche avec le code parental. Bandes-annonces animées dans Films et Séries.",
  "date": "2026-12-31"
 }
