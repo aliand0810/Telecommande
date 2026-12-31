@@ -470,10 +470,12 @@ extension Moteur: VLCMediaPlayerDelegate {
         if surMatch { if bas.alpha == 0 { qualite.brille(); tableau.ouvre() }; bas.alpha = 1 } else {
             cockpit.commande(direct ? [.init(id: "pause", nom: moteur.enPause ? "Lecture" : "Pause")] + ((info["nb"] as? Int ?? 0) > 1 ? [.init(id: "plus", nom: "Chaîne +"), .init(id: "moins", nom: "Chaîne −")] : []) + [.init(id: "info", nom: "Fiche du match"), .init(id: "replay", nom: "Replays"), .init(id: "son", nom: "Langue"), .init(id: "st", nom: "Sous-titres"), .init(id: "opts", nom: "Options")] : [])
             if !avant { cockpit.premier(); cockpit.maj(vueC()); cockpit.ouvre(); UIView.animate(withDuration: 0.2) { self.cockpit.alpha = 1 } } }
-        peint(); tenu = max(duree, 5); cache?.cancel(); cache = Task { [weak self] in try? await Task.sleep(nanoseconds: UInt64((self?.tenu ?? 5) * 1e9)); guard let s = self, !Task.isCancelled, !s.moteur.enPause, s.vise == nil else { return }; s.efface() }
+        centre(); peint(); tenu = max(duree, 5); cache?.cancel(); cache = Task { [weak self] in try? await Task.sleep(nanoseconds: UInt64((self?.tenu ?? 5) * 1e9)); guard let s = self, !Task.isCancelled, !s.moteur.enPause, s.vise == nil else { return }; s.efface() }
     }
-    private func efface() { cache?.cancel(); UIView.animate(withDuration: 0.25, animations: { self.bas.alpha = 0; self.cockpit.alpha = 0 }) { _ in if !self.la { self.tableau.dort(); self.cockpit.dort() } } }
-    func cacheBandeau() { cache?.cancel(); bas.alpha = 0; cockpit.alpha = 0; tableau.dort(); cockpit.dort() }
+    /// l'écran de lecture a déjà son anneau de chargement : rien de plus au milieu
+    private func centre() { let a: CGFloat = cockpit.alpha > 0 && !surMatch ? 0 : 1; roue.alpha = a; attente.alpha = a }
+    private func efface() { cache?.cancel(); UIView.animate(withDuration: 0.25, animations: { self.bas.alpha = 0; self.cockpit.alpha = 0; self.centre() }) { _ in if !self.la { self.tableau.dort(); self.cockpit.dort() } } }
+    func cacheBandeau() { cache?.cancel(); bas.alpha = 0; cockpit.alpha = 0; centre(); tableau.dort(); cockpit.dort() }
     private func fais(_ o: String) { switch o { case "pause": moteur.pause(!moteur.enPause); case "plus": zap(1); case "moins": zap(-1); default: ordonne?(o) } }
     func zap(_ s: Int) { if direct, (info["nb"] as? Int ?? 0) > 1 { versPage?("__lecteur('zap',\(s))") } }
 
