@@ -246,7 +246,7 @@
     decoders: function () { return '[{"name":"Apple VideoToolbox","type":"video/hevc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true},{"name":"Apple VideoToolbox","type":"video/avc","maxW":4096,"maxH":2304,"uhd":true,"uhd60":true}]'; },
     imgOn: vide, imgClear: vide, imgStats: function () { return "{}"; }, crashLog: function () { return T.journal || ""; }, crashClear: function () { T.journal = ""; dis("range", "journal", '""'); }, repairNow: function (q) { dis("repare", q); return "ok"; },
     prefFr: function () { return U.prefFr !== false; }, setPrefFr: function (v) { Android.uiSet("prefFr", v); }, srcStats: function () { return "{}"; }, tvStatus: function () { return '{"configured":false,"count":0,"sync":0,"epg":0,"epgN":0}'; }, tvSync: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); }, tvGuide: function (id) { window.__cb(id, { ok: false, error: "Rubrique propre à Android TV" }); },
-    updStatus: function () { return JSON.stringify({ state: "ok", cur: T.version, latest: T.version, auto: true, checkedAt: Date.now() }); }, updCheck: function () { dis("maj"); }, updInstall: vide, updAuto: vide, updJust: function () { return ""; },
+    updStatus: function () { return JSON.stringify({ state: "ok", cur: T.version, latest: T.version, auto: true, checkedAt: Date.now() }); }, updCheck: function () { MJ.t = 0; if (MJ.ui && MJ.ui.n > UI_N) { MJ.lance = Date.now(); setTimeout(function () { if (mjLa()) showMaj(); }, 46000); } dis("maj"); }, updInstall: vide, updAuto: vide, updJust: function () { return ""; },
     remoteAddr: function () { return demande("tel") || "Indisponible sans Wi-Fi"; }, remotePsk: function () { return ""; }, setRemotePsk: vide
   };
 
@@ -460,6 +460,21 @@
       return n ? "1" : "Le catalogue actif de la Sony n'est pas de type Xtream : ajoute-le à la main dans Réglages, Mes catalogues";
     } catch (e) { return "Réponse de la Sony illisible"; }
   };
-  document.addEventListener("DOMContentLoaded", function () { if (typeof showPhone === "function") window.showPhone = function () { try { SET.row = null; } catch (e) {} dis("telephone"); }; });
+  /* ---- 1.7.3 : l'écran des mises à jour montre les vraies versions, celles de cette Apple TV et celles de GitHub ---- */
+  var MJ = { t: 0, ui: null, atv: null, err: "", lance: 0 }, GH = "https://aliand0810.github.io/Telecommande/andtv/";
+  function mjLa() { return document.querySelector("#catalogs [data-mja]"); }
+  function mjLit() { MJ.t = Date.now(); MJ.err = ""; Promise.all(["ui.json", "atv.json"].map(function (f) { return net(GH + f + "?t=" + MJ.t).then(JSON.parse); })).then(function (R) { MJ.ui = R[0]; MJ.atv = R[1]; }).catch(function (e) { MJ.err = "GitHub ne répond pas (" + (e && e.message || "pas de réseau") + ")"; }).then(function () { if (mjLa()) showMaj(); }); }
+  function mjEcran() {
+    if (Date.now() - MJ.t > 60000) mjLit();
+    var neuve = MJ.ui && MJ.ui.n > UI_N, app = MJ.atv && (T.bt ? +MJ.atv.appB > +T.bt : parseFloat(MJ.atv.app) > parseFloat(T.version || 0)), dl = MJ.lance && Date.now() - MJ.lance, bloc = function (n, v, t, c) { return '<div style="flex:1"><div>' + n + '</div><div class="majBig">' + esc(v) + '</div><div style="margin-top:1vh"' + (c ? ' class="majNew"' : "") + ">" + t + "</div></div>"; };
+    var att = MJ.err ? "Vérification impossible" : "Vérification…", h = '<div class="rowT">Mises à jour d\'AND TV</div><div class="majBox" data-mja="1"><div style="display:flex;gap:3vw">' +
+      bloc("Interface (menus, films, sport)", UI_NAME, !MJ.ui ? att : neuve ? esc(MJ.ui.name) + " est disponible" : "À jour", neuve) + bloc("Application (lecteur, télécommande)", T.version || "?", !MJ.atv ? att : app ? esc(MJ.atv.app) + " est disponible" : "À jour", app) + "</div>" +
+      (MJ.err ? '<div style="margin-top:1.6vh">' + esc(MJ.err) + ". Vérifie le Wi-Fi puis réessaie.</div>" : "") +
+      (neuve && dl ? '<div style="margin-top:1.6vh">' + (dl < 45000 ? "Téléchargement en cours. AND TV se rechargera toute seule." : "L'installation n'a pas abouti. Ferme complètement AND TV, rouvre-la et réessaie ici.") + "</div>" : neuve && MJ.ui.notes ? '<div style="margin-top:1.6vh;opacity:.85">' + esc(MJ.ui.notes) + "</div>" : "") + "</div>" +
+      '<div class="fld"><div class="btn prim f" data-act="majchk">' + (neuve ? "Installer l'interface " + esc(MJ.ui.name) : "Rechercher une mise à jour") + '</div><div class="btn f" data-act="back" style="margin-left:1vw">Retour</div></div>' +
+      '<div class="phSteps" style="margin-top:1.4vh;max-width:60vw;opacity:.9">' + (app ? "L'application " + esc(MJ.atv.app) + " s'installe avec atvloadly : Apple interdit à une application de se remplacer elle-même." : "L'interface se met à jour ici, ou toute seule à l'ouverture. L'application s'installe avec atvloadly, car Apple interdit à une application de se remplacer elle-même.") + "</div>" + (typeof repHtml === "function" ? repHtml() : "");
+    var av = typeof focused !== "undefined" && focused && focused.dataset && focused.dataset.act; $("catalogs").innerHTML = h; setFocus(document.querySelector('#catalogs [data-act="' + (av || "majchk") + '"]') || document.querySelector('#catalogs [data-act="majchk"]'));
+  }
+  document.addEventListener("DOMContentLoaded", function () { if (typeof showMaj === "function") window.showMaj = mjEcran; if (typeof showPhone === "function") window.showPhone = function () { try { SET.row = null; } catch (e) {} dis("telephone"); }; });
   window.addEventListener("error", function (e) { dis("erreur", String(e.message) + " @" + e.lineno + ":" + e.colno); });
 })();

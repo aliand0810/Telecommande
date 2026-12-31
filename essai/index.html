@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 3170, UI_NAME = "31.7";
+var UI_N = 3180, UI_NAME = "31.8";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -14168,7 +14168,8 @@ function lvPil(o) { var P = o.slice(1, 14); lvTop(o).forEach(function (g) { if (
       .then(function () { dit(82, "Préparation de l’accueil"); return quand(function () { return cur !== "home" || $("home").querySelectorAll(".f").length > 3; }, 3000); })
       .then(function () { var h = innerHeight, U = [].filter.call(document.querySelectorAll("#" + cur + " img"), function (i) { return i.src && !i.complete && i.getBoundingClientRect().top < h * 1.6; }).map(function (i) { return i.src; }), q = function (L) { return (L || []).slice(0, 14).map(function (x) { return x.logo; }).filter(Boolean); }; return images(U.concat(q(d.vod), q(d.series)).slice(0, 50), 3500); })
       .then(fin, fin); }
-  window.__intro = function () { return P.ok && !document.getElementById("bt") ? "ok" : P.p + "|" + P.m; };
+  var T0 = 0; window.addEventListener("load", function () { T0 = Date.now(); });
+  window.__intro = function () { return P.ok && !document.getElementById("bt") || window.__TVOS && T0 && Date.now() - T0 > 8000 ? "ok" : P.p + "|" + P.m; };   // Apple TV : prête en 8 s au plus, le catalogue finit de charger derrière
   if (window.Android) setTimeout(prepare, 500);
   /* aperçu sur le PC : la même animation, avec la vraie préparation */
   window.introVoir = function () { if ($("inX")) return; var X = document.createElement("div"), t0 = Date.now(), V; X.id = "inX"; X.innerHTML = '<video src="intro.mp4" playsinline></video><p></p><i><s></s></i>'; document.body.appendChild(X); V = X.querySelector("video"); V.onended = function () { V.muted = true; V.currentTime = 10; V.play(); }; var j = V.play(); if (j && j.catch) j.catch(function () { V.muted = true; V.play().catch(function () {}); }); prepare();
