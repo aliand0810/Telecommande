@@ -20,7 +20,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         NotificationCenter.default.addObserver(self, selector: #selector(dort), name: UIApplication.didEnterBackgroundNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(revient), name: UIApplication.willEnterForegroundNotification, object: nil)
         let T = Telephone.commun; T.page = { Interface.telephone() }; T.icone = { (try? Data(contentsOf: Bundle.main.bundleURL.appendingPathComponent("Page/tel-icone.png"))) ?? Data() }
-        T.agit = { [weak self] f, a in await self?.telephone(f, a) ?? Data("{}".utf8) }; T.demarre(); demarre()
+        T.agit = { [weak self] f, a in await self?.telephone(f, a) ?? Data("{}".utf8) }; T.demarre()
+        Partout.commun.repond = { [weak self] m, u, b in await self?.sony(u, b) ?? (502, "application/json", Data("{}".utf8)) }; Partout.commun.demarre(); demarre(); Timer.scheduledTimer(withTimeInterval: 8, repeats: true) { _ in Telephone.commun.veille() }
     }
     override var canBecomeFirstResponder: Bool { true }
     override func viewDidAppear(_ a: Bool) { super.viewDidAppear(a); becomeFirstResponder(); Essais.lance(self) }
@@ -30,7 +31,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private func demarre() {
         Interface.commence()
         toile?.vue.removeFromSuperview(); toile = nil
-        var T: [String: Any] = ["version": Appareil.version, "neuf": neuf, "cats": Pont.caches(), "journal": clef.string(forKey: "journal") ?? "", "syn": Sony.synchro]; neuf = false
+        var T: [String: Any] = ["version": Appareil.version, "neuf": neuf, "cats": Pont.caches(), "journal": clef.string(forKey: "journal") ?? "", "syn": Sony.synchro, "bt": Int(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") ?? 0]; neuf = false
         for k in ["ui", "sens", "reprise", "vu"] { T[k] = lit(k) }; if clef.string(forKey: "miroir") != nil { T["miroir"] = lit("miroir") }
         guard let js = Interface.script(),
               let t = Toile(avecScript: "window.__TVOS=\(enJS(T));\n" + js, zoom: 1, fichiers: { u, r in Pont.sert(u, r) }) else { return echec() }
@@ -66,6 +67,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "cache": let f = Pont.cache(s(1)), t = s(2); DispatchQueue.global(qos: .utility).async { try? Data(t.utf8).write(to: f, options: .atomic) }
         case "oublie": try? FileManager.default.removeItem(at: Pont.cache(s(1)))
         case "avis": dit(s(1))
+        case "rend": rendus.removeValue(forKey: s(1))?.resume(returning: s(2))
         case "joue": if let o = a.last as? [String: Any] { joue(o) }
         case "refuse": lecteur?.refuse(s(1))
         case "programme": if a.count > 2, let L = a[2] as? [[String: Any]] { lecteur?.programme(s(1), L) }
@@ -76,6 +78,9 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "apercu": montreApercu(s(1), CGRect(x: d(2), y: d(3), width: d(4), height: d(5)), d(6))
         case "pousse": if fichePrete { fiche?.js("maj(\(s(1)))") } else { attente.append(s(1)) }
         case "fiche": fermeFiche(dit: false)
+        case "moment": lecteur?.moment(d(1) / 1000)
+        case "resultat": if let l = lecteur { l.montreResultat(!l.tout, barre: fiche == nil) }
+        case "ruban": if let l = lecteur { if l.filmLa { fermeFiche(dit: true); l.ouvreRuban() } else { dit("Le film du match n'est pas encore prêt. Nouvel essai dans quelques secondes.") } }
         case "clavier": clavier(s(1), s(2), secret: (a[3] as? Bool) ?? false) { [weak self] t in self?.js("__texte(\(enJS(t)))") }
         case "reglages": reglages(code: (a[1] as? Bool) ?? false, tmdb: (a[2] as? Bool) ?? false)
         case "telephone": montrePanneau()
@@ -180,7 +185,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     }
     private func clavier(_ t: String, _ v: String, secret: Bool, chiffres: Bool = false, _ fin: @escaping (String) -> Void) {
         let a = UIAlertController(title: t, message: nil, preferredStyle: .alert); a.addTextField { f in f.text = v; f.isSecureTextEntry = secret; f.keyboardType = chiffres ? .numberPad : .default }
-        saisie = (a, t, secret, fin)
+        seqSaisie += 1; saisie = (a, t, secret, fin)
         a.addAction(UIAlertAction(title: "Valider", style: .default) { [weak self, weak a] _ in self?.saisie = nil; fin(a?.textFields?.first?.text ?? ""); self?.becomeFirstResponder() }); a.addAction(UIAlertAction(title: "Annuler", style: .cancel) { [weak self] _ in self?.saisie = nil; self?.becomeFirstResponder() }); present(a, animated: true)
     }
     func dit(_ s: String, _ n: Double = 4) {
@@ -199,14 +204,18 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     /* ---- télécommande du téléphone ---- */
     private var saisie: (UIAlertController, String, Bool, (String) -> Void)?, panneau: UIView?, guetteur: Timer?
     private func montrePanneau() {
-        fermePanneau(); guard let ip = Sony.ici() else { return dit("Connecte l'Apple TV au Wi-Fi ou à la box") }; let a = "http://\(ip):\(Telephone.port)", c = Telephone.commun.code(true)
-        let p = UIView(frame: view.bounds); p.backgroundColor = UIColor(red: 0.03, green: 0.04, blue: 0.07, alpha: 1); let w = view.bounds.width, h = view.bounds.height, x = w * 0.46
-        let q = UIImageView(frame: CGRect(x: w * 0.12, y: h / 2 - 270, width: 540, height: 540)); q.backgroundColor = .white; q.layer.cornerRadius = 30; q.clipsToBounds = true; q.layer.magnificationFilter = .nearest; q.contentMode = .center
-        if let f = CIFilter(name: "CIQRCodeGenerator") { f.setValue(Data((a + "/#k=" + Telephone.cle).utf8), forKey: "inputMessage"); f.setValue("M", forKey: "inputCorrectionLevel"); if let o = f.outputImage { let k = floor(480 / o.extent.width), t = o.transformed(by: CGAffineTransform(scaleX: k, y: k)); if let g = CIContext().createCGImage(t, from: t.extent) { q.image = UIImage(cgImage: g) } } }; p.addSubview(q)
-        func l(_ s: String, _ y: CGFloat, _ t: CGFloat, _ g: UIFont.Weight, _ al: CGFloat = 1, _ H: CGFloat = 60) { let e = UILabel(frame: CGRect(x: x, y: y, width: w - x - 120, height: H)); e.numberOfLines = 0; e.text = s; e.font = .systemFont(ofSize: t, weight: g); e.textColor = UIColor(white: 1, alpha: al); p.addSubview(e) }
-        l("Télécommande iPhone", h / 2 - 280, 62, .bold, 1, 80); l("1.  Mets l'iPhone sur le même Wi-Fi que l'Apple TV.\n2.  Scanne ce code avec l'appareil photo.\n3.  Dans Safari : Partager, puis « Sur l'écran d'accueil ».", h / 2 - 180, 34, .regular, 0.85, 190)
-        l("Sans appareil photo, ouvre dans Safari", h / 2 + 40, 28, .regular, 0.6, 40); l(a, h / 2 + 82, 44, .semibold); l("et entre le code   " + c.prefix(3) + " " + c.suffix(3), h / 2 + 148, 44, .semibold); l("Une touche de la télécommande ferme cette page", h / 2 + 236, 26, .regular, 0.5, 40)
-        view.addSubview(p); panneau = p; let d = Date(); guetteur = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in Task { @MainActor in if self?.panneau != nil, Telephone.commun.vu > d { self?.fermePanneau(); self?.dit("iPhone relié") } } }
+        fermePanneau(); guard let ip = Sony.ici() else { return dit("Connecte l'Apple TV au Wi-Fi ou à la box") }; let a = "http://\(ip):\(Telephone.port)", c = Telephone.commun.code(true), code = Partout.ouvre(), large = Partout.joli
+        let p = UIView(frame: view.bounds); p.backgroundColor = UIColor(red: 0.03, green: 0.04, blue: 0.07, alpha: 1); let w = view.bounds.width, h = view.bounds.height, y0 = h / 2 - 460
+        func l(_ s: String, _ x: CGFloat, _ y: CGFloat, _ L: CGFloat, _ t: CGFloat, _ g: UIFont.Weight, _ al: CGFloat = 1, _ H: CGFloat = 60) { let e = UILabel(frame: CGRect(x: x, y: y, width: L, height: H)); e.numberOfLines = 0; e.text = s; e.font = .systemFont(ofSize: t, weight: g); e.textColor = UIColor(white: 1, alpha: al); e.adjustsFontSizeToFitWidth = true; p.addSubview(e) }
+        func qr(_ s: String, _ x: CGFloat, _ y: CGFloat, _ T: CGFloat) { let q = UIImageView(frame: CGRect(x: x, y: y, width: T, height: T)); q.backgroundColor = .white; q.layer.cornerRadius = 26; q.clipsToBounds = true; q.layer.magnificationFilter = .nearest; q.contentMode = .center
+            if let f = CIFilter(name: "CIQRCodeGenerator") { f.setValue(Data(s.utf8), forKey: "inputMessage"); f.setValue("M", forKey: "inputCorrectionLevel"); if let o = f.outputImage { let k = floor((T - 50) / o.extent.width), t = o.transformed(by: CGAffineTransform(scaleX: k, y: k)); if let g = CIContext().createCGImage(t, from: t.extent) { q.image = UIImage(cgImage: g) } } }; p.addSubview(q) }
+        l("Télécommande", 140, y0, w - 280, 68, .bold, 1, 84); l("Scanne un des deux codes avec l'appareil photo de ton téléphone.", 140, y0 + 90, w - 280, 32, .regular, 0.75, 46)
+        let xa: CGFloat = 140, xb = w * 0.56, y = y0 + 190; l("Partout", xa, y, 760, 46, .semibold); l("iPhone, Android, tablette ou ordinateur, à la maison et dehors.", xa, y + 58, 820, 30, .regular, 0.75, 44); qr("https://aliand0810.github.io/Telecommande/apple-tv.html#apple=" + code, xa, y + 130, 400)
+        l("Sans appareil photo, ouvre", xa, y + 556, 820, 26, .regular, 0.6, 36); l("aliand0810.github.io/Telecommande/apple-tv.html", xa, y + 592, 820, 34, .semibold, 1, 46); l("puis entre  " + large, xa, y + 640, 820, 34, .semibold, 1, 46)
+        l("Seulement à la maison", xb, y, 700, 46, .semibold); l("Marche même sans Internet, sur ce Wi-Fi.", xb, y + 58, 720, 30, .regular, 0.75, 44); qr(a + "/#k=" + Telephone.cle, xb, y + 130, 400)
+        l("Sans appareil photo, ouvre", xb, y + 556, 720, 26, .regular, 0.6, 36); l(a, xb, y + 592, 720, 34, .semibold, 1, 46); l("puis entre  " + c.prefix(3) + " " + c.suffix(3), xb, y + 640, 720, 34, .semibold, 1, 46)
+        l("Une touche de la télécommande ferme cette page.", 140, y + 724, w - 280, 26, .regular, 0.55, 36)
+        view.addSubview(p); panneau = p; let d = Date(); guetteur = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in Task { @MainActor in if self?.panneau != nil, max(Telephone.commun.vu, Partout.commun.vu) > d { self?.fermePanneau(); self?.dit("Téléphone relié") } } }
     }
     private func fermePanneau() { guard let p = panneau else { return }; p.removeFromSuperview(); panneau = nil; guetteur?.invalidate(); guetteur = nil; _ = Telephone.commun.code(false) }
     private func page(_ f: String, _ a: [String: Any]) async -> [String: Any] {
@@ -224,14 +233,67 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         case "options": if let b = barre { b.touche(.bas) } else if lecteur != nil { menuLecteur() } else { options() }
         case "choix": barre?.prend(i)
         case "texte": let t = String((a["t"] as? String ?? "").prefix(4000)); if let s = saisie { s.0.textFields?.first?.text = t; if a["fin"] as? Bool == true { saisie = nil; s.0.dismiss(animated: true) { [weak self] in s.3(t); self?.becomeFirstResponder() } } } else { r = await page("texte", a) }
-        case "video": if let l = lecteur { switch a["op"] as? String { case "pause": l.moteur.pause(!l.moteur.enPause); case "ferme": fermeLecteur(); case "va": l.vaA((a["s"] as? NSNumber)?.doubleValue ?? 0); case "zap": js("__lecteur('zap',\(i == 1 ? 1 : -1))"); case "resultat": l.montreResultat(!l.tout); case "chrono": l.chercheChrono(); case "decale": l.glisse(max(-600, min(600, (a["s"] as? NSNumber)?.doubleValue ?? 0))); case "periode": l.changePeriode(((a["s"] as? NSNumber)?.intValue ?? 1) > 0 ? 1 : -1); default: break } }
+        case "video": if let l = lecteur { switch a["op"] as? String { case "pause": l.moteur.pause(!l.moteur.enPause); case "ferme": fermeLecteur(); case "moment": if l.surMatch { l.vaA((a["s"] as? NSNumber)?.doubleValue ?? 0) }; case "va": l.vaA((a["s"] as? NSNumber)?.doubleValue ?? 0); case "zap": js("__lecteur('zap',\(i == 1 ? 1 : -1))"); case "resultat": l.montreResultat(!l.tout); case "chrono": l.chercheChrono(); case "decale": l.glisse(max(-600, min(600, (a["s"] as? NSNumber)?.doubleValue ?? 0))); case "periode": l.changePeriode(((a["s"] as? NSNumber)?.intValue ?? 1) > 0 ? 1 : -1); default: break } }
+        case "film": if let F = lecteur?.filmJson { r["film"] = F }
         case "mesure": if let l = lecteur { if let b = a["ecran"] as? Bool { l.montreMesures(b) }; r = l.moteur.mesure.json; r["n"] = l.info["n"] as? String ?? ""; r["ecran"] = l.mesuresLa } else { r = ["rien": 1] }
         case "synchro": switch a["op"] as? String { case "lance": lanceSynchro(); try? await Task.sleep(nanoseconds: 2_500_000_000); case "stop": arreteSynchro(); default: break }; r["on"] = Sony.synchro; if let t = Sony.derniere { r["il"] = Int(-t.timeIntervalSinceNow) }
+        case "partout": switch a["op"] as? String { case "ouvre": _ = Partout.ouvre(); case "nouveau": Partout.change(); case "coupe": Partout.ferme(); default: break }; r["code"] = Partout.code; r["joli"] = Partout.joli; r["relie"] = Partout.commun.relie
         case "maj": if a["op"] as? String == "cherche" { let n = await Interface.cherche(); r["neuve"] = n ?? ""; if n != nil, lecteur == nil { demarre() } }; r["ui"] = Interface.nom; r["app"] = Appareil.version; r["appNeuve"] = Interface.appli ?? ""
         case "etat":
             r = await page("etat", [:]); r["app"] = Appareil.version; if let l = lecteur { r["video"] = l.resume }; if let b = barre { r["barre"] = ["t": b.titre, "L": b.noms, "i": b.rangActif] }; if let s = saisie { r["saisie"] = ["t": s.1, "secret": s.2, "v": s.2 ? "" : s.0.textFields?.first?.text ?? ""] }
         default: r = await page(f, a) }
         return (try? JSONSerialization.data(withJSONObject: r)) ?? Data("{}".utf8)
+    }
+
+    /* ---- 1.7 : le langage de la télécommande de la Sony (/api/…). Ce qui touche à la vidéo est répondu ici, le reste par la page. ---- */
+    private var rendus: [String: CheckedContinuation<String, Never>] = [:], seqSaisie = 0
+    private func pageSony(_ u: String, _ b: String = "") async -> String {
+        guard let t = toile, !rideauLa else { return "{\"err\":\"AND TV démarre\"}" }; let id = UUID().uuidString
+        return await withCheckedContinuation { c in rendus[id] = c
+            t.js("window.__sony?(__sony(\(enJS(id)),\(enJS(u)),\(enJS(b))),1):0") { [weak self] r, _ in if (r as? NSNumber)?.intValue != 1, r as? String != "1" { self?.rendus.removeValue(forKey: id)?.resume(returning: "{\"err\":\"Interface à mettre à jour\"}") } }
+            Task { [weak self] in try? await Task.sleep(nanoseconds: 45_000_000_000); self?.rendus.removeValue(forKey: id)?.resume(returning: "{\"err\":\"La télé met trop de temps à répondre\"}") } }
+    }
+    private func objet(_ s: String) -> [String: Any] { (try? JSONSerialization.jsonObject(with: Data(s.utf8))) as? [String: Any] ?? [:] }
+    func sony(_ u: String, _ b: String) async -> (Int, String, Data) {
+        let ty = "application/json; charset=utf-8", c = URLComponents(string: u), p = String((c?.path ?? "").dropFirst(5)); var q: [String: String] = [:]; for x in c?.queryItems ?? [] { q[x.name] = x.value ?? "" }
+        let v = Double(q["v"] ?? "") ?? 0; var r: [String: Any] = ["ok": true]
+        switch p {
+        case "status": r = objet(await pageSony("/api/status")); r["ok"] = true; r["plate"] = "atv"; if r["ver"] == nil { r["ver"] = "31.4"; r["adb"] = "ok" }; r["model"] = Appareil.modele; r["app"] = Appareil.version; r["ui"] = Interface.nom; r["ip"] = Sony.ici() ?? ""
+        case "etat": r["ecran"] = true; r["lecteur"] = lecteur != nil; r["ouverte"] = true; r["tels"] = [Any]()
+        case "now":
+            guard let l = lecteur else { r = ["playing": false]; break }; let e = l.resume, d = e["dir"] as? Bool ?? false; r = objet(await pageSony("/api/ici")); r["playing"] = true; r["live"] = d; r["title"] = e["n"]; r["logo"] = e["logo"]; r["paused"] = e["pause"]
+            r["pos"] = (e["pos"] as? Int ?? 0) * 1000; r["dur"] = (e["dur"] as? Int ?? 0) * 1000; r["seekable"] = !d && (e["dur"] as? Int ?? 0) > 0; r["nextIn"] = -1; if r["ix"] is NSNull { r["ix"] = nil }
+        case "key": await toucheSony(q["k"] ?? "", long: q["long"] == "1"); r["via"] = "atv"
+        case "ctl":
+            guard let l = lecteur else { r["ok"] = false; break }
+            switch q["a"] ?? "" { case "toggle": l.moteur.pause(!l.moteur.enPause); case "seek": l.vaA(v / 1000); case "by": l.vaA(l.place + v / 1000); case "next", "nextnow": js("__lecteur('zap',1)"); case "prev": js("__lecteur('zap',-1)"); case "info": _ = await telephone("action", ["n": "info"]); case "tech": l.montreMesures(!l.mesuresLa); case "stop", "close": fermeLecteur(); default: break }
+        case "tracks":
+            guard let l = lecteur else { r = ["playing": false]; break }; let e = l.resume; r["playing"] = true; r["title"] = e["n"]; r["live"] = e["dir"]
+            for (k, st) in [("audio", false), ("subs", true)] { r[k] = await l.moteur.pistes(sousTitres: st).enumerated().map { ["i": $0.offset, "n": $0.element.nom, "sel": $0.element.choisie] } }
+        case "track": if let l = lecteur, let i = Int(q["i"] ?? ""), let t = await l.moteur.pistes(sousTitres: q["type"] == "subs")[safe: i] { t.prend() } else { r["ok"] = false }
+        case "match":
+            guard let l = lecteur else { r = ["ok": 1, "match": false, "rep": false]; break }
+            switch q["a"] ?? "" { case "film": r["film"] = l.filmJson; case "va": if l.surMatch { l.vaA(v / 1000) }; case "resultat": l.montreResultat(!l.tout); case "chrono": l.chercheChrono(); case "decale": l.glisse(max(-600, min(600, v))); case "periode": l.changePeriode(v > 0 ? 1 : -1); default: break }
+            let e = l.resume; for k in ["match", "dir", "cale", "chrono", "lu", "x", "fv"] { r[k] = e[k] }; if let f = e["film"] as? [String: Any] { for (k, x) in f { r[k] = x } } else { r["match"] = false }; r["joue"] = !l.moteur.enPause; r["rep"] = l.rediff || l.surMatch; r["cherche"] = l.rediff && !l.surMatch
+        case "kbd": if let s = saisie { r = ["on": true, "seq": seqSaisie, "label": s.1, "pw": s.2, "val": s.2 ? "" : s.0.textFields?.first?.text ?? ""] } else { r = ["on": false, "seq": seqSaisie] }
+        case "text": if saisie != nil { _ = await telephone("texte", ["t": b, "fin": q["enter"] == "1"]); r["via"] = "atv" } else { return (200, ty, Data(await pageSony(u, b).utf8)) }
+        default: return (200, ty, Data(await pageSony(u, b).utf8)) }
+        return (200, ty, (try? JSONSerialization.data(withJSONObject: r)) ?? Data("{}".utf8))
+    }
+    private func toucheSony(_ k: String, long: Bool) async {
+        let T: [String: Touche] = ["Up": .haut, "Down": .bas, "Left": .gauche, "Right": .droite, "Confirm": long ? .okLong : .ok, "Return": .retour, "Play": .lecture, "Pause": .lecture]
+        if saisie != nil { if k == "Return" { annuleSaisie() }; return }; if let t = T[k] { return touche(t) }
+        if panneau != nil { return fermePanneau() }
+        switch k {
+        case "Options": _ = await telephone("options", [:])
+        case "PowerOff": if lecteur != nil { fermeLecteur() }; sort()
+        case "VolumeUp", "VolumeDown", "Mute": guard let l = lecteur else { return dit("Le son se règle ici pendant une vidéo") }; if k == "Mute" { l.moteur.muet.toggle(); dit(l.moteur.muet ? "Son coupé" : "Son rétabli") } else { l.moteur.muet = false; l.moteur.volume += k == "VolumeUp" ? 5 : -5; dit("Son d'AND TV : \(l.moteur.volume) %") }
+        case "Home": if lecteur != nil { fermeLecteur() }; _ = await pageSony("/api/touche?k=Home")
+        case "Onda": break
+        case "ChannelUp", "ChannelDown": if lecteur != nil { js("__lecteur('zap',\(k == "ChannelUp" ? 1 : -1))") }
+        case "Rewind", "Forward": if let l = lecteur { l.vaA(l.place + (k == "Forward" ? 30 : -30)) }
+        case "Red", "Green", "Display", "GGuide": if lecteur != nil { _ = await telephone("action", ["n": k == "Red" || k == "Display" ? "info" : "guide"]) } else { _ = await pageSony("/api/touche?k=" + k) }
+        default: if k.range(of: "^[A-Za-z0-9]{2,12}$", options: .regularExpression) != nil { _ = await pageSony("/api/touche?k=" + k) } }
     }
     private func annuleSaisie() { guard let s = saisie else { return }; saisie = nil; s.0.dismiss(animated: true) { [weak self] in self?.becomeFirstResponder() } }
 
@@ -280,8 +342,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         if abs(dx) > abs(dy) { if abs(dx) > c { glisse = t; touche(dx > 0 ? .droite : .gauche) } } else if abs(dy) > c, lecteur == nil || fiche != nil || barre != nil { glisse = t; touche(dy > 0 ? .bas : .haut) }
     }
 
-    @objc private func dort() { Telephone.commun.arrete(); fermePanneau(); montreApercu("", .zero); if let l = lecteur { if l.direct { fermeLecteur() } else if !l.moteur.enPause { l.moteur.pause(true) } }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
-    @objc private func revient() { Telephone.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; js("window.__synchro&&__synchro()"); becomeFirstResponder() }
+    @objc private func dort() { NSLog("ANDTV en pause"); Telephone.commun.arrete(); Partout.commun.arrete(); fermePanneau(); montreApercu("", .zero); if let l = lecteur { if l.direct { fermeLecteur() } else if !l.moteur.enPause { l.moteur.pause(true) } }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
+    @objc private func revient() { NSLog("ANDTV de retour"); Telephone.commun.demarre(); Partout.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; js("window.__synchro&&__synchro()"); becomeFirstResponder() }
 }
 
 struct Choix {

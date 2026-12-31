@@ -6,17 +6,25 @@ struct FilmMatch {
     struct Fait { var t: Double, genre: String, cote: Int, a: Int, b: Int, nom: String, minute: String, detail: String, points: Int, mot: String }
     struct Periode { var t: Double, nom: String, m0: Int, max: Int }
     struct Compte { let nom: String; var faits: [(t: Double, cote: Int, n: Int)] }
-    let a: Cote, b: Cote, cle: String, chances: Bool, vif: Bool
+    let a: Cote, b: Cote, cle: String, chances: Bool, pauvre: Bool, vif: Bool, sport: String, mode: String, teintes: [String]
     var faits: [Fait], periodes: [Periode], estime: Bool, onde: [(t: Double, a: Double, b: Double)], comptes: [Compte]
     static func couleur(_ s: String, _ d: UInt32) -> UIColor { let v = UInt32(s.replacingOccurrences(of: "#", with: ""), radix: 16) ?? d; return UIColor(red: CGFloat(v >> 16 & 255) / 255, green: CGFloat(v >> 8 & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1) }
     init?(_ s: String) {
         guard let o = (try? JSONSerialization.jsonObject(with: Data(s.utf8))) as? [String: Any], (o["ok"] as? Int) == 1, let x = o["a"] as? [String: Any], let y = o["b"] as? [String: Any] else { return nil }
-        let c = { (z: [String: Any], d: UInt32) in Cote(nom: z["n"] as? String ?? "", logo: z["l"] as? String ?? "", couleur: FilmMatch.couleur(z["c"] as? String ?? "", d)) }; a = c(x, 0x6FC3FF); b = c(y, 0xFFB35C); estime = (o["est"] as? Int) == 1; cle = o["u"] as? String ?? ""; chances = o["mm"] as? String == "w"; vif = (o["vif"] as? Int) == 1
+        let c = { (z: [String: Any], d: UInt32) in Cote(nom: z["n"] as? String ?? "", logo: z["l"] as? String ?? "", couleur: FilmMatch.couleur(z["c"] as? String ?? "", d)) }; a = c(x, 0x6FC3FF); b = c(y, 0xFFB35C); estime = (o["est"] as? Int) == 1; cle = o["u"] as? String ?? ""; chances = o["mm"] as? String == "w"; pauvre = o["mm"] as? String == "p"; mode = o["mm"] as? String ?? ""; sport = o["sp"] as? String ?? ""; teintes = [x["c"] as? String ?? "", y["c"] as? String ?? ""]; vif = (o["vif"] as? Int) == 1
         let n = { (q: [Any], i: Int) in i < q.count ? (q[i] as? NSNumber)?.doubleValue ?? 0 : 0 }, t = { (q: [Any], i: Int) in i < q.count ? q[i] as? String ?? "" : "" }
         faits = (o["K"] as? [[Any]] ?? []).map { q in Fait(t: n(q, 0) / 1000, genre: t(q, 1), cote: Int(n(q, 2)), a: Int(n(q, 3)), b: Int(n(q, 4)), nom: t(q, 5), minute: t(q, 6), detail: t(q, 7), points: max(1, Int(n(q, 8))), mot: t(q, 9).isEmpty ? "BUT" : t(q, 9)) }
         onde = (o["M"] as? [[Any]] ?? []).map { q in (t: n(q, 0) / 1000, a: n(q, 1), b: n(q, 2)) }
         comptes = (o["C"] as? [[Any]] ?? []).map { c in Compte(nom: t(c, 0), faits: (c.count > 1 ? c[1] as? [[Any]] ?? [] : []).map { q in (t: n(q, 0) / 1000, cote: Int(n(q, 1)), n: q.count > 2 ? Int(n(q, 2)) : 1) }) }
         periodes = (o["P"] as? [[Any]] ?? []).map { q in Periode(t: n(q, 0) / 1000, nom: t(q, 1), m0: Int(n(q, 2)), max: Int(n(q, 3))) }
+    }
+    /// pour le téléphone : le film sans l'adresse de la vidéo ; la marque change dès que le film ou son réglage change
+    var marque: String { "\(faits.count).\(onde.count).\(Int((periodes.first?.t ?? 0) * 10)).\(Int((periodes.last?.t ?? 0) * 10)).\(Int((onde.last?.t ?? 0) * 10))" }
+    var json: [String: Any] {
+        let ms = { (t: Double) in Int(t * 1000) }
+        let K: [[Any]] = faits.map { q in [ms(q.t), q.genre, q.cote, q.a, q.b, q.nom, q.minute, q.detail] }, M: [[Any]] = onde.map { q in [ms(q.t), q.a, q.b] }, P: [[Any]] = periodes.map { q in [ms(q.t), q.nom, q.m0, q.max] }
+        let C: [[Any]] = comptes.map { c in [c.nom, c.faits.map { q in [ms(q.t), q.cote, q.n] }] }
+        return ["K": K, "M": M, "P": P, "C": C, "mm": mode, "sp": sport, "ca": teintes[0], "cb": teintes[1]]
     }
     /// score, minute et période à cet instant de l'enregistrement
     func a(_ x: Double) -> (a: Int, b: Int, minute: String, periode: String, jeu: Bool) {

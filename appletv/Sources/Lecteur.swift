@@ -29,6 +29,12 @@ struct Piste { let nom: String; let choisie: Bool; let prend: () -> Void }
         vlc?.audio?.isMuted = muet
         #endif
     } }
+    /// son de la vidéo seule, en pour cent : tvOS ne laisse pas une application régler celui du téléviseur
+    var volume = 100 { didSet { volume = max(0, min(100, volume)); player?.volume = Float(volume) / 100
+        #if canImport(TVVLCKit)
+        vlc?.audio?.volume = Int32(volume)
+        #endif
+    } }
     var rempli = false { didSet { av.couche.videoGravity = rempli ? .resizeAspectFill : .resizeAspect } }
 
     override init() {
@@ -136,11 +142,15 @@ struct Piste { let nom: String; let choisie: Bool; let prend: () -> Void }
         if v { lanceVLC(u) } else { lanceAV(u) }
         garde = Task { [weak self] in try? await Task.sleep(nanoseconds: v ? 25_000_000_000 : 14_000_000_000); guard let s = self, !Task.isCancelled, s.tour == t, !s.parti else { return }; s.raison = "La source met trop de temps à répondre"; s.suivant() }
     }
-    private func commence() { guard !parti else { return }; parti = true; garde?.cancel(); etat?(.joue) }
+    private func commence() { guard !parti else { return }; parti = true; garde?.cancel(); etat?(.joue)
+        #if canImport(TVVLCKit)
+        if parVLC, volume < 100 { vlc?.audio?.volume = Int32(volume) }
+        #endif
+    }
 
     private func lanceAV(_ u: URL) {
         let a = AVURLAsset(url: u, options: ["AVURLAssetHTTPHeaderFieldsKey": ["User-Agent": "VLC/3.0.20 LibVLC/3.0.20"]]), i = AVPlayerItem(asset: a), p = AVPlayer(playerItem: i), t = tour
-        p.isMuted = muet; player = p; av.couche.player = p; if direct != nil { i.preferredForwardBufferDuration = 15; i.automaticallyPreservesTimeOffsetFromLive = false } else if depart > 1 { i.seek(to: CMTime(seconds: depart, preferredTimescale: 600), completionHandler: nil) }
+        p.isMuted = muet; p.volume = Float(volume) / 100; player = p; av.couche.player = p; if direct != nil { i.preferredForwardBufferDuration = 15; i.automaticallyPreservesTimeOffsetFromLive = false } else if depart > 1 { i.seek(to: CMTime(seconds: depart, preferredTimescale: 600), completionHandler: nil) }
         obs = [i.observe(\.status) { [weak self] i, _ in let f = i.status == .failed, e = i.error?.localizedDescription ?? ""; Task { @MainActor in guard let s = self, s.tour == t, f, s.player === p else { return }; s.raison = e; trace("lecteur Apple : \(e)"); if let r = s.direct { s.refait(r, max(s.base, s.dernier)) } else { s.suivant() } } },
                p.observe(\.timeControlStatus) { [weak self] p, _ in let c = p.timeControlStatus; Task { @MainActor in guard let s = self, s.tour == t else { return }; if s.direct != nil { if c == .playing, s.player === p, s.parti { s.etat?(.joue) } } else if c == .playing { s.commence(); s.etat?(.joue) } else if c == .waitingToPlayAtSpecifiedRate, !s.enPause { s.etat?(.charge) } } }]
         fin = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: i, queue: .main) { [weak self] _ in Task { @MainActor in self?.etat?(.fini) } }
@@ -345,7 +355,7 @@ extension Moteur: VLCMediaPlayerDelegate {
         guard rediff, !moteur.enPause else { return }; let t = moteur.duree, p = moteur.position
         if let q = suite { if suitePrete, t > 0, t - p < 0.6 { bascule(q) }; return }
         guard t > 60, t - p < 25, t - p > 4, manque(decal + t), let u = Rediff.decale(adresse, Int((decal + t) / 60)) else { return }
-        let q = Moteur(), r = (decal + t).truncatingRemainder(dividingBy: 60); suite = q; suiteDecal = decal + t - r; suitePrete = false; q.muet = true; q.vue.frame = moteur.vue.frame; insertSubview(q.vue, at: 0)
+        let q = Moteur(), r = (decal + t).truncatingRemainder(dividingBy: 60); suite = q; suiteDecal = decal + t - r; suitePrete = false; q.volume = moteur.volume; q.muet = true; q.vue.frame = moteur.vue.frame; insertSubview(q.vue, at: 0)
         q.etat = { [weak self, weak q] e in guard let s = self, let q, s.suite === q else { return }; switch e { case .joue: if !s.suitePrete { s.suitePrete = true; q.pause(true) }; case .rate, .fini: q.arrete(); q.vue.removeFromSuperview(); s.suite = nil; default: break } }; q.joue([u], depart: r > 1 ? r : 0)
     }
     private func bascule(_ q: Moteur) {
@@ -358,6 +368,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     /// un film de match est là : en direct il n'apparaît qu'une fois réglé sur l'image
     var surMatch: Bool { film != nil && !direct }
     var filmLa: Bool { film != nil }
+    var filmJson: [String: Any]? { film?.json }
     private var regle: Bool { dec.contains { $0 != nil } }
     /// place de l'image dans le film ; en direct, l'heure qu'il est
     private var placeF: Double { direct ? Date().timeIntervalSince1970 : place }
@@ -393,7 +404,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     func changePeriode(_ s: Int) {
         guard let f0 = film0, let f = film else { return }; let i = ruban == nil ? periodeR : rubanI; var k = i + s; while k >= 0, k < f0.periodes.count { if f0.periodes[k].m0 != -2 { let e = max(0, min(placeF - f.periodes[i].t, 3600)), n = placeF - e - f0.periodes[k].t; for q in k..<dec.count { dec[q] = n }; rubanI = k; pose(); dernierF = -1; peintRuban(); if ruban == nil { dis(); peint() }; return }; k += s }
     }
-    func montreResultat(_ b: Bool) { guard surMatch else { return }; tout = b; dis(); montre(); dire?(b ? "Résultat affiché" : "Le score suit l'image") }
+    func montreResultat(_ b: Bool, barre: Bool = true) { guard surMatch else { return }; tout = b; dis(); if barre { montre() }; dire?(b ? "Résultat affiché" : "Le score suit l'image") }
     private func suisFilm() {
         guard rediff || direct else { return }; if direct { if filmT % 25 == 6 { versPage?("window.__filmTv&&__filmTv()") }; filmT += filmT < 90000 ? 1 : 0 } else if film == nil { if filmT % 20 == 2, filmT < 130 { versPage?("window.__filmTv&&__filmTv()") }; filmT += 1 }; guard let f = film else { return }
         let x = placeF; if dernierF >= 0, abs(x - dernierF) > 8 { calage.saut() }; if !roue.isAnimating, !panne { calage.regarde(moteur) { [weak self] in self?.placeF ?? 0 } }
@@ -404,9 +415,11 @@ extension Moteur: VLCMediaPlayerDelegate {
     /// pour le téléphone
     var resume: [String: Any] {
         var o: [String: Any] = ["n": info["n"] as? String ?? "", "logo": info["logo"] as? String ?? "", "dir": direct, "pause": moteur.enPause, "pos": Int(place), "dur": Int(total), "h": Int(moteur.hauteur), "charge": roue.isAnimating, "panne": panne]
-        if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil; if let c = chrono { o["chrono"] = Int(c) }; if let v = calage.vu { o["lu"] = v }; o["cale"] = regle
+        if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil; if let f = film { o["fv"] = f.marque; o["x"] = Int(placeF * 1000) }; if let c = chrono { o["chrono"] = Int(c) }; if let v = calage.vu { o["lu"] = v }; o["cale"] = regle
         if let r = moteur.reserve, moteur.direct != nil { o["reserve"] = Int(r) }; if direct { o["pos"] = 0; o["dur"] = 0; o["prog"] = prog.prefix(2).map { ["s": $0["s"] ?? 0, "e": $0["e"] ?? 0, "t": $0["t"] ?? ""] } }; return o
     }
+    /// depuis la fiche du match : le saut se fait sans ramener la barre par-dessus
+    func moment(_ s: Double) { vaA(s); cache?.cancel(); bas.alpha = 0; tableau.dort() }
     func vaA(_ s: Double) {
         guard !direct, total > 0 else { return }; let x = min(total - 5, max(0, s)); dernierF = -1
         if rediff { let l = x - nb("ro") / 1000 - decal, d = moteur.duree; if l < 0 || d <= 0 || l > d - 3 || moteur.parVLC { rates = 0; if relance(x - nb("ro") / 1000) { montre(); return } }; moteur.va(max(0, l)) } else { moteur.va(x) }; montre()
@@ -447,7 +460,7 @@ extension Moteur: VLCMediaPlayerDelegate {
         } else { let t = total, p = vise ?? place; if surMatch { var n = [String](); if let r = moteur.reserve { n.append(r >= 60 ? "Réserve \(Int(r) / 60) min" : "Réserve \(Int(r)) s") }; tableau.maj(.init(x: place, dur: t, vise: vise, tout: tout, pause: moteur.enPause, charge: roue.isAnimating, tech: n.joined(), logos: tableau.logos.count)) }; k = t > 0 ? p / t : 0; g.text = temps(p); d.text = t > 0 ? "-" + temps(t - p) : "" }
         qualite.montre(moteur.hauteur); part.frame = CGRect(x: 0, y: 0, width: trait.bounds.width * min(1, max(0, k)), height: 10)
     }
-    private func montre() { guard ruban == nil else { return }; if bas.alpha == 0 { qualite.brille(); if surMatch { tableau.ouvre() } }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3, animations: { self.bas.alpha = 0 }) { _ in if self.bas.alpha == 0 { self.tableau.dort() } } } }
+    private func montre() { guard ruban == nil, moteur.vue.frame.width >= bounds.width * 0.9 else { return }; if bas.alpha == 0 { qualite.brille(); if surMatch { tableau.ouvre() } }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3, animations: { self.bas.alpha = 0 }) { _ in if self.bas.alpha == 0 { self.tableau.dort() } } } }
     func cacheBandeau() { cache?.cancel(); bas.alpha = 0; tableau.dort() }
 
     func touche(_ t: Touche, rep: Bool) {

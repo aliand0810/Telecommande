@@ -2,7 +2,7 @@
  "name": "AND TV",
  "identifier": "fr.aliandpro.source",
  "subtitle": "AND TV pour Apple TV",
- "iconURL": "https://aliand0810.github.io/Telecommande/icone-mobile-512.png",
+ "iconURL": "https://aliand0810.github.io/Telecommande/icone-app-apple-tv-512.png",
  "website": "https://aliand0810.github.io/Telecommande/",
  "apps": [
   {
@@ -11,16 +11,16 @@
    "developerName": "ALIANDpro",
    "subtitle": "Directs, films, séries et sport, pour tvOS",
    "localizedDescription": "AND TV pour Apple TV (tvOS 16 ou plus récent).",
-   "iconURL": "https://aliand0810.github.io/Telecommande/icone-mobile-512.png",
+   "iconURL": "https://aliand0810.github.io/Telecommande/icone-app-apple-tv-512.png",
    "versions": [
     {
-     "version": "1.5",
-     "buildVersion": "8",
-     "date": "2026-12-30",
+     "version": "1.7",
+     "buildVersion": "10",
+     "date": "2026-12-31",
      "minOSVersion": "16.0",
-     "localizedDescription": "Bande à faire glisser pour caler la minute et le score sur l'image, aussi depuis l'iPhone.",
+     "localizedDescription": "Télécommande partout : iPhone, Android, tablette et PC, à la maison et dehors. Onglet Film dans la fiche du match, nouvelle icône.",
      "downloadURL": "https://github.com/aliand0810/Telecommande/releases/download/appletv-essai/ANDTV-AppleTV.ipa",
-     "size": 29266603
+     "size": 29471948
     }
    ]
   }

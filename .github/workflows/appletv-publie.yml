@@ -15,8 +15,8 @@ jobs:
         run: |
           set -e
           gh release download appletv-dev -p ANDTV-AppleTV-macos-15-intel.ipa -O ANDTV-AppleTV.ipa
-          echo "f54fd23ce16227dab398620b7c03b991d5560313969ccc1cebeb378668f526fa  ANDTV-AppleTV.ipa" | sha256sum -c
+          echo "9b4693b29bda24eeeab5b59c37ba375c3b6b80e184c3cc255281408e91536907  ANDTV-AppleTV.ipa" | sha256sum -c
           gh release upload appletv-essai ANDTV-AppleTV.ipa --clobber
-          gh release edit appletv-essai --title "AND TV 1.5 pour Apple TV" --notes "Application complète, non signée : à installer avec son propre identifiant Apple (atvloadly). tvOS 16 ou plus récent."
+          gh release edit appletv-essai --title "AND TV 1.7 pour Apple TV" --notes "Application complète, non signée : à installer avec son propre identifiant Apple (atvloadly). tvOS 16 ou plus récent."
           gh release view appletv-essai --json assets -q '.assets[].name' | grep -v '^ANDTV-AppleTV.ipa$' | while read -r f; do gh release delete-asset appletv-essai "$f" -y; done
           gh release view appletv-dev --json assets -q '.assets[].name' | { grep '^ecran-' || true; } | while read -r f; do gh release delete-asset appletv-dev "$f" -y; done
