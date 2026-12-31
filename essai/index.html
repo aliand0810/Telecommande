@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 3180, UI_NAME = "31.8";
+var UI_N = 3190, UI_NAME = "31.9";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -8189,7 +8189,7 @@ function catTest(c) {
 var CTEST = {};
 /* 22.0 : l'aperçu sur PC reprend l'affichage de cette télé. Seuls des réglages d'affichage et les listes du profil partent : jamais le catalogue avec ses identifiants, ni les codes. */
 window.apercuMe = function () {
-  var K = ["navOpt", "uiTheme", "uiCol", "uiAmb", "hintMode", "theme", "wall", "vitrine", "sportPref", "thKidAuto", "vmode", "vlMode", "homeChip", "nav109", "nav138", "vmOpt", "axOpt", "ax125", "lite", "lite135", "sansTitres", "fluide", "giTone", "sportCh", "axCity", "accTel"], o = { r: {}, c: "", p: "" };
+  var K = ["navOpt", "uiTheme", "uiCol", "uiAmb", "hintMode", "theme", "wall", "vitrine", "sportPref", "thKidAuto", "vmode", "vlMode", "homeChip", "lg3d", "nav109", "nav138", "vmOpt", "axOpt", "ax125", "lite", "lite135", "sansTitres", "fluide", "giTone", "sportCh", "axCity", "accTel"], o = { r: {}, c: "", p: "" };
   K.forEach(function (k) { var v = localStorage.getItem("onda_" + k); if (v != null && v.length < 40000) o.r[k] = v; });
   try { var c = cat(activeId); o.c = c ? c.name : ""; } catch (e) {}
   try { o.p = PROF.name; o.prof = { id: "p0", name: PROF.name, type: PROF.type }; ["theme", "vit", "av", "ck", "avImg", "avFace", "ov", "band"].forEach(function (k) { var v = PROF[k]; if (v != null && JSON.stringify(v).length < 60000) o.prof[k] = v; }); } catch (e) {}
@@ -11579,6 +11579,7 @@ var AFF = { only: false, dirty: false, test: null };
       row("Voir seulement celles-ci", "Pour les essayer une par une", c.dead, null, function () { if (!c.dead) { toast("Aucune chaîne en panne repérée"); return; } AFF.only = true; AFF.dirty = true; closeAff(); return false; });
       row(AFF.test ? "Test en cours, appuie pour arrêter" : "Tester à nouveau maintenant", AFF.test ? AFF.test.i + " sur " + AFF.test.L.length + " · " + AFF.test.ok + " revenue" + (AFF.test.ok > 1 ? "s" : "") : "Celles qui répondent reviennent toutes seules", null, null, function () { if (!AFF.test && !c.dead) toast("Aucune chaîne à tester"); else testGo(); });
       head("Présentation"); row("Présentation des Directs", "Liste : une chaîne par ligne. Grille : le guide par heure", S("tvLive") === false ? "Liste" : "Grille", null, function () { AFF.dirty = false; closeAff(); var x = document.createElement("div"); x.dataset.tg = "\u0003"; activate(x); return false; });
+      row("Icônes des chaînes", "Plaques en relief, gris argent", { c: "Argent 3D", a: "Tout argenté", 0: "Simples" }[S("lg3d") || "c"], null, function () { var k = ["c", "a", "0"]; S("lg3d", k[(k.indexOf(S("lg3d") || "c") + 1) % 3]); l3Pose(); });
     } else {
       head("Afficher aussi");
       row(v === "vod" ? "Films étrangers" : "Séries étrangères", "Sans version française", c.lang, !AX.vfr, function () { AX.vfr = !AX.vfr; if (!AX.vfr) AX.fr = false; save(); });
@@ -11717,7 +11718,7 @@ var GI = { map: null, p: {}, at: {}, k: {}, busy: false, need: [], tone: S("giTo
   /* ---------- logos ---------- */
   function lg(it) { var r = ref(it); return logos[it.u] || (r && r.icon) || it.logo || ""; }
   window.giLogo = function (it) { var u = lg(it), ini = esc(initials(nm(it))), t = GI.tone[u] || ""; if (u && !t) askTone(u); var alt = it.logo && it.logo !== u ? it.logo : "";
-    return '<span class="tvLg ' + t + '" data-lg0="' + esc(u) + '">' + (u ? '<img loading="lazy" decoding="async" src="' + esc(u) + '" onerror="giBad(this,\'' + ini.replace(/'/g, "") + '\')" data-alt="' + esc(alt) + '">' : "<b>" + ini + "</b>") + "</span>"; };
+    return '<span class="tvLg ' + (u ? t : "d") + '" data-lg0="' + esc(u) + '">' + (u ? '<img loading="lazy" decoding="async" src="' + esc(u) + '" onerror="giBad(this,\'' + ini.replace(/'/g, "") + '\')" data-alt="' + esc(alt) + '">' : "<b>" + ini + "</b>") + "</span>"; };
   window.giBad = function (im, ini) { var a = im.getAttribute("data-alt"); if (a) { im.removeAttribute("data-alt"); im.src = a; return; } if (im.parentNode) im.outerHTML = "<b>" + ini + "</b>"; };
   function relogo() { [].forEach.call(document.querySelectorAll("#grid_live .tvR[data-u]"), function (r) { var x = itemOf(r), s = r.querySelector(".tvLg"); if (x && s && s.getAttribute("data-lg0") !== lg(x.it)) s.outerHTML = giLogo(x.it); }); var f = focused && focused.closest && focused.closest(".tvR"), m = f && itemOf(f); if (m && window.giInfo) giInfo(m.it); }
   function askTone(u) { if (!A.giTones || !/^http/.test(u) || GI.tq.indexOf(u) >= 0) return; GI.tq.push(u); clearTimeout(GI.tt); GI.tt = setTimeout(tones, 900); }
@@ -14146,7 +14147,7 @@ function lvPil(o) { var P = o.slice(1, 14); lvTop(o).forEach(function (g) { if (
     var L = o.filter(function (g) { return g === "*" || C[g]; });
     menuItems = L.map(function (g) { return ["", function () { note(g); browse.live.g = g; browse.live.lim = 0; browse.live.q = ""; showLive(d.live); if (window.hbSync) hbSync(); setFocus(document.querySelector("#grid_live .tvR") || document.querySelector("#grid_live .row2")); }]; });
     $("menuTitle").innerHTML = "Choisir un groupe<small>" + (L.length - 1) + " groupes, " + all + " chaînes</small>";
-    $("menuItems").innerHTML = L.map(function (g, i) { var n = g === "*" ? all : C[g]; return '<div class="it f" data-i="' + i + '"><div class="gpL">' + (P[g] || []).map(function (it) { var u = window.giLg ? giLg(it) : it.logo, t = esc(initials(nm(it))).replace(/'/g, ""); return "<span>" + (u ? '<img loading="lazy" decoding="async" src="' + esc(u) + '" onerror="this.parentNode.textContent=\'' + t + "'\">" : t) + "</span>"; }).join("") + '</div><div class="gpN"><b>' + (g === "*" ? "Toutes les chaînes" : esc(gnm(g))) + "</b><small>" + n + (n > 1 ? " chaînes" : " chaîne") + "</small></div>" + (g === now ? '<span class="gpC">Affiché</span>' : "") + "</div>"; }).join("");
+    $("menuItems").innerHTML = L.map(function (g, i) { var n = g === "*" ? all : C[g]; return '<div class="it f" data-i="' + i + '"><div class="gpL">' + (P[g] || []).map(function (it) { var u = window.giLg ? giLg(it) : it.logo, t = esc(initials(nm(it))).replace(/'/g, ""); return '<span class="' + (u ? GI.tone[u] || "" : "d") + '">' + (u ? '<img loading="lazy" decoding="async" src="' + esc(u) + '" onerror="this.parentNode.textContent=\'' + t + "'\">" : t) + "</span>"; }).join("") + '</div><div class="gpN"><b>' + (g === "*" ? "Toutes les chaînes" : esc(gnm(g))) + "</b><small>" + n + (n > 1 ? " chaînes" : " chaîne") + "</small></div>" + (g === now ? '<span class="gpC">Affiché</span>' : "") + "</div>"; }).join("");
     stopPv(); $("menu").classList.remove("qs", "af", "rich"); $("menu").classList.add("on", "gp"); menuBack = bk; setFocus($("menuItems").children[Math.max(0, L.indexOf(now))]); };
   var _cm = closeMenu; closeMenu = function () { $("menu").classList.remove("gp"); return _cm.apply(this, arguments); };
   var _a = activate; activate = function (el) { if (cur === "live" && el && el.dataset && el.dataset.tg != null) note(el.dataset.tg); return _a.apply(this, arguments); };
@@ -15419,6 +15420,38 @@ body .qlP.ql-4k::before, body .vVer.vq-4k::before { content: ""; position: absol
 @keyframes ql295e { 0%, 22% { transform: scale(0) rotate(0); } 32% { transform: scale(1.25) rotate(45deg); } 46%, 100% { transform: scale(0) rotate(90deg); } }
 body.lite .qlP::after, body.lite .vVer::after, body.lite .qlP::before, body.lite .vVer::before { animation-iteration-count: 2 !important; }
 </style>
+<style id="l3ds">
+/* ===== 31.9 : icônes des chaînes. Une plaque de métal épaisse : tranche visible dessous, arête claire, face brossée légèrement creusée, logo posé en relief.
+   Acier gris par défaut et pour les logos blancs (sinon ils disparaîtraient), argent clair pour les logos foncés ou en couleur. ===== */
+body.l3d .tvLg, body.l3d #menu.gp .gpL span, body.l3d .tvInfo.gi .tvIc .lg { position: relative; overflow: visible; box-sizing: border-box; margin-top: -.35vh; padding: .7vh .34vw; border-radius: .7vw; isolation: isolate; color: #fff;
+  background: linear-gradient(122deg, #e3e7ec 0%, #7d838c 14%, #b9bfc7 30%, #50555d 52%, #99a0a9 70%, #3f444b 88%, #8a9099 100%); box-shadow: 0 .12vw 0 #6f757e, 0 .24vw 0 #51565e, 0 .36vw 0 #373b41, 0 .44vw 0 #17191c, 0 .95vw 1vw rgba(0,0,0,.6); }
+body.l3d .tvLg.d, body.l3d .tvLg.f, body.l3d #menu.gp .gpL span.d, body.l3d #menu.gp .gpL span.f, body.l3d .tvInfo.gi .tvIc .lg.d, body.l3d .tvInfo.gi .tvIc .lg.f { color: #23262b; background: linear-gradient(122deg, #ffffff 0%, #c3c8cf 14%, #f7f8fa 30%, #9ea4ad 52%, #e9ecf0 70%, #868c96 88%, #d5d9de 100%); box-shadow: 0 .12vw 0 #a4aab3, 0 .24vw 0 #7f858e, 0 .36vw 0 #5a5f67, 0 .44vw 0 #2b2e33, 0 .95vw 1vw rgba(0,0,0,.6); }
+body.l3d .tvLg::before, body.l3d #menu.gp .gpL span::before, body.l3d .tvInfo.gi .tvIc .lg::before { content: ""; position: absolute; z-index: -1; left: .17vw; right: .17vw; top: .17vw; bottom: .17vw; border-radius: .56vw; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0, rgba(255,255,255,.022) 1px, rgba(0,0,0,.035) 1px, rgba(0,0,0,.035) 2px), radial-gradient(ellipse 95% 80% at 30% 6%, rgba(200,208,220,.5), rgba(200,208,220,0) 70%), linear-gradient(180deg, #6a7079 0%, #474c54 48%, #363a41 52%, #565c65 100%); box-shadow: inset 0 .11vw .16vw rgba(0,0,0,.6), inset 0 -.09vw 0 rgba(255,255,255,.42); }
+body.l3d .tvLg.d::before, body.l3d .tvLg.f::before, body.l3d #menu.gp .gpL span.d::before, body.l3d #menu.gp .gpL span.f::before, body.l3d .tvInfo.gi .tvIc .lg.d::before, body.l3d .tvInfo.gi .tvIc .lg.f::before { background: repeating-linear-gradient(0deg, rgba(255,255,255,.12) 0, rgba(255,255,255,.12) 1px, rgba(0,0,0,.022) 1px, rgba(0,0,0,.022) 2px), radial-gradient(ellipse 95% 80% at 30% 8%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%), linear-gradient(180deg, #e8ebef 0%, #c6cbd2 48%, #b1b7c0 52%, #dfe3e8 100%); box-shadow: inset 0 .11vw .16vw rgba(40,45,54,.42), inset 0 -.09vw 0 rgba(255,255,255,.95), inset .07vw 0 .1vw rgba(40,45,54,.16); }
+body.l3d .tvLg::after, body.l3d #menu.gp .gpL span::after, body.l3d .tvInfo.gi .tvIc .lg::after { content: ""; position: absolute; z-index: 2; left: .17vw; right: .17vw; top: .17vw; height: 44%; border-radius: .56vw .56vw 60% 60% / .56vw .56vw 22% 22%; background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.02)); pointer-events: none; }
+body.l3d .tvLg.d::after, body.l3d .tvLg.f::after, body.l3d #menu.gp .gpL span.d::after, body.l3d #menu.gp .gpL span.f::after, body.l3d .tvInfo.gi .tvIc .lg.d::after, body.l3d .tvInfo.gi .tvIc .lg.f::after { background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.05)); }
+body.l3d .tvLg img, body.l3d #menu.gp .gpL span img, body.l3d .tvInfo.gi .tvIc .lg img { position: relative; z-index: 1; max-width: 100%; max-height: 100%; border-radius: .22vw; -webkit-filter: drop-shadow(0 .16vw .1vw rgba(0,0,0,.75)); filter: drop-shadow(0 .16vw .1vw rgba(0,0,0,.75)); }
+body.l3d .tvLg.d img, body.l3d .tvLg.f img, body.l3d #menu.gp .gpL span.d img, body.l3d #menu.gp .gpL span.f img, body.l3d .tvInfo.gi .tvIc .lg.d img, body.l3d .tvInfo.gi .tvIc .lg.f img { -webkit-filter: drop-shadow(0 .05vw 0 rgba(255,255,255,.85)) drop-shadow(0 .16vw .1vw rgba(20,24,32,.55)); filter: drop-shadow(0 .05vw 0 rgba(255,255,255,.85)) drop-shadow(0 .16vw .1vw rgba(20,24,32,.55)); }
+body.l3d .tvLg b { position: relative; z-index: 1; color: #f4f6f9 !important; font-weight: 800; text-shadow: 0 .12vw .1vw rgba(0,0,0,.7); } body.l3d #menu.gp .gpL span { color: #f4f6f9 !important; font-weight: 800; text-shadow: 0 .1vw .08vw rgba(0,0,0,.7); }
+body.l3d .tvLg.d b, body.l3d #menu.gp .gpL span.d { color: #2b2f36 !important; text-shadow: 0 .07vw 0 rgba(255,255,255,.95), 0 -.04vw 0 rgba(0,0,0,.35); }
+/* logo qui remplit tout le cadre : la plaque devient son cadre d'argent */
+body.l3d .tvLg.f, body.l3d .tvInfo.gi .tvIc .lg.f { padding: .5vh .3vw; } body.l3d .tvLg.f img { max-height: 100%; border-radius: .36vw; }
+/* tout argenté : le logo passe lui aussi au métal */
+body.l3a .tvLg img, body.l3a #menu.gp .gpL span img, body.l3a .tvInfo.gi .tvIc .lg img { -webkit-filter: grayscale(1) brightness(1.25) drop-shadow(0 .16vw .1vw rgba(0,0,0,.75)); filter: grayscale(1) brightness(1.25) drop-shadow(0 .16vw .1vw rgba(0,0,0,.75)); }
+body.l3a .tvLg.d img, body.l3a .tvLg.f img, body.l3a #menu.gp .gpL span.d img, body.l3a #menu.gp .gpL span.f img, body.l3a .tvInfo.gi .tvIc .lg.d img, body.l3a .tvInfo.gi .tvIc .lg.f img { -webkit-filter: grayscale(1) contrast(1.12) drop-shadow(0 .05vw 0 #fff) drop-shadow(0 .16vw .1vw rgba(20,24,32,.55)); filter: grayscale(1) contrast(1.12) drop-shadow(0 .05vw 0 #fff) drop-shadow(0 .16vw .1vw rgba(20,24,32,.55)); }
+/* petites tailles : moins d'épaisseur */
+body.l3d #sport .fHc .tvLg, body.l3d #sport .fCc .tvLg, body.l3d .gtC .im .tvLg, body.l3d .gvI .c .tvLg, body.l3d .gaT .hbK .tvLg, body.l3d .gtI .c .tvLg, body.l3d .rxI .c .tvLg, body.l3d #menu.gp .gpL span { margin-top: 0; box-shadow: 0 .1vw 0 #8b919a, 0 .2vw 0 #4a4f56, 0 .45vw .6vw rgba(0,0,0,.5); } body.l3d #menu.gp .gpL { height: 5.8vh; } body.l3d #menu.gp .gpL span { padding: .45vh .3vw; }
+body.l3d .lsR .tvInfo.gi .tvIc { padding-top: .3vh; } body.l3d .tvInfo.gi .tvIc .lg { margin-top: 0; margin-bottom: .9vh; } body.l3d .lsR .tvInfo.gi .tvIc .lg { margin-bottom: .6vh; }
+/* la chaîne choisie : la plaque pivote et un reflet la traverse */
+body.l3d .tvR.focus .tvLg { animation: l3t .75s cubic-bezier(.2,.9,.25,1.15) both; } @keyframes l3t { 0% { transform: perspective(26vw) rotateY(-38deg) scale(.94); } 100% { transform: perspective(26vw) rotateY(0) scale(1.06); } }
+body.l3d .tvR .tvCh, body.l3d .tvR .lsB { overflow: visible; } body.l3d .tvQ { bottom: .35vh; }
+body.l3d.lite .tvR.focus .tvLg { animation: none; } body.l3d .tvR.tvDead .tvLg { opacity: .45; }
+</style>
+<script>
+/* 31.9 : c = plaque d'argent et logo en couleur, a = tout argenté, 0 = comme avant */
+function l3Pose() { var m = S("lg3d") || "c"; document.body.classList.toggle("l3d", m !== "0"); document.body.classList.toggle("l3a", m === "a"); } l3Pose();
+</script>
 <style id="tx296s">
 .tx296 { background: rgba(255,255,255,.06); border-radius: 1vw; padding: 1.6vh 1.6vw; margin: 0 0 1.4vh; display: flex; flex-direction: column; gap: .5vh; } .tx296 small { font-size: 1.05vw; opacity: .8; } .tx296 b { font-size: 1.45vw; font-weight: 600; } .tx296 strong { font-size: 2.3vw; font-weight: 700; } .tx296 em { font-style: normal; font-size: 1.05vw; opacity: .6; }
 body.txt296 .gvP { padding-top: .5vh; } body.txt296 .gvP b { line-height: 1.12; } body.txt296 .gvP small { line-height: 1.05; margin-top: 0; } body.txt296 .gtD .f { padding-top: .5vh; } body.txt296g #setKeys { display: none !important; } body.txt296 .rxH h1 { white-space: nowrap; flex: none; } body.txt296 .rxH .bt { min-width: 0; overflow: hidden; } body.txt296 .rxH .bt.dr { flex: none; } body.txt296g #rxV.pl .rxH h1 { font-size: 1.9vw; margin-right: 1vw; } body.txt296g #rxV.pl .rxH .bt div { padding-left: .75vw; padding-right: .75vw; margin-right: .4vw; } body.txt296g .dsS.m .r em, body.txt296g .dsS.m .r strong { line-height: 1; }
