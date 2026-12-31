@@ -16,9 +16,10 @@ try:
     for i in range(6):
         try: o.open(B + "/", timeout=5).read(); break
         except Exception as e: print("tel porte fermée", i, repr(e)); time.sleep(3)
-    for op, x in [("", 0), ("resultat", 0), ("resultat", 0), ("decale", 1), ("decale", -30), ("periode", 1), ("periode", -1), ("chrono", 0)]:
+    for op, x in [("", 0), ("texte", 1), ("texte", 2), ("resultat", 0), ("resultat", 0), ("texte", 0), ("decale", 1), ("decale", -30), ("periode", 1), ("periode", -1), ("chrono", 0)]:
         if op: post(c, "video", {"op": op, "s": x}); time.sleep(1.5)
         v = post(c, "etat").get("video", {}); print("tel match", op, v.get("match"), json.dumps(v.get("film"), ensure_ascii=False), v.get("pos"), v.get("chrono"), v.get("lu"), v.get("cale"))
+        if op == "texte": print("tel texte", v.get("texte")); subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-texte%d.png" % x])
         if op == "resultat" and v.get("film", {}).get("tout"): subprocess.run(["xcrun", "simctl", "io", ID, "screenshot", "../sortie/ecran-chronoresultat.png"])
 except Exception as e: print("tel échec match", repr(e))
 

@@ -7,6 +7,8 @@ import UIKit
     struct Ordre { let id: String, nom: String }
     private let X0: CGFloat = 96, X1: CGFloat = 1824, onde = Ondule(), fiche = UIView(), plaque = CAGradientLayer(), cadre = UIView(), photo = UIImageView(), sigle = UILabel(), etat = UILabel(), titre = UILabel(), sous = UILabel(), desc = UILabel(), gauche = UILabel(), droite = UILabel(), aide = UILabel(), heure = UILabel(), masquer = UILabel(), bouton = Fleur()
     private let voile = CAGradientLayer(), haut = CAGradientLayer(), lueur = CALayer(), reste = CALayer(), chemin = CALayer(), direct = CALayer(), poignee = CALayer(), halo = CALayer(), visee = UILabel(), ecart = UILabel(), chevrons = Chevrons()
+    /// taille des textes d'un match, choisie sur le téléphone
+    var ech: CGFloat = 1 { didSet { guard ech != oldValue else { return }; for (l, t, g) in [(etat, 30, .medium), (sous, 30, .regular), (desc, 26, .regular), (gauche, 32, .medium), (droite, 30, .medium)] as [(UILabel, CGFloat, UIFont.Weight)] { l.font = .monospacedDigitSystemFont(ofSize: t * ech, weight: g) }; titre.font = .systemFont(ofSize: 58 * ech, weight: .bold); setNeedsLayout() } }
     private var v = Vue(), pilules: [UILabel] = [], ordres: [Ordre] = []; private(set) var rang = 0
     var ordre: Ordre? { ordres[safe: rang] }
     private static let hm: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
@@ -47,9 +49,9 @@ import UIKit
         heure.frame = CGRect(x: X1 - 300, y: 60, width: 300, height: 54); fiche.frame = bounds
         let port = !v.direct && (v.image.map { $0.size.height > $0.size.width * 1.15 } ?? false), cw: CGFloat = v.direct ? 264 : port ? 191 : 300, ch: CGFloat = v.direct ? 176 : port ? 286 : 170, base = b - 214
         cadre.isHidden = !v.direct && v.image == nil; cadre.frame = CGRect(x: X0, y: base - ch, width: cw, height: ch); plaque.frame = cadre.bounds; plaque.isHidden = !v.direct; photo.contentMode = v.direct ? .scaleAspectFit : .scaleAspectFill; photo.frame = v.direct ? cadre.bounds.insetBy(dx: 26, dy: 24) : cadre.bounds; sigle.frame = cadre.bounds
-        let x = cadre.isHidden ? X0 : X0 + cw + 44, L = X1 - 170 - x, dh: CGFloat = v.desc.isEmpty ? 0 : 68; var y = base - dh
-        desc.frame = CGRect(x: x, y: y, width: L, height: dh); y -= v.sous.isEmpty ? 0 : 42; sous.frame = CGRect(x: x, y: y, width: L, height: 38); y -= 72; titre.frame = CGRect(x: x, y: y, width: L, height: 70); y -= 42; etat.frame = CGRect(x: x, y: y, width: L, height: 38)
-        bouton.frame = CGRect(x: X1 - 146, y: base - 146 - (v.direct ? 14 : 30), width: 146, height: 146); gauche.frame = CGRect(x: X0, y: b - 92, width: 420, height: 42); droite.frame = CGRect(x: X1 - 760, y: b - 92, width: 760, height: 42); aide.frame = CGRect(x: 520, y: b - 90, width: w - 1040, height: 38)
+        let x = cadre.isHidden ? X0 : X0 + cw + 44, L = X1 - 170 - x, dh: CGFloat = v.desc.isEmpty ? 0 : 68 * ech; var y = base - dh
+        desc.frame = CGRect(x: x, y: y, width: L, height: dh); y -= v.sous.isEmpty ? 0 : 42 * ech; sous.frame = CGRect(x: x, y: y, width: L, height: 38 * ech); y -= 72 * ech; titre.frame = CGRect(x: x, y: y, width: L, height: 70 * ech); y -= 42 * ech; etat.frame = CGRect(x: x, y: y, width: L, height: 38 * ech)
+        bouton.frame = CGRect(x: X1 - 146, y: base - 146 - (v.direct ? 14 : 30), width: 146, height: 146); gauche.frame = CGRect(x: X0, y: b - 92, width: 420 * ech, height: 42 * ech); droite.frame = CGRect(x: X1 - 760 * ech, y: b - 92, width: 760 * ech, height: 42 * ech); aide.frame = CGRect(x: 520, y: b - 90, width: w - 1040, height: 38)
         var px = X0; for p in pilules { let q = ceil(p.intrinsicContentSize.width) + 48; p.frame = CGRect(x: px, y: h - 94, width: q, height: 64); px += q + 14 }; masquer.isHidden = pilules.isEmpty; masquer.frame = CGRect(x: X1 - 220, y: h - 80, width: 220, height: 36); barre(false)
     }
     private func px(_ s: Double) -> CGFloat { X0 + (X1 - X0) * CGFloat(max(0, min(1, s / max(1, v.dur)))) }

@@ -1,8 +1,5 @@
 import|12~js:importCats(JSON.stringify([{type:'m3u',name:'Essai',url:'http://127.0.0.1:8991/liste.m3u',fav:true}]))|40
 film-ouverture|2|18
-menu|16~R~R~2|22
 film-direct|14~js:go('live')~3~B~B~2~O~9~H~2~D~D~1~O~5~P~6~O~3~B~2|54
 commande|14~js:go('live')~3~B~B~2~O~9~H~D~60|32
 pause|14~js:go('live')~3~B~B~2~O~9~P~60|40
-film-avance|14~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Les Lumières du port',JSON.stringify(data[activeId].vod.map(lite)),0,'')~8~H~2~D~D~D~D~D~2~H~3~G~4~O~4~O|52
-rapide|14~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Les Lumières du port',JSON.stringify(data[activeId].vod.map(lite)),0,'')~8~D~D~D~D~D~D~D~D~D~D~D~D~D~D~D~D~D~D|33

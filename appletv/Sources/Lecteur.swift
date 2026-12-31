@@ -310,10 +310,10 @@ extension Moteur: VLCMediaPlayerDelegate {
     required init?(coder: NSCoder) { nil }
     override func layoutSubviews() {
         super.layoutSubviews(); let w = bounds.width, h = bounds.height
-        cockpit.frame = bounds; bas.frame = bounds; roue.center = CGPoint(x: w / 2, y: h / 2); attente.frame = CGRect(x: w / 2 - 250, y: h / 2 + 60, width: 500, height: 36); alerte.frame = CGRect(x: w / 2 - 460, y: h / 2 - 130, width: 920, height: 260)
+        cockpit.frame = bounds; bas.frame = bounds; cockpit.ech = ech; tableau.ech = ech; roue.center = CGPoint(x: w / 2, y: h / 2); attente.frame = CGRect(x: w / 2 - 250, y: h / 2 + 60, width: 500, height: 36); alerte.frame = CGRect(x: w / 2 - 460, y: h / 2 - 130, width: 920, height: 260)
         /* un match enregistré : le tableau du score prend tout le bas ; sinon, l'écran de lecture */
         tableau.isHidden = !surMatch; if surMatch, cockpit.alpha > 0 { cockpit.alpha = 0; cockpit.dort(); bas.alpha = 1 } else if !surMatch, bas.alpha > 0 { bas.alpha = 0; tableau.dort(); cockpit.alpha = 1; cockpit.ouvre() }; guard surMatch else { return }
-        titre.frame = CGRect(x: 96, y: 60, width: w - 560, height: 58); sous.frame = CGRect(x: 96, y: 120, width: w - 560, height: 40); heure.frame = CGRect(x: w - 336, y: 66, width: 240, height: 44); qualite.frame.origin = CGPoint(x: 96, y: 172); tableau.frame = CGRect(x: 0, y: h - Tableau.H, width: w, height: Tableau.H)
+        titre.frame = CGRect(x: 96, y: 60, width: w - 560, height: 58); sous.frame = CGRect(x: 96, y: 120, width: w - 560, height: 40); heure.frame = CGRect(x: w - 336, y: 66, width: 240, height: 44); qualite.frame.origin = CGPoint(x: 96, y: 172); tableau.frame = CGRect(x: 0, y: h - tableau.haute, width: w, height: tableau.haute)
     }
 
     func joue(_ o: [String: Any], reserve r: Reserve? = nil) {
@@ -360,6 +360,10 @@ extension Moteur: VLCMediaPlayerDelegate {
     /* ---- le score suit l'image ---- */
     private let tableau = Tableau(), calage = Calage(); private var film: FilmMatch?, film0: FilmMatch?, dec: [Double?] = [], filmT = 0, dernierF = -1.0
     private(set) var tout = false
+    /// taille des textes du match : 0 normale, 1 grande, 2 très grande
+    private(set) var texte = UserDefaults.standard.integer(forKey: "matchTexte")
+    private var ech: CGFloat { film == nil ? 1 : texte == 2 ? 1.4 : texte == 1 ? 1.2 : 1 }
+    func regleTexte(_ n: Int) { texte = max(0, min(2, n)); UserDefaults.standard.set(texte, forKey: "matchTexte"); setNeedsLayout(); layoutIfNeeded(); montre(8) }
     /// un film de match est là : en direct il n'apparaît qu'une fois réglé sur l'image
     var surMatch: Bool { film != nil && !direct }
     var filmLa: Bool { film != nil }
@@ -403,13 +407,13 @@ extension Moteur: VLCMediaPlayerDelegate {
     private func suisFilm() {
         guard rediff || direct else { return }; if direct { if filmT % 25 == 6 { versPage?("window.__filmTv&&__filmTv()") }; filmT += filmT < 90000 ? 1 : 0 } else if film == nil { if filmT % 20 == 2, filmT < 130 { versPage?("window.__filmTv&&__filmTv()") }; filmT += 1 }; guard let f = film else { return }
         let x = placeF; if dernierF >= 0, abs(x - dernierF) > 8 { calage.saut() }; if !roue.isAnimating, !panne { calage.regarde(moteur) { [weak self] in self?.placeF ?? 0 } }
-        if !tout, !direct || regle, dernierF >= 0, x > dernierF, x - dernierF < 4, let q = f.faits.last(where: { $0.t > dernierF && $0.t <= x && ["but", "ro", "per"].contains($0.genre) }), moteur.vue.frame.width > bounds.width * 0.9 { subviews.filter { $0 is CarteBut }.forEach { $0.removeFromSuperview() }; addSubview(CarteBut(f, q, tableau.logos, large: bounds.width, y: la ? 210 : bounds.height - 270)) }; dernierF = x
+        if !tout, !direct || regle, dernierF >= 0, x > dernierF, x - dernierF < 4, let q = f.faits.last(where: { $0.t > dernierF && $0.t <= x && ["but", "ro", "per"].contains($0.genre) }), moteur.vue.frame.width > bounds.width * 0.9 { subviews.filter { $0 is CarteBut }.forEach { $0.removeFromSuperview() }; addSubview(CarteBut(f, q, tableau.logos, large: bounds.width, y: la ? (ech > 1 ? 168 : 210) : bounds.height - 100 - 170 * ech, ech: la ? 1 : ech)) }; dernierF = x
     }
     func arrete() { note(); tic?.invalidate(); tic = nil; cache?.cancel(); saute?.cancel(); suite?.arrete(); moteur.arrete(); UIApplication.shared.isIdleTimerDisabled = false; versPage?("__lecteur('ferme')") }
     func programme(_ u: String, _ L: [[String: Any]]) { guard u == adresse else { return }; prog = L; peint() }
     /// pour le téléphone
     var resume: [String: Any] {
-        var o: [String: Any] = ["n": info["n"] as? String ?? "", "logo": info["logo"] as? String ?? "", "dir": direct, "pause": moteur.enPause, "pos": Int(place), "dur": Int(total), "h": Int(moteur.hauteur), "charge": roue.isAnimating, "panne": panne]
+        var o: [String: Any] = ["n": info["n"] as? String ?? "", "logo": info["logo"] as? String ?? "", "dir": direct, "pause": moteur.enPause, "pos": Int(place), "dur": Int(total), "h": Int(moteur.hauteur), "charge": roue.isAnimating, "panne": panne, "texte": texte]
         if let f = film, !direct || regle { let s = f.a(tout ? total : placeF); o["film"] = ["a": f.a.nom, "b": f.b.nom, "la": f.a.logo, "lb": f.b.logo, "s": s.periode == "Avant-match" ? "–" : "\(s.a) – \(s.b)", "m": tout ? "Résultat final" : [s.minute, s.periode].filter { !$0.isEmpty }.joined(separator: ", "), "tout": tout] }; o["match"] = film != nil; if let f = film { o["fv"] = f.marque; o["x"] = Int(placeF * 1000) }; if let c = chrono { o["chrono"] = Int(c) }; if let v = calage.vu { o["lu"] = v }; o["cale"] = regle
         if let r = moteur.reserve, moteur.direct != nil { o["reserve"] = Int(r) }; if direct { o["pos"] = 0; o["dur"] = 0; o["prog"] = prog.prefix(2).map { ["s": $0["s"] ?? 0, "e": $0["e"] ?? 0, "t": $0["t"] ?? ""] } }; return o
     }
