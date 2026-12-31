@@ -8,6 +8,6 @@ W = R + "/appletv/Web/"; shutil.copy(W + "tel.html", P + "/tel.html"); shutil.co
 open(P + "/version.txt", "w").write(str(u["n"]))
 for n in sorted(os.listdir(R + "/essai")):
     s = R + "/essai/" + n
-    if n in ("index.html", "propo.html", "intro.mp4", "sw.js", "web.js", "demo.js", "demo-player.js", "manifest.webmanifest"): continue
+    if n in ("index.html", "propo.html", "sw.js", "web.js", "demo.js", "demo-player.js", "manifest.webmanifest"): continue
     (shutil.copytree if os.path.isdir(s) else shutil.copy)(s, P + "/" + n)
 print("page", u["name"], sum(len(f) for _, _, f in os.walk(P)), "fichiers")

@@ -14,13 +14,13 @@
    "iconURL": "https://aliand0810.github.io/Telecommande/icone-app-apple-tv-512.png",
    "versions": [
     {
-     "version": "1.7",
-     "buildVersion": "10",
+     "version": "1.8",
+     "buildVersion": "11",
      "date": "2026-12-31",
      "minOSVersion": "16.0",
-     "localizedDescription": "Télécommande partout : iPhone, Android, tablette et PC, à la maison et dehors. Onglet Film dans la fiche du match, nouvelle icône.",
+     "localizedDescription": "Comme sur la Sony : ouverture sans coupure depuis la vidéo, commandes et pause en direct, nouvelle barre de lecture. Bouton Menu : le grand menu. Taille des textes d'un match réglable depuis le téléphone.",
      "downloadURL": "https://github.com/aliand0810/Telecommande/releases/download/appletv-essai/ANDTV-AppleTV.ipa",
-     "size": 29471948
+     "size": 48944143
     }
    ]
   }
