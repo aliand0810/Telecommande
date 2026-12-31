@@ -21,8 +21,10 @@ final class Telephone {
     func code(_ montre: Bool) -> String { lu { _code = montre ? String(format: "%06d", Int.random(in: 0...999_999)) : ""; essais = 0; return _code } }
     var vu: Date { lu { _vu } }
 
+    /// adresse encore prise par la session précédente : on réessaie au lieu de rester muet
+    private var rate = 0, veut = false
     func demarre() {
-        arrete()
+        coupe(); veut = true
         #if canImport(Glibc)
         let s = socket(AF_INET, Int32(SOCK_STREAM.rawValue), 0)
         #else
@@ -30,11 +32,12 @@ final class Telephone {
         #endif
         guard s >= 0 else { return }; var un: Int32 = 1; setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &un, 4)
         var a = sockaddr_in(); a.sin_family = sa_family_t(AF_INET); a.sin_port = Self.port.bigEndian; a.sin_addr.s_addr = 0; let n = socklen_t(MemoryLayout<sockaddr_in>.size)
-        let ok = withUnsafePointer(to: &a) { p in p.withMemoryRebound(to: sockaddr.self, capacity: 1) { bind(s, $0, n) == 0 && listen(s, 24) == 0 } }; guard ok else { close(s); return }
+        let ok = withUnsafePointer(to: &a) { p in p.withMemoryRebound(to: sockaddr.self, capacity: 1) { bind(s, $0, n) == 0 && listen(s, 24) == 0 } }; guard ok else { close(s); rate += 1; if rate < 20 { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in guard let m = self, m.veut, m.lu({ m.prise < 0 }) else { return }; m.demarre() } }; return }; rate = 0
         lu { prise = s }
         Thread.detachNewThread { [weak self] in while true { let c = accept(s, nil, nil); if c < 0 { if errno == EINTR || errno == ECONNABORTED { continue }; return }; guard let m = self, m.lu({ m.prise == s }) else { close(c); return }; Thread.detachNewThread { m.sert(c) } } }
     }
-    func arrete() { let s: Int32 = lu { let p = prise; prise = -1; return p }; if s >= 0 { shutdown(s, Int32(SHUT_RDWR)); close(s) } }
+    func arrete() { veut = false; rate = 0; coupe() }
+    private func coupe() { let s: Int32 = lu { let p = prise; prise = -1; return p }; if s >= 0 { shutdown(s, Int32(SHUT_RDWR)); close(s) } }
 
     private func envoie(_ c: Int32, _ r: Reponse) -> Bool {
         let t = [200: "OK", 403: "Forbidden", 404: "Not Found", 429: "Too Many Requests"][r.0] ?? "Error"; var d = Data("HTTP/1.1 \(r.0) \(t)\r\nContent-Type: \(r.1)\r\nContent-Length: \(r.2.count)\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n\r\n".utf8); d.append(r.2)

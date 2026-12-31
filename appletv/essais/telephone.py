@@ -34,7 +34,7 @@ try:
 except Exception as e: print("tel échec fiche", repr(e))
 
 try:
-    subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c]); time.sleep(14); r = post(c, "partout", {"op": "ouvre"}); print("tel partout code", len(r.get("code", ""))); 
+    subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c]); time.sleep(20); r = post(c, "partout", {"op": "ouvre"}); print("tel partout code", len(r.get("code", ""))); 
     for i in range(6): time.sleep(4); r = post(c, "partout"); print("tel vrais relais", r.get("relie"), flush=True)
     d = r["code"]; post(c, "partout", {"op": "nouveau"}); print("tel nouveau", post(c, "partout")["code"] != d); post(c, "partout", {"op": "coupe"}); time.sleep(1); print("tel coupe", post(c, "partout"))
 except Exception as e: print("tel échec partout", repr(e))
