@@ -1,8 +1,8 @@
 {
- "code": 209,
- "name": "32.1",
+ "code": 210,
+ "name": "32.2",
  "apk": "ANDTV.apk",
- "size": 76640382,
- "notes": "Nouvel affichage pendant la lecture, la pause et l'avance rapide. La touche bas masque les informations de la chaîne. Profils enfants : un film non classé demande l'accord d'un parent.",
+ "size": 76644478,
+ "notes": "Pause d'une chaîne en direct : programme, temps de pause et retard sur le direct. Les flèches haut et bas affichent ou masquent les informations de la chaîne ; CH+ et CH- changent de chaîne.",
  "date": "2026-12-31"
 }
