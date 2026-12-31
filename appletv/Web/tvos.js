@@ -278,13 +278,17 @@
     P.filter(function (e) { return e.classList.contains("cat") || e.closest(".hR"); }).forEach(pose); if (L.length && L[L.length - 1].g === G) G++;
     P.filter(function (e) { return !(e.classList.contains("cat") || e.closest(".hR")); }).slice(0, 14).forEach(pose); if (L.length && L[L.length - 1].g === G) G++;
     /* 3. partout */
+    met("Grand menu", "rectangle.grid.1x2", grandMenu);
     met("Retour", "arrow.uturn.backward", function () { onTvBack(); });
     met("Rechercher", "magnifyingglass", function () { var e = document.getElementById("ytSearch"); if (e) activate(e); }); met("Guide TV", "calendar", function () { if (cur === "live") return onTvAction("guide"); var e = document.querySelector("#topbar [data-axgo=live]"); if (e) activate(e); else go("live"); setTimeout(function () { onTvAction("guide"); }, 1300); }); met("Profils", "person.crop.circle", function () { openProfiles(false); });
     if (page !== "catalogs") met("Réglages", "gearshape", function () { go("catalogs"); }); met("Réglages Apple TV", "appletv", function () { __reglages(); }); met("Quitter AND TV", "rectangle.portrait.and.arrow.right", function () { dis("quitte"); });
     return JSON.stringify({ t: titre, L: L });
   };
-  /* bouton Menu : le curseur monte sur l'onglet de la page. "1" fait, "2" il y est déjà, "" une fenêtre est ouverte */
-  window.__haut = function () { if (!racine()) return ""; var f = null, t = document.querySelector("#topbar .axTab.on"); try { f = focused; } catch (e) {} if (f && f.closest && f.closest("#topbar")) return "2"; if (!t) t = document.querySelector('#topbar [data-axgo="' + (cur === "catalogs" && document.getElementById("rxV") ? "replay" : "home") + '"]'); if (!t || !t.offsetParent) return "2"; try { stopPv(); } catch (e) {} setFocus(t); return "1"; };
+  /* 1.8 : « Que veux-tu regarder ? », comme sur la Sony */
+  document.addEventListener("DOMContentLoaded", function () { var c = document.createElement("style"); c.textContent = "body.ncopen #ckBar .ck{visibility:hidden}"; document.head.appendChild(c); if (typeof ckNavHint === "function") { var h = ckNavHint; ckNavHint = function () { return String(h.apply(this, arguments) || "").replace(/[◀▶▲▼](?!\uFE0E)/g, "$&\uFE0E"); }; } });   // flèches en texte ; pas de touches de couleur sur cette télécommande
+  function grandMenu() { try { if (typeof ncOpen !== "function" || ncOn) return false; stopPv(); onTvAction("nav"); return !!ncOn; } catch (e) { return false; } }
+  /* bouton Menu : le curseur monte sur l'onglet de la page. "1" fait, "2" il y est déjà, "" une fenêtre est ouverte. Un deuxième appui ouvre le grand menu. */
+  window.__haut = function () { if (!racine()) return ""; var f = null, t = document.querySelector("#topbar .axTab.on"); try { f = focused; } catch (e) {} if (f && f.closest && f.closest("#topbar")) return grandMenu() ? "1" : "2"; if (!t) t = document.querySelector('#topbar [data-axgo="' + (cur === "catalogs" && document.getElementById("rxV") ? "replay" : "home") + '"]'); if (!t || !t.offsetParent) return "2"; try { stopPv(); } catch (e) {} setFocus(t); return "1"; };
   window.__option = function (i) { var o = OP[i]; if (o) setTimeout(o, 30); };
 
   /* ---- télécommande du téléphone : ce que la page peut dire et faire. Réponse immédiate, en JSON. ---- */
