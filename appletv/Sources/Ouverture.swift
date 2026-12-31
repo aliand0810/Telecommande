@@ -21,8 +21,8 @@ import AVFoundation
         rail.frame = CGRect(x: w / 2 - 210, y: h - 72, width: 420, height: 6); rail.layer.cornerRadius = 3; rail.clipsToBounds = true; rail.backgroundColor = UIColor(white: 1, alpha: 0.2); barre.backgroundColor = UIColor(red: 0.36, green: 0.78, blue: 1, alpha: 1); barre.frame = CGRect(x: 0, y: 0, width: 0, height: 6); rail.addSubview(barre); addSubview(rail)
     }
     required init?(coder: NSCoder) { nil }
-    /// quatre secondes au moins, comme sur la Sony : le carré est dessiné
-    var assez: Bool { joueur == nil || -debut.timeIntervalSinceNow >= 4 }
+    /// quatre secondes de vidéo au moins, comme sur la Sony : le carré est dessiné
+    var assez: Bool { guard let j = joueur else { return true }; let t = j.currentTime().seconds; return t.isFinite && t >= 3.8 || -debut.timeIntervalSinceNow > 11 }
     func reprends() { if page == nil { joueur?.play() } }
     /// « 34|Lecture du catalogue » : ce que la page est en train de préparer
     func avance(_ s: String) {

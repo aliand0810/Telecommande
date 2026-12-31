@@ -509,7 +509,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     private func avance(_ s: Double, _ rep: Bool, saut: Double? = nil) {
         let t = total; guard t > 0 else { return montre() }; pas = rep ? pas + 1 : 0
         vise = min(t - 5, max(0, (vise ?? place) + s * (saut ?? (pas > 25 ? 60 : pas > 8 ? 30 : 10)))); montre(); saute?.cancel()
-        saute = Task { try? await Task.sleep(nanoseconds: 900_000_000); guard !Task.isCancelled, let v = self.vise else { return }; self.vaA(v); try? await Task.sleep(nanoseconds: 900_000_000); if !Task.isCancelled { self.vise = nil; self.montre() } }
+        saute = Task { try? await Task.sleep(nanoseconds: 900_000_000); guard !Task.isCancelled, let v = self.vise else { return }; self.vaA(v); for _ in 0..<12 { try? await Task.sleep(nanoseconds: 100_000_000); if Task.isCancelled { return }; if abs(self.place - v) < 2.5 { break } }; self.vise = nil; self.montre() }
     }
 }
 

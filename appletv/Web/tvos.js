@@ -285,6 +285,7 @@
     return JSON.stringify({ t: titre, L: L });
   };
   /* 1.8 : « Que veux-tu regarder ? », comme sur la Sony */
+  document.addEventListener("DOMContentLoaded", function () { var c = document.createElement("style"); c.textContent = "body.ncopen #ckBar .ck{visibility:hidden}"; document.head.appendChild(c); if (typeof ckNavHint === "function") { var h = ckNavHint; ckNavHint = function () { return String(h.apply(this, arguments) || "").replace(/[◀▶▲▼](?!\uFE0E)/g, "$&\uFE0E"); }; } });   // flèches en texte ; pas de touches de couleur sur cette télécommande
   function grandMenu() { try { if (typeof ncOpen !== "function" || ncOn) return false; stopPv(); onTvAction("nav"); return !!ncOn; } catch (e) { return false; } }
   /* bouton Menu : le curseur monte sur l'onglet de la page. "1" fait, "2" il y est déjà, "" une fenêtre est ouverte. Un deuxième appui ouvre le grand menu. */
   window.__haut = function () { if (!racine()) return ""; var f = null, t = document.querySelector("#topbar .axTab.on"); try { f = focused; } catch (e) {} if (f && f.closest && f.closest("#topbar")) return grandMenu() ? "1" : "2"; if (!t) t = document.querySelector('#topbar [data-axgo="' + (cur === "catalogs" && document.getElementById("rxV") ? "replay" : "home") + '"]'); if (!t || !t.offsetParent) return "2"; try { stopPv(); } catch (e) {} setFocus(t); return "1"; };
