@@ -1,9 +1,9 @@
 {
- "n": 3210,
- "name": "32.1",
+ "n": 3240,
+ "name": "32.4",
  "min": 161,
- "file": "ui-3210.json",
- "size": 2878719,
- "notes": "Profils enfants : un film ou une série sans âge connu s’affiche dans la recherche et demande l’accord d’un parent.",
- "sig": "eU76LfSdBDZVdkkJKIEoL0HBcWQhnl9fjeuBF8eyoZojtwrjQbu2HTOeY41VLU3TiSUNH7OcUSZ1WwCmHb9IDHIqGAVnLR5fd8Vs0Ff/+bqRHxOo5KxuA4LrjdpIxumbHEpcJftTCiizdQD9nbdDjLUbIhX7oEAfcpIzk3AfXEOb3KiMlVdx1NzUpEal9DdpO+ZC+cwcC/5o/oKqBnc7u4bBoE2rWneXganOzC9m9jaqv2gH1Ui0e6wjuSclcWMtFqB5gjEaUX2P3yxkIC3zxYt//KhZvW8CxrFWl8qP6QE/+Qjr+7Hi+8csmpq7w23ZYz9zaGgDYk4oZ3APRuKRgUryzSLKTTxDn6mkS0VRcWqjvyBK3Tm+VKzzitfltZyn7Zq7AnRBibI//1U1qmYQCPcqn/0GSfMFmkmFCLgQGnCw9jQgMUmEcUO+iTxmoxg1+FDE+VN79MNis4FUtKAEoj10wpMiaiKMRj9JEts/5pqzPowvt58w59ZEvVlyh6yZ"
+ "file": "ui-3240.json",
+ "size": 2936614,
+ "notes": "Nouvel écran « Qui regarde ? » : une carte par personne, un monde animé selon l’âge, et l’ajout d’une personne en trois gestes ; le code n’est demandé que pour passer sur un profil adulte. Sport : un match en direct sans chaîne indique son diffuseur en France, cherche la chaîne parmi celles que tu as décochées et dans tes autres catalogues, et propose de la regarder quand même. Plus de photos de combattants.",
+ "sig": "Q8TLgiwZzZp32rw6/h7aHwmszybq2IPzd6PJs/1yIREmekFzLV0UJpf+Jjtigi3vGJ9OVt0RTKWADHlyfhtHi1RFfCHzYa3GpiGvgRuCyXH4AM8J3S8r2+/oZk5OPJ0bGQi49Hdbi7A/I25SMQXfZ3JHS4D3fkNvKHgUzchTAjxP1TmysqqvHY7RsfQw0/x6pTm/DjU7psFv3u/S/L7cCLhaBRlUNw9SuE+bc+TBROpLT+yvKtcGqyqHeU9gQSKj409ZmCvMwsomTCnU+t6/eArH6C5ZTH8nYYAcToL8xZiajeZAvUV1slYGSu+kXuXtnS35FA/1e4VdoB1A/HpamziVqO+qyARKGRJPtFT5dajfeYgLavLqP7oAi2t+ykc2LCF6LbmxVApxCC2EXip1G7Hbdsd4BVgl4n1ElAcHoHRFafTUJe3y4eJyu9WhA9S/DdTDv1w+0jqspKpe8ZeXvNGAO1SiKl9wxIiSTxZCIJ4GIofDgbqvMN8mWWAJs6lB"
 }
