@@ -1,0 +1,37 @@
+{
+ "id": "apple-tv.html",
+ "name": "Commande Apple TV",
+ "short_name": "Commande Apple TV",
+ "description": "La télécommande d'AND TV pour l'Apple TV, à la maison et dehors.",
+ "lang": "fr",
+ "start_url": "apple-tv.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0f0f0f",
+ "theme_color": "#0f0f0f",
+ "categories": [
+  "entertainment",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "icone-apple-tv-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-apple-tv-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-apple-tv-masque-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
