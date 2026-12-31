@@ -32,3 +32,9 @@ try:
     vue(0); post(c, "action", {"n": "info"}); time.sleep(7); vue(1); k("O"); time.sleep(4); vue(2); k("H", 6); k("O"); time.sleep(1); vue(3); k("O"); k("B"); k("O"); time.sleep(1.5); vue(4); k("O"); time.sleep(1); vue(5)
     k("R"); time.sleep(1); F = post(c, "film").get("film", {}); print("tel film", {q: (len(F[q]) if isinstance(F[q], list) else F[q]) for q in F}, flush=True); v = post(c, "etat")["video"]; print("tel avant", v.get("x"), v.get("fv"), v.get("pos")); t = [q[0] for q in F["K"] if q[1] == "but"][0]; post(c, "video", {"op": "moment", "s": (t - 15000) / 1000}); time.sleep(4); v = post(c, "etat")["video"]; print("tel apres", t, v.get("x"), v.get("pos"), v["film"]["s"], flush=True)
 except Exception as e: print("tel échec fiche", repr(e))
+
+try:
+    subprocess.run(["xcrun", "simctl", "launch", "--terminate-running-process", ID, "fr.aliandpro.andtv", "-telCle", c]); time.sleep(14); r = post(c, "partout", {"op": "ouvre"}); print("tel partout code", len(r.get("code", ""))); 
+    for i in range(6): time.sleep(4); r = post(c, "partout"); print("tel vrais relais", r.get("relie"), flush=True)
+    d = r["code"]; post(c, "partout", {"op": "nouveau"}); print("tel nouveau", post(c, "partout")["code"] != d); post(c, "partout", {"op": "coupe"}); time.sleep(1); print("tel coupe", post(c, "partout"))
+except Exception as e: print("tel échec partout", repr(e))
