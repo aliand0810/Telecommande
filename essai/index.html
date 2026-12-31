@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* ===== 16.2 : interface mise à jour sans réinstaller l'appli. La page embarquée laisse la place à une page plus récente, déjà téléchargée et vérifiée. ===== */
-var UI_N = 3130, UI_NAME = "31.3";
+var UI_N = 3140, UI_NAME = "31.4";
 (function () {
   var L = localStorage, on = location.protocol === "file:" || /uitest/.test(location.search); window.__uiOk = on;
   if (window.__uiRun || !on) return;
@@ -3436,8 +3436,22 @@ function numberLive(d) {
   if (d.cat === activeId) { saveIndex(d); remoteCatSoon(); clearTimeout(window._rpT); window._rpT = setTimeout(function () { try { rpRemoteSave(cat(activeId)); } catch (e) {} }, 3000); }
 }
 function findLive(u) { for (var k in data) { var m = data[k].map; if (m && m[u]) return { it: m[u], cat: k }; } return null; }
+/* 31.4 : les télécommandes sont neutres. Elles reçoivent tout le catalogue, sans filtre de profil ni catégorie masquée ; la télé, elle, garde ses profils. */
+function telIndex(d) {
+  var o = { base: epgBase(cat(d.cat)), ch: d.byNo.map(function (x) { var o = lite(x); if (!tvIn(x)) { o.x = 1; if (hideEx) o.h = 1; } return o; }) }, T = typeof secRaw === "function" ? secRaw(d, "byNo") || [] : d.byNo, V;
+  if (T.length !== d.byNo.length) { V = {}; d.byNo.forEach(function (x) { V[x.u] = 1; }); o.tel = T.filter(function (x) { return !V[x.u]; }).map(lite); } return JSON.stringify(o); }
+/* le profil des télécommandes : celui de l'adulte, même quand un enfant se sert de la télé */
+window.neutre = {
+  prof: function () { if (typeof PROFS === "undefined" || !profRestricted()) return null; return PROFS.filter(function (p) { return p.type === "adult"; })[0] || { id: "p0" }; },
+  cle: function (k) { var p = neutre.prof(); return !p ? pk(k) : p.id === "p0" ? k : k + ":" + p.id; },
+  liste: function (k, ici) { var p = neutre.prof(); return p ? S(neutre.cle(k)) || [] : ici; },
+  src: function () { var d = activeId && data[activeId], R = typeof secRaw === "function" ? secRaw : function (d, k) { return d[k]; }; return d && d.byNo ? { live: R(d, "byNo") || [], vod: R(d, "vod") || [], series: R(d, "series") || [] } : null; },
+  favs: function () { return neutre.liste("favs", favs); }, fav: function (u) { return neutre.favs().some(function (f) { return f.u === u; }); },
+  bascule: function (f) { var L = neutre.favs().slice(), on = neutre.fav(f.u); L = on ? L.filter(function (x) { return x.u !== f.u; }) : L.concat([f]); if (!neutre.prof()) favs = L; S(neutre.cle("favs"), L); remoteCatSoon(); return !on; },
+  cherche: function (q) { if (!neutre.prof() && !Object.keys(vHid.vod || {}).length && !Object.keys(vHid.series || {}).length && !hideEx) return gsFind(q); var g = gsSrc, m = GS.idx; gsSrc = neutre.src; GS.idx = neutre.idx && neutre.idx.src && neutre.idx.src.vod === (neutre.src() || {}).vod ? neutre.idx : null; try { return gsFind(q); } finally { neutre.idx = GS.idx; gsSrc = g; GS.idx = m; } }
+};
 function saveIndex(d) {
-  try { A.saveIndex(JSON.stringify({ base: epgBase(cat(d.cat)), ch: d.byNo.map(function (x) { var o = lite(x); if (!tvIn(x)) { o.x = 1; if (hideEx) o.h = 1; } return o; }) })); } catch (e) {}
+  try { A.saveIndex(telIndex(d)); } catch (e) {}
 }
 window.playNumber = function (n) {
   if (!activeId) return toast("Aucun catalogue actif");
@@ -3527,7 +3541,7 @@ function play(item, list) {
   var f = findLive(item.u), base = null, arr, idx;
   if (f) {   // direct : fenêtre de 100 chaînes autour (zapping par numéro), sans précalcul
     var d = data[f.cat], V = byNoV(d), p = d._vpos[item.u];
-    if (p == null) { V = d.byNo; p = d.pos[item.u]; }
+    if (p == null) { V = d.byNo; p = d.pos[item.u]; } if (p == null) { V = [f.it]; p = 0; }
     var a = Math.max(0, p - 100); arr = V.slice(a, p + 101); idx = p - a; base = epgBase(cat(f.cat)); item = f.it;
   } else {
     arr = (list || [item]).filter(function (x) { return !isSerU(x.u); });
@@ -6316,9 +6330,9 @@ function remoteCatSoon() { clearTimeout(rcT); rcT = setTimeout(remoteCatSave, 25
 function remoteCatSave() {
   if (!A.saveRemoteCat || !activeId) return;
   var d = data[activeId], c = cat(activeId); if (!d || !c) return;
-  var fv = {}; favs.forEach(function (f) { fv[f.u] = 1; });
+  var fv = {}, NS = neutre.src() || d; neutre.favs().forEach(function (f) { fv[f.u] = 1; });
   var pack = function (view) {
-    var hid = vHid[view] || {}, arr = (d[view] || []).filter(function (it) { return !hid[it.g] || ADD[it.u]; });
+    var arr = NS[view] || [];
     var G = {}, order = [];
     var rows = arr.map(function (it) {
       var g = gnm(it.g) || ""; if (g && !G[g]) { G[g] = 1; order.push(g); }
@@ -6336,7 +6350,7 @@ function rpRemoteSave(c) {
   if (!A.saveRemoteRp || !c) return;
   var d = data[c.id]; if (!d || !d.live) return;   // catalogue pas encore chargé : on n'écrase pas une liste valable par une liste vide
   try {
-    var L = (typeof rpChans === "function" ? rpChans() : []).map(function (x) {
+    var L = ((neutre.src() || {}).live || []).filter(function (x) { return x.ar > 0; }).map(function (x) {
       var e = ""; try { e = epgSpec(x) || ""; } catch (er) {}
       return { n: nm(x), no: numOf(x) || 0, logo: x.logo || "", ar: x.ar, sid: x.sid != null ? String(x.sid) : "", u: x.u, ct: x.ct || "", cs: x.cs || "", e: e, gi: (window.giRef && giRef(x) || {}).id || "", ko: window.rxDead && rxDead(x) ? 1 : 0 };
     });
@@ -6408,16 +6422,11 @@ function remoteFav(q) {
   try {
     q = typeof q === "string" ? JSON.parse(q) : q || {};
     if (q.a === "toggle" && q.u) {
-      if (isFav(q.u)) favs = favs.filter(function (f) { return f.u !== q.u; });
-      else {
-        var L = findLive(q.u), it = L ? L.it : null;
-        favs.push({ n: (it && it.n) || q.n || "", u: q.u, logo: (it && it.logo) || q.logo || "", kind: it && isLive(it) ? "live" : (q.kind || "vod"), cat: activeId, sid: it && it.sid, tid: it && it.tid });
-      }
-      S(pk("favs"), favs); remoteCatSoon();
-      if (cur === "home") try { renderHome(); } catch (e) {}
-      try { toast("📱 " + (isFav(q.u) ? "Ajouté aux favoris" : "Retiré des favoris")); } catch (e) {}
+      var L = findLive(q.u), it = L ? L.it : null, on = neutre.bascule({ n: (it && it.n) || q.n || "", u: q.u, logo: (it && it.logo) || q.logo || "", kind: it && isLive(it) ? "live" : (q.kind || "vod"), cat: activeId, sid: it && it.sid, tid: it && it.tid });
+      if (cur === "home" && !neutre.prof()) try { renderHome(); } catch (e) {}
+      if (!neutre.prof()) try { toast("📱 " + (on ? "Ajouté aux favoris" : "Retiré des favoris")); } catch (e) {}
     }
-    return JSON.stringify({ ok: true, on: q.u ? isFav(q.u) : false, favs: favs.map(function (f) { var r = resolve(f); return { u: f.u, n: nm(r) || f.n, logo: r.logo || f.logo || "", kind: f.kind || "vod" }; }) });
+    return JSON.stringify({ ok: true, on: q.u ? neutre.fav(q.u) : false, favs: neutre.favs().map(function (f) { var r = resolve(f); return { u: f.u, n: nm(r) || f.n, logo: r.logo || f.logo || "", kind: f.kind || "vod" }; }) });
   } catch (e) { return JSON.stringify({ err: String(e && e.message || e) }); }
 }
 
@@ -8759,7 +8768,7 @@ var AXDV = { mode: S("axDvMode") === "tuiles" ? "tuiles" : "liste", fil: "" };
     var v = cache[k]; if (v !== undefined) return v; v = _cn(k); if (++size > 200000) { cache = {}; size = 0; } cache[k] = v; return v; };
   var _vc = cleanOpt; setInterval(function () { if (cleanOpt !== _vc) { _vc = cleanOpt; ver = -1; } }, 3000);
   function hash(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i += 7) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return s.length + ":" + h; }
-  if (typeof saveIndex === "function" && A.saveIndex) { var orig = saveIndex; saveIndex = function (d) { try { var s = JSON.stringify({ base: epgBase(cat(d.cat)), ch: d.byNo.map(function (x) { var o = lite(x); if (!tvIn(x)) { o.x = 1; if (hideEx) o.h = 1; } return o; }) });
+  if (typeof saveIndex === "function" && A.saveIndex) { var orig = saveIndex; saveIndex = function (d) { try { var s = telIndex(d);
       var h = d.cat + "|" + hash(s); if (h === S("axIdx")) return; A.saveIndex(s); S("axIdx", h); } catch (e) { orig(d); } }; }
 })();
 /* ---- branchements ---- */

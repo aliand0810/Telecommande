@@ -1,8 +1,8 @@
 {
  "id": "apple-tv.html",
- "name": "Commande Apple TV",
- "short_name": "Commande Apple TV",
- "description": "La télécommande d'AND TV pour l'Apple TV, à la maison et dehors.",
+ "name": "AND TV Apple",
+ "short_name": "AND TV Apple",
+ "description": "Tes chaînes, films et séries, sur le téléphone ou sur l'Apple TV.",
  "lang": "fr",
  "start_url": "apple-tv.html",
  "scope": "./",
