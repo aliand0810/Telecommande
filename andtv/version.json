@@ -1,8 +1,8 @@
 {
- "code": 210,
- "name": "32.2",
+ "code": 211,
+ "name": "32.5",
  "apk": "ANDTV.apk",
- "size": 76644478,
- "notes": "Pause d'une chaîne en direct : programme, temps de pause et retard sur le direct. Les flèches haut et bas affichent ou masquent les informations de la chaîne ; CH+ et CH- changent de chaîne.",
+ "size": 76660862,
+ "notes": "Chaînes en direct : les touches pause et lecture de la télécommande fonctionnent. Les flèches haut et bas affichent le programme et les commandes sans changer de chaîne. Profil « Tous ensemble » : les personnages forment un vrai groupe.",
  "date": "2026-12-31"
 }

@@ -1,9 +1,9 @@
 {
- "n": 3240,
- "name": "32.4",
+ "n": 3250,
+ "name": "32.5",
  "min": 161,
- "file": "ui-3240.json",
- "size": 2936614,
- "notes": "Nouvel écran « Qui regarde ? » : une carte par personne, un monde animé selon l’âge, et l’ajout d’une personne en trois gestes ; le code n’est demandé que pour passer sur un profil adulte. Sport : un match en direct sans chaîne indique son diffuseur en France, cherche la chaîne parmi celles que tu as décochées et dans tes autres catalogues, et propose de la regarder quand même. Plus de photos de combattants.",
- "sig": "Q8TLgiwZzZp32rw6/h7aHwmszybq2IPzd6PJs/1yIREmekFzLV0UJpf+Jjtigi3vGJ9OVt0RTKWADHlyfhtHi1RFfCHzYa3GpiGvgRuCyXH4AM8J3S8r2+/oZk5OPJ0bGQi49Hdbi7A/I25SMQXfZ3JHS4D3fkNvKHgUzchTAjxP1TmysqqvHY7RsfQw0/x6pTm/DjU7psFv3u/S/L7cCLhaBRlUNw9SuE+bc+TBROpLT+yvKtcGqyqHeU9gQSKj409ZmCvMwsomTCnU+t6/eArH6C5ZTH8nYYAcToL8xZiajeZAvUV1slYGSu+kXuXtnS35FA/1e4VdoB1A/HpamziVqO+qyARKGRJPtFT5dajfeYgLavLqP7oAi2t+ykc2LCF6LbmxVApxCC2EXip1G7Hbdsd4BVgl4n1ElAcHoHRFafTUJe3y4eJyu9WhA9S/DdTDv1w+0jqspKpe8ZeXvNGAO1SiKl9wxIiSTxZCIJ4GIofDgbqvMN8mWWAJs6lB"
+ "file": "ui-3250.json",
+ "size": 2939380,
+ "notes": "Le profil « Tous ensemble » réunit ses trois personnages en un vrai groupe, sur la carte comme sur l’écran d’accueil.",
+ "sig": "Jc/ykjqrGatJKF+gCy29oYBLqk9w1+2Bf4elZv+YxltogBM7JMHS88nhaWA1158hHNp2M1TdHXZjARglrcICXfE4/tBwOr6KBXVmrHQSd4zBPSvOkbFpQVs3mYrvF/3AiIaqCAmk3Ko3B6f6Dt42KQnDEbgh/W9HYBucAPXXCE5diq7k5uYybKpB7YqyucvsNIhGFDNDF1Z6IfTLbhWghNsQet0gHN6C8ubOzFMnoKOh97OQ9vkpAZIcly+Idv7mk8ydSd88dxMuJIhaEu0C2AHzRFoidjlJubSZkTQpzMsxreWzfMftbL6tVapzuJe2qg1xKGqYv52y+cPccVCzNvGmAd98l7DHd9hXFnzuX1vAwbaRk17KTiJzxuZAi3yBs6j6Ram6vzcH5lC0kPfyS+lPQKO3P00zZmx2Dpdd5UNTgEqtyKjXpa2aKaJZXbwbEKqvQ/FQmL89lO7nWYboUzF1A+M9kck++tqUWjDVEWf/oeXSpGvpeTi3f7EhGXak"
 }
