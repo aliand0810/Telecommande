@@ -52,7 +52,9 @@ jobs:
           xcrun simctl spawn "$ID" log stream --style compact --predicate 'eventMessage CONTAINS "ANDTV"' > ../sortie/appli.txt 2>&1 &
           while IFS='|' read -r n s d; do [ -z "$n" ] && continue
             xcrun simctl terminate "$ID" fr.aliandpro.andtv 2>/dev/null || true
+            case "$n" in film-*) xcrun simctl io "$ID" recordVideo --codec h264 --force ../sortie/$n.mp4 >/dev/null 2>&1 & VP=$!; sleep 2;; *) VP=;; esac
             xcrun simctl launch "$ID" fr.aliandpro.andtv -suite "$s" | tee -a $J; sleep "$d"
+            [ -n "$VP" ] && { kill -INT $VP; wait $VP || true; }
             xcrun simctl io "$ID" screenshot ../sortie/ecran-$n.png 2>&1 | tail -1 | tee -a $J
           done < essais/suites.txt
           python3 essais/telephone.py "$ID" 2>&1 | tee -a $J
@@ -73,4 +75,4 @@ jobs:
             for t in appletv-essai appletv-dev; do gh release view $t --json assets -q '.assets[].name' | grep '^ecran-' | while read -r f; do gh release delete-asset $t "$f" -y; done; done
           fi
           cd sortie; for f in *; do mv "$f" "${f%.*}-${{ matrix.machine }}.${f##*.}"; done
-          [ "$TAG" = appletv-essai ] && rm -f *.png; for f in *.ipa *.txt *.png; do [ -f "$f" ] && for i in 1 2 3 4; do gh release upload $TAG "$f" --clobber && break || sleep 8; done; done; true
+          [ "$TAG" = appletv-essai ] && rm -f *.png; for f in *.ipa *.txt *.png *.mp4; do [ -f "$f" ] && for i in 1 2 3 4; do gh release upload $TAG "$f" --clobber && break || sleep 8; done; done; true

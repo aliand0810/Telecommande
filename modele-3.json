@@ -1,0 +1,37 @@
+{
+ "id": "modele-3.html",
+ "name": "AND TV 3",
+ "short_name": "AND TV 3",
+ "description": "AND TV Mobile, modèle 3 : chaînes, films, séries, sport et télécommande.",
+ "lang": "fr",
+ "start_url": "modele-3.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0f0f0f",
+ "theme_color": "#0f0f0f",
+ "categories": [
+  "entertainment",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "icone-modele-3-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-modele-3-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-modele-3-masque-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -289,22 +289,20 @@ extension Moteur: VLCMediaPlayerDelegate {
 /// Le lecteur plein écran, avec son bandeau.
 @MainActor final class Lecteur: UIView {
     private(set) var moteur = Moteur()
-    var versPage: ((String) -> Void)?, dire: ((String) -> Void)?, ferme: (() -> Void)?, menu: ((Bool) -> Void)?
+    var versPage: ((String) -> Void)?, dire: ((String) -> Void)?, ferme: (() -> Void)?, menu: ((Bool) -> Void)?, ordonne: ((String) -> Void)?
     private(set) var info: [String: Any] = [:]
-    private let bas = Fondu(), titre = UILabel(), sous = UILabel(), heure = UILabel(), trait = UIView(), part = UIView(), g = UILabel(), d = UILabel(), icone = UIImageView(), logo = UIImageView(), roue = UIActivityIndicatorView(style: .large), alerte = UILabel(), qualite = Plaque(), attente = UILabel(), gardeL = UILabel()
-    private var cache: Task<Void, Never>?, tic: Timer?, prog: [[String: Any]] = [], vise: Double?, saute: Task<Void, Never>?, pas = 0, compte = 0, panne = false
+    private let bas = Fondu(), titre = UILabel(), sous = UILabel(), heure = UILabel(), cockpit = Cockpit(), roue = UIActivityIndicatorView(style: .large), alerte = UILabel(), qualite = Plaque(), attente = UILabel()
+    private var cache: Task<Void, Never>?, tic: Timer?, prog: [[String: Any]] = [], vise: Double?, saute: Task<Void, Never>?, pas = 0, compte = 0, panne = false, vignette: UIImage?, partie = false, tenu = 0.0, pauseA: Date?, retardP = 0.0
     var direct: Bool { info["dir"] as? Bool ?? false }
     var adresse: String { info["u"] as? String ?? "" }
 
     override init(frame: CGRect) {
         super.init(frame: frame); backgroundColor = .black
-        moteur.vue.frame = bounds; addSubview(moteur.vue); addSubview(bas)
-        for v in [titre, sous, heure, trait, g, d, icone, logo, qualite, gardeL] { bas.addSubview(v) }; trait.addSubview(part); addSubview(roue); addSubview(attente)
-        for l in [attente, gardeL] { l.font = .monospacedDigitSystemFont(ofSize: 26, weight: .medium); l.textColor = UIColor(white: 1, alpha: 0.8) }; attente.textAlignment = .center; gardeL.textAlignment = .right; addSubview(alerte)
+        moteur.vue.frame = bounds; addSubview(moteur.vue); addSubview(bas); addSubview(cockpit); bas.alpha = 0; cockpit.alpha = 0
+        for v in [titre, sous, heure, qualite] { bas.addSubview(v) }; addSubview(roue); addSubview(attente)
+        attente.font = .monospacedDigitSystemFont(ofSize: 26, weight: .medium); attente.textColor = UIColor(white: 1, alpha: 0.8); attente.textAlignment = .center; addSubview(alerte)
         titre.font = .systemFont(ofSize: 46, weight: .bold); sous.font = .systemFont(ofSize: 29); sous.textColor = UIColor(white: 1, alpha: 0.75); heure.font = .monospacedDigitSystemFont(ofSize: 32, weight: .medium); heure.textAlignment = .right
-        for l in [g, d] { l.font = .monospacedDigitSystemFont(ofSize: 26, weight: .medium); l.textColor = UIColor(white: 1, alpha: 0.8) }; d.textAlignment = .right
-        for l in [titre, heure] { l.textColor = .white }; trait.backgroundColor = UIColor(white: 1, alpha: 0.25); part.backgroundColor = UIColor(red: 1, green: 0.21, blue: 0.34, alpha: 1); trait.layer.cornerRadius = 5; trait.clipsToBounds = true
-        icone.tintColor = .white; icone.contentMode = .scaleAspectFit; logo.contentMode = .scaleAspectFit; roue.color = .white
+        for l in [titre, heure] { l.textColor = .white }; roue.color = .white
         alerte.numberOfLines = 0; alerte.textAlignment = .center; alerte.textColor = .white; alerte.font = .systemFont(ofSize: 34, weight: .medium); alerte.backgroundColor = UIColor(white: 0, alpha: 0.75); alerte.layer.cornerRadius = 28; alerte.clipsToBounds = true; alerte.isHidden = true
         moteur.etat = { [weak self] e in self?.change(e) }; bas.insertSubview(tableau, at: 0); tableau.isHidden = true; tableau.contentScaleFactor = min(UIScreen.main.scale, 1.5)
         calage.cale = { [weak self] d, s, dem in self?.cale(d, s, dem) ?? false }; calage.rate = { [weak self] in guard let s = self else { return }; s.dire?(s.calage.pannes > 8 ? "Impossible de lire l'image de cette vidéo : règle le score à la main dans le menu" : "Aucun chrono lisible à l'image pour l'instant") }
@@ -312,18 +310,15 @@ extension Moteur: VLCMediaPlayerDelegate {
     required init?(coder: NSCoder) { nil }
     override func layoutSubviews() {
         super.layoutSubviews(); let w = bounds.width, h = bounds.height
-        bas.frame = CGRect(x: 0, y: h - 340, width: w, height: 340); let x = logo.image == nil ? 90.0 : 250.0
-        logo.frame = CGRect(x: 90, y: 130, width: 136, height: 92); titre.frame = CGRect(x: x, y: 122, width: w - x - 330, height: 58); sous.frame = CGRect(x: x, y: 182, width: w - x - 460, height: 40); heure.frame = CGRect(x: w - 330, y: 130, width: 240, height: 44)
-        qualite.frame.origin = CGPoint(x: x, y: 74); icone.frame = CGRect(x: 90, y: 247, width: 34, height: 34); trait.frame = CGRect(x: 240, y: 259, width: w - 480, height: 10); g.frame = CGRect(x: 134, y: 247, width: 100, height: 34); d.frame = CGRect(x: w - 230, y: 247, width: 140, height: 34)
-        roue.center = CGPoint(x: w / 2, y: h / 2); attente.frame = CGRect(x: w / 2 - 250, y: h / 2 + 60, width: 500, height: 36); gardeL.frame = CGRect(x: w - 430, y: 182, width: 340, height: 40); alerte.frame = CGRect(x: w / 2 - 460, y: h / 2 - 130, width: 920, height: 260)
-        /* un match : le titre monte, le tableau prend tout le bas */
-        let m = surMatch; tableau.isHidden = !m; for z in [trait, g, d, icone, logo, gardeL] as [UIView] { z.isHidden = m }; bas.match(m); guard m else { return }; bas.frame = bounds
+        cockpit.frame = bounds; bas.frame = bounds; roue.center = CGPoint(x: w / 2, y: h / 2); attente.frame = CGRect(x: w / 2 - 250, y: h / 2 + 60, width: 500, height: 36); alerte.frame = CGRect(x: w / 2 - 460, y: h / 2 - 130, width: 920, height: 260)
+        /* un match enregistré : le tableau du score prend tout le bas ; sinon, l'écran de lecture */
+        tableau.isHidden = !surMatch; if surMatch, cockpit.alpha > 0 { cockpit.alpha = 0; cockpit.dort(); bas.alpha = 1 } else if !surMatch, bas.alpha > 0 { bas.alpha = 0; tableau.dort(); cockpit.alpha = 1; cockpit.ouvre() }; guard surMatch else { return }
         titre.frame = CGRect(x: 96, y: 60, width: w - 560, height: 58); sous.frame = CGRect(x: 96, y: 120, width: w - 560, height: 40); heure.frame = CGRect(x: w - 336, y: 66, width: 240, height: 44); qualite.frame.origin = CGPoint(x: 96, y: 172); tableau.frame = CGRect(x: 0, y: h - Tableau.H, width: w, height: Tableau.H)
     }
 
     func joue(_ o: [String: Any], reserve r: Reserve? = nil) {
-        info = o; prog = []; attente.text = nil; gardeL.text = nil; vise = nil; panne = false; alerte.isHidden = true; titre.text = (o["no"] as? Int).flatMap { $0 > 0 ? "\($0)   " : nil }.map { $0 + (o["n"] as? String ?? "") } ?? o["n"] as? String; sous.text = nil; logo.image = nil; setNeedsLayout()
-        if let s = o["logo"] as? String, let u = Pont.adresse(s) { let a = adresse; Task { if let (x, _) = try? await Pont.images.data(from: u), self.adresse == a { self.logo.image = UIImage(data: x); self.setNeedsLayout() } } }
+        info = o; prog = []; attente.text = nil; vise = nil; partie = false; pauseA = nil; retardP = 0; panne = false; alerte.isHidden = true; titre.text = (o["no"] as? Int).flatMap { $0 > 0 ? "\($0)   " : nil }.map { $0 + (o["n"] as? String ?? "") } ?? o["n"] as? String; sous.text = nil; vignette = nil; setNeedsLayout()
+        if let s = o["logo"] as? String, let u = Pont.adresse(s) { let a = adresse; Task { if let (x, _) = try? await Pont.images.data(from: u), self.adresse == a { self.vignette = UIImage(data: x); self.peint() } } }
         suite?.arrete(); suite?.vue.removeFromSuperview(); suite = nil; decal = 0; rates = 0; rateA = -99; filmT = 0; ruban?.removeFromSuperview(); ruban = nil; film = nil; film0 = nil; tableau.film = nil; dec = []; tout = false; calage.neuf(); dernierF = -1; fixe = (0, Date()); 
         let p = (o["pos"] as? NSNumber)?.doubleValue ?? 0
         if rediff, p / 1000 > 60, relance(p / 1000) { sous.text = "Reprise à \(temps(place))" } else { lance(o, p / 1000, r) }
@@ -373,7 +368,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     /// place de l'image dans le film ; en direct, l'heure qu'il est
     private var placeF: Double { direct ? Date().timeIntervalSince1970 : place }
     func film(_ j: String) {
-        guard let f = FilmMatch(j) else { if j.contains("\"fin\":1") { filmT = 99999 }; return }; guard f.cle == adresse, f.vif == direct else { return }; let neuf = film0 == nil; film0 = f; if dec.count != f.periodes.count { dec = (0..<f.periodes.count).map { $0 < dec.count ? dec[$0] : nil } }; pose(); if neuf { dernierF = -1; dis(); setNeedsLayout(); layoutIfNeeded(); if bas.alpha > 0 { tableau.ouvre() }; peint() }
+        guard let f = FilmMatch(j) else { if j.contains("\"fin\":1") { filmT = 99999 }; return }; guard f.cle == adresse, f.vif == direct else { return }; let neuf = film0 == nil; film0 = f; if dec.count != f.periodes.count { dec = (0..<f.periodes.count).map { $0 < dec.count ? dec[$0] : nil } }; pose(); if neuf { dernierF = -1; dis(); setNeedsLayout(); layoutIfNeeded(); if la { tableau.ouvre() }; peint() }
         for u in [f.a.logo, f.b.logo] where !u.isEmpty && tableau.logos[u] == nil { if let x = Pont.adresse(u) { Task { if let (d, _) = try? await Pont.images.data(from: x), let i = UIImage(data: d) { self.tableau.logos[u] = i; self.peint() } } } }
     }
     private func pose() { film = film0?.applique(dec); tableau.film = film }
@@ -391,7 +386,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     /// ce que devrait indiquer le chrono de l'image, en secondes
     var chrono: Double? { guard let f = film, !f.periodes.isEmpty else { return nil }; let p = f.periodes[ruban == nil ? periodeR : rubanI]; return p.m0 >= 0 ? Double(p.m0 * 60) + placeF - p.t : nil }
     func ouvreRuban() {
-        guard let f = film, !f.periodes.isEmpty, ruban == nil else { return }; rubanI = periodeR; avantR = dec; crans = 0; calage.force(demande: false); cache?.cancel(); bas.alpha = 0; tableau.dort(); let r = Ruban(.init(x: placeF, film: f, i: rubanI), large: bounds.width, y: bounds.height - Ruban.H); addSubview(r); ruban = r; r.alpha = 0; UIView.animate(withDuration: 0.25) { r.alpha = 1 }
+        guard let f = film, !f.periodes.isEmpty, ruban == nil else { return }; rubanI = periodeR; avantR = dec; crans = 0; calage.force(demande: false); cacheBandeau(); let r = Ruban(.init(x: placeF, film: f, i: rubanI), large: bounds.width, y: bounds.height - Ruban.H); addSubview(r); ruban = r; r.alpha = 0; UIView.animate(withDuration: 0.25) { r.alpha = 1 }
         Task { [weak self, weak r] in while let s = self, let r, s.ruban === r { s.peintRuban(); try? await Task.sleep(nanoseconds: 200_000_000) } }
     }
     private func peintRuban() { guard let r = ruban, let f = film, rubanI < f.periodes.count, rubanI < dec.count else { return }; r.vue = .init(x: placeF, film: f, i: rubanI, deca: -(dec[rubanI] ?? 0), lu: calage.vu, tout: tout) }
@@ -408,7 +403,7 @@ extension Moteur: VLCMediaPlayerDelegate {
     private func suisFilm() {
         guard rediff || direct else { return }; if direct { if filmT % 25 == 6 { versPage?("window.__filmTv&&__filmTv()") }; filmT += filmT < 90000 ? 1 : 0 } else if film == nil { if filmT % 20 == 2, filmT < 130 { versPage?("window.__filmTv&&__filmTv()") }; filmT += 1 }; guard let f = film else { return }
         let x = placeF; if dernierF >= 0, abs(x - dernierF) > 8 { calage.saut() }; if !roue.isAnimating, !panne { calage.regarde(moteur) { [weak self] in self?.placeF ?? 0 } }
-        if !tout, !direct || regle, dernierF >= 0, x > dernierF, x - dernierF < 4, let q = f.faits.last(where: { $0.t > dernierF && $0.t <= x && ["but", "ro", "per"].contains($0.genre) }), moteur.vue.frame.width > bounds.width * 0.9 { subviews.filter { $0 is CarteBut }.forEach { $0.removeFromSuperview() }; addSubview(CarteBut(f, q, tableau.logos, large: bounds.width, y: bas.alpha > 0.1 ? 210 : bounds.height - 270)) }; dernierF = x
+        if !tout, !direct || regle, dernierF >= 0, x > dernierF, x - dernierF < 4, let q = f.faits.last(where: { $0.t > dernierF && $0.t <= x && ["but", "ro", "per"].contains($0.genre) }), moteur.vue.frame.width > bounds.width * 0.9 { subviews.filter { $0 is CarteBut }.forEach { $0.removeFromSuperview() }; addSubview(CarteBut(f, q, tableau.logos, large: bounds.width, y: la ? 210 : bounds.height - 270)) }; dernierF = x
     }
     func arrete() { note(); tic?.invalidate(); tic = nil; cache?.cancel(); saute?.cancel(); suite?.arrete(); moteur.arrete(); UIApplication.shared.isIdleTimerDisabled = false; versPage?("__lecteur('ferme')") }
     func programme(_ u: String, _ L: [[String: Any]]) { guard u == adresse else { return }; prog = L; peint() }
@@ -419,7 +414,7 @@ extension Moteur: VLCMediaPlayerDelegate {
         if let r = moteur.reserve, moteur.direct != nil { o["reserve"] = Int(r) }; if direct { o["pos"] = 0; o["dur"] = 0; o["prog"] = prog.prefix(2).map { ["s": $0["s"] ?? 0, "e": $0["e"] ?? 0, "t": $0["t"] ?? ""] } }; return o
     }
     /// depuis la fiche du match : le saut se fait sans ramener la barre par-dessus
-    func moment(_ s: Double) { vaA(s); cache?.cancel(); bas.alpha = 0; tableau.dort() }
+    func moment(_ s: Double) { vaA(s); cacheBandeau() }
     func vaA(_ s: Double) {
         guard !direct, total > 0 else { return }; let x = min(total - 5, max(0, s)); dernierF = -1
         if rediff { let l = x - nb("ro") / 1000 - decal, d = moteur.duree; if l < 0 || d <= 0 || l > d - 3 || moteur.parVLC { rates = 0; if relance(x - nb("ro") / 1000) { montre(); return } }; moteur.va(max(0, l)) } else { moteur.va(x) }; montre()
@@ -429,8 +424,8 @@ extension Moteur: VLCMediaPlayerDelegate {
     private func change(_ e: Moteur.Etat) {
         switch e {
         case .charge: roue.startAnimating()
-        case .joue: roue.stopAnimating(); attente.text = nil; alerte.isHidden = true; montre()
-        case .pause: roue.stopAnimating(); montre()
+        case .joue: roue.stopAnimating(); attente.text = nil; alerte.isHidden = true; if let p = pauseA { if moteur.direct == nil { retardP += -p.timeIntervalSinceNow }; pauseA = nil }; if !partie || la { montre() }; partie = true
+        case .pause: roue.stopAnimating(); if pauseA == nil { pauseA = Date() }; montre()
         case .fini: if let q = suite, suitePrete { bascule(q); return }; if reprend() { return }; note(fin: true); if direct { moteur.joue([adresse] + (info["a"] as? [String] ?? []).filter { $0 != adresse }, depart: 0, direct: true, avance: (info["av"] as? NSNumber)?.doubleValue ?? 60) } else { versPage?("__lecteur('fin')") }
         case .rate(let s): if reprend() { return }; roue.stopAnimating(); attente.text = nil; panne = true; alerte.text = "Lecture impossible\n\(s)\nOK : réessayer    Retour : fermer"; alerte.isHidden = false
         }
@@ -451,17 +446,36 @@ extension Moteur: VLCMediaPlayerDelegate {
     private func temps(_ s: Double) -> String { let n = max(0, Int(s)); return n >= 3600 ? String(format: "%d:%02d:%02d", n / 3600, n / 60 % 60, n % 60) : String(format: "%d:%02d", n / 60, n % 60) }
     private static let hm: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
     private func peint() {
-        let n = Date(), h = { (x: Any?) in Lecteur.hm.string(from: Date(timeIntervalSince1970: ((x as? NSNumber)?.doubleValue ?? 0) / 1000)) }; heure.text = Lecteur.hm.string(from: n)
-        icone.image = UIImage(systemName: moteur.enPause ? "pause.fill" : direct ? "dot.radiowaves.left.and.right" : "play.fill"); var k = 0.0
-        if direct {
-            if let p = prog.first, let s = (p["s"] as? NSNumber)?.doubleValue, let e = (p["e"] as? NSNumber)?.doubleValue, s <= n.timeIntervalSince1970 * 1000, e > s { k = (n.timeIntervalSince1970 * 1000 - s) / (e - s); g.text = h(p["s"]); d.text = h(p["e"]); sous.text = (p["t"] as? String ?? "") + (prog.count > 1 ? "    Ensuite à \(h(prog[1]["s"])) : \(prog[1]["t"] as? String ?? "")" : "") }
-            else { g.text = "Direct"; d.text = "" }
-            attente.text = moteur.reserve.map { roue.isAnimating ? "Réserve \(Int($0)) s" : "" }; gardeL.text = moteur.direct != nil ? moteur.reserve.map { "Réserve \(Int($0)) s" } : nil
-        } else { let t = total, p = vise ?? place; if surMatch { var n = [String](); if let r = moteur.reserve { n.append(r >= 60 ? "Réserve \(Int(r) / 60) min" : "Réserve \(Int(r)) s") }; tableau.maj(.init(x: place, dur: t, vise: vise, tout: tout, pause: moteur.enPause, charge: roue.isAnimating, tech: n.joined(), logos: tableau.logos.count)) }; k = t > 0 ? p / t : 0; g.text = temps(p); d.text = t > 0 ? "-" + temps(t - p) : "" }
-        qualite.montre(moteur.hauteur); part.frame = CGRect(x: 0, y: 0, width: trait.bounds.width * min(1, max(0, k)), height: 10)
+        if surMatch { let t = total; heure.text = Lecteur.hm.string(from: Date()); var n = [String](); if let r = moteur.reserve { n.append(r >= 60 ? "Réserve \(Int(r) / 60) min" : "Réserve \(Int(r)) s") }; tableau.maj(.init(x: place, dur: t, vise: vise, tout: tout, pause: moteur.enPause, charge: roue.isAnimating, tech: n.joined(), logos: tableau.logos.count)); qualite.montre(moteur.hauteur); return }
+        if direct { attente.text = moteur.reserve.map { roue.isAnimating ? "Réserve \(Int($0)) s" : "" } }; guard la else { return }; cockpit.maj(vueC())
     }
-    private func montre() { guard ruban == nil, moteur.vue.frame.width >= bounds.width * 0.9 else { return }; if bas.alpha == 0 { qualite.brille(); if surMatch { tableau.ouvre() } }; bas.alpha = 1; peint(); cache?.cancel(); cache = Task { try? await Task.sleep(nanoseconds: 5_000_000_000); guard !Task.isCancelled, !self.moteur.enPause, self.vise == nil else { return }; UIView.animate(withDuration: 0.3, animations: { self.bas.alpha = 0 }) { _ in if self.bas.alpha == 0 { self.tableau.dort() } } } }
-    func cacheBandeau() { cache?.cancel(); bas.alpha = 0; tableau.dort() }
+    /// ce que montre l'écran de lecture
+    private func vueC() -> Cockpit.Vue {
+        let m = Date().timeIntervalSince1970, h = { (s: Double) in Lecteur.hm.string(from: Date(timeIntervalSince1970: s)) }, nom = info["n"] as? String ?? "", H = Int(moteur.hauteur), q = H >= 2000 ? "4K" : H > 0 ? "\(H)p" : "", res = moteur.reserve.map { $0 >= 60 ? "réserve \(Int($0) / 60) min" : "réserve \(Int($0)) s" } ?? "", tech = [q, res].filter { !$0.isEmpty }.joined(separator: ", ")
+        var v = Cockpit.Vue(); v.pause = moteur.enPause; v.charge = roue.isAnimating; v.image = vignette; v.sigle = nom.split(whereSeparator: { " |:-".contains($0) }).filter { !["HD", "FHD", "UHD", "4K", "SD", "FR"].contains($0.uppercased()) }.prefix(3).compactMap { $0.first.map { String($0).uppercased() } }.joined()
+        guard direct else {
+            let p = place, t = total, i = info["i"] as? Int ?? 0, n = info["nb"] as? Int ?? 0; v.direct = info["rep"] as? Bool ?? false; v.titre = nom; v.pos = p; v.dur = t; v.vise = vise; v.etat = v.charge ? "Chargement" : v.pause ? "En pause" : v.direct ? "Rediffusion" : n > 1 && adresse.contains("/series/") ? "Épisode \(i + 1) sur \(n)" : "Lecture"; v.sous = [v.direct && nb("rs") > 0 ? "Diffusé à " + h(nb("rs") / 1000) : "", q].filter { !$0.isEmpty }.joined(separator: ", "); v.gauche = temps(p)
+            if t > 0 { v.droite = "reste " + temps(t - p) + ", fin à " + h(m + t - p) }; v.aide = vise == nil ? "◀ ▶  avancer      OK  \(v.pause ? "lecture" : "pause")      ▼  masquer" : "▲ ▼  10 min      OK  valider"; return v
+        }
+        v.direct = true; let ret = moteur.direct != nil ? moteur.reserve ?? 0 : retardP + (pauseA.map { -$0.timeIntervalSinceNow } ?? 0); v.etat = v.charge ? "Chargement" : v.pause ? "En pause" + (pauseA.map { " depuis " + court(-$0.timeIntervalSinceNow) } ?? "") : ret > 90 ? "En direct, avec \(court(ret)) de retard" : "En direct"
+        let L = prog.compactMap { p -> (Double, Double, String, String)? in guard let s = (p["s"] as? NSNumber)?.doubleValue, let e = (p["e"] as? NSNumber)?.doubleValue, e > s else { return nil }; return (s / 1000, e / 1000, p["t"] as? String ?? "", p["d"] as? String ?? "") }
+        guard let k = L.firstIndex(where: { $0.0 <= m && $0.1 > m }) else { v.titre = titre.text ?? nom; v.sous = "Pas de guide pour cette chaîne"; v.droite = tech; return v }
+        let p = L[k]; v.titre = p.2; v.sous = (titre.text ?? nom) + ", de " + h(p.0) + " à " + h(p.1); v.desc = p.3.replacingOccurrences(of: "\n", with: " "); v.dur = p.1 - p.0; v.bord = m - p.0; v.pos = max(0, m - p.0 - ret); v.gauche = h(p.0) + (tech.isEmpty ? "" : "    " + tech); v.droite = h(p.1) + (L[safe: k + 1].map { "  " + $0.2 } ?? ""); return v
+    }
+    private func court(_ s: Double) -> String { let n = max(0, Int(s)); return n < 60 ? "\(n) s" : n < 3600 ? "\(n / 60) min" : "\(n / 3600) h " + String(format: "%02d", n / 60 % 60) }
+    /// l'écran de lecture (ou le tableau du match) est affiché
+    private var la: Bool { cockpit.alpha > 0 || bas.alpha > 0 }
+    private func montre(_ duree: Double = 5) {
+        guard ruban == nil, moteur.vue.frame.width >= bounds.width * 0.9 else { return }; let avant = la
+        if surMatch { if bas.alpha == 0 { qualite.brille(); tableau.ouvre() }; bas.alpha = 1 } else {
+            cockpit.commande(direct ? [.init(id: "pause", nom: moteur.enPause ? "Lecture" : "Pause")] + ((info["nb"] as? Int ?? 0) > 1 ? [.init(id: "plus", nom: "Chaîne +"), .init(id: "moins", nom: "Chaîne −")] : []) + [.init(id: "info", nom: "Fiche du match"), .init(id: "replay", nom: "Replays"), .init(id: "son", nom: "Langue"), .init(id: "st", nom: "Sous-titres"), .init(id: "opts", nom: "Options")] : [])
+            if !avant { cockpit.premier(); cockpit.maj(vueC()); cockpit.ouvre(); UIView.animate(withDuration: 0.2) { self.cockpit.alpha = 1 } } }
+        peint(); tenu = max(duree, 5); cache?.cancel(); cache = Task { [weak self] in try? await Task.sleep(nanoseconds: UInt64((self?.tenu ?? 5) * 1e9)); guard let s = self, !Task.isCancelled, !s.moteur.enPause, s.vise == nil else { return }; s.efface() }
+    }
+    private func efface() { cache?.cancel(); UIView.animate(withDuration: 0.25, animations: { self.bas.alpha = 0; self.cockpit.alpha = 0 }) { _ in if !self.la { self.tableau.dort(); self.cockpit.dort() } } }
+    func cacheBandeau() { cache?.cancel(); bas.alpha = 0; cockpit.alpha = 0; tableau.dort(); cockpit.dort() }
+    private func fais(_ o: String) { switch o { case "pause": moteur.pause(!moteur.enPause); case "plus": zap(1); case "moins": zap(-1); default: ordonne?(o) } }
+    func zap(_ s: Int) { if direct, (info["nb"] as? Int ?? 0) > 1 { versPage?("__lecteur('zap',\(s))") } }
 
     func touche(_ t: Touche, rep: Bool) {
         if ruban != nil { switch t {
@@ -472,27 +486,36 @@ extension Moteur: VLCMediaPlayerDelegate {
             case .retour: fermeRuban(garde: false)
             case .lecture: moteur.pause(!moteur.enPause)
             default: break }; return }
+        /* une chaîne : ▲ montre le programme et les commandes, ◀ ▶ choisit, OK valide, ▼ masque */
+        if direct, !panne { switch t {
+            case .ok: if la { if let o = cockpit.ordre { fais(o.id) }; if la { montre(8) } } else { montre(8) }
+            case .bas where la: if !rep { efface() }
+            case .haut, .bas: if !rep { montre(8) }
+            case .gauche, .droite: if la { cockpit.choisit(t == .droite ? 1 : -1) }; montre(8)
+            case .lecture: moteur.pause(!moteur.enPause)
+            case .okLong, .lectureLongue: menu?(false)
+            case .retour: if la, !moteur.enPause { efface() } else { cacheBandeau(); menu?(false) }
+            default: break }; return }
         switch t {
-        case .ok: if panne { joue(info) } else if direct { bas.alpha > 0 ? cacheBandeau() : montre() } else { moteur.pause(!moteur.enPause) }
+        case .ok: if panne { joue(info) } else if let v = vise { saute?.cancel(); vise = nil; vaA(v) } else { moteur.pause(!moteur.enPause) }
         case .lecture: if !panne { moteur.pause(!moteur.enPause) }
         case .okLong, .lectureLongue: menu?(false)
-        case .haut, .bas: if direct, (info["nb"] as? Int ?? 0) > 1 { versPage?("__lecteur('zap',\(t == .haut ? 1 : -1))") } else { montre() }
-        case .gauche, .droite: if direct { montre() } else { avance(t == .droite ? 1 : -1, rep) }
-        case .retour: if panne { ferme?() } else { cacheBandeau(); menu?(false) }
+        case .haut, .bas: if vise != nil { avance(t == .haut ? 1 : -1, false, saut: 600) } else if t == .bas, la { if !rep { efface() } } else if !rep { montre() }
+        case .gauche, .droite: avance(t == .droite ? 1 : -1, rep)
+        case .retour: if panne { ferme?() } else if vise != nil { saute?.cancel(); vise = nil; montre() } else { cacheBandeau(); menu?(false) }
+        default: break
         }
     }
-    private func avance(_ s: Double, _ rep: Bool) {
+    private func avance(_ s: Double, _ rep: Bool, saut: Double? = nil) {
         let t = total; guard t > 0 else { return montre() }; pas = rep ? pas + 1 : 0
-        vise = min(t - 5, max(0, (vise ?? place) + s * (pas > 25 ? 60 : pas > 8 ? 30 : 10))); montre(); saute?.cancel()
-        saute = Task { try? await Task.sleep(nanoseconds: 500_000_000); guard !Task.isCancelled, let v = self.vise else { return }; self.vaA(v); try? await Task.sleep(nanoseconds: 900_000_000); if !Task.isCancelled { self.vise = nil; self.montre() } }
+        vise = min(t - 5, max(0, (vise ?? place) + s * (saut ?? (pas > 25 ? 60 : pas > 8 ? 30 : 10)))); montre(); saute?.cancel()
+        saute = Task { try? await Task.sleep(nanoseconds: 900_000_000); guard !Task.isCancelled, let v = self.vise else { return }; self.vaA(v); try? await Task.sleep(nanoseconds: 900_000_000); if !Task.isCancelled { self.vise = nil; self.montre() } }
     }
 }
 
 private final class Fondu: UIView {
     override class var layerClass: AnyClass { CAGradientLayer.self }
-    override init(frame: CGRect) { super.init(frame: frame); (layer as! CAGradientLayer).colors = [UIColor.clear.cgColor, UIColor(white: 0, alpha: 0.88).cgColor] }
-    /// pendant un match, l'ombre n'est que sous le titre
-    func match(_ b: Bool) { let l = layer as! CAGradientLayer, n = { (a: CGFloat) in UIColor(white: 0, alpha: a).cgColor }; l.colors = b ? [n(0.8), n(0), n(0)] : [n(0), n(0.88)]; l.locations = b ? [0, 0.24, 1] : nil }
+    override init(frame: CGRect) { super.init(frame: frame); let l = layer as! CAGradientLayer, n = { (a: CGFloat) in UIColor(white: 0, alpha: a).cgColor }; l.colors = [n(0.8), n(0), n(0)]; l.locations = [0, 0.24, 1] }
     required init?(coder: NSCoder) { nil }
 }
 

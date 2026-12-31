@@ -1,1 +1,10 @@
-telephone|14~js:showPhone()|22
+import|12~js:importCats(JSON.stringify([{type:'m3u',name:'Essai',url:'http://127.0.0.1:8991/liste.m3u',fav:true}]))|40
+film-ouverture|2|22
+menu|14~R~R~2|22
+direct|14~js:go('live')~3~B~B~2~O~9~H~1|38
+commande|14~js:go('live')~3~B~B~2~O~9~H~D~D~O~4|44
+pause|14~js:go('live')~3~B~B~2~O~9~P~6|42
+masque|14~js:go('live')~3~B~B~2~O~9~H~1~B~1|40
+film|14~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film de mire',JSON.stringify(data[activeId].vod.map(lite)),0,'')~10~H~1|38
+film-avance|14~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film de mire',JSON.stringify(data[activeId].vod.map(lite)),0,'')~10~H~1~D~D~D~1.5~G~H~2~O~2|50
+filmpause|14~js:go('vod')~3~js:Android.play(data[activeId].vod[0].u,'Film de mire',JSON.stringify(data[activeId].vod.map(lite)),0,'')~10~P~2|40

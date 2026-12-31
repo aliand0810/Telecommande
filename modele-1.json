@@ -1,0 +1,37 @@
+{
+ "id": "modele-1.html",
+ "name": "AND TV 1",
+ "short_name": "AND TV 1",
+ "description": "AND TV Mobile, modèle 1 : chaînes, films, séries, sport et télécommande.",
+ "lang": "fr",
+ "start_url": "modele-1.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffffff",
+ "theme_color": "#1846e2",
+ "categories": [
+  "entertainment",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "icone-modele-1-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-modele-1-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-modele-1-masque-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

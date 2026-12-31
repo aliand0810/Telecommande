@@ -1,9 +1,9 @@
 {
- "n": 3130,
- "name": "31.3",
+ "n": 3260,
+ "name": "32.6",
  "min": 161,
- "file": "ui-3130.json",
- "size": 2827413,
- "notes": "Onglet Film dans la fiche du match : revoir un but, voir le résultat, caler la minute.",
- "sig": "XArIIyd5+zkBLrxf5qWPwCoBbPGjqKDOmV2UgkNMsfnx/8cpg5mM9uU8jxZMaWexldThgt9Sqm4FaJE6cf5aOL3J5srZiekaoJmyLQ8yQYl2NSl5xihXo60O0YxuxfjiAEHCSH+zeAGoFe5ab/ui10Nmk9N9g3AnGdeS2b3gVsWQHKxo0sdRx/rBn1PqDeBOxc4oKLUbh39wd19E7LPnWACQZDm+AEbBG4q6WU8fVHVbo+9vAmFYnL8gs1bzyEbsCqSBSdoCGVKNNbuLmc00S3mZAZuPTUddQuRxWW4hQ44QXPf25yDI2hZCscy5qlwaWXJskxWOjWH4ugl73dVgarnSNHOp6VJBCGJEWB2RNO6lAzGGRiSm1FngGb5zZ9q9/M5C5fe2d3mkTdr6Uqvyta9K9znhzhBfkRm8TX0L871mRbOZBWX/cwEjQBeWaHgm5SGZmr+7oAbZcnWMFSqEMWxILky1JtvQN+HRX4YpSZ0QvZVSsjGogtXLfOHqQXRI"
+ "file": "ui-3260.json",
+ "size": 2968759,
+ "notes": "Nouveau grand menu en éventail : tout est visible, chaque rubrique montre ce qu’elle contient. Sport : les chaînes d’un match en direct sont testées, et seules celles qui répondent sont proposées.",
+ "sig": "EpJYieMa6x3hpmDOjRR5/lsd1KRKSaKiiLy8+OxLKJ/REZrQu5ZRByJLEIdDB9LPQ63IwrBTzfom/0W6S1+dUcTkvW+JTl1RnT/j9r5WMcBEd2fytsQGHN7m6gUeSAN8b2jmPMq4/Tsm4TOAieE/prDmAR2S7FBjyLV2WIYxyCIoX0ffwAZFm6SezOrZe9648sQFilXAX4zJXHbUA7HP8Aw1zpEPoWsRD1IsZ2F53y2L6ATDRsiRGM/8TKGaIbyP5vp+RfqFvmf4Q7XFV/gQYrIM+nsc96sYNdUmSnf0old1dynLvbx5HGtN8dzLgMTpEXgYFTsX0G7AcUmH3Soa8SHlTJFmqg25lBS1supcI6EbSJsgruqlq8gsEmaz31YiL4a662vdhnVUx9oG6ODIAsiftVWKEOlDs/LspPeX6XU/k8badXPfWONDtcFCDZnYigHM0AedBuljqUDcgDz40xCx37LrUJhq7jylCYqkUiy3c+8X3IVQfMOnT15FlFeO"
 }

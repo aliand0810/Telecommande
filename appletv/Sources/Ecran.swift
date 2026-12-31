@@ -7,14 +7,14 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
 @MainActor final class Ecran: UIViewController, UIGestureRecognizerDelegate {
     private var toile: Toile?, fiche: Toile?, ficheVerte = false, fichePrete = false, attente: [String] = []
     private var lecteur: Lecteur?, apercu: Moteur?, barre: Barre?
-    private let avis = UILabel(), rideau = UIImageView(), clef = UserDefaults.standard
+    private let avis = UILabel(), rideau = UIImageView(), ouverture = Ouverture(frame: UIScreen.main.bounds), clef = UserDefaults.standard
     private var K: CGFloat { view.bounds.width / 1280 }
     private var dormi = Date()
     private var neuf = true, erreurs: [String] = [], minuteur: Timer?, long: Timer?, longFait = false, cacheAvis: Task<Void, Never>?, glisse = CGPoint.zero, rideauLa = true
 
     override func viewDidLoad() {
         super.viewDidLoad(); view.backgroundColor = UIColor(red: 0.03, green: 0.03, blue: 0.045, alpha: 1)
-        rideau.frame = view.bounds; rideau.backgroundColor = view.backgroundColor; rideau.contentMode = .center; rideau.image = UIImage(named: "Demarrage"); view.addSubview(rideau)
+        rideau.frame = view.bounds; rideau.backgroundColor = view.backgroundColor; view.addSubview(rideau); ouverture.frame = view.bounds; view.addSubview(ouverture)
         avis.font = .systemFont(ofSize: 30, weight: .medium); avis.textColor = .white; avis.textAlignment = .center; avis.numberOfLines = 0; avis.backgroundColor = UIColor(white: 0.12, alpha: 0.95); avis.layer.cornerRadius = 26; avis.clipsToBounds = true; avis.alpha = 0; view.addSubview(avis)
         let p = UIPanGestureRecognizer(target: self, action: #selector(glisser)); p.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.indirect.rawValue)]; view.addGestureRecognizer(p)
         NotificationCenter.default.addObserver(self, selector: #selector(dort), name: UIApplication.didEnterBackgroundNotification, object: nil)
@@ -44,10 +44,11 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     /// l'accueil est montré quand la page se dit prête (ou après 12 s)
     private func leve(_ n: Int = 0) {
         toile?.js("window.__intro?String(__intro()):'ok'") { [weak self] r, _ in guard let s = self else { return }
-            if (r as? String) == "ok" || n > 48 { UIView.animate(withDuration: 0.45) { s.toile?.vue.alpha = 1; s.rideau.alpha = 0 }; s.rideauLa = false; if (r as? String) == "ok" { Interface.bonne() }; s.nouveaute(); s.toile?.js("innerWidth+'x'+innerHeight") { r, _ in NSLog("ANDTV page %@, interface %d", r as? String ?? "?", Interface.enCours) } } else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { s.leve(n + 1) } } }
+            let pret = (r as? String) == "ok"; if s.rideauLa { s.ouverture.avance(r as? String ?? "") }
+            if pret && (!s.rideauLa || s.ouverture.assez) || n > 60 { if s.rideauLa, let v = s.toile?.vue { s.ouverture.ouvre(v) { [weak s] in s?.rideauLa = false; s?.rideau.alpha = 0 } } else { UIView.animate(withDuration: 0.45) { s.toile?.vue.alpha = 1 } }; if (r as? String) == "ok" { Interface.bonne() }; s.nouveaute(); s.toile?.js("innerWidth+'x'+innerHeight") { r, _ in NSLog("ANDTV page %@, interface %d", r as? String ?? "?", Interface.enCours) } } else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { s.leve(n + 1) } } }
     }
     private func nouveaute() { Task { try? await Task.sleep(nanoseconds: 20_000_000_000); if let n = await Interface.cherche() { dit("Interface \(n) prête : elle s'affichera au prochain démarrage") } } }
-    private func echec() { rideau.image = nil; let l = UILabel(frame: view.bounds.insetBy(dx: 200, dy: 200)); l.numberOfLines = 0; l.textAlignment = .center; l.font = .systemFont(ofSize: 40); l.textColor = .white; l.text = "Cette version de tvOS ne permet pas d'afficher AND TV.\n\n\(Appareil.modele), tvOS \(UIDevice.current.systemVersion)\nEnvoie une photo de cet écran."; view.addSubview(l) }
+    private func echec() { ouverture.removeFromSuperview(); let l = UILabel(frame: view.bounds.insetBy(dx: 200, dy: 200)); l.numberOfLines = 0; l.textAlignment = .center; l.font = .systemFont(ofSize: 40); l.textColor = .white; l.text = "Cette version de tvOS ne permet pas d'afficher AND TV.\n\n\(Appareil.modele), tvOS \(UIDevice.current.systemVersion)\nEnvoie une photo de cet écran."; view.addSubview(l) }
     func js(_ s: String) { toile?.js(s) }
 
     private func repond(_ m: String) -> String {
@@ -104,7 +105,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
         let avant = apercu != nil, garde = apercu?.cede(pour: o["u"] as? String ?? ""); montreApercu("", .zero); if lecteur != nil, let f = fiche, f.vue.superview != nil, (o["u"] as? String) != lecteur?.adresse { fermeFiche(dit: true) }
         if let l = lecteur { l.joue(o, reserve: garde); return }
         let l = Lecteur(frame: view.bounds); lecteur = l; view.insertSubview(l, belowSubview: avis); js("window.onAppHide&&onAppHide()")
-        l.versPage = { [weak self] in self?.js($0) }; l.dire = { [weak self] in self?.dit($0) }; l.ferme = { [weak self] in self?.fermeLecteur() }; l.menu = { [weak self] _ in self?.menuLecteur() }
+        l.versPage = { [weak self] in self?.js($0) }; l.dire = { [weak self] in self?.dit($0) }; l.ferme = { [weak self] in self?.fermeLecteur() }; l.menu = { [weak self] _ in self?.menuLecteur() }; l.ordonne = { [weak self] o in switch o { case "info": self?.ouvreFiche(verte: false); case "replay": self?.ouvreFiche(verte: true); case "son": self?.pistes(false); case "st": self?.pistes(true); default: self?.menuLecteur() } }
         DispatchQueue.main.asyncAfter(deadline: .now() + (avant && garde == nil ? 0.8 : 0)) { [weak l] in if let l { l.joue(o, reserve: garde) } else { garde?.arrete() } }   // un seul flux à la fois chez beaucoup de fournisseurs
     }
     private func fermeLecteur() { guard let l = lecteur else { return }; barre?.removeFromSuperview(); barre = nil; fermeFiche(dit: true); l.arrete(); lecteur = nil; UIView.animate(withDuration: 0.2, animations: { l.alpha = 0 }) { _ in l.removeFromSuperview() }; js("window.onTvResume&&onTvResume()") }
@@ -321,6 +322,8 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     private func fleche(_ t: UIPress.PressType) -> Touche? { switch t { case .upArrow: return .haut; case .downArrow: return .bas; case .leftArrow: return .gauche; case .rightArrow: return .droite; case .pageUp: return .haut; case .pageDown: return .bas; default: return nil } }
     override func pressesBegan(_ P: Set<UIPress>, with e: UIPressesEvent?) {
         for p in P {
+            /* les touches P+ et P− des télécommandes qui en ont */
+            if p.type == .pageUp || p.type == .pageDown, let l = lecteur, l.direct, fiche == nil, barre == nil { l.zap(p.type == .pageUp ? 1 : -1); continue }
             if let f = fleche(p.type) { touche(f); minuteur?.invalidate(); minuteur = Timer.scheduledTimer(withTimeInterval: 0.42, repeats: false) { [weak self] _ in Task { @MainActor in self?.repete(f) } } }
             else if p.type == .select || p.type == .playPause { let ok = p.type == .select; longFait = false; long?.invalidate(); long = Timer.scheduledTimer(withTimeInterval: 0.6, repeats: false) { [weak self] _ in Task { @MainActor in guard let s = self, s.long != nil else { return }; s.longFait = true; s.touche(ok ? .okLong : .lectureLongue) } } }
             else if p.type != .menu { super.pressesBegan([p], with: e) }
@@ -343,7 +346,7 @@ enum Touche { case haut, bas, gauche, droite, ok, okLong, retour, lecture, lectu
     }
 
     @objc private func dort() { NSLog("ANDTV en pause"); Telephone.commun.arrete(); Partout.commun.arrete(); fermePanneau(); montreApercu("", .zero); if let l = lecteur { if l.direct { fermeLecteur() } else if !l.moteur.enPause { l.moteur.pause(true) } }; js("window.onAppHide&&onAppHide()"); dormi = Date() }
-    @objc private func revient() { NSLog("ANDTV de retour"); Telephone.commun.demarre(); Partout.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; js("window.__synchro&&__synchro()"); becomeFirstResponder() }
+    @objc private func revient() { NSLog("ANDTV de retour"); ouverture.reprends(); Telephone.commun.demarre(); Partout.commun.demarre(); if lecteur == nil, Interface.active != Interface.enCours { demarre() } else if lecteur == nil, -dormi.timeIntervalSinceNow > 21600 { nouveaute(); js("window.onTvResume&&onTvResume()") } else if lecteur == nil { js("window.onTvResume&&onTvResume()") }; js("window.__synchro&&__synchro()"); becomeFirstResponder() }
 }
 
 struct Choix {

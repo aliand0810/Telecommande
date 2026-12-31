@@ -1,9 +1,9 @@
 {
- "n": 1240,
- "name": "1.4",
+ "n": 1320,
+ "name": "1.7.3",
  "min": 5,
- "file": "atv-1240.json",
- "app": "1.4",
- "appB": 7,
- "sig": "SDTrXcMosGFznQ0oRVtHA/V93RC1g+cxATqBcGmkw/GfWobyTeaPsnpss4ARDuERQCowQEfZkNiFzRCZU3/opYyNOwdxsiWIHDzeWyhaV8F4gO+pcXggZbnDW9DN2V2PIWaNgQ+zrpfYtSaXmH3YyxacinCQ21Zp9OnE0m+0T/ZOesn15qONZUlm1DpRyp2A83qr1+BoDInwogLvk8HNVQjFp/Qsxx+T5lwgb0Sgp96Kl3My9q77biDGWvDDUoh7cHEoy8SZDtIS54xr2MnXswa7Qm67rjO2s3ZTeVYxaE4usl3XKMhwZv1cBy63cOHFFY5jNYpoKGcWx+m+Q3wQxfmhtwbMREgOvPgDazSqj/+jD0tRg6KkjU1ENZ8iKYr/SBEpgSCdAN/p++X6EpuVydJRifGiUgQWvuv628XfFROujE5NgY0UZrTl3c6TW+zAdtbrz31rMb/GPgQOYtLCj9Zxb4Rr+siClJcNhKCii0JCz5FMdd7LnEPoTqC0NJm3"
+ "file": "atv-1320.json",
+ "app": "1.7",
+ "appB": 10,
+ "sig": "XX2Z41wrvmABbO1MOFXVmeW8VrChAL30h6axuyRvxoFIgvnY+zlSeC7l3F555a8Gtwh95PsG3bFdXGqk80uNeR7gt070zfQ0gV2RFkyhevcL5X6rg/doMUEC4XpLGQnKX/ta+obquU/vK9Jftm7Zq2Pp54RJA+1PcT4PkZGthDdRA6pa+kld6ujJZAyKPgHGFjfb02g7hPAkMCAF5e2z78q53vLhKNWew+tfYnX5LRxHRPzAYpZGtOAU5l8ZrJUYmZoTGd2FAVkBy0MPg0D6yOCKkBGVuDp17tgYOm+PhDte9bapTUxFmXEh89bG2/ghTnpd2tkMngRircyCYFZXYRNxqXaWfgBWDrqeA9Cl14hSivrAWQwbs8XHzgZKhwgmqBE5EP6TYqrXSpFeKrwiko628LXSlSrwzPmfrM6fdCSJwszuOLL9b+Xi7sYFHYtVI9Fm66RfS1hwedzAHIjYgrD3Ev52pXhPS3oPTtpqzjDRb2tyLmmQlrYYxuPcMAxz"
 }
