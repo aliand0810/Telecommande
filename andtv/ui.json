@@ -1,9 +1,9 @@
 {
- "n": 3260,
- "name": "32.6",
+ "n": 3280,
+ "name": "32.8",
  "min": 161,
- "file": "ui-3260.json",
- "size": 2968759,
- "notes": "Nouveau grand menu en éventail : tout est visible, chaque rubrique montre ce qu’elle contient. Sport : les chaînes d’un match en direct sont testées, et seules celles qui répondent sont proposées.",
- "sig": "EpJYieMa6x3hpmDOjRR5/lsd1KRKSaKiiLy8+OxLKJ/REZrQu5ZRByJLEIdDB9LPQ63IwrBTzfom/0W6S1+dUcTkvW+JTl1RnT/j9r5WMcBEd2fytsQGHN7m6gUeSAN8b2jmPMq4/Tsm4TOAieE/prDmAR2S7FBjyLV2WIYxyCIoX0ffwAZFm6SezOrZe9648sQFilXAX4zJXHbUA7HP8Aw1zpEPoWsRD1IsZ2F53y2L6ATDRsiRGM/8TKGaIbyP5vp+RfqFvmf4Q7XFV/gQYrIM+nsc96sYNdUmSnf0old1dynLvbx5HGtN8dzLgMTpEXgYFTsX0G7AcUmH3Soa8SHlTJFmqg25lBS1supcI6EbSJsgruqlq8gsEmaz31YiL4a662vdhnVUx9oG6ODIAsiftVWKEOlDs/LspPeX6XU/k8badXPfWONDtcFCDZnYigHM0AedBuljqUDcgDz40xCx37LrUJhq7jylCYqkUiy3c+8X3IVQfMOnT15FlFeO"
+ "file": "ui-3280.json",
+ "size": 2968783,
+ "notes": "CH+ passe toujours à la chaîne suivante et CH− à la précédente, même quand la liste des chaînes ou le guide est ouvert.",
+ "sig": "AQ30tDp/E4ninzExDEC3+qqyNDT7nk0DaebNxDohl/0Lf8hVuz30eU41w8QOcVvvIAp/vBDdSQ/GwkGma3ikhHu730rAjDy+1yVh4lDLTGeEhpE9Mee/d8biotvpkPghUCsOaCLZHM+P0U4t7UIar7PIGvroOrxL5CqGFqxGWrHz6j7MP1YWnG/vsOgNWSiWOOA9i6JWRtG2dsZguWQ5DnrPyHimeMQxP7fis4lwuXxr7Djluvi19IYV0J5u3u3GU2EYD/wDO2ypXqvWofaZcCnheK2FzDRFfj/pzaq626vullATg0WxHx47+th3T7hZLqVLkIL12GhMkBWSHSwbnbkS+F3slGVU7kjGejwUmuN+m1iEJcYQ+PtQkTuyA4KNfCbrL8S4XFRNZG+GArOgQFEY3xV2dv/DD1AN9FYKn7bUhFK5EAvVMzLvxKsOIuLuCWkUgU6L6O02jc+L+gPWlf/k7G95ez18AjEyQx9FIj7klw1sILMUDJ+cTUdjDwRM"
 }

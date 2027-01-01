@@ -1,8 +1,8 @@
 {
- "code": 213,
- "name": "32.7",
+ "code": 214,
+ "name": "32.8",
  "apk": "ANDTV.apk",
  "size": 76677246,
- "notes": "Pendant un match, la taille des textes se règle depuis la télécommande du téléphone : normale, grande ou très grande.",
- "date": "2026-12-31"
+ "notes": "CH+ passe toujours à la chaîne suivante et CH− à la précédente, même quand la liste des chaînes ou le guide est ouvert.",
+ "date": "2027-01-01"
 }
