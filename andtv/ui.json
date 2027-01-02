@@ -1,9 +1,9 @@
 {
- "n": 3290,
- "name": "32.9",
+ "n": 3300,
+ "name": "33.0",
  "min": 161,
- "file": "ui-3290.json",
- "size": 2972338,
- "notes": "Profils enfants : la recherche retrouve tous les films et séries du catalogue. L’enfant demande, tu réponds sur ton téléphone, et le titre s’ajoute à son profil.",
- "sig": "XSBW1VynGVUjB9ZWeSW94q4hOpL7v7QYC6Ys3Kj9hC5AHrjSnbroI36we03L6dPJYkh+tTnWBDAgM+klPKmc/gYxJjj2kDCyqlKG8YtHuAjXLg/UIXfAJ1JXGF4O0gFrjivia3RcNd0IsblyxzR/JtWW9Qy3bO1Fo2kKLK1xJccMe4QMSCxt/KJNzpPNsnhD8NFF0JFwoWzYTh9OTpj9LRsZKl61JTE5VO4l71VgTOlbSZCojfD4rcwbSUbTAnKyPBr9KZj7M5M3MHW2iWHvMgpmPmFSaBIoAXnRvX7RxgM6hChFm9d3qfiPS3ORfQupjHBeVgs/pPijoT4CjtmqGYlQMiQ6Un5e5lNVk5ndRqdScD4G0Eb2wfMoIStjrrZAUqLFVMvSzfBI3ZN6iVlLCpF3iz8qKsb5iyd1susBm5G7gCQF9pfv2N9fh3Wj+sxTPLeTqVDi5sF/fRinK5x7IY9h455o/XgGlT+EFyzJ9NxecR6VJNhytQizdctxHaJl"
+ "file": "ui-3300.json",
+ "size": 2980504,
+ "notes": "Navigation plus fluide : écran « Qui regarde » allégé, personnages gardés dans la télé, accueil construit une seule fois au changement de profil.",
+ "sig": "SHm4HzePrGwC4oT/iTSO3qCKuVlSiqvcsVx+/Aj2Zir74SlO3xTiKZ7IZJYwiaqRiiO0Xj1lUqOvhDIBeO2NuBJwG9ujg7T/l3v1kZr9NCFq04vsDVOmBpPmh8P6eTxXV4jx/ZwGjMI5e7Ug7UyPJYFQhSwddzLvVQvsJ7AtGbOW0KIzUaBPRPzusCkSvYNPKm0SJM77vDESxRusnHWAzdcmC//Xlfs1Jr+oFIwy073nKZVGIx5+Ftz5nCLWhOW6UPI7iiFk47PQaOSX4zAO517v6ioYRsI0xHvBVF8KwnPXI0WRHwrBghnSDdLN2ILovm/z17x0QNhHPPFOMq+tKrlhYuowvhwL8j9f5S1A3BQQ1wGluH0GG7uWZwGxnf5ROj3SDsB/gV0nyK8xUaIx2tmqQQTg9dmw9nHyCGmAoCSkFFjK1oq4LykuwHso9Susd/mY29UUY6kGe7N8hJ1aoSo/W3kfE1Ywnmarb29i0yAyeVdMnTZ4AcdOxvA9FcTD"
 }
